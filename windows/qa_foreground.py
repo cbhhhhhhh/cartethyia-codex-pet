@@ -113,9 +113,9 @@ def pump(seconds=.02):
 def wait(predicate, detail, limit=4):
     end = time.monotonic() + limit
     while time.monotonic() < end:
-        pump()
         if predicate():
             return
+        pump()
     raise AssertionError(detail)
 
 
@@ -137,6 +137,61 @@ def foreground_window(hwnd):
 def set_pointer(point):
     QCursor.setPos(point)
     wait(lambda: (QCursor.pos() - point).manhattanLength() <= 2, "Windows did not deliver cursor movement")
+
+
+def test_actual_menu(owner):
+    # Exercise the actual context-menu entry point. A detached submenu lacks its active parent.
+    serial = owner.serial
+    frame = owner.pet
+    frame.move(app.primaryScreen().availableGeometry().center() - QPoint(280, 140))
+    pump(.18)
+    hwnd = int(frame.winId())
+    window_at = bind(user, "WindowFromPoint", W.HWND, W.POINT)
+    get_pointer = bind(user, "GetCursorPos", W.BOOL, C.POINTER(W.POINT))
+    mouse = bind(user, "mouse_event", None, W.DWORD, W.DWORD, W.DWORD, W.DWORD, C.c_size_t)
+    def pointer_window():
+        point = W.POINT()
+        assert get_pointer(C.byref(point))
+        return window_at(point)
+    for dy in (0, 10, -12, 24):
+        set_pointer(frame.mapToGlobal(frame.rect().center() + QPoint(0, dy)))
+        if pointer_window() == hwnd:
+            break
+    assert pointer_window() == hwnd, "The real cursor must hit the isolated pet before right clicking"
+    finished, errors = [], []
+    def inspect_menu():
+        try:
+            root = next(w for w in app.topLevelWidgets() if isinstance(w, QMenu) and w.isVisible()
+                        and any(a.text() == "配图" for a in w.actions()))
+            action = next(a for a in root.actions() if a.text() == "配图")
+            gallery = action.menu()
+            parent_point = root.mapToGlobal(root.actionGeometry(action).center())
+            for _ in range(2):
+                set_pointer(parent_point)
+                wait(gallery.isVisible, "Real cursor did not open the gallery submenu")
+                entry = gallery.actions()[1]
+                hit = gallery.mapToGlobal(gallery.actionGeometry(entry).center())
+                set_pointer(hit)
+                wait(lambda: gallery.preview.isVisible() and gallery.activeAction() == entry,
+                     "Real cursor did not show the selected illustration")
+                assert not gallery.preview.pixmap().isNull()
+                set_pointer(parent_point)
+                wait(lambda: not gallery.preview.isVisible(), "Illustration remained after leaving its submenu")
+            assert owner.serial == serial and owner.worker is None
+            finished.append(True)
+        except Exception as exc:
+            errors.append(exc)
+        finally:
+            for widget in app.topLevelWidgets():
+                if isinstance(widget, QMenu) and widget.isVisible():
+                    widget.close()
+    QTimer.singleShot(350, inspect_menu)
+    mouse(0x08, 0, 0, 0, 0)
+    mouse(0x10, 0, 0, 0, 0)
+    wait(lambda: bool(finished or errors), "Native right-click test did not run", limit=15)
+    if errors:
+        raise errors[0]
+    return {"real_right_click":True, "real_cursor_hover_leave_cycles":2, "hover_chat_starts":0}
 
 
 def external_mode(area, mode):
@@ -251,28 +306,6 @@ def exercise(area):
         result["shared_draft_history_and_work"] = True
 
         foreground_window(codex)
-        menu = QMenu()
-        owner.fill_menu(menu)
-        gallery = next(sub for sub in menu.findChildren(QMenu) if sub.title() == "配图")
-        entry = gallery.actions()[1]
-        area_on_screen = app.primaryScreen().availableGeometry()
-        set_pointer(area_on_screen.center() - QPoint(170, 60))
-        serial = owner.serial
-        gallery.popup(area_on_screen.center() - QPoint(70, 85))
-        wait(gallery.isVisible, "Real gallery menu did not open")
-        hit = gallery.mapToGlobal(gallery.actionGeometry(entry).center())
-        for _ in range(2):
-            set_pointer(hit)
-            wait(lambda: gallery.preview.isVisible() and gallery.activeAction() == entry,
-                 "Real pointer did not show the selected illustration")
-            assert not gallery.preview.pixmap().isNull()
-            set_pointer(gallery.mapToGlobal(QPoint(-35, -35)))
-            wait(lambda: not gallery.preview.isVisible(), "Illustration remained visible after mouse exit")
-        assert owner.serial == serial and owner.worker is None
-        gallery.hide()
-        result["real_cursor_hover_leave_cycles"] = 2
-        result["hover_chat_starts"] = 0
-
         proc = start_external(area)
         external = other("normal")
         wait(lambda: not owner.copy.isVisible() and owner.pet.isVisible(), "Attached pet did not leave with Codex")
@@ -303,6 +336,7 @@ def exercise(area):
         wait(lambda: owner.copy.isVisible(), "Switching back to Codex did not restore the second view")
         result.update(foreground_switch=True, codex_minimize_restore=True,
                       external_native_fullscreen_enter_exit=True, fullscreen_preference_live=True)
+        result.update(test_actual_menu(owner))
         assert not desktop_status()["locked"]
         return result
     finally:
