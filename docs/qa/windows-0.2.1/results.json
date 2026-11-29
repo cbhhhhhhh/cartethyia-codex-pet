@@ -1,0 +1,658 @@
+{
+  "version": "0.2.1",
+  "tag_commit": "8e712ece2b829273083c909686fa6bdd40e4b360",
+  "build_commit": "8518b126443796a63a9fe8b9f00c380bd5f98e8b",
+  "installer_sha256": "0c45249e233c0cae6ffad7bb2eea47c0f46c117fe35b8aa6924507aad01e2db4",
+  "acceptance": "passed",
+  "environment": {
+    "os_version": "10.0.22631",
+    "authenticated_signature": "NotSigned",
+    "codex_desktop": "26.1120.6357.0",
+    "resolution": [
+      2560,
+      1440
+    ],
+    "arch": "AMD64",
+    "gpu": [
+      "GameViewer Virtual Display Adapter",
+      "NVIDIA GeForce RTX 5060 Ti"
+    ],
+    "logical_cpus": 20,
+    "inno_version": "6.7.3",
+    "installed_application_version": "0.2.1",
+    "cpu": "Intel(R) Core(TM) i5-14600KF",
+    "build": "22631",
+    "installer_version": "0.2.1.0",
+    "os": "Microsoft Windows 11 专业版",
+    "codex_cli": "codex-cli 0.171.0-alpha.13.2",
+    "installer_bytes": 71283161,
+    "physical_monitors": [
+      "G52E"
+    ],
+    "native_windows": true,
+    "qt_dpr": 1.25,
+    "observed_at": "2026-11-29T14:24:48+08:00",
+    "session": 1,
+    "wts_console_locked": false,
+    "installed_plugin_version": "0.2.1-win.1",
+    "installed_hook_names": [
+      "Interrupt",
+      "PermissionRequest",
+      "PostToolUse",
+      "PreToolUse",
+      "Stop",
+      "SubagentStop",
+      "UserPromptSubmit"
+    ],
+    "resident_tcp_connections_at_check": 0,
+    "runtime": "3.13.9 6.9.3"
+  },
+  "lifecycle": {
+    "fresh_0_2_1": true,
+    "04-upgrade": {
+      "version": "0.2.1",
+      "settings": true,
+      "history": true,
+      "memory": true,
+      "todos": true
+    },
+    "05-rollback": {
+      "version": "0.2.0",
+      "settings": true,
+      "history": true,
+      "memory": true,
+      "todos": true
+    },
+    "06-upgrade": {
+      "version": "0.2.1",
+      "settings": true,
+      "history": true,
+      "memory": true,
+      "todos": true
+    },
+    "uninstall_preserved_later_config": true,
+    "repeated_real_install_main_instances": 1,
+    "user_word_migration": true,
+    "plugin": {
+      "version": "0.2.1-win.1",
+      "hooks": [
+        "Interrupt",
+        "PermissionRequest",
+        "PostToolUse",
+        "PreToolUse",
+        "Stop",
+        "SubagentStop",
+        "UserPromptSubmit"
+      ]
+    },
+    "user_version": "0.2.1",
+    "retained_user_data": true,
+    "installed_files_verified": 275,
+    "gui_pid": 40112,
+    "installer_sha256": "0c45249e233c0cae6ffad7bb2eea47c0f46c117fe35b8aa6924507aad01e2db4"
+  },
+  "original_daily_profile": {
+    "source_version": "0.2.0",
+    "final_version": "0.2.1",
+    "original_daily_profile_preserved": true,
+    "persona_model_shortcut_mapping_preserved": true,
+    "history_and_memory_preserved": true,
+    "original_codex_config_preserved": true,
+    "original_todos_preserved": true,
+    "legacy_word_fields_migrated": true
+  },
+  "account": {
+    "account_type": "chatgpt",
+    "model_count": 10,
+    "selected_model": "gpt-6.2-sol",
+    "ultra_available": true,
+    "quota_7days": true,
+    "quota_fields": true,
+    "hooks_list_available": true,
+    "opening": {
+      "response_fields": [
+        "dailyUsageBuckets",
+        "summary",
+        "threadUsage"
+      ],
+      "thread_matched": false,
+      "available": {
+        "estimatedUsageCreditsMicros": false,
+        "estimatedUsageUsdMicros": false,
+        "nativeUsageUsdMicros": false
+      }
+    },
+    "closing": {
+      "response_fields": [
+        "dailyUsageBuckets",
+        "summary",
+        "threadUsage"
+      ],
+      "thread_matched": false,
+      "available": {
+        "estimatedUsageCreditsMicros": false,
+        "estimatedUsageUsdMicros": false,
+        "nativeUsageUsdMicros": false
+      }
+    }
+  },
+  "family": {
+    "model": "gpt-6.2-sol",
+    "reasoning": "ultra",
+    "service_tier": "priority",
+    "roots_completed": 2,
+    "children_completed": 2,
+    "inherited_records_skipped": 39,
+    "root_shell_after_children": true,
+    "child_notices": 0,
+    "root_notices": 1,
+    "independent_notices": 1,
+    "child_bubbles": 0,
+    "root_bubbles": 1,
+    "independent_bubbles": 1,
+    "root_tokens": 93515,
+    "root_source": 93515,
+    "child_tokens": [
+      13911,
+      13978
+    ],
+    "child_source": [
+      13911,
+      13978
+    ],
+    "family_tokens": 121404,
+    "family_source": 121404,
+    "priced_samples": 9,
+    "family_observed_samples": 9,
+    "api_equivalent_usd": 0.0308,
+    "independent_api_equivalent_usd": 0.02605,
+    "independent_tokens": 13005,
+    "independent_source": 13005,
+    "official_root_token_match": true,
+    "active_root_painted_during_overlap": true,
+    "displayed_roots": 2,
+    "event_sources": [
+      "history",
+      "jsonl"
+    ]
+  },
+  "painted_transitions": {
+    "success": {
+      "status": "completed",
+      "onset_ms": 46,
+      "terminal_ms": 30,
+      "idle_ms": 584,
+      "painted": [
+        "thinking",
+        "working",
+        "thinking",
+        "success",
+        "idle"
+      ],
+      "hook_events": [
+        "start",
+        "tool",
+        "result"
+      ],
+      "end_reference": "rollout"
+    },
+    "interrupt": {
+      "status": "interrupted",
+      "onset_ms": 126,
+      "terminal_ms": 51,
+      "idle_ms": 51,
+      "painted": [
+        "thinking",
+        "idle"
+      ],
+      "hook_events": [],
+      "end_reference": "rollout"
+    },
+    "failure": {
+      "status": "failed",
+      "onset_ms": 25,
+      "terminal_ms": 42,
+      "idle_ms": 606,
+      "painted": [
+        "thinking",
+        "error",
+        "idle"
+      ],
+      "hook_events": [
+        "start"
+      ],
+      "end_reference": "rollout"
+    },
+    "approval": {
+      "status": "completed",
+      "onset_ms": 83,
+      "terminal_ms": 96,
+      "idle_ms": 652,
+      "painted": [
+        "thinking",
+        "working",
+        "waiting-for-approval",
+        "success",
+        "idle"
+      ],
+      "hook_events": [
+        "start",
+        "tool",
+        "approval"
+      ],
+      "end_reference": "rollout",
+      "approval_ms": 208
+    }
+  },
+  "ownership": {
+    "real_named_pipe": true,
+    "rewritten_fork_timestamps": true,
+    "sqlite_inherited_rows_ignored": true,
+    "child_stop_ignored": true,
+    "completed_plan_no_notice": true,
+    "late_tool_and_duplicate_end_ignored": true,
+    "active_root_preferred": true,
+    "notifications_queued_and_drained": true,
+    "obsolete_notice_cancelled": true,
+    "selected_notice_routes_to_its_thread_uri": true,
+    "timeout_to_idle": true,
+    "quiet_mute_focus": true,
+    "quota_window_format": true,
+    "switchable_task_usage": true,
+    "official_shape_fixture_microcredit_delta": 0.3,
+    "true_zero_preserved": true,
+    "unknown_fields_marked": true
+  },
+  "widgets": {
+    "placement_policy_fixture": true,
+    "preview": {
+      "actual_matching_pixmaps": 10,
+      "chat_starts": 0,
+      "hidden_on_leave": true
+    },
+    "action_enter": {
+      "first_frame_preserved": true,
+      "distinct_blend_frames": 11,
+      "duration_ms": 182
+    },
+    "action_exit": {
+      "first_frame_preserved": true,
+      "distinct_blend_frames": 11,
+      "duration_ms": 182
+    },
+    "live_numeric_controls": {
+      "size": 167,
+      "gravity": 1125.0,
+      "rebound": 0.64,
+      "friction": 3.25,
+      "throwForce": 1.35,
+      "budgetUsd": 0.04
+    },
+    "edited_then_cleared_words": true,
+    "price_fixture": {
+      "root_standard_sol_usd": 0.0262,
+      "child_priority_astra_usd": 0.2096,
+      "family_usd": 0.2358,
+      "tokens": 22000,
+      "cached_input_per_turn": 2000,
+      "reasoning_included_per_turn": 700,
+      "repeated_samples_did_not_charge": true
+    },
+    "budget": {
+      "zero_disables": true,
+      "waving_and_bubble": true,
+      "alerts_today": 1
+    },
+    "new_process": {
+      "numeric_controls_restored": true,
+      "empty_word_list_restored": true,
+      "budget_ack_restored": true
+    }
+  },
+  "memory": {
+    "rate_limited_contextual_art": true,
+    "clicked_gallery_items_with_matching_description_and_whisper_model": 10,
+    "tray_icon_visible": true,
+    "process_restart": true,
+    "dual_surfaces_shared_http_context_and_history": true,
+    "placement_source_for_chat_test": "fixture",
+    "settings_and_last_action_reloaded": true,
+    "default_context_rounds": 10,
+    "exact_context_after_restart": true,
+    "history_dialog_confirmed": true,
+    "cleared_history_memory_and_replay": true,
+    "other_profile_preserved": true
+  },
+  "chat_routes": {
+    "local": {
+      "real_work_active": true,
+      "guarded_bubble_history_voice": true,
+      "guarded_utterances": 5,
+      "blocked_stream_leaks": 0,
+      "plain_text_default": true,
+      "selected_picture": "happy-1",
+      "picture_replay": true,
+      "action_replay": true,
+      "interrupted_after_delta": true,
+      "model_connection": true
+    },
+    "api": {
+      "real_work_active": true,
+      "guarded_bubble_history_voice": true,
+      "guarded_utterances": 5,
+      "blocked_stream_leaks": 0,
+      "plain_text_default": true,
+      "selected_picture": "happy-1",
+      "picture_replay": true,
+      "action_replay": true,
+      "interrupted_after_delta": true,
+      "model_connection": true
+    },
+    "codex": {
+      "real_work_active": true,
+      "guarded_bubble_history_voice": true,
+      "guarded_utterances": 5,
+      "blocked_stream_leaks": 0,
+      "plain_text_default": true,
+      "selected_picture": "happy-1",
+      "picture_replay": true,
+      "action_replay": true,
+      "interrupted_after_delta": true,
+      "model_connection": true
+    },
+    "shared": {
+      "gallery_thumbnails": 10,
+      "independent_sources": true,
+      "cue_checked": true,
+      "credential_roundtrip": true,
+      "separate_pet_meters": 6,
+      "work_roots_excluding_all_pet_calls": 3,
+      "persisted_history_rounds": 13,
+      "isolated_profile": true,
+      "windows_gazetteer_terms": 17485
+    }
+  },
+  "native_bounds": {
+    "desktop_locked": true,
+    "external_window": true,
+    "normal_fullscreen_restored": [
+      false,
+      true,
+      false
+    ],
+    "foreground_target_required": false
+  },
+  "foreground": {
+    "session": {
+      "session": 1,
+      "locked": false,
+      "active": true,
+      "foreground_available": true
+    },
+    "native_codex_windows": 1,
+    "monitor": "G52E",
+    "device_pixel_ratio": 1.25,
+    "real_window_visible_counts": [
+      1,
+      1,
+      2
+    ],
+    "codex_window_logical_size": [
+      1194,
+      768
+    ],
+    "shared_draft_history_and_work": true,
+    "foreground_switch": true,
+    "codex_minimize_restore": true,
+    "external_native_fullscreen_enter_exit": true,
+    "fullscreen_preference_live": true,
+    "real_right_click": true,
+    "real_cursor_hover_leave_cycles": 2,
+    "hover_chat_starts": 0
+  },
+  "actions": {
+    "clips": 109,
+    "frames": 2616,
+    "key_poses": 436,
+    "minimum_unique": 20,
+    "pixels_match_original_for_all_frames": true,
+    "matched_file_orientation": true,
+    "portraits": 10,
+    "travel": {
+      "骑士的横步": {
+        "motion": "side",
+        "max_dx": 126,
+        "max_dy": 0
+      },
+      "踏风悬浮": {
+        "motion": "float",
+        "max_dx": 70,
+        "max_dy": 44
+      },
+      "踏着月光折返": {
+        "motion": "return",
+        "max_dx": 126,
+        "max_dy": 0
+      },
+      "陪小车跑一段": {
+        "motion": "side",
+        "max_dx": 126,
+        "max_dy": 0
+      },
+      "牵着线放风筝": {
+        "motion": "side",
+        "max_dx": 126,
+        "max_dy": 0
+      },
+      "学着小幽灵飘动": {
+        "motion": "float",
+        "max_dx": 70,
+        "max_dy": 44
+      },
+      "等你点头时踱步": {
+        "motion": "return",
+        "max_dx": 126,
+        "max_dy": 0
+      }
+    }
+  },
+  "released_mac_comparison": {
+    "pets/cartethyia/": {
+      "identical": 112,
+      "unreferenced_upgrade_files": 109,
+      "unreferenced_bytes": 50927310
+    },
+    "web/portraits/": {
+      "identical": 10,
+      "unreferenced_upgrade_files": 0,
+      "unreferenced_bytes": 0
+    },
+    "gallery_manifest_equal": true,
+    "zip_sha256": "ab73236dd048fba7b705240e6875e562d824cf7d5f6d9d308a238a998ed4aa39",
+    "mac_manifest_sha256": "04ed4cf7dac5f5dc695ca6a3332c9c36fe46eca0c60026e5a6dc6b988fb46e3a",
+    "verified_at": "2026-11-29T13:11:52+08:00"
+  },
+  "native_hit": {
+    "pet_rect": [
+      1820,
+      125,
+      2000,
+      320
+    ],
+    "corner_hits_underlay": true,
+    "body_hits_pet": true,
+    "target_received_button_messages": true,
+    "layered": true,
+    "topmost": true,
+    "dpi": 120,
+    "pipe_current_user_only": true,
+    "backup_current_user_only": true
+  },
+  "native_motion": {
+    "slow_drop_middle": [
+      1190,
+      623,
+      1370,
+      818
+    ],
+    "delivery": "SendMessageTimeoutW to installed layered HWND",
+    "circle": {
+      "physical_pixel_span": 2360,
+      "rebound": true
+    },
+    "shake": {
+      "physical_pixel_span": 2359,
+      "rebound": true
+    }
+  },
+  "shell": {
+    "start_menu_target": true,
+    "start_menu_icon": true,
+    "windows_codex_uri_registered": true,
+    "sapi_voice": "Microsoft Huihui Desktop - Chinese (Simplified)",
+    "sapi_wav_bytes": 115968,
+    "stdio_tools_tested": [
+      "pet_complete",
+      "pet_remind",
+      "pet_status"
+    ]
+  },
+  "hotkeys": {
+    "shortcut_rebind": true,
+    "old_chord_released": true,
+    "hide_wake_via_WM_HOTKEY": true,
+    "settings_saved": true
+  },
+  "physical_screen": [
+    [
+      "G52E",
+      1.25,
+      [
+        0,
+        0,
+        2048,
+        1152
+      ]
+    ]
+  ],
+  "native_scale_factors": [
+    1.0,
+    1.25,
+    1.5,
+    2.0
+  ],
+  "virtual_monitors": {
+    "from": "Primary",
+    "to": "Left 150%",
+    "restored_xy": [
+      -924,
+      302
+    ]
+  },
+  "isolated_idle": {
+    "default_visible": true,
+    "same_pid_after_three_launches": true,
+    "settings_window_opened": true,
+    "elapsed_s": 150.001,
+    "cpu_percent_one_core": 0.167,
+    "rss_peak_mib": 96.65,
+    "all_idle": true
+  },
+  "soak": {
+    "start": "2026-11-29T13:24:16.659+08:00",
+    "end": "2026-11-29T14:24:21.465+08:00",
+    "pid": 40112,
+    "created": "2026-11-29T13:11:03.575+08:00",
+    "gui_image": "runtime/pythonw.exe",
+    "gui_sha256": "960d4e036ac0d01a5a092ad0f7ac192b821e4e70ccecfe0cb443967bf8e22897",
+    "installer_sha256": "0c45249e233c0cae6ffad7bb2eea47c0f46c117fe35b8aa6924507aad01e2db4",
+    "monitored_seconds": 3604.806,
+    "samples": 122,
+    "exceptions": [],
+    "gui_cpu_percent_one_core": 0.155,
+    "gui_cpu_interval_peak_percent": 0.469,
+    "idle_intervals": 0,
+    "idle_cpu_percent": null,
+    "gui_rss_peak_mib": 84.87,
+    "gui_rss_median_mib": 84.1,
+    "gui_rss_initial_mib": 84.53,
+    "gui_rss_final_mib": 84.05,
+    "gui_rss_change_mib": -0.48,
+    "process_tree_rss_sampled_peak_mib": 84.87,
+    "locked_samples": 42,
+    "probes": [
+      {
+        "minute": 0,
+        "elapsed_s": 0.01,
+        "latency_s": 4.61,
+        "ok": true
+      },
+      {
+        "minute": 15,
+        "elapsed_s": 900.01,
+        "latency_s": 5.45,
+        "ok": true
+      },
+      {
+        "minute": 30,
+        "elapsed_s": 1800.0,
+        "latency_s": 4.49,
+        "ok": true
+      },
+      {
+        "minute": 45,
+        "elapsed_s": 2700.0,
+        "latency_s": 4.73,
+        "ok": true
+      },
+      {
+        "minute": 60,
+        "elapsed_s": 3600.0,
+        "latency_s": 9.77,
+        "ok": true
+      }
+    ],
+    "observer_segments": [
+      {
+        "start": "2026-11-29T13:24:16.659+08:00",
+        "samples": 48
+      },
+      {
+        "start": "2026-11-29T13:47:51.465+08:00",
+        "samples": 74
+      }
+    ],
+    "largest_sample_gap_s": 30.001,
+    "transition_gap_s": 4.806
+  },
+  "sampled_child_images": [],
+  "inference": {
+    "cpu": {
+      "engine": "llama-b12675-cpu",
+      "peak_wset_mib": 1805.25,
+      "stream_updates": 13,
+      "exited_after_reply": true
+    },
+    "auto": {
+      "engine": "llama-b12675-vulkan",
+      "peak_wset_mib": 1769.2,
+      "stream_updates": 11,
+      "exited_after_reply": true
+    }
+  },
+  "crash_events": {
+    "log": "Windows Application",
+    "event_ids": [
+      1000,
+      1001,
+      1026
+    ],
+    "gui_fault_events": 0,
+    "pid": 40112
+  },
+  "unit_tests": {
+    "ran": 40,
+    "passed": 36,
+    "mac_only_skipped": 4
+  }
+}
