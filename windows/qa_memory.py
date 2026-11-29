@@ -9,6 +9,7 @@ import tempfile
 import threading
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from unittest.mock import patch
 
 app = Path(sys.argv[1]).resolve()
 output = Path(sys.argv[2]).resolve()
@@ -29,7 +30,9 @@ from app import QApplication, Companion, QLocalServer, QIcon
 from common import ROOT, read
 from transport import name
 from dialogue import gallery
-from PySide6.QtCore import QTimer
+from PySide6.QtCore import QEvent, QPointF, QRect, Qt, QTimer
+from PySide6.QtGui import QMouseEvent
+import app as desktop
 from PySide6.QtWidgets import QMessageBox, QPushButton, QMenu
 
 
@@ -69,11 +72,24 @@ def profile(label):
     owner.setting("apiURL", f"http://127.0.0.1:{http.server_port}/v1")
     owner.setting("apiModel", "synthetic-memory")
     owner.setting("localTime", False)
+    owner.setting("blockedWords", "")
     return owner
 
 
-def say(owner, text):
-    owner.chat(text, None)
+def say(owner, text, surface=None):
+    if surface is None:
+        owner.chat(text, None)
+    else:
+        if surface is owner.pet:
+            owner.pet_click()
+        else:
+            point = surface.rect().center()
+            press = QMouseEvent(QEvent.MouseButtonPress, QPointF(point), QPointF(surface.mapToGlobal(point)),
+                                Qt.LeftButton, Qt.LeftButton, Qt.NoModifier)
+            QApplication.sendEvent(surface, press)
+        assert owner.card_pet is surface and owner.card.mode == "input"
+        owner.card.input.setText(text)
+        owner.card.input.returnPressed.emit()
     deadline = time.monotonic() + 5
     while owner.cancel is not None and time.monotonic() < deadline:
         q.processEvents()
@@ -89,7 +105,15 @@ try:
         a.setting("persona", "合成铅笔伙伴")
         a.setting("size", 152)
         a.mapping("review", "jumping")
-        for i in range(12):
+        with patch.object(desktop, "foreground", return_value=(QRect(90, 70, 720, 520), False, None)):
+            a.setting("placement", "both")
+            assert a.pet.isVisible() and a.copy.isVisible()
+            say(a, "合成标记00", a.pet)
+            say(a, "合成标记01", a.copy)
+            assert http.contexts[-1] == ["合成标记00", "合成标记01"]
+            assert [r["user"] for r in read(a.folder / "history.json", [])] == http.contexts[-1]
+            a.setting("placement", "desktop")
+        for i in range(2, 12):
             say(a, f"合成标记{i:02d}")
         a.perform("提裙行骑士礼", False)
         say(b, "另一本合成记录")
@@ -153,6 +177,8 @@ try:
             clicked_gallery_items_with_matching_description_and_whisper_model=len(selected),
             tray_icon_visible=True,
             process_restart=True,
+            dual_surfaces_shared_http_context_and_history=True,
+            placement_source_for_chat_test="fixture",
             settings_and_last_action_reloaded=True,
             default_context_rounds=10,
             exact_context_after_restart=True,

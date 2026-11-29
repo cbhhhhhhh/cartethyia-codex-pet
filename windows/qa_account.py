@@ -42,6 +42,7 @@ def account_home(family=False):
         try:
             yield home, work
         finally:
+            (home / "auth.json").unlink(missing_ok=True)
             if old is None:
                 os.environ.pop("CODEX_HOME", None)
             else:

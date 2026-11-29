@@ -22,6 +22,8 @@ with account_home() as (home, work):
         CARTETHYIA_QA_INSTALL=str(install),
         CARTETHYIA_TURN_QA=str(out),
         PYTHONUTF8="1",
+        # This fixture needs only the project hook; optional npm-based MCPs must not install into its temporary profile.
+        npm_config_offline="true",
     )
     exe = str(install / "runtime/python.exe")
     subprocess.run(

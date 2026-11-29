@@ -203,8 +203,9 @@ with account_home() as (home, work), tempfile.TemporaryDirectory(prefix="Carteth
     try:
         for source in ("local", "api", "codex"):
             tid, tr, request_id = hold_work()
+            started = time.monotonic()
             before_rows = len(owner.history)
-            cfg.update(chatSource=source, whisperSource="inherit", persona=block)
+            cfg.update(chatSource=source, whisperSource="inherit", persona=block, blockedWords="地名，天气")
             fixture.guard = True
             spoken.clear()
             deltas.clear()
@@ -241,7 +242,7 @@ with account_home() as (home, work), tempfile.TemporaryDirectory(prefix="Carteth
             chat("刚才那个再来一次")
             assert owner.history[-1]["clip"] == "提裙行骑士礼"
             assert all(Rules(cfg).allows(s) for s in spoken + displays)
-            cfg.update(persona="你是纸船，请用中文回答。", weatherEnabled=False)
+            cfg.update(persona="你是纸船，请用中文回答。", blockedWords="", weatherEnabled=False)
             fixture.guard = False
             deltas.clear()
             before = len(owner.history)
@@ -250,7 +251,11 @@ with account_home() as (home, work), tempfile.TemporaryDirectory(prefix="Carteth
             owner.card.stop.click()
             until(lambda: owner.worker is None or not owner.worker.is_alive())
             assert len(owner.history) == before and owner.cancel is None
-            assert owner.work.last.get("thread") == tid and owner.work.last["state"] == "working"
+            if owner.work.last.get("thread") != tid or owner.work.last["state"] != "working":
+                raise AssertionError(dict(route=source, held_s=round(time.monotonic()-started, 2),
+                                          same_root=owner.work.last.get("thread") == tid,
+                                          painted_state=owner.work.last.get("state"),
+                                          root_closed=(tid,tr) in owner.work.reducer.closed))
             assert not any(r["role"] == "pet" for r in owner.work.ledger.turns.values())
             release_work(tid, tr, request_id)
             results[source] = dict(
