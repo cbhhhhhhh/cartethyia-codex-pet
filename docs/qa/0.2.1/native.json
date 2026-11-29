@@ -1,0 +1,40 @@
+{
+  "OS": "macOS 27.2.1",
+  "CPU": "Apple M4",
+  "release": "0.2.1",
+  "native_tests": {
+    "absent_codex_pauses_animation": true,
+    "attached_inside_window": true,
+    "blend_on_entry": true,
+    "blend_on_exit": true,
+    "budget_bubble_and_animation": true,
+    "desktop_resumes": true,
+    "foreign_fullscreen_hidden": true,
+    "hover_preview_without_chat": true,
+    "play_transition": true,
+    "preview_closes": true,
+    "two_presentations_one_broker": true
+  },
+  "codex_window": {
+    "codex": {
+      "visible": 1,
+      "insideCodex": true
+    },
+    "both": {
+      "visible": 2,
+      "insideCodex": true
+    },
+    "desktop": {
+      "visible": 1,
+      "insideCodex": true
+    }
+  },
+  "real_turn_ms": {
+    "start": 172,
+    "idle_after_end": 854
+  },
+  "fresh_install": "passed",
+  "upgrade_rollback_reupgrade": "passed",
+  "local_text_and_vision_inference": "passed",
+  "uninstall_config_restoration": "passed"
+}

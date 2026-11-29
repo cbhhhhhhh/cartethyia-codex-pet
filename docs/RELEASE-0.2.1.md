@@ -18,3 +18,5 @@
 Apple Silicon、macOS 27.2 或更新版本可下载 [Mac 安装包](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.2.1/Cartethyia-Codex-Pet-macOS-arm64.zip) 和 [SHA256SUMS](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.2.1/SHA256SUMS)。解压后双击「安装.command」，升级会保留人设与历史。
 
 Windows 已同步 0.2.1 源码。Windows 11 真机验收完成后再添加本版 Windows 下载项。目前可下载[已通过 Windows 验收的 0.2.0](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/tag/v0.2.0)。
+
+[Mac 验收记录与一小时采样](https://github.com/cbhhhhhhh/cartethyia-codex-pet/blob/v0.2.1/docs/QA-0.2.1.md) · [Windows 构建与补包步骤](https://github.com/cbhhhhhhh/cartethyia-codex-pet/blob/v0.2.1/docs/WINDOWS-DEVELOPMENT.md)

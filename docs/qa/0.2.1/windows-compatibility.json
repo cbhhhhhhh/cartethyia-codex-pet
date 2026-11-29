@@ -1,0 +1,14 @@
+{
+  "environment": "Wine 11.0 on Apple Silicon, installed Windows x64 binaries",
+  "version": "0.2.1",
+  "native_windows_soak": "pending",
+  "identical_asset_files": 112,
+  "verified_installed_files": 275,
+  "setup_sha256": "6bb80aef79bd09f7a67c598ff8d5cc57ddcba403c85a53bdf107f22d313e0ab0",
+  "qt_widget_checks": [
+    "foreground placement and fullscreen policy with simulated window geometry",
+    "preview without requesting a reply",
+    "clip transition on entry and return",
+    "numeric settings and editable word list survive reload"
+  ]
+}
