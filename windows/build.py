@@ -117,6 +117,10 @@ for f in ("LICENSE","NOTICE","windows/THIRD-PARTY.txt","examples/config.json","a
     copy(ROOT/f,STAGE/f)
 for f in ("LGPL-3.0-only.txt","GPL-3.0-only.txt","jieba-MIT.txt"):
     copy(ROOT/"windows/licenses"/f,STAGE/"windows/licenses"/f)
+# Keep the released Mac and Windows resource manifests byte-identical on CRLF checkouts.
+for directory in ("art", "src", "examples"):
+    for metadata in (STAGE / directory).rglob("*.json"):
+        metadata.write_bytes(metadata.read_bytes().replace(b"\r\n", b"\n"))
 csc=Path(os.environ["WINDIR"])/"Microsoft.NET/Framework64/v4.0.30319/csc.exe"
 subprocess.run([str(csc),"/nologo","/target:winexe","/platform:x64","/r:System.Windows.Forms.dll",
                 "/win32icon:"+str(STAGE/"art/cartethyia.ico"),"/out:"+str(STAGE/"Cartethyia.exe"),str(ROOT/"windows/Launcher.cs")],check=True)

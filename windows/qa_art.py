@@ -23,7 +23,9 @@ pet.show()
 app.processEvents()
 manifest = repo / "art/performances"
 assert pet.cliproot == install / "art/pets/cartethyia"
-assert read(manifest / "pet-plus.json", {}) == read(pet.cliproot / "pet-plus.json", {})
+for original in (manifest / "pet-plus.json", repo / "art/pets/cartethyia/pet.json"):
+    expected = original.read_bytes().replace(b"\r\n", b"\n")
+    assert expected == (pet.cliproot / original.name).read_bytes()
 catalog = json.loads((repo / "art/repertoire.json").read_bytes())
 
 
