@@ -13,7 +13,7 @@ import zipfile
 ROOT=Path(__file__).resolve().parents[1]
 CACHE=Path(tempfile.gettempdir())/"Cartethyia-build"
 BUILD=ROOT/".build"
-STAGE=BUILD/"windows-app-0.2.0"
+STAGE=BUILD/"windows-app-0.2.1"
 # Package only the manifest of this build; a removed source must never survive in staging.
 if STAGE.is_dir():
     assert STAGE.resolve().parent == BUILD.resolve() and not STAGE.is_symlink()
@@ -91,18 +91,10 @@ extract(py,lambda n:True,RUNTIME)
 wheel("PySide6-Essentials","21f98077c135864473089e59a6a0bd828e64c6644b3dd7267b102da4a2ee8f21",qt_member)
 wheel("shiboken6","f1498176d2d5bcade7d662e1fc5143980fb008b6c78b966289d29a4ae86cd0c6",
       lambda n:n.endswith((".py",".dll",".pyd","METADATA",".txt")))
-shutil.copytree(ROOT/"art/pets", STAGE/"art/pets", dirs_exist_ok=True)
-performance = ROOT/"art/performances"
-clips = json.loads((performance/"pet-plus.json").read_bytes())["clips"]
-repertoire = json.loads((ROOT/"art/repertoire.json").read_bytes())
-if set(clips) != {item["title"] for item in repertoire} or len(clips) != 109:
-    raise RuntimeError("Action catalogue does not match the performance manifest")
-for title, spec in clips.items():
-    asset = (performance/spec["file"]).resolve()
-    if asset.parent != (performance/"clips").resolve() or spec["frames"] != 24:
-        raise ValueError("Invalid performance: " + title)
-    copy(asset, STAGE/"art/performances"/spec["file"])
-copy(performance/"pet-plus.json", STAGE/"art/performances/pet-plus.json")
+sys.path.insert(0, str(ROOT/"scripts"))
+from stage_pet import stage_pet
+stage_pet(ROOT, STAGE/"art/pets/cartethyia")
+copy(ROOT/"src/api-prices.json", STAGE/"src/api-prices.json")
 copy(ROOT/"art/repertoire.json", STAGE/"art/repertoire.json")
 copy(ROOT/"src/web/gallery.json", STAGE/"src/web/gallery.json")
 lexicon = checked("jieba-0.42.1.tar.gz",
@@ -116,9 +108,9 @@ with tarfile.open(lexicon, "r:gz") as archive:
             words.add(word)
 (STAGE/"src").mkdir(exist_ok=True)
 (STAGE/"src/place-names-zh.txt").write_text("\n".join(sorted(words)), encoding="utf8")
-for filename in ("chat","state","observe","watch","archive","reminders","weather","mcp","dialogue","pet_response","providers","preference","usage","win_credentials"):
+for filename in ("pricing","chat","state","observe","watch","archive","reminders","weather","mcp","dialogue","pet_response","providers","preference","usage","win_credentials"):
     copy(ROOT/f"src/{filename}.py", STAGE/f"src/{filename}.py")
-for filename in ("app","cards","common","core","events","model_store","pet","service","transport"):
+for filename in ("app","placement","cards","common","core","events","model_store","pet","service","transport"):
     copy(ROOT/f"windows/{filename}.py", STAGE/f"windows/{filename}.py")
 shutil.copytree(ROOT/"src/web/portraits",STAGE/"src/web/portraits",dirs_exist_ok=True)
 for f in ("LICENSE","NOTICE","windows/THIRD-PARTY.txt","examples/config.json","art/cartethyia.ico","docs/WINDOWS.md"):
@@ -134,11 +126,11 @@ for file in sorted(RUNTIME.rglob("*")):
     if not file.is_file() or "__pycache__" in file.parts or file.suffix==".pyc":
         continue
     rel=file.relative_to(STAGE)
-    entries.append(f'Source: "..\\.build\\windows-app-0.2.0\\{rel}"; DestDir: "{{app}}\\{rel.parent}"; '
+    entries.append(f'Source: "..\\.build\\windows-app-0.2.1\\{rel}"; DestDir: "{{app}}\\{rel.parent}"; '
                    f'Flags: ignoreversion; Check: NeedsRuntimeFile(\'{rel}\', \'{sha(file)}\')')
 (BUILD/"runtime-files.iss").write_text("\n".join(entries),encoding="utf-8-sig")
 subprocess.run([iscc,"/Qp",str(ROOT/"windows/setup.iss")],check=True)
-out=ROOT/"dist/Cartethyia-0.2.0-Windows-x64-Setup.exe"
+out=ROOT/"dist/Cartethyia-0.2.1-Windows-x64-Setup.exe"
 (out.parent/"SHA256SUMS-Windows.txt").write_text(sha(out)+"  "+out.name+"\n",encoding="ascii")
 print(out)
 

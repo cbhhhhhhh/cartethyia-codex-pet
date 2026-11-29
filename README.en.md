@@ -54,6 +54,8 @@
 | Quiet hours and profiles | Idle chatter is off by default. Set an interval and quiet hours when you enable it. Focus and mute pause it. Each pet profile keeps its own persona and conversation memory. |
 | Quotas and usage | In 0.2.0, **Account quota** shows the remaining allowance and reset time. **Current task usage** breaks out tokens for the main task, its subagents and the companion. Credit and cost figures appear when the official service supplies them. |
 
+**New in 0.2.1 on Mac.** Hover over an illustration in the menu for a larger preview. Choose a desktop pet, a view attached to the foreground Codex window, or both. Set a daily USD alert for observed tasks at published API rates. [Release notes](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/tag/v0.2.1)
+
 ## 🔌 Codex plugin
 
 The local **pet-plus** plugin listens for turn, tool and approval events through Codex hooks so Cartethyia can react. You can review the plugin commands in **Codex Settings → Hooks**. Three local MCP tools are available from a Codex chat.
@@ -70,19 +72,12 @@ The local **pet-plus** plugin listens for turn, tool and approval events through
 
 | Platform | Current release | OS and architecture | Tested configuration |
 | --- | --- | --- | --- |
-| macOS | **0.2.0** | macOS 27.2 or later on Apple Silicon (M-series) | Apple M4 running macOS 27.2.1 |
+| macOS | **0.2.1** | macOS 27.2 or later on Apple Silicon (M-series) | Apple M4 running macOS 27.2.1 |
 | Windows | **0.2.0** | Windows 10 version 1809 (build 17763) or later, or Windows 11, on x64 | Windows 11 Pro, build 22631, x64 |
 
 Work updates and plugin tools require a local Codex installation with plugin support. Work notifications run without a language model. Local text chat works offline once its model is downloaded. Choosing an API or Codex model sends that channel’s messages and relevant context to the selected service.
 
 ## 📥 Installation
-
-| Platform | Version 0.2.0 download | SHA-256 |
-| --- | --- | --- |
-| Windows x64 | **[Download the installer (EXE, 68.0 MiB)](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.2.0/Cartethyia-0.2.0-Windows-x64-Setup.exe)** | [Windows checksums](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.2.0/SHA256SUMS-Windows.txt) |
-| macOS on Apple Silicon | **[Download the archive (ZIP, 61.3 MiB)](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.2.0/Cartethyia-Codex-Pet-macOS-arm64.zip)** | [macOS checksums](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.2.0/SHA256SUMS) |
-
-On Windows, double-click the EXE. On Mac, extract the archive and double-click `安装.command`. Upgrading from 0.1.0 keeps existing settings and chat history. [Windows installation and removal](docs/WINDOWS.md) · [Mac installation and removal](docs/INSTALL-macOS.md)
 
 **[Go to GitHub Releases](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases)**
 

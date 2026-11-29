@@ -1,6 +1,7 @@
 import argparse
 import ctypes
 import datetime
+import html
 import json
 import logging
 from logging.handlers import RotatingFileHandler
@@ -13,20 +14,21 @@ import sys
 import threading
 import time
 from common import DATA, ROOT, read, write
-from PySide6.QtCore import QAbstractNativeEventFilter, QLockFile, QObject, QPoint, QSize, Qt, QTimer, QUrl, Signal
+from PySide6.QtCore import QAbstractNativeEventFilter, QLockFile, QObject, QPoint, QRect, QSize, Qt, QTimer, QUrl, Signal
 from PySide6.QtGui import QAction, QCursor, QDesktopServices, QIcon
 from PySide6.QtNetwork import QLocalServer, QLocalSocket
 from shiboken6 import isValid
 from PySide6.QtWidgets import (QApplication,QDialog,QInputDialog,QLabel,QMenu,QMessageBox,QSystemTrayIcon,
-                               QTextEdit,QVBoxLayout,QLineEdit)
+                               QTextEdit,QVBoxLayout,QLineEdit,QToolTip)
 import archive
-from dialogue import Rules, gallery, cue_line
+from dialogue import migrate_words, Rules, gallery, cue_line
 from pet_response import answer as generate_answer
 from providers import list_models, route
 import reminders
 from cards import Card, LABELS, Settings, STYLE, Tasks, button
 from core import Work
 from model_store import install, PROJECTOR, RUNTIME, VISION
+from placement import CompanionCopy, foreground
 from pet import FLAGS, Pet, ROWS
 from state import VALID_ID, allow_whisper
 from transport import name, send
@@ -83,9 +85,14 @@ class Companion(QObject):
         self.cfgfile=self.folder/"config.json"
         defaults=read(ROOT/"examples/config.json",{})
         self.config={**defaults,"vision":VISION,"projector":PROJECTOR,"backend":"auto",**read(self.cfgfile,{})}
+        migrate_words(self.config)
         self.config["mapping"]={**defaults["mapping"],**self.config["mapping"]}
         self.history=archive.normalize(read(self.folder/"history.json",[]))
         self.pet=Pet(self.config)
+        self.copy=CompanionCopy(self)
+        self.card_pet=self.pet
+        self.last_front=None
+        self.pet.rendered.connect(self.copy_frame)
         if not self.cfgfile.exists():
             area=self.pet.bounds()
             self.pet.move(area.right()-self.pet.width()-36,area.bottom()-self.pet.height()-44)
@@ -114,8 +121,8 @@ class Companion(QObject):
         self.modelList.connect(self.models_loaded)
         self.pet.positioned.connect(self.position_cards)
         self.pet.settled.connect(self.save_position)
-        self.pet.clicked.connect(self.compose)
-        self.pet.menuAt.connect(self.menu)
+        self.pet.clicked.connect(self.pet_click)
+        self.pet.menuAt.connect(self.pet_menu)
         self.tray=QSystemTrayIcon(QApplication.windowIcon(),self)
         self.tray.setToolTip("卡提希娅 · "+profile)
         self.tray.activated.connect(lambda reason:self.open_settings() if reason==QSystemTrayIcon.DoubleClick else None)
@@ -144,9 +151,52 @@ class Companion(QObject):
         self.tick.start()
         self.notice_timer=QTimer(self,singleShot=True,interval=5500)
         self.notice_timer.timeout.connect(self.end_notice)
-        if not self.config["asleep"]:
-            self.pet.show()
+        self.placement_timer=QTimer(self, interval=350)
+        self.placement_timer.timeout.connect(self.apply_placement)
+        self.apply_placement()
         QApplication.instance().aboutToQuit.connect(self.shutdown)
+
+    def pet_click(self):
+        self.card_pet=self.pet
+        self.compose()
+
+    def pet_menu(self,pos):
+        self.card_pet=self.pet
+        self.menu(pos)
+
+    def copy_frame(self, frame):
+        if self.copy.isVisible():
+            self.copy.setPixmap(frame)
+
+    def apply_placement(self):
+        mode=self.config.get("placement","desktop")
+        watch=not self.config["asleep"] and (mode!="desktop" or self.config.get("hideFullscreen"))
+        if watch and not self.placement_timer.isActive():
+            self.placement_timer.start()
+        elif not watch:
+            self.placement_timer.stop()
+        rect,full,self.last_front=foreground(self.last_front) if watch else (None,False,None)
+        show=not self.config["asleep"] and ((mode!="codex" and not (full and self.config.get("hideFullscreen"))) or rect is not None)
+        target=self.pet if mode=="codex" else self.copy
+        if rect is not None and mode!="desktop":
+            target.resize(self.pet.size())
+            x=max(rect.left(),rect.right()-target.width()-12)
+            y=max(rect.top(),rect.bottom()-target.height()-12)
+            if mode=="both" and self.pet.geometry().intersects(QRect(x,y,target.width(),target.height())):
+                x=rect.left()+12
+            target.move(x,y)
+        self.copy.setVisible(show and rect is not None and mode=="both")
+        if self.copy.isVisible():
+            self.pet.update()
+        else:
+            self.card_pet=self.pet
+        if show!=self.pet.isVisible():
+            self.pet.setVisible(show)
+        if show and not self.pet.frame.isActive(): self.pet.frame.start()
+        if not show:
+            self.pet.frame.stop()
+            self.pet.physics.stop()
+            if self.card.isVisible(): self.card.close_card()
 
     def connections(self):
         while self.server.hasPendingConnections():
@@ -256,6 +306,13 @@ class Companion(QObject):
         threading.Thread(target=run,daemon=True).start()
 
     def periodic(self):
+        if self.profile=="main" and not self.config["muted"] and self.pet.isVisible() and not self.card.isVisible():
+            warning = self.work.ledger.budget_alert(self.config.get("budgetUsd"), acknowledge=False)
+            if warning:
+                self.pet.play("waving")
+                self.notify(warning,"","voiceNotice")
+                if self.card.isVisible():
+                    self.work.ledger.ack_budget(datetime.date.today().isoformat())
         self.present_notice()
         if self.card.mode=="work":
             self.work_details()
@@ -424,7 +481,12 @@ class Companion(QObject):
             groups[group].addAction(key,lambda checked=False,k=key:self.perform(k))
         pictures=menu.addMenu("配图")
         for pic in gallery(self.folder,self.config["pack"]).values():
-            pictures.addAction(QIcon(pic["file"]),pic["title"],lambda checked=False,k=pic["id"]:self.chat("",None,True,picture=k))
+            action=pictures.addAction(QIcon(pic["file"]),pic["title"],lambda checked=False,k=pic["id"]:self.chat("",None,True,picture=k))
+            url=QUrl.fromLocalFile(pic["file"]).toString()
+            action.setToolTip('<img width="180" height="180" src="'+html.escape(url,quote=True)+'">')
+        pictures.hovered.connect(lambda action:QToolTip.showText(
+            pictures.mapToGlobal(pictures.actionGeometry(action).topRight())+QPoint(8,0),action.toolTip(),pictures))
+        pictures.aboutToHide.connect(QToolTip.hideText)
         for title,fn in [("工作详情",self.work_details),("当前任务用量",self.show_usage),("待办事项",self.todos),("聊天记录",self.history_window),("账户额度",self.show_quota),("设置",self.open_settings)]:
             menu.addAction(title,fn)
         menu.addSeparator()
@@ -550,6 +612,10 @@ class Companion(QObject):
 
     def setting(self,key,value):
         self.config[key]=value
+        if key in ("placement","hideFullscreen","asleep"):
+            if key=="placement":
+                self.pet.move(self.config["x"],self.config["y"])
+            self.apply_placement()
         write(self.cfgfile,self.config)
         if key=="trackCost":
             self.work.track_cost=bool(value)
@@ -572,6 +638,7 @@ class Companion(QObject):
         self.pet.update()
 
     def save_position(self):
+        if self.config.get("placement")=="codex": return
         self.config.update(x=self.pet.x(),y=self.pet.y())
         write(self.cfgfile,self.config)
 
@@ -581,19 +648,11 @@ class Companion(QObject):
         self.pet.show()
         self.pet.frame.start()
         self.config["asleep"]=False
+        self.apply_placement()
         self.save_position()
 
     def toggle(self):
-        if self.pet.isVisible():
-            self.pet.hide()
-            self.pet.frame.stop()
-            self.pet.physics.stop()
-            self.card.close_card()
-        else:
-            self.pet.constrain()
-            self.pet.show()
-            self.pet.frame.start()
-        self.setting("asleep",not self.pet.isVisible())
+        self.setting("asleep",not self.config["asleep"])
 
     def mute(self):
         self.setting("muted",not self.config["muted"])
@@ -634,7 +693,7 @@ def main():
     sys.excepthook=lambda typ,value,tb:logging.error("GUI exception",exc_info=(typ,value,tb))
     app=QApplication(sys.argv)
     app.setApplicationName("Cartethyia")
-    app.setApplicationVersion("0.2.0")
+    app.setApplicationVersion("0.2.1")
     app.setQuitOnLastWindowClosed(False)
     app.setWindowIcon(QIcon(str(ROOT/"art/cartethyia.ico")))
     app.setStyleSheet(STYLE)

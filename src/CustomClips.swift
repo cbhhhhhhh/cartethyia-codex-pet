@@ -93,6 +93,7 @@ extension Sprite {
     }
     let fps = max(1, min(30, spec.fps ?? 8))
     let now = ProcessInfo.processInfo.systemUptime
+    blendFrom(currentImage)
     activeClip = ClipPlayer(key: key, frames: images, atlas: cg, mask: mask, fps: fps, start: now)
     effect = nil
     activeScene = nil

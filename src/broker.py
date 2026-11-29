@@ -291,6 +291,13 @@ def run():
                         except ValueError:
                             continue
                         op = m.get("op")
+                        if op == "budget-check" and primary and not cfg.get("muted"):
+                            from datetime import date
+                            warning = ledger.budget_alert(cfg.get("budgetUsd"), acknowledge=False)
+                            if warning:
+                                emit("budget", text=warning, day=date.today().isoformat())
+                        if op == "budget-shown" and primary:
+                            ledger.ack_budget(m.get("day"))
                         if op == "playback" and stage:
                             with stage.guard:
                                 if m.get("id") in stage.playbacks:

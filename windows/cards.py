@@ -2,7 +2,7 @@ from PySide6.QtCore import QPointF, QRectF, Qt
 from PySide6.QtGui import QColor, QLinearGradient, QPainter, QPainterPath, QPen, QPixmap
 from PySide6.QtWidgets import (QCheckBox,QComboBox,QDateTimeEdit,QDialog,QDialogButtonBox,QFileDialog,
     QFormLayout,QFrame,QHBoxLayout,QInputDialog,QLabel,QLineEdit,QListWidget,QMessageBox,QPushButton,
-    QScrollArea,QSpinBox,QTabWidget,QTextEdit,QVBoxLayout,QWidget)
+    QScrollArea,QDoubleSpinBox,QSpinBox,QTabWidget,QTextEdit,QVBoxLayout,QWidget)
 from common import ART, CODEX, DATA
 from model_store import TEXT, VISION, PROJECTOR
 from pet import FLAGS, ROWS
@@ -136,7 +136,7 @@ class Card(QWidget):
 
     def layout_at_pet(self):
         self.adjustSize()
-        pet=self.owner.pet
+        pet=self.owner.card_pet
         area=pet.bounds()
         x=max(area.left(),min(pet.x()+(pet.width()-self.width())//2,area.right()+1-self.width()))
         self.pointer_x=max(22,min(self.width()-22,pet.frameGeometry().center().x()-x))
@@ -222,6 +222,13 @@ class Settings(QDialog):
             field=QSpinBox(minimum=low,maximum=high,value=cfg[key])
             field.valueChanged.connect(lambda v:owner.setting(key,v))
             form.addRow(label,field)
+        def decimal(key,label,low,high,step):
+            field=QDoubleSpinBox()
+            field.setRange(low,high)
+            field.setSingleStep(step)
+            field.setValue(cfg[key])
+            field.valueChanged.connect(lambda v:owner.setting(key,v))
+            form.addRow(label,field)
         def check(key,label):
             field=QCheckBox(label,checked=bool(cfg.get(key)))
             field.toggled.connect(lambda v:owner.setting(key,v))
@@ -237,6 +244,18 @@ class Settings(QDialog):
             form.addRow(label,field)
             return field
         form=page("角色")
+        switch=QComboBox()
+        for name,key in (("仅桌面","desktop"),("仅 Codex 窗口","codex"),("两个位置","both")):
+            switch.addItem(name,key)
+        switch.setCurrentIndex(max(0,switch.findData(cfg.get("placement","desktop"))))
+        switch.currentIndexChanged.connect(lambda i:owner.setting("placement",switch.itemData(i)))
+        form.addRow("显示位置",switch)
+        check("hideFullscreen","其他应用全屏时隐藏桌面桌宠")
+        decimal("budgetUsd","每日估算警戒线（美元，0 为关闭）",0,100000,.1)
+        decimal("gravity","重力",100,3000,50)
+        decimal("rebound","弹性",.1,.94,.02)
+        decimal("friction","地面摩擦",.5,8,.25)
+        decimal("throwForce","甩出力度",.25,2,.05)
         spin("size","角色宽度",64,350)
         form.addRow(button("移到鼠标所在屏幕",owner.recover))
         combo("pack","角色包",["cartethyia"]+[p.name for p in (CODEX/"pets").glob("*") if (p/"pet.json").exists()])
@@ -263,8 +282,6 @@ class Settings(QDialog):
         check("replyArt","聊天按内容配图（连续回复限频）")
         check("voiceChat","朗读聊天回复")
         check("dreams","允许偶尔说梦话")
-        check("avoidPlaces","禁谈地名")
-        check("avoidWeather","禁谈天气")
         line("blockedWords","其他禁用词（逗号分隔）")
         form=page("模型线路")
         self.model_fields={}

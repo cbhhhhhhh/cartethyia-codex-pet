@@ -15,7 +15,7 @@ cp ".build/Codex Pet Plus.app/Contents/Info.plist" "$out/"
 swiftc -O -swift-version 5 $(find src -name "*.swift" ! -name main.swift) tests/native/main.swift -o "$out/MacOS/Companion"
 clang -Os -DPET_PLUS_TEST -fobjc-arc -Wno-incompatible-pointer-types -framework Foundation src/hook.m -o "$out/MacOS/pet-hook"
 cp scripts/pet-python "$out/Resources/"
-cp src/*.py art/repertoire.json "$out/Resources/"
+cp src/*.py src/api-prices.json art/repertoire.json "$out/Resources/"
 cp ".build/Codex Pet Plus.app/Contents/MacOS/pet-place" "$out/MacOS/"
 ditto src/web "$out/Resources/web"
 ditto ".build/Codex Pet Plus.app/Contents/Resources/pets" "$out/Resources/pets"
@@ -38,6 +38,7 @@ cp "$PET_PLUS_PREVIEW" .build/native-preview.png
 for card in "$scratch"/pet-preview-*.png; do [[ ! -f "$card" ]] || cp "$card" .build/qa/; done
 "$out/MacOS/Companion" restore > .build/restore.json
 "$out/MacOS/Companion" real-cli > .build/real-cli.json
+"$out/MacOS/Companion" release021 > .build/qa/release021.json
 "$out/MacOS/Companion" recovery > .build/qa/recovery.json
 if [[ "${1:-}" == "--preview" ]]; then
  "$out/MacOS/Companion" actions > .build/v2-animation-qa.json

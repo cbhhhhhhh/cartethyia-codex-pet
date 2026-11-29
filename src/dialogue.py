@@ -55,12 +55,23 @@ def local_place_name(sentence):
     return False
 
 
+def migrate_words(cfg):
+    if "avoidWeather" in cfg or "avoidPlaces" in cfg:
+        words = [w.strip() for w in re.split(r"[、，,\n]", cfg.get("blockedWords") or "") if w.strip()]
+        enabled = [label for key, label in (("avoidPlaces", "地名"), ("avoidWeather", "天气")) if cfg.pop(key, False)]
+        cfg["blockedWords"] = "，".join(dict.fromkeys(words + enabled)) or "地名，天气"
+    cfg.setdefault("blockedWords", "地名，天气")
+    return cfg
+
+
 class Rules:
     def __init__(self, cfg):
         persona = cfg.get("persona") or ""
         self.weather = bool(cfg.get("avoidWeather") or forbids(persona, r"天气|气象|气温|weather"))
         self.places = bool(cfg.get("avoidPlaces") or forbids(persona, r"地名|城市名|地点|地理位置|现实城市|place names?|locations?"))
         self.extra = [x.strip() for x in re.split(r"[、，,\n]", cfg.get("blockedWords") or "") if x.strip()]
+        self.weather |= "天气" in self.extra
+        self.places |= "地名" in self.extra
         self.strict = bool(self.weather or self.places or self.extra)
 
     def allows(self, text):

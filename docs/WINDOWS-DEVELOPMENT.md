@@ -8,7 +8,7 @@ Windows 0.2.0 沿用 0.1.0 移植，使用 v0.2.0 标签所在合并提交的动
 
 ```powershell
 python windows/build.py
-Get-FileHash .\dist\Cartethyia-0.2.0-Windows-x64-Setup.exe -Algorithm SHA256
+Get-FileHash .\dist\Cartethyia-0.2.1-Windows-x64-Setup.exe -Algorithm SHA256
 ```
 
 构建脚本固定 CPython 3.13.9 x64 embeddable、PySide6 Essentials 6.9.3、shiboken6 6.9.3 的归档摘要。构建脚本从仓库的 art/performances/pet-plus.json 与 art/repertoire.json 核对动作标题、109 条 WebP 路径和每条 24 帧的声明，复制当前插画及说明。中文地名表取自固定 SHA-256 的 jieba 词典，附带 MIT 许可。构建目录按应用版本隔离。生成的安装包附带图集、插画、动作、图标及运行环境。可选模型和 llama.cpp 引擎通过 Windows 设置页按需获取，版本和哈希在 model_store.py 中。源码署名见 NOTICE 和 windows/THIRD-PARTY.txt。
@@ -59,7 +59,11 @@ python -X utf8 -B windows/qa_transitions_isolated.py $appDir "$outDir/turns"
 ```powershell
 $lock = Join-Path $env:LOCALAPPDATA 'CartethyiaPet/instance-main.lock'
 $guiProcessId = [int](Get-Content $lock -TotalCount 1)
-python -X utf8 -B windows/qa_soak.py $guiProcessId "$outDir/soak" --installer '.\dist\Cartethyia-0.2.0-Windows-x64-Setup.exe' --probes
+python -X utf8 -B windows/qa_soak.py $guiProcessId "$outDir/soak" --installer '.\dist\Cartethyia-0.2.1-Windows-x64-Setup.exe' --probes
 ```
 
 多显示器复测使用 `windows/qa_monitors.json` 描述的 100% 主屏与左侧 150% 副屏。开发环境使用同版 PySide6 Essentials 的 platforms 插件目录设置 `QT_QPA_PLATFORM_PLUGIN_PATH`，再以 `QT_QPA_PLATFORM=offscreen:configfile=windows/qa_monitors.json` 运行 `qa_geometry.py`。单屏实测使用 Windows 原生 qwindows 后端，用 `QT_SCALE_FACTOR` 组合四种有效缩放。最终用户安装仅需原生 Windows 插件。
+
+## 0.2.1 双端同步
+
+两端均调用 `scripts/stage_pet.py` 校验并装配同一套角色素材，使用 `src/pricing.py`、`src/api-prices.json` 和 `src/usage.py` 计量。本版的显示模式、菜单预览和设置回归入口是 `windows/qa_patch.py`。先在隔离目录安装新构建，使用已安装的嵌入式 Python 执行此脚本，再在登录的 Windows 桌面核对真正的 Codex 窗口、全屏切换和跨屏缩放。用 `windows/qa_soak.py` 完成一小时原生验收后，将同一 EXE 和 SHA256SUMS-Windows.txt 补入 v0.2.1。

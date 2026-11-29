@@ -54,6 +54,8 @@
 | 安静陪伴 | 碎碎念默认关闭。开启后可以设定间隔和安静时段，专注或静音时会暂停。不同宠物档案各自保存人设和记忆。 |
 | 额度与用量 | 0.2.0 的「账户额度」显示剩余比例和重置时间。「当前任务用量」可分别查看主任务、子会话及桌宠自己的 token，积分与金额以官方接口实际返回的数据为准。 |
 
+**Mac 0.2.1 新增**　悬停配图可看大图。桌面、前台 Codex 窗口或两处同时显示均可选择，还可为已观测任务的 API 估算花费设置每日提醒。[本版说明](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/tag/v0.2.1)
+
 ## 🔌 Codex 插件功能
 
 本地插件 **pet-plus** 通过 Codex hooks 接收回合、工具和审批事件，桌宠据此切换动作。可在 Codex「设置 → Hooks」审阅插件的命令。插件还提供三个可在 Codex 对话中调用的本地 MCP 工具。
@@ -70,19 +72,12 @@
 
 | 平台 | 当前发行版 | 系统与架构 | 已验证环境 |
 | --- | --- | --- | --- |
-| macOS | **0.2.0** | macOS 27.2 或更新版本，Apple Silicon（M 系列芯片） | Apple M4，macOS 27.2.1 |
+| macOS | **0.2.1** | macOS 27.2 或更新版本，Apple Silicon（M 系列芯片） | Apple M4，macOS 27.2.1 |
 | Windows | **0.2.0** | Windows 10 1809（17763）及以上、Windows 11，x64 | Windows 11 专业版，版本 22631，x64 |
 
 工作播报和插件工具需要本机安装支持本地插件的 Codex。只使用工作提醒可以不下载语言模型。本地文字模型首次下载后可离线聊天；选择 API 或 Codex 模型时，该通道的消息和所需上下文会发给所选服务。
 
 ## 📥 安装
-
-| 系统 | 0.2.0 安装包 | SHA-256 |
-| --- | --- | --- |
-| Windows x64 | **[下载安装程序（EXE，68.0 MiB）](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.2.0/Cartethyia-0.2.0-Windows-x64-Setup.exe)** | [Windows 校验文件](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.2.0/SHA256SUMS-Windows.txt) |
-| macOS · Apple Silicon | **[下载压缩包（ZIP，61.3 MiB）](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.2.0/Cartethyia-Codex-Pet-macOS-arm64.zip)** | [macOS 校验文件](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.2.0/SHA256SUMS) |
-
-Windows 用户双击 EXE，Mac 用户解压后双击 `安装.command`。升级 0.1.0 会沿用已有设置和聊天。[Windows 安装与卸载](docs/WINDOWS.md) · [Mac 安装与卸载](docs/INSTALL-macOS.md)
 
 **[前往 GitHub Releases](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases)**
 

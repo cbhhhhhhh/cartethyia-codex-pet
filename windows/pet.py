@@ -22,6 +22,7 @@ class Pet(QWidget):
     positioned = Signal()
     settled = Signal()
     painted = Signal(str)
+    rendered = Signal(QPixmap)
     def __init__(self, config):
         super().__init__(None, FLAGS | Qt.WindowDoesNotAcceptFocus)
         self.setWindowTitle("Cartethyia")
@@ -37,6 +38,12 @@ class Pet(QWidget):
         self.samples = deque()
         self.drag = None
         self.velocity = None
+        self.drawn_key=None
+        self.last_image=None
+        self.fading=None
+        self.blend_start=0
+        self.blend_timer=QTimer(self,interval=16)
+        self.blend_timer.timeout.connect(self.update)
         self.load_pack()
         self.set_size(config["size"])
         self.frame = QTimer(self, interval=125)
@@ -87,8 +94,28 @@ class Pet(QWidget):
     def paintEvent(self, event):
         painter = QPainter(self)
         painter.setRenderHint(QPainter.SmoothPixmapTransform)
-        painter.drawPixmap(self.rect(),self.image())
+        now=time.monotonic()
+        key=self.action if self.action and now<self.until else self.config["mapping"].get(self.state,"idle")
+        frame=self.image()
+        if key!=self.drawn_key:
+            self.fading=self.last_image
+            self.blend_start=now
+            self.drawn_key=key
+            if self.fading is not None: self.blend_timer.start()
+        t=(now-self.blend_start)/.18
+        if self.fading is not None and t<1:
+            frame=frame.copy()
+            blend=QPainter(frame)
+            blend.setOpacity(1-t)
+            blend.drawPixmap(frame.rect(),self.fading)
+            blend.end()
+        else:
+            self.fading=None
+            self.blend_timer.stop()
+        self.last_image=frame
+        painter.drawPixmap(self.rect(),frame)
         painter.end()
+        self.rendered.emit(frame)
         if self.state!=self.last_painted:
             self.last_painted=self.state
             self.painted.emit(self.state)
@@ -127,6 +154,11 @@ class Pet(QWidget):
             self.travel = None
             self.frame.setInterval(125)
         self.update()
+
+    def hideEvent(self,event):
+        self.blend_timer.stop()
+        self.fading=None
+        super().hideEvent(event)
 
     def bounds(self, point=None):
         screen = QGuiApplication.screenAt(point or self.frameGeometry().center()) or self.screen() or QGuiApplication.primaryScreen()
@@ -205,6 +237,8 @@ class Pet(QWidget):
         elif math.hypot(vx,vy)<420:
             self.settled.emit()
             return
+        force = self.config.get("throwForce",1)
+        vx,vy=vx*force,vy*force
         self.velocity = [max(-3000,min(3000,vx)),max(-1800,min(1800,vy))]
         self.fx,self.fy = self.x(),self.y()
         self.arena = self.bounds()
@@ -223,12 +257,12 @@ class Pet(QWidget):
         top,bottom = area.top(),area.bottom()+1-self.height()
         if self.fx<left or self.fx>right:
             self.fx=max(left,min(right,self.fx))
-            vx *= -.78
+            vx *= -self.config.get("rebound",.78)
         if self.fy<top or self.fy>=bottom:
             self.fy=max(top,min(bottom,self.fy))
-            vy *= -.68
+            vy *= -self.config.get("rebound",.78)
             if self.fy==bottom:
-                vx *= .88
+                vx *= math.exp(-self.config.get("friction",2.5)*dt)
                 if abs(vy)<35:
                     vy=0
         self.velocity=[vx,vy]

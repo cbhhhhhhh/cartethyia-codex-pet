@@ -107,7 +107,43 @@ let phase = CommandLine.arguments.last ?? ""
 app.setActivationPolicy(.accessory)
 app.delegate = host
 _ = Timer.scheduledTimer(withTimeInterval: 0.5, repeats: false) { _ in
-  if phase == "actions" {
+  if phase == "release021" {
+    host.s.config.notifications = false
+    host.s.config.randomActions = false
+    let rect = NSScreen.main!.visibleFrame.insetBy(dx:100,dy:90)
+    host.s.config.placement = "both"
+    host.applyPlacement(mode:"both",codex:rect,fullscreen:false)
+    check(host.overlay.isVisible && host.windowPet.isVisible && rect.contains(host.windowPet.frame), "two_presentations_one_broker")
+    host.s.config.placement = "codex"
+    host.applyPlacement(mode:"codex",codex:rect,fullscreen:false)
+    check(host.overlay.isVisible && !host.windowPet.isVisible && rect.contains(host.overlay.frame), "attached_inside_window")
+    host.applyPlacement(mode:"codex",codex:nil,fullscreen:false)
+    check(!host.overlay.isVisible && host.anim?.isValid != true, "absent_codex_pauses_animation")
+    host.s.config.placement = "desktop"
+    host.s.config.hideFullscreen = true
+    host.applyPlacement(mode:"desktop",codex:nil,fullscreen:true)
+    check(!host.overlay.isVisible, "foreign_fullscreen_hidden")
+    host.applyPlacement(mode:"desktop",codex:nil,fullscreen:false)
+    check(host.overlay.isVisible && host.anim?.isValid == true, "desktop_resumes")
+    host.s.config.hideFullscreen = false
+    let file = Bundle.main.resourceURL!.appendingPathComponent("web/portraits")
+    let picture = try! FileManager.default.contentsOfDirectory(at:file,includingPropertiesForKeys:nil).first { $0.pathExtension == "png" }!
+    host.s.pictures = [PetPicture(id:"test",title:"预览",description:"预览",file:picture.path)]
+    let menu=host.petMenu().item(withTitle:"配图")!.submenu!
+    menu.delegate?.menu?(menu,willHighlight:menu.item(withTitle:"预览"))
+    check(host.galleryPreview?.isVisible == true && host.bubble?.isVisible != true,"hover_preview_without_chat")
+    host.menuDidClose(menu)
+    check(host.galleryPreview?.isVisible == false,"preview_closes")
+    host.warnBudget("今日测试提醒")
+    check(host.card.message == "今日测试提醒" && host.sprite.row == names.firstIndex(of:"waving"),"budget_bubble_and_animation")
+    host.closeCard()
+    check(host.sprite.playClip("提裙行礼") || host.sprite.playClip(host.sprite.clipLibrary!.clips.keys.first!),"play_transition")
+    if !NSWorkspace.shared.accessibilityDisplayShouldReduceMotion {
+      check(host.sprite.layer?.sublayers?.contains(where: { $0.animation(forKey:"blend") != nil }) == true,"blend_on_entry")
+      host.sprite.pose("idle")
+      check(host.sprite.layer?.sublayers?.contains(where: { $0.animation(forKey:"blend") != nil }) == true,"blend_on_exit")
+    }
+  } else if phase == "actions" {
     host.s.config.notifications = false
     host.s.config.randomActions = false
     host.s.config.roaming = false

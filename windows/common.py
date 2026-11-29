@@ -10,7 +10,7 @@ sys.path.insert(0, str(ROOT / "src"))
 DATA = Path(os.environ["LOCALAPPDATA"]) / "CartethyiaPet"
 CODEX = Path(os.environ.get("CODEX_HOME") or Path.home() / ".codex")
 ART = ROOT / "art"
-CLIPS = ART / "performances"
+CLIPS = ART / "pets/cartethyia"
 
 
 def read(path, default):

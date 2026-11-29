@@ -41,7 +41,7 @@ def server(cwd=None, isolate=False):
                 options += ["-c", "mcp_servers." + name + ".enabled=false"]
     rpc = Rpc(options, cwd)
     try:
-        rpc.call("initialize", {"clientInfo": {"name": "cartethyia_companion", "version": "0.2.0"},
+        rpc.call("initialize", {"clientInfo": {"name": "cartethyia_companion", "version": "0.2.1"},
                                 "capabilities": {"experimentalApi": True}})
         rpc.send({"method": "initialized", "params": {}})
         yield rpc

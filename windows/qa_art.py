@@ -22,7 +22,7 @@ pet = Pet(cfg)
 pet.show()
 app.processEvents()
 manifest = repo / "art/performances"
-assert pet.cliproot == install / "art/performances"
+assert pet.cliproot == install / "art/pets/cartethyia"
 assert read(manifest / "pet-plus.json", {}) == read(pet.cliproot / "pet-plus.json", {})
 catalog = json.loads((repo / "art/repertoire.json").read_bytes())
 

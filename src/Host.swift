@@ -31,6 +31,13 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
   var item: NSStatusItem!, process: Process?, input: FileHandle?, reader: FileHandle?,
     buffer = Data()
   var anim: Timer?, hitTimer: Timer?, flight: Timer?, bubbleTimer: Timer?, overrideUntil = 0.0
+  let windowPet = NSPanel(contentRect:.zero, styleMask:[.borderless,.nonactivatingPanel], backing:.buffered, defer:false)
+  let windowImage = WindowPet()
+  var surfaceHidden = false, useWindowPet = false
+  var previousFront: NSRunningApplication?, anchored: NSPoint?, placementTimer: Timer?
+  var previousPlacement = ""
+  var lastBudgetCheck = -10.0
+  var galleryPreview: NSPanel?
   var heartbeatTimer: Timer?, lastHeartbeat = 0.0
   var globalMouse: Any?, localMouse: Any?
   var lastAdvance = 0.0
@@ -72,6 +79,7 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
     } else if s.packList.contains(s.profile) {
       s.config.pack = s.profile
     }
+    s.config.migrateWords()
     overlay.title = "Cartethyia Companion"
     overlay.isOpaque = false
     overlay.backgroundColor = .clear
@@ -88,9 +96,18 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
     UNUserNotificationCenter.current().delegate = self
     s.changed = { [weak self] in self?.apply() }
     apply()
-    if !nativeMode && !CommandLine.arguments.contains("--browser-only") {
-      overlay.orderFrontRegardless()
-      timers(true)
+    surfaceHidden = nativeMode || CommandLine.arguments.contains("--browser-only")
+    updatePlacement()
+    placementTimer = Timer.scheduledTimer(withTimeInterval: 0.35, repeats: true) { [weak self] _ in
+      guard let self else { return }
+      if self.s.config.hideFullscreen == true || (self.s.config.placement ?? "desktop") != "desktop" {
+        self.updatePlacement()
+      }
+      if self.s.profile == "main", (self.s.config.budgetUsd ?? 0) > 0, self.overlay.isVisible,
+         self.bubble?.isVisible != true, !self.s.config.muted, self.uptime-self.lastBudgetCheck >= 3 {
+        self.lastBudgetCheck = self.uptime
+        self.send(["op":"budget-check"])
+      }
     }
     installPetInputs()
     startBroker()
@@ -130,6 +147,7 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
     if !on { return }
     anim = Timer.scheduledTimer(withTimeInterval: 0.16, repeats: true) { [weak self] _ in
       guard let self = self else { return }
+      if self.windowPet.isVisible { self.windowImage.display(self.sprite) }
       self.sharePose()
       if self.stageReady {
         let f = self.overlay.frame
@@ -182,6 +200,11 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
     track()
   }
   func updateHit(_ point: CGPoint) {
+    if windowPet.isVisible {
+      let rel = CGPoint(x: point.x-windowPet.frame.minX+overlay.frame.minX,
+                        y: point.y-windowPet.frame.minY+overlay.frame.minY)
+      windowPet.ignoresMouseEvents = !sprite.hit(rel)
+    }
     sprite.look(toward: point)
     let ignore = !sprite.hit(point)
     pointer(!ignore && !sprite.held)
@@ -201,6 +224,7 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
     if let d = try? JSONEncoder().encode(cfg) {
       try? d.write(to: s.folder.appendingPathComponent("config.json"), options: .atomic)
     }
+    if ready || placementTimer != nil { updatePlacement() }
     sendConfig()
     menu()
   }
@@ -342,6 +366,13 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
       menu()
     }
   }
+  @discardableResult func warnBudget(_ text: String) -> Bool {
+    guard overlay.isVisible, bubble?.isVisible != true, !s.config.muted else { return false }
+    overrideUntil = uptime + 1
+    sprite.pose("waving")
+    showSpoken(text, title:"今日花费提醒", duration:10, mood:.curious)
+    return bubble?.isVisible == true
+  }
   @objc func mute() {
     s.config.muted.toggle()
     if s.config.muted {
@@ -350,7 +381,8 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
     }
   }
   @objc func toggle() {
-    if overlay.isVisible {
+    surfaceHidden.toggle()
+    if surfaceHidden {
       revokeLease()
       stopFlight()
       dismissHover()
@@ -359,14 +391,15 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
       bubble?.orderOut(nil)
       timers(false)
     } else {
-      overlay.orderFrontRegardless()
-      timers(true)
+      updatePlacement()
     }
+    updatePlacement()
     sendConfig()
     menu()
   }
   @objc func quit() { NSApp.terminate(nil) }
   func place(_ p: CGPoint, screenAt point: CGPoint? = nil) {
+    if let anchored, s.config.placement == "codex" { overlay.setFrameOrigin(anchored); return }
     let screens = NSScreen.screens
     let probe =
       point ?? CGPoint(x: p.x + overlay.frame.width / 2, y: p.y + overlay.frame.height / 2)
@@ -393,6 +426,7 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
     }
     place(p)
     var cfg = s.config
+    guard anchored == nil else { return }
     cfg.x = overlay.frame.minX
     cfg.y = overlay.frame.minY
     s.config = cfg
@@ -439,6 +473,7 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
       self.collide(p, &v)
       self.overlay.setFrameOrigin(p)
       self.anchorCard()
+      if self.windowPet.isVisible { self.windowImage.display(self.sprite) }
       self.sharePose()
       if p.y <= f.minY + 0.5 && abs(v.dx) < 8 && v.dy == 0 { self.settle() }
     }
@@ -675,6 +710,10 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
         let values = try? JSONDecoder().decode([UsageChoice].self, from: raw) {
         s.usageChoices = values
         s.usageSelected = m["selected"] as? String ?? ""
+      }
+    case "budget":
+      if let day = m["day"] as? String, (s.config.budgetUsd ?? 0) > 0, warnBudget(text) {
+        send(["op":"budget-shown","day":day])
       }
     case "quota-card": if !sleeping { showSpoken(text, title: "Codex 账户额度", duration: 23) }
     case "read-aloud":

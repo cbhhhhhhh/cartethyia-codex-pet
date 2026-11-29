@@ -52,6 +52,18 @@ struct Config: Codable {
   var chatSource: String?, whisperSource: String?, apiURL: String?, apiModel: String?, apiKeyEnv: String?
   var codexModel: String?, whisperApiModel: String?, whisperCodexModel: String?, blockedWords: String?
   var avoidWeather: Bool?, avoidPlaces: Bool?, trackCost: Bool?
+  var placement: String?, hideFullscreen: Bool?, budgetUsd: Double?
+  mutating func migrateWords() {
+    if avoidPlaces != nil || avoidWeather != nil {
+      var words = (blockedWords ?? "").components(separatedBy: CharacterSet(charactersIn: "，,、\n")).filter { !$0.isEmpty }
+      if avoidPlaces == true && !words.contains("地名") { words.append("地名") }
+      if avoidWeather == true && !words.contains("天气") { words.append("天气") }
+      blockedWords = words.isEmpty ? "地名，天气" : words.joined(separator: "，")
+      avoidWeather = nil
+      avoidPlaces = nil
+    }
+    if blockedWords == nil { blockedWords = "地名，天气" }
+  }
   var mapping = standardMap
 }
 class CompanionState: ObservableObject {
@@ -175,6 +187,8 @@ class Sprite: NSView {
     return true
   }
   func pose(_ name: String) {
+    if !name.hasPrefix("clip:"), activeClip != nil || names[row] != name { blendFrom(currentImage) }
+
     if name != "idle" { gaze = nil }
     if name.hasPrefix("clip:") {
       let key = String(name.dropFirst(5))
@@ -225,6 +239,7 @@ class Sprite: NSView {
   }
   override func acceptsFirstMouse(for event: NSEvent?) -> Bool { true }
   override func mouseDown(with e: NSEvent) {
+    host?.useWindowPet = false
     if e.modifierFlags.contains(.control) {
       rightMouseDown(with: e)
       return
@@ -280,7 +295,7 @@ class Sprite: NSView {
     host.dismissHover()
     NSMenu.popUpContextMenu(host.petMenu(), with: event, for: self)
   }
-  override func menu(for event: NSEvent) -> NSMenu? { host?.petMenu() }
+  override func menu(for event: NSEvent) -> NSMenu? { host?.useWindowPet = false; return host?.petMenu() }
   override func draggingEntered(_ sender: NSDraggingInfo) -> NSDragOperation {
     host?.s.visionAvailable == true
       && sender.draggingPasteboard.canReadObject(
@@ -299,13 +314,30 @@ struct Settings: View {
     Binding(
       get: { state.config[keyPath: field] ?? value }, set: { state.config[keyPath: field] = $0 })
   }
+  func number(_ label: String, _ value: Binding<Double>, _ range: ClosedRange<Double>, _ step: Double) -> some View {
+    let bounded = Binding(get: { value.wrappedValue }, set: { v in
+      if v.isFinite { value.wrappedValue = min(range.upperBound, max(range.lowerBound, v)) }
+    })
+    return HStack {
+      Text(label)
+      Spacer()
+      TextField(label, value: bounded, format: .number.precision(.fractionLength(0...2)))
+        .labelsHidden().multilineTextAlignment(.trailing).frame(width: 84)
+      Stepper(label, value: bounded, in: range, step: step).labelsHidden()
+    }
+  }
   var body: some View {
     TabView {
       Form {
         Picker("角色", selection: $state.config.pack) {
           ForEach(state.packList, id: \.self) { Text($0).tag($0) }
         }
-        Slider(value: $state.config.size, in: 88...288, step: 4) { Text("大小") }
+        number("大小", $state.config.size, 88...288, 4)
+        Picker("显示位置", selection: option(\.placement, "desktop")) {
+          Text("仅桌面").tag("desktop"); Text("仅 Codex 窗口").tag("codex"); Text("两个位置").tag("both")
+        }
+        Toggle("其他应用全屏时隐藏桌面桌宠", isOn: option(\.hideFullscreen, false))
+        number("每日任务估算警戒线（美元，0 为关闭）", option(\.budgetUsd, 0), 0...100000, 0.1)
         Button("移到鼠标所在屏幕") { host.resetPosition() }
         Picker("唤醒快捷键 ⌃⌥", selection: $state.config.shortcut) {
           ForEach(["P", "K", "J"], id: \.self) { Text($0).tag($0) }
@@ -321,10 +353,10 @@ struct Settings: View {
         Toggle("空闲漫游", isOn: option(\.roaming, false))
         Toggle("随机角色动作", isOn: option(\.randomActions, true))
         Toggle("抛掷和漫游锁定当前屏幕", isOn: option(\.lockScreen, false))
-        Slider(value: option(\.gravity, 1400), in: 100...3000, step: 50) { Text("重力") }
-        Slider(value: option(\.rebound, 0.78), in: 0.1...0.94, step: 0.02) { Text("弹性") }
-        Slider(value: option(\.friction, 2.5), in: 0.5...8, step: 0.25) { Text("地面摩擦") }
-        Slider(value: option(\.throwForce, 1), in: 0.25...2, step: 0.05) { Text("甩出力度") }
+        number("重力", option(\.gravity, 1400), 100...3000, 50)
+        number("弹性", option(\.rebound, 0.78), 0.1...0.94, 0.02)
+        number("地面摩擦", option(\.friction, 2.5), 0.5...8, 0.25)
+        number("甩出力度", option(\.throwForce, 1), 0.25...2, 0.05)
       }.tabItem { Text("运动") }
       Form {
         Toggle("点击聊天", isOn: $state.config.chat)
@@ -337,9 +369,7 @@ struct Settings: View {
           text: Binding(get: { state.config.projector ?? "" }, set: { state.config.projector = $0 })
         )
         Toggle("允许聊天和碎碎念按内容配图", isOn: option(\.replyArt, false))
-        Toggle("不提地名", isOn: option(\.avoidPlaces, false))
-        Toggle("不谈天气", isOn: option(\.avoidWeather, false))
-        TextField("额外禁用词（以逗号分隔）", text: option(\.blockedWords, ""))
+        TextField("额外禁用词（以逗号分隔）", text: option(\.blockedWords, "地名，天气"))
         Toggle("允许使用本地时间", isOn: $state.config.localTime)
       }.tabItem { Text("聊天") }
       ModelSettings(state: state, host: host).tabItem { Text("模型") }
@@ -378,7 +408,7 @@ struct Settings: View {
         Toggle("朗读自动碎碎念", isOn: $state.config.voiceWhisper)
         Toggle("朗读通知", isOn: $state.config.voiceNotice)
         Toggle("朗读待办", isOn: $state.config.voiceTodo)
-        Slider(value: $state.config.volume, in: 0...1) { Text("音量") }
+        number("音量", $state.config.volume, 0...1, 0.05)
       }.tabItem { Text("声音与提醒") }
       Form {
         ForEach(standardMap.keys.sorted(), id: \.self) { key in
@@ -394,6 +424,6 @@ struct Settings: View {
           }
         }
       }.tabItem { Text("动作") }
-    }.padding().frame(width: 555, height: 475)
+    }.padding().frame(width: 575, height: 565)
   }
 }

@@ -10,8 +10,8 @@ import tempfile
 parser = argparse.ArgumentParser()
 parser.add_argument("previous", type=Path)
 parser.add_argument("current", type=Path)
-parser.add_argument("--previous-version", default="0.1.0")
-parser.add_argument("--current-version", default="0.2.0")
+parser.add_argument("--previous-version", default="0.2.0")
+parser.add_argument("--current-version", default="0.2.1")
 args = parser.parse_args()
 with tempfile.TemporaryDirectory(dir="/tmp",prefix="cpp-upgrade-") as work:
     root=Path(work); home=root/"home"; home.mkdir()

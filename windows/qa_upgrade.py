@@ -27,8 +27,8 @@ local = Path(real_env["LOCALAPPDATA"])
 userapp = local / "Programs/CartethyiaPet"
 userdata = local / "CartethyiaPet"
 home = Path(os.environ.get("CODEX_HOME") or Path.home() / ".codex")
-previous_setup = repo / "dist/Cartethyia-0.1.0-Windows-x64-Setup.exe"
-current_setup = repo / "dist/Cartethyia-0.2.0-Windows-x64-Setup.exe"
+previous_setup = repo / "dist/Cartethyia-0.2.0-Windows-x64-Setup.exe"
+current_setup = repo / "dist/Cartethyia-0.2.1-Windows-x64-Setup.exe"
 
 
 def digest(p):
@@ -117,13 +117,13 @@ result = {}
 try:
     installer(current_setup, app, env, "01-fresh")
     assert (
-        version() == "0.2.0" and gui(app) and json.loads((data / "connection.json").read_bytes())["ok"]
+        version() == "0.2.1" and gui(app) and json.loads((data / "connection.json").read_bytes())["ok"]
     )
     result["fresh_0_2"] = True
     installer(app / "unins000.exe", app, env, "02-fresh-uninstall")
     assert not (app / "Cartethyia.exe").exists()
     installer(previous_setup, app, env, "03-baseline")
-    assert version() == "0.1.0" and gui(app)
+    assert version() == "0.2.0" and gui(app)
     shutdown()
     profile = data / "profiles/main"
     cfg = {
@@ -146,9 +146,9 @@ try:
     with (codex / "config.toml").open("a", encoding="utf8") as f:
         f.write('\n[profiles.after_install]\nmodel_reasoning_effort="low"\n')
     for exe, ver, step in (
-        (current_setup, "0.2.0", "04-upgrade"),
-        (previous_setup, "0.1.0", "05-rollback"),
-        (current_setup, "0.2.0", "06-upgrade"),
+        (current_setup, "0.2.1", "04-upgrade"),
+        (previous_setup, "0.2.0", "05-rollback"),
+        (current_setup, "0.2.1", "06-upgrade"),
     ):
         installer(exe, app, env, step)
         assert gui(app) and version() == ver
@@ -170,7 +170,7 @@ try:
 finally:
     installer(current_setup, userapp, real_env, "08-real-upgrade")
 p = gui(userapp)
-assert version() == "0.2.0" and json.loads((userdata / "connection.json").read_bytes())["ok"]
+assert version() == "0.2.1" and json.loads((userdata / "connection.json").read_bytes())["ok"]
 for f in (backup / "profiles").rglob("*"):
     if not f.is_file():
         continue
@@ -186,7 +186,7 @@ if (backup / "reminders.sqlite3").exists():
 owned = tomllib.loads((home / "config.toml").read_text(encoding="utf-8-sig"))
 if (backup / "codex.toml").exists():
     assert owned == tomllib.loads((backup / "codex.toml").read_text(encoding="utf-8-sig"))
-stage = repo / ".build/windows-app-0.2.0"
+stage = repo / ".build/windows-app-0.2.1"
 files = [f for f in stage.rglob("*") if f.is_file() and "__pycache__" not in f.parts]
 assert all(digest(f) == digest(userapp / f.relative_to(stage)) for f in files)
 result.update(

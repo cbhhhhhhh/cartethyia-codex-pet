@@ -1,6 +1,7 @@
 """Per-turn observations and account snapshots. No prompts or tool arguments are stored."""
 import json
 import time
+from pricing import estimate
 from datetime import datetime
 from pathlib import Path
 
@@ -41,6 +42,8 @@ class Ledger:
         self.stamps = saved.get("stamps", {})
         self.billing = saved.get("billing", {})
         self.quota = saved.get("quota", {})
+        self.days = saved.get("days", {})
+        self.warned = saved.get("warned", "")
         self.pet = saved.get("pet", {})
         self.latest = {}
         for row in self.turns.values():
@@ -57,7 +60,7 @@ class Ledger:
         for mapping in (self.last, self.billing, self.stamps):
             while len(mapping) > 1500:
                 del mapping[next(iter(mapping))]
-        payload = {k: getattr(self, k) for k in ("turns", "last", "stamps", "billing", "quota", "pet")}
+        payload = {k: getattr(self, k) for k in ("turns", "last", "stamps", "billing", "quota", "pet", "days", "warned")}
         temp = self.file.with_suffix(".tmp")
         temp.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf8")
         temp.replace(self.file)
@@ -122,7 +125,35 @@ class Ledger:
                 elif name not in row.setdefault("unreported", []):
                     row["unreported"].append(name)
             row["samples"] += 1
+            if row["role"] in ("root", "child"):
+                stamp = stamp or time.time()
+                day = datetime.fromtimestamp(stamp).date().isoformat()
+                cost = estimate(event.get("model"), event.get("tier"), delta, last_sample, stamp)
+                bucket = self.days.setdefault(day, {"usd": 0, "missing": 0})
+                if cost is None:
+                    bucket["missing"] += 1
+                else:
+                    bucket["usd"] += cost
+                    row["apiUsd"] = row.get("apiUsd", 0) + cost
+                    row["priced"] = row.get("priced", 0) + 1
+                for obsolete in sorted(self.days)[:-32]:
+                    del self.days[obsolete]
         self.dirty = True
+
+    def budget_alert(self, limit, acknowledge=True):
+        day = datetime.now().date().isoformat()
+        usd = self.days.get(day, {}).get("usd", 0)
+        if isinstance(limit, (int, float)) and 0 < limit < usd and self.warned != day:
+            if acknowledge:
+                self.ack_budget(day)
+            return f"今天已观察到的任务按 API 价估算为 ${usd:.4f}，超过了你设置的 ${limit:.2f}。要休息一下吗？"
+        return ""
+
+    def ack_budget(self, day):
+        if self.warned != day and day == datetime.now().date().isoformat():
+            self.warned = day
+            self.dirty = True
+            self.flush(force=True)
 
     def remember_billing(self, tid, value, stamp):
         if value and value.get("threadId") == tid:
@@ -204,6 +235,11 @@ class Ledger:
                     lines.append("本轮数据不完整，仅列出已观察到的用量。")
             else:
                 lines.append("等待可归属的 token 数据")
+            priced = sum(r.get("priced", 0) for r in family)
+            incomplete = priced < sum(r["samples"] for r in family) or any(r["partial"] for r in family)
+            amount = sum(r.get("apiUsd", 0) for r in family)
+            lines.append(("本次任务 API 估算 · $" + f"{amount:.6f}" + ("（部分样本）" if incomplete else ""))
+                         if priced else "本次任务 API 估算 · 暂无可定价样本")
             lines.append(money_line(row.get("cost"), "本轮主会话估算增量", explicit_missing) if row.get("cost") else ("本轮积分与金额 · 暂未提供（缺少可靠起止基线）" if explicit_missing else "本轮积分与金额 · 暂不可拆分"))
             lines.append("账户周期百分比按全账户统计，单次请求占比未提供。")
             bill = self.billing.get(row["thread"], {})
@@ -215,6 +251,9 @@ class Ledger:
                 lines.append("账户接口更新于 " + datetime.fromtimestamp(bill["at"]).strftime("%m-%d %H:%M"))
         else:
             lines = ["暂未收到可归属到主会话的任务。"]
+        daily = self.days.get(datetime.now().date().isoformat(), {})
+        lines.append(f"今日已观察任务 API 估算 · ${daily.get('usd', 0):.6f}（{daily.get('missing', 0)} 个未定价样本）")
+        lines.append("按公开文本 API 价估算。未提供服务档时采用 Standard，订阅账单和缓存写入附加费另计。")
         for route, entry in self.pet.items():
             tokens = f"{entry['tokens']:,} tokens" if entry["reported"] else "token 未提供"
             missing = entry["calls"] - entry["reported"]

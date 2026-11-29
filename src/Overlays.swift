@@ -262,7 +262,11 @@ extension Host {
       mode == .details
       ? "卡提 · 工作详情" : mode == .compose ? "卡提 · 输入" : mode == .todos ? "卡提 · 待办" : "卡提 · 气泡"
     panel.ignoresMouseEvents = false
-    if panel.parent !== overlay { overlay.addChildWindow(panel, ordered: .above) }
+    let parent = useWindowPet && windowPet.isVisible ? windowPet : overlay
+    if panel.parent !== parent {
+      panel.parent?.removeChildWindow(panel)
+      parent.addChildWindow(panel, ordered: .above)
+    }
     anchorCard()
     if !same { panel.orderFrontRegardless() }
     if focus {
@@ -273,9 +277,10 @@ extension Host {
     if !same { refreshHoverKeys() }
   }
   func anchorCard() {
-    guard let panel = bubble, let screen = overlay.screen else { return }
+    let anchor = useWindowPet && windowPet.isVisible ? windowPet : overlay
+    guard let panel = bubble, let screen = anchor.screen else { return }
     let area = screen.visibleFrame
-    let pet = overlay.frame
+    let pet = anchor.frame
     let size = panel.frame.size
     let above = pet.maxY - 4
     let below = pet.minY - size.height + 3
@@ -370,8 +375,9 @@ extension Host {
     let caption = add(s.config.replyArt == true ? "可用于对话与碎碎念" : "手动点选配图", "", gallery, false)
     caption.isEnabled = false
     gallery.autoenablesItems = false
+    gallery.delegate = self
     for picture in s.pictures {
-      let item = add(picture.title, "picture:" + picture.id, gallery, !sleeping && whisperModelReady)
+      let item = add(picture.title, "picture:" + picture.id, gallery, true)
       item.image = picture.thumbnail(size: 40)
       item.toolTip = picture.description
     }
@@ -424,6 +430,10 @@ extension Host {
       return
     }
     if cmd.hasPrefix("picture:"), !sleeping {
+      if !whisperModelReady {
+        showSpoken("配图可以预览。启用碎碎念模型后，点图还可以听卡提说一句。", duration: 6)
+        return
+      }
       closeCard()
       send(["op":"whisper", "picture":String(cmd.dropFirst(8))])
       return

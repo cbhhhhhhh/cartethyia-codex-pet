@@ -51,6 +51,7 @@ class Tail:
         self.origins = {}
         self.prefixes = {}
         self.attributes = {}
+        self.prices = {}
         self.baselines = {}
         self.began = time.time()
         self.next_scan = 0
@@ -173,9 +174,11 @@ class Tail:
                     value = p.get("turn_id", "")
                     if not turn and VALID_ID.fullmatch(value):
                         turn = value
+                    if turn == value and r["type"] == "turn_context":
+                        self.prices.setdefault((self.files[f][2], turn), (p.get("model"), p.get("service_tier")))
                     if turn == value and p.get("turn_attribution"):
                         self.attributes[(self.files[f][2], turn)] = p["turn_attribution"]
-                if turn and (self.files[f][2], turn) in self.attributes and f in self.baselines:
+                if turn and (self.files[f][2], turn) in self.prices and (self.files[f][2], turn) in self.attributes and f in self.baselines:
                     break
             except (KeyError, ValueError, TypeError, AttributeError):
                 pass
@@ -241,6 +244,7 @@ class Tail:
                         group = r["type"]
                         if group == "turn_context":
                             cur[3] = p.get("turn_id", "")
+                            self.prices[(cur[2], cur[3])] = (p.get("model"), p.get("service_tier"))
                         if group == "event_msg" and typ == "task_started":
                             cur[3] = p.get("turn_id", "")
                         stamp = datetime.fromisoformat(
@@ -274,7 +278,9 @@ class Tail:
                                 yield dict(e, kind="quota", **snapshot)
                             info = p.get("info") or {}
                             if info.get("total_token_usage") and turn:
-                                yield dict(e, kind="usage", total=info["total_token_usage"],
+                                model, tier = self.prices.get((cur[2], turn), (None, None))
+                                yield dict(e, kind="usage", model=info.get("model") or model,
+                                           tier=info.get("service_tier") or tier, total=info["total_token_usage"],
                                            last=info.get("last_token_usage"), baseline=self.baselines.pop(f, None))
                         elif group == "event_msg" and typ in (
                             "task_started",

@@ -57,8 +57,9 @@
   "codexModel": "",
   "whisperApiModel": "",
   "whisperCodexModel": "",
-  "blockedWords": "",
-  "avoidWeather": false,
-  "avoidPlaces": false,
-  "trackCost": false
+  "blockedWords": "地名，天气",
+  "trackCost": false,
+  "budgetUsd": 0,
+  "placement": "desktop",
+  "hideFullscreen": false
 }
