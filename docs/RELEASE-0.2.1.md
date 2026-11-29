@@ -17,6 +17,8 @@
 
 Apple Silicon、macOS 27.2 或更新版本可下载 [Mac 安装包](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.2.1/Cartethyia-Codex-Pet-macOS-arm64.zip) 和 [SHA256SUMS](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.2.1/SHA256SUMS)。解压后双击「安装.command」，升级会保留人设与历史。
 
-Windows 已同步 0.2.1 源码。Windows 11 真机验收完成后再添加本版 Windows 下载项。目前可下载[已通过 Windows 验收的 0.2.0](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/tag/v0.2.0)。
+Windows 10 1809（17763）及以上、Windows 11 x64 可下载 [Windows 0.2.1 安装包](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.2.1/Cartethyia-0.2.1-Windows-x64-Setup.exe) 和 [Windows 校验文件](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.2.1/SHA256SUMS-Windows.txt)。安装或从 0.2.0 升级时，直接双击 EXE。角色与个人档案会保留。在 Windows「设置 → 应用 → 安装的应用」卸载，用户档案与其他 Codex 配置保留。[Windows 使用说明](WINDOWS.md)
+
+Windows x64 安装包的构建提交是 [8518b126443796a63a9fe8b9f00c380bd5f98e8b](https://github.com/cbhhhhhhh/cartethyia-codex-pet/tree/8518b126443796a63a9fe8b9f00c380bd5f98e8b)。该包已在 Windows 11 专业版 23H2 上验收，含真实前台切换与同一进程的一小时连续采样。[Windows 验收报告](QA-WINDOWS-0.2.1.md)
 
 [Mac 验收记录与一小时采样](https://github.com/cbhhhhhhh/cartethyia-codex-pet/blob/v0.2.1/docs/QA-0.2.1.md) · [Windows 构建与补包步骤](https://github.com/cbhhhhhhh/cartethyia-codex-pet/blob/v0.2.1/docs/WINDOWS-DEVELOPMENT.md)

@@ -1,0 +1,33 @@
+{
+  "release": "v0.2.1",
+  "windows_source": "8518b126443796a63a9fe8b9f00c380bd5f98e8b",
+  "public_manifest_matches_local": true,
+  "public_exe_bytewise_matches_tested_installer": true,
+  "verified_at": "2026-11-29T14:26:43+08:00",
+  "assets": [
+    {
+      "name": "Cartethyia-0.2.1-Windows-x64-Setup.exe",
+      "bytes": 71283161,
+      "sha256": "0c45249e233c0cae6ffad7bb2eea47c0f46c117fe35b8aa6924507aad01e2db4",
+      "url": "https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.2.1/Cartethyia-0.2.1-Windows-x64-Setup.exe"
+    },
+    {
+      "name": "SHA256SUMS-Windows.txt",
+      "bytes": 106,
+      "sha256": "237d96c17f46fc6170aee85533279dae086b1a35fb80c8586b13c4032a368eeb",
+      "url": "https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.2.1/SHA256SUMS-Windows.txt"
+    },
+    {
+      "name": "Cartethyia-Codex-Pet-macOS-arm64.zip",
+      "bytes": 64332062,
+      "sha256": "ab73236dd048fba7b705240e6875e562d824cf7d5f6d9d308a238a998ed4aa39",
+      "url": "https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.2.1/Cartethyia-Codex-Pet-macOS-arm64.zip"
+    },
+    {
+      "name": "SHA256SUMS",
+      "bytes": 103,
+      "sha256": "04ed4cf7dac5f5dc695ca6a3332c9c36fe46eca0c60026e5a6dc6b988fb46e3a",
+      "url": "https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.2.1/SHA256SUMS"
+    }
+  ]
+}
