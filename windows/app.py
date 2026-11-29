@@ -1,7 +1,6 @@
 import argparse
 import ctypes
 import datetime
-import html
 import json
 import logging
 from logging.handlers import RotatingFileHandler
@@ -19,13 +18,13 @@ from PySide6.QtGui import QAction, QCursor, QDesktopServices, QIcon
 from PySide6.QtNetwork import QLocalServer, QLocalSocket
 from shiboken6 import isValid
 from PySide6.QtWidgets import (QApplication,QDialog,QInputDialog,QLabel,QMenu,QMessageBox,QSystemTrayIcon,
-                               QTextEdit,QVBoxLayout,QLineEdit,QToolTip)
+                               QTextEdit,QVBoxLayout,QLineEdit)
 import archive
 from dialogue import migrate_words, Rules, gallery, cue_line
 from pet_response import answer as generate_answer
 from providers import list_models, route
 import reminders
-from cards import Card, LABELS, Settings, STYLE, Tasks, button
+from cards import Card, LABELS, PictureMenu, Settings, STYLE, Tasks, button
 from core import Work
 from model_store import install, PROJECTOR, RUNTIME, VISION
 from placement import CompanionCopy, foreground
@@ -84,8 +83,11 @@ class Companion(QObject):
         self.folder.mkdir(parents=True,exist_ok=True)
         self.cfgfile=self.folder/"config.json"
         defaults=read(ROOT/"examples/config.json",{})
-        self.config={**defaults,"vision":VISION,"projector":PROJECTOR,"backend":"auto",**read(self.cfgfile,{})}
-        migrate_words(self.config)
+        saved = read(self.cfgfile, {})
+        migrated = migrate_words(dict(saved))
+        if self.cfgfile.exists() and migrated != saved:
+            write(self.cfgfile, migrated)
+        self.config={**defaults,"vision":VISION,"projector":PROJECTOR,"backend":"auto",**migrated}
         self.config["mapping"]={**defaults["mapping"],**self.config["mapping"]}
         self.history=archive.normalize(read(self.folder/"history.json",[]))
         self.pet=Pet(self.config)
@@ -96,6 +98,7 @@ class Companion(QObject):
         if not self.cfgfile.exists():
             area=self.pet.bounds()
             self.pet.move(area.right()-self.pet.width()-36,area.bottom()-self.pet.height()-44)
+            self.config.update(x=self.pet.x(), y=self.pet.y())
         self.server=server
         self.sockets=set()
         self.server.newConnection.connect(self.connections)
@@ -177,6 +180,7 @@ class Companion(QObject):
             self.placement_timer.stop()
         rect,full,self.last_front=foreground(self.last_front) if watch else (None,False,None)
         show=not self.config["asleep"] and ((mode!="codex" and not (full and self.config.get("hideFullscreen"))) or rect is not None)
+        previous_anchor = (self.card_pet, self.card_pet.pos())
         target=self.pet if mode=="codex" else self.copy
         if rect is not None and mode!="desktop":
             target.resize(self.pet.size())
@@ -192,6 +196,8 @@ class Companion(QObject):
             self.card_pet=self.pet
         if show!=self.pet.isVisible():
             self.pet.setVisible(show)
+        if show and previous_anchor != (self.card_pet, self.card_pet.pos()):
+            self.position_cards()
         if show and not self.pet.frame.isActive(): self.pet.frame.start()
         if not show:
             self.pet.frame.stop()
@@ -479,14 +485,12 @@ class Companion(QObject):
             if group not in groups:
                 groups[group]=actions.addMenu(group)
             groups[group].addAction(key,lambda checked=False,k=key:self.perform(k))
-        pictures=menu.addMenu("配图")
+        pictures = PictureMenu(menu)
+        menu.addMenu(pictures)
         for pic in gallery(self.folder,self.config["pack"]).values():
-            action=pictures.addAction(QIcon(pic["file"]),pic["title"],lambda checked=False,k=pic["id"]:self.chat("",None,True,picture=k))
-            url=QUrl.fromLocalFile(pic["file"]).toString()
-            action.setToolTip('<img width="180" height="180" src="'+html.escape(url,quote=True)+'">')
-        pictures.hovered.connect(lambda action:QToolTip.showText(
-            pictures.mapToGlobal(pictures.actionGeometry(action).topRight())+QPoint(8,0),action.toolTip(),pictures))
-        pictures.aboutToHide.connect(QToolTip.hideText)
+            action = pictures.addAction(QIcon(pic["file"]), pic["title"],
+                lambda checked=False,k=pic["id"]:self.chat("",None,True,picture=k))
+            action.setData(pic["file"])
         for title,fn in [("工作详情",self.work_details),("当前任务用量",self.show_usage),("待办事项",self.todos),("聊天记录",self.history_window),("账户额度",self.show_quota),("设置",self.open_settings)]:
             menu.addAction(title,fn)
         menu.addSeparator()
@@ -611,10 +615,13 @@ class Companion(QObject):
         threading.Thread(target=run,daemon=True).start()
 
     def setting(self,key,value):
+        previous = self.config.get(key)
+        if key == "placement" and previous != "codex" and value == "codex":
+            self.config.update(x=self.pet.x(), y=self.pet.y())
         self.config[key]=value
         if key in ("placement","hideFullscreen","asleep"):
-            if key=="placement":
-                self.pet.move(self.config["x"],self.config["y"])
+            if key == "placement" and previous == "codex" and value != "codex":
+                self.pet.move(self.config["x"], self.config["y"])
             self.apply_placement()
         write(self.cfgfile,self.config)
         if key=="trackCost":

@@ -3,7 +3,7 @@ import ctypes as C
 from ctypes import wintypes as W
 import os
 from pathlib import PureWindowsPath
-from PySide6.QtCore import QRect, Qt
+from PySide6.QtCore import QPoint, QRect, Qt
 from PySide6.QtGui import QGuiApplication
 from PySide6.QtWidgets import QLabel
 from pet import FLAGS
@@ -26,6 +26,8 @@ class Monitor(C.Structure):
 front = bind(user,"GetForegroundWindow",W.HWND)
 get_pid = bind(user,"GetWindowThreadProcessId",W.DWORD,W.HWND,C.POINTER(W.DWORD))
 get_rect = bind(user,"GetWindowRect",W.BOOL,W.HWND,C.POINTER(W.RECT))
+frame_bounds = bind(C.WinDLL("dwmapi"), "DwmGetWindowAttribute", W.LONG,
+                    W.HWND, W.DWORD, C.POINTER(W.RECT), W.DWORD)
 monitor = bind(user,"MonitorFromWindow",W.HANDLE,W.HWND,W.DWORD)
 get_monitor = bind(user,"GetMonitorInfoW",W.BOOL,W.HANDLE,C.POINTER(Monitor))
 open_process = bind(kernel,"OpenProcess",W.HANDLE,W.DWORD,W.BOOL,W.DWORD)
@@ -40,15 +42,18 @@ def foreground(previous):
     hwnd = front()
     pid = W.DWORD()
     get_pid(hwnd,C.byref(pid))
-    if pid.value == os.getpid():
-        hwnd = previous
-        get_pid(hwnd,C.byref(pid))
+    return window_placement(previous if pid.value == os.getpid() else hwnd)
+
+
+def window_placement(hwnd):
     if not hwnd or not visible(hwnd) or minimized(hwnd):
         return None,False,None
     rect, info = W.RECT(), Monitor()
     info.size = C.sizeof(info)
     if not get_rect(hwnd,C.byref(rect)) or not get_monitor(monitor(hwnd,2),C.byref(info)):
         return None,False,None
+    pid = W.DWORD()
+    get_pid(hwnd, C.byref(pid))
     handle = open_process(0x1000,False,pid)
     exe = ""
     location = ""
@@ -60,13 +65,20 @@ def foreground(previous):
                 exe = PureWindowsPath(location).name
         finally:
             close(handle)
+    # Exclude invisible resize borders when comparing a maximized window with the display.
+    visual = W.RECT()
+    if frame_bounds(hwnd, 9, C.byref(visual), C.sizeof(visual)) == 0 and visual.right > visual.left:
+        rect = visual
     m = info.rect
     name = C.create_unicode_buffer(256)
     window_class(hwnd,name,256)
     if exe!="codex.exe" and not (exe=="chatgpt.exe" and "openai.codex_" in location):
         full = rect.left <= m.left and rect.top <= m.top and rect.right >= m.right and rect.bottom >= m.bottom
         return None, full and name.value not in ("Progman","WorkerW","Shell_TrayWnd"), hwnd
-    screen = next((s for s in QGuiApplication.screens() if s.name().lower()==info.name.lower()), None)
+    # Qt can expose the monitor's EDID name, while Win32 returns a GDI device name.
+    # The Windows Qt backend preserves each native monitor origin in its virtual desktop.
+    origin = QPoint(m.left, m.top)
+    screen = next((s for s in QGuiApplication.screens() if s.geometry().topLeft() == origin), None)
     if not screen:
         return None,False,hwnd
     scale, area = screen.devicePixelRatio(), screen.geometry()

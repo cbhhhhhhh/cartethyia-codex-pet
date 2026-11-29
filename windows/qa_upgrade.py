@@ -36,9 +36,9 @@ def digest(p):
         return hashlib.file_digest(f, "sha256").hexdigest()
 
 
-assert digest(previous_setup) == "611ba7070bbed4f24313f4f008ca5ca68e3348f4b2978c4f8ff563a9d46c007a"
+assert digest(previous_setup) == "2b96f463f02fca3dc83751be0c5a843fad11e296f3de4e3295d2eb276f248f44"
 assert digest(current_setup) == (current_setup.parent / "SHA256SUMS-Windows.txt").read_text().split()[0]
-backup = userdata / "backup" / ("before-0.2-" + uuid.uuid4().hex)
+backup = userdata / "backup" / ("before-0.2.1-" + uuid.uuid4().hex)
 backup.mkdir(parents=True)
 if (userdata / "profiles").is_dir():
     shutil.copytree(
@@ -93,17 +93,43 @@ def installer(exe, path, env, step):
     time.sleep(0.8)
 
 
+def main_instances(binary):
+    result = []
+    for p in psutil.process_iter(["name", "exe"]):
+        if p.info["name"] != "pythonw.exe" or not p.info["exe"]:
+            continue
+        if Path(p.info["exe"]) != binary / "runtime/pythonw.exe":
+            continue
+        try:
+            args = p.cmdline()
+        except (psutil.NoSuchProcess, psutil.AccessDenied):
+            continue
+        if not any(Path(a).name.lower() == "app.py" for a in args):
+            continue
+        if "--profile" not in args or args[args.index("--profile") + 1] == "main":
+            result.append(p)
+    return result
+
+
 def gui(binary):
-    for _ in range(40):
-        for p in psutil.process_iter(["name", "exe"]):
-            if (
-                p.info["name"] == "pythonw.exe"
-                and p.info["exe"]
-                and Path(p.info["exe"]) == binary / "runtime/pythonw.exe"
-            ):
-                return p
+    for _ in range(50):
+        instances = main_instances(binary)
+        if len(instances) == 1:
+            return instances[0]
         time.sleep(0.2)
-    raise RuntimeError("Installed GUI did not start")
+    raise RuntimeError("Expected one installed main GUI")
+
+
+def until_config(path, predicate):
+    for _ in range(60):
+        try:
+            cfg = json.loads(path.read_bytes())
+            if predicate(cfg):
+                return cfg
+        except (FileNotFoundError, ValueError):
+            pass
+        time.sleep(.15)
+    raise RuntimeError("Timed out waiting for the installed GUI to persist settings")
 
 
 def shutdown():
@@ -119,7 +145,7 @@ try:
     assert (
         version() == "0.2.1" and gui(app) and json.loads((data / "connection.json").read_bytes())["ok"]
     )
-    result["fresh_0_2"] = True
+    result["fresh_0_2_1"] = True
     installer(app / "unins000.exe", app, env, "02-fresh-uninstall")
     assert not (app / "Cartethyia.exe").exists()
     installer(previous_setup, app, env, "03-baseline")
@@ -135,7 +161,8 @@ try:
         "muted": True,
     }
     before = json.loads((profile / "config.json").read_bytes())
-    (profile / "config.json").write_text(json.dumps({**before, **cfg}), encoding="utf8")
+    cfg_fixture = dict(avoidWeather=True, avoidPlaces=False, blockedWords="纸伞")
+    (profile / "config.json").write_text(json.dumps({**before, **cfg, **cfg_fixture}), encoding="utf8")
     saved = [dict(id="synthetic", user="纸船", assistant="收到了。")]
     for n in ("history", "memory"):
         (profile / (n + ".json")).write_text(json.dumps(saved, ensure_ascii=False), encoding="utf8")
@@ -152,7 +179,9 @@ try:
     ):
         installer(exe, app, env, step)
         assert gui(app) and version() == ver
-        conf = json.loads((profile / "config.json").read_bytes())
+        conf = until_config(profile / "config.json", lambda c: ver != "0.2.1" or "avoidWeather" not in c)
+        if ver == "0.2.1":
+            assert set(conf["blockedWords"].replace("，", ",").split(",")) == {"纸伞", "天气"}
         assert all(conf[k] == v for k, v in cfg.items())
         assert all(
             json.loads((profile / (n + ".json")).read_bytes()) == saved for n in ("history", "memory")
@@ -169,7 +198,14 @@ try:
     result["uninstall_preserved_later_config"] = True
 finally:
     installer(current_setup, userapp, real_env, "08-real-upgrade")
+gui(userapp)
+installer(current_setup, userapp, real_env, "09-repeat-user-install")
 p = gui(userapp)
+time.sleep(1)
+assert [item.pid for item in main_instances(userapp)] == [p.pid]
+result["repeated_real_install_main_instances"] = 1
+sys.path.insert(0, str(userapp / "src"))
+from dialogue import migrate_words
 assert version() == "0.2.1" and json.loads((userdata / "connection.json").read_bytes())["ok"]
 for f in (backup / "profiles").rglob("*"):
     if not f.is_file():
@@ -177,8 +213,12 @@ for f in (backup / "profiles").rglob("*"):
     dest = userdata / "profiles" / f.relative_to(backup / "profiles")
     if f.name == "config.json":
         old = json.loads(f.read_bytes())
-        new = json.loads(dest.read_bytes())
-        assert all(new.get(k) == v for k, v in old.items() if k not in ("x", "y"))
+        expected = migrate_words(dict(old)) if f.parent.name == "main" else old
+        new = until_config(dest, lambda c: c.get("blockedWords") == expected.get("blockedWords"))
+        assert all(new.get(k) == v for k, v in expected.items() if k not in ("x", "y"))
+        if f.parent.name == "main":
+            result["user_word_migration"] = all(k not in new for k in ("avoidWeather", "avoidPlaces"))
+            assert result["user_word_migration"]
     elif f.name != "usage.json":
         assert digest(f) == digest(dest)
 if (backup / "reminders.sqlite3").exists():
@@ -186,6 +226,13 @@ if (backup / "reminders.sqlite3").exists():
 owned = tomllib.loads((home / "config.toml").read_text(encoding="utf-8-sig"))
 if (backup / "codex.toml").exists():
     assert owned == tomllib.loads((backup / "codex.toml").read_text(encoding="utf-8-sig"))
+from_connection = json.loads((userdata / "connection.json").read_bytes())
+manifest_path = next(path for path in userdata.glob("**/plugins/pet-plus/.codex-plugin/plugin.json")
+                     if "backup" not in path.relative_to(userdata).parts)
+plugin = json.loads(manifest_path.read_bytes())
+assert plugin["name"] == "pet-plus" and plugin["version"] == "0.2.1-win.1"
+assert from_connection["ok"] and len(plugin["hooks"]["hooks"]) == 7
+result["plugin"] = dict(version=plugin["version"], hooks=sorted(plugin["hooks"]["hooks"]))
 stage = repo / ".build/windows-app-0.2.1"
 files = [f for f in stage.rglob("*") if f.is_file() and "__pycache__" not in f.parts]
 assert all(digest(f) == digest(userapp / f.relative_to(stage)) for f in files)

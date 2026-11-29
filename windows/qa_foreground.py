@@ -1,0 +1,338 @@
+"""Use the real foreground Codex window and a separate native fullscreen window on an unlocked desktop."""
+import argparse
+import ctypes as C
+from ctypes import wintypes as W
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import time
+
+parser = argparse.ArgumentParser()
+parser.add_argument("--output", type=Path)
+parser.add_argument("--status", action="store_true")
+parser.add_argument("--bounds-only", action="store_true", help="Check real external window bounds without changing foreground")
+parser.add_argument("--companion-window", type=Path)
+args = parser.parse_args()
+user = C.WinDLL("user32", use_last_error=True)
+kernel = C.WinDLL("kernel32", use_last_error=True)
+
+
+sys.path.append(str(Path(__file__).resolve().parent))
+from qa_session import bind, desktop_status
+
+
+front = bind(user, "GetForegroundWindow", W.HWND)
+class_name = bind(user, "GetClassNameW", C.c_int, W.HWND, W.LPWSTR, C.c_int)
+owner_pid = bind(user, "GetWindowThreadProcessId", W.DWORD, W.HWND, C.POINTER(W.DWORD))
+activate = bind(user, "SetForegroundWindow", W.BOOL, W.HWND)
+show = bind(user, "ShowWindow", W.BOOL, W.HWND, C.c_int)
+iconic = bind(user, "IsIconic", W.BOOL, W.HWND)
+visible = bind(user, "IsWindowVisible", W.BOOL, W.HWND)
+key_event = bind(user, "keybd_event", None, W.BYTE, W.BYTE, W.DWORD, C.c_size_t)
+process_open = bind(kernel, "OpenProcess", W.HANDLE, W.DWORD, W.BOOL, W.DWORD)
+process_path = bind(kernel, "QueryFullProcessImageNameW", W.BOOL, W.HANDLE, W.DWORD, W.LPWSTR, C.POINTER(W.DWORD))
+close_handle = bind(kernel, "CloseHandle", W.BOOL, W.HANDLE)
+
+
+def codex_windows():
+    found = []
+    @C.WINFUNCTYPE(W.BOOL, W.HWND, W.LPARAM)
+    def inspect(hwnd, unused):
+        name = C.create_unicode_buffer(256)
+        class_name(hwnd, name, len(name))
+        if not name.value.startswith("Chrome_WidgetWin") or not visible(hwnd):
+            return True
+        pid = W.DWORD()
+        owner_pid(hwnd, C.byref(pid))
+        handle = process_open(0x1000, False, pid)
+        if handle:
+            try:
+                location, length = C.create_unicode_buffer(32768), W.DWORD(32768)
+                if process_path(handle, 0, location, C.byref(length)):
+                    path = Path(location.value.lower())
+                    if path.name == "codex.exe" or path.name == "chatgpt.exe" and "openai.codex_" in str(path):
+                        found.append(int(hwnd))
+            finally:
+                close_handle(handle)
+        return True
+    user.EnumWindows(inspect, 0)
+    return found
+
+
+if args.status:
+    print(json.dumps({**desktop_status(), "codex_windows":len(codex_windows())}))
+    sys.exit(0)
+
+from PySide6.QtCore import QPoint, Qt, QTimer
+from PySide6.QtGui import QCursor, QIcon
+from PySide6.QtWidgets import QApplication, QMenu, QWidget
+
+app = QApplication([])
+app.setQuitOnLastWindowClosed(False)
+if args.companion_window:
+    area = args.companion_window
+    window = QWidget()
+    window.setWindowTitle("Cartethyia QA fullscreen check")
+    window.resize(520, 340)
+    window.show()
+    last = [""]
+    def poll():
+        try:
+            command = (area / "requested").read_text(encoding="ascii")
+        except (OSError, UnicodeError):
+            return
+        if not command or command == last[0]:
+            return
+        last[0] = command
+        if command == "quit":
+            app.quit()
+            return
+        if command == "fullscreen":
+            window.showFullScreen()
+        elif command == "normal":
+            window.showNormal()
+        else:
+            return
+        (area / "response").write_text(command + "/" + str(int(window.winId())), encoding="ascii")
+    timer = QTimer(interval=40)
+    timer.timeout.connect(poll)
+    timer.start()
+    sys.exit(app.exec())
+
+
+def pump(seconds=.02):
+    end = time.monotonic() + seconds
+    while time.monotonic() < end:
+        app.processEvents()
+        time.sleep(.004)
+
+
+def wait(predicate, detail, limit=4):
+    end = time.monotonic() + limit
+    while time.monotonic() < end:
+        pump()
+        if predicate():
+            return
+    raise AssertionError(detail)
+
+
+def foreground_window(hwnd):
+    if desktop_status()["locked"]:
+        raise RuntimeError("The console was locked during the foreground test")
+    if iconic(hwnd):
+        show(hwnd, 9)
+    if front() != hwnd:
+        activate(hwnd)
+        pump(.1)
+    if front() != hwnd:
+        key_event(0x12, 0, 0, 0)
+        key_event(0x12, 0, 2, 0)
+        activate(hwnd)
+    wait(lambda: front() == hwnd, "Windows did not grant foreground to the selected window")
+
+
+def set_pointer(point):
+    QCursor.setPos(point)
+    wait(lambda: (QCursor.pos() - point).manhattanLength() <= 2, "Windows did not deliver cursor movement")
+
+
+def external_mode(area, mode):
+    request = area / "requested"
+    temporary = request.with_suffix(".tmp")
+    temporary.write_text(mode, encoding="ascii")
+    temporary.replace(request)
+
+    def response():
+        try:
+            value = (area / "response").read_text(encoding="ascii")
+        except OSError:
+            return ""
+        return value if value.startswith(mode + "/") else ""
+
+    wait(response, "Fullscreen helper did not acknowledge " + mode)
+    return int(response().partition("/")[2])
+
+
+def start_external(area):
+    return subprocess.Popen([sys.executable, "-X", "utf8", "-B", str(Path(__file__).resolve()),
+                             "--companion-window", str(area)], creationflags=subprocess.CREATE_NO_WINDOW)
+
+
+def stop_external(proc, area):
+    (area / "requested").write_text("quit", encoding="ascii")
+    try:
+        proc.wait(4)
+    except subprocess.TimeoutExpired:
+        proc.terminate()
+        proc.wait(4)
+
+
+def native_bounds(area):
+    from placement import window_placement
+
+    flags = []
+    proc = start_external(area)
+    try:
+        for mode in ("normal", "fullscreen", "normal"):
+            hwnd = external_mode(area, mode)
+            expected = mode == "fullscreen"
+            wait(lambda: window_placement(hwnd)[1] == expected,
+                 "DWM bounds disagree with native " + mode + " window")
+            assert visible(hwnd) and not iconic(hwnd)
+            flags.append(window_placement(hwnd)[1])
+        return {"desktop_locked":desktop_status()["locked"], "external_window":True,
+                "normal_fullscreen_restored":flags, "foreground_target_required":False}
+    finally:
+        stop_external(proc, area)
+
+
+def exercise(area):
+    from PySide6.QtNetwork import QLocalServer
+    from app import Companion, ROOT
+    from placement import window_placement
+    from transport import name
+
+    previous = front()
+    previous_cursor = QCursor.pos()
+    handles = codex_windows()
+    assert handles, "Open the signed-in Codex desktop app before running this test"
+    codex = previous if previous in handles else handles[0]
+    was_minimized = bool(iconic(codex))
+    owner = None
+    proc = None
+    result = dict(session=desktop_status(), native_codex_windows=len(handles), monitor=app.primaryScreen().name(),
+                  device_pixel_ratio=app.primaryScreen().devicePixelRatio())
+    def other(mode):
+        hwnd = external_mode(area, mode)
+        foreground_window(hwnd)
+        return hwnd
+
+    try:
+        app.setWindowIcon(QIcon(str(ROOT / "art/cartethyia.ico")))
+        server = QLocalServer()
+        server.setSocketOptions(QLocalServer.UserAccessOption)
+        assert server.listen(name("qa-foreground"))
+        owner = Companion("qa-foreground", server)
+        owner.tick.stop()
+        owner.work.timer.stop()
+        owner.config.update(muted=True, whispers=False, randomActions=False)
+        desktop_position = owner.pet.pos()
+        foreground_window(codex)
+        rect, full, ident = window_placement(codex)
+        assert rect is not None and ident == codex
+        owner.setting("placement","desktop")
+        assert owner.pet.isVisible() and not owner.copy.isVisible()
+        owner.setting("placement","codex")
+        wait(lambda: owner.pet.isVisible() and rect.contains(owner.pet.geometry()), "Codex view outside its real window")
+        owner.setting("placement","both")
+        wait(lambda: owner.pet.isVisible() and owner.copy.isVisible() and rect.contains(owner.copy.geometry()),
+             "Dual views not visible inside the expected bounds")
+        assert owner.pet.pos() == desktop_position
+        wait(lambda: owner.copy.pixmap() is not None and not owner.copy.pixmap().isNull(), "Dual view has no rendered frame")
+        result["real_window_visible_counts"] = [1, 1, 2]
+        result["codex_window_logical_size"] = [rect.width(), rect.height()]
+        owner.pet_click()
+        shared = owner.card
+        owner.card.input.setText("Synthetic shared draft")
+        owner.card.close_card()
+        foreground_window(codex)
+        point = owner.copy.rect().center()
+        from PySide6.QtCore import QEvent, QPointF
+        from PySide6.QtGui import QMouseEvent
+        event = QMouseEvent(QEvent.MouseButtonPress, QPointF(point), QPointF(owner.copy.mapToGlobal(point)),
+                            Qt.LeftButton, Qt.LeftButton, Qt.NoModifier)
+        QApplication.sendEvent(owner.copy, event)
+        assert owner.card is shared and owner.card_pet is owner.copy and owner.card.input.text() == "Synthetic shared draft"
+        assert owner.copy.owner.work is owner.work and owner.copy.owner.history is owner.history
+        owner.card.close_card()
+        result["shared_draft_history_and_work"] = True
+
+        foreground_window(codex)
+        menu = QMenu()
+        owner.fill_menu(menu)
+        gallery = next(sub for sub in menu.findChildren(QMenu) if sub.title() == "配图")
+        entry = gallery.actions()[1]
+        area_on_screen = app.primaryScreen().availableGeometry()
+        set_pointer(area_on_screen.center() - QPoint(170, 60))
+        serial = owner.serial
+        gallery.popup(area_on_screen.center() - QPoint(70, 85))
+        wait(gallery.isVisible, "Real gallery menu did not open")
+        hit = gallery.mapToGlobal(gallery.actionGeometry(entry).center())
+        for _ in range(2):
+            set_pointer(hit)
+            wait(lambda: gallery.preview.isVisible() and gallery.activeAction() == entry,
+                 "Real pointer did not show the selected illustration")
+            assert not gallery.preview.pixmap().isNull()
+            set_pointer(gallery.mapToGlobal(QPoint(-35, -35)))
+            wait(lambda: not gallery.preview.isVisible(), "Illustration remained visible after mouse exit")
+        assert owner.serial == serial and owner.worker is None
+        gallery.hide()
+        result["real_cursor_hover_leave_cycles"] = 2
+        result["hover_chat_starts"] = 0
+
+        proc = start_external(area)
+        external = other("normal")
+        wait(lambda: not owner.copy.isVisible() and owner.pet.isVisible(), "Attached pet did not leave with Codex")
+        assert not window_placement(external)[1]
+        owner.setting("placement", "codex")
+        wait(lambda: not owner.pet.isVisible(), "Codex-only pet remained on unrelated window")
+        foreground_window(codex)
+        wait(lambda: owner.pet.isVisible(), "Codex-only view did not return")
+        owner.setting("placement","both")
+        wait(lambda: owner.copy.isVisible(), "Attached view did not return")
+        show(codex, 6)
+        wait(lambda: not owner.copy.isVisible(), "Codex minimize did not hide the attached view")
+        foreground_window(codex)
+        wait(lambda: owner.copy.isVisible(), "Codex restore did not restore the attached view")
+        owner.setting("hideFullscreen", True)
+        fullscreen = other("fullscreen")
+        wait(lambda: window_placement(fullscreen)[1], "External window did not genuinely cover its physical monitor")
+        wait(lambda: not owner.pet.isVisible() and not owner.copy.isVisible() and not owner.pet.frame.isActive(),
+             "Pets did not hide for a real external fullscreen window")
+        owner.setting("hideFullscreen", False)
+        wait(owner.pet.isVisible, "Disabled fullscreen hiding did not restore the desktop pet")
+        owner.setting("hideFullscreen", True)
+        wait(lambda: not owner.pet.isVisible(), "Re-enabling fullscreen hiding did not take effect")
+        normal = other("normal")
+        wait(lambda: not window_placement(normal)[1] and owner.pet.isVisible() and owner.pet.frame.isActive(),
+             "Leaving actual fullscreen did not restore pets")
+        foreground_window(codex)
+        wait(lambda: owner.copy.isVisible(), "Switching back to Codex did not restore the second view")
+        result.update(foreground_switch=True, codex_minimize_restore=True,
+                      external_native_fullscreen_enter_exit=True, fullscreen_preference_live=True)
+        assert not desktop_status()["locked"]
+        return result
+    finally:
+        if proc is not None:
+            stop_external(proc, area)
+        if owner:
+            owner.shutdown()
+            for widget in app.topLevelWidgets():
+                widget.hide()
+            for db in (owner.work.history.db, owner.work.history.meta_db):
+                if db:
+                    db.close()
+            owner.work.rollouts.close()
+        if not desktop_status()["locked"]:
+            if was_minimized:
+                show(codex, 6)
+            if previous and previous != codex and visible(previous):
+                activate(previous)
+            QCursor.setPos(previous_cursor)
+
+
+status = desktop_status()
+if not args.bounds_only and (status["locked"] or not status["active"] or not status["foreground_available"]):
+    print(json.dumps(dict(status="needs_unlocked_foreground", **status)))
+    sys.exit(3)
+with tempfile.TemporaryDirectory(prefix="cart-foreground-") as folder:
+    folder = Path(folder)
+    os.environ.update(LOCALAPPDATA=str(folder), CODEX_HOME=str(folder / "codex"))
+    (folder / "codex/sessions").mkdir(parents=True)
+    result = native_bounds(folder) if args.bounds_only else exercise(folder)
+if args.output:
+    args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf8")
+print(json.dumps(result))

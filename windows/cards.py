@@ -1,7 +1,7 @@
-from PySide6.QtCore import QPointF, QRectF, Qt
+from PySide6.QtCore import QPoint, QPointF, QRectF, Qt
 from PySide6.QtGui import QColor, QLinearGradient, QPainter, QPainterPath, QPen, QPixmap
 from PySide6.QtWidgets import (QCheckBox,QComboBox,QDateTimeEdit,QDialog,QDialogButtonBox,QFileDialog,
-    QFormLayout,QFrame,QHBoxLayout,QInputDialog,QLabel,QLineEdit,QListWidget,QMessageBox,QPushButton,
+    QFormLayout,QFrame,QHBoxLayout,QInputDialog,QLabel,QLineEdit,QListWidget,QMenu,QMessageBox,QPushButton,
     QScrollArea,QDoubleSpinBox,QSpinBox,QTabWidget,QTextEdit,QVBoxLayout,QWidget)
 from common import ART, CODEX, DATA
 from model_store import TEXT, VISION, PROJECTOR
@@ -62,6 +62,49 @@ class Illustration(QWidget):
             p.drawPixmap(QRectF(middle.x()-width/2,rect.bottom()-height,width,height),
                          self.picture,QRectF(self.picture.rect()))
         p.end()
+
+
+class PictureMenu(QMenu):
+    """Keep the illustration preview visible only while its menu entry is selected."""
+
+    def __init__(self, parent):
+        super().__init__("配图", parent)
+        self.preview = QLabel(self, Qt.ToolTip | Qt.FramelessWindowHint |
+                              Qt.WindowDoesNotAcceptFocus | Qt.WindowTransparentForInput)
+        self.preview.setAttribute(Qt.WA_ShowWithoutActivating)
+        self.preview.setAttribute(Qt.WA_TransparentForMouseEvents)
+        self.preview.setStyleSheet("background:#fffaf2; border:1px solid #cfc6b9; padding:4px")
+        self.hovered.connect(self.preview_action)
+        self.aboutToHide.connect(self.preview.hide)
+
+    def preview_action(self, action):
+        picture = QPixmap(action.data() or "")
+        if picture.isNull():
+            self.preview.hide()
+            return
+        self.preview.setPixmap(picture.scaled(180, 180, Qt.KeepAspectRatio, Qt.SmoothTransformation))
+        self.preview.adjustSize()
+        item = self.actionGeometry(action)
+        right = self.mapToGlobal(item.topRight() + QPoint(9, 0))
+        area = self.screen().availableGeometry()
+        x = right.x()
+        if x + self.preview.width() > area.right() + 1:
+            x = self.mapToGlobal(item.topLeft()).x() - self.preview.width() - 8
+        y = min(right.y(), area.bottom() + 1 - self.preview.height())
+        self.preview.move(max(area.left(), x), max(area.top(), y))
+        self.preview.show()
+
+    def leaveEvent(self, event):
+        self.preview.hide()
+        super().leaveEvent(event)
+
+    def mouseMoveEvent(self, event):
+        super().mouseMoveEvent(event)
+        action = self.actionAt(event.position().toPoint())
+        if action is None:
+            self.preview.hide()
+        elif not self.preview.isVisible():
+            self.preview_action(action)
 
 
 class Card(QWidget):
@@ -282,7 +325,7 @@ class Settings(QDialog):
         check("replyArt","聊天按内容配图（连续回复限频）")
         check("voiceChat","朗读聊天回复")
         check("dreams","允许偶尔说梦话")
-        line("blockedWords","其他禁用词（逗号分隔）")
+        line("blockedWords","禁用词（逗号分隔，可清空）")
         form=page("模型线路")
         self.model_fields={}
         sources={"local":"本地 GGUF","api":"兼容 Chat Completions API","codex":"当前 Codex 账户","inherit":"跟随聊天"}

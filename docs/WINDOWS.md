@@ -1,6 +1,6 @@
 # 卡提希娅 · Windows 桌宠
 
-下载 Windows x64 安装包，双击 `Cartethyia-0.2.0-Windows-x64-Setup.exe`，按提示为当前用户安装。安装包内含运行环境、基础图集、10 张对话插画和 109 段扩展动作。此版本未作 Authenticode 签名。可在 PowerShell 用 `Get-FileHash` 核对安装包的 SHA-256。[下载 Windows 安装包](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.2.0/Cartethyia-0.2.0-Windows-x64-Setup.exe) · [下载校验文件](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.2.0/SHA256SUMS-Windows.txt)
+下载 Windows x64 安装包，双击 `Cartethyia-0.2.1-Windows-x64-Setup.exe`，按提示为当前用户安装。安装包内含运行环境、基础图集、10 张对话插画和 109 段扩展动作。此版本未作 Authenticode 签名。可在 PowerShell 用 `Get-FileHash` 核对安装包的 SHA-256。[下载 Windows 安装包](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.2.1/Cartethyia-0.2.1-Windows-x64-Setup.exe) · [下载校验文件](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.2.1/SHA256SUMS-Windows.txt)
 
 ## 三步体验
 
@@ -14,7 +14,11 @@
 
 右键「待办事项」可以添加截止时间、完成、重开或删除。可以要求已连接插件的 Codex 使用 pet_remind / pet_complete。右键「账户额度」读取官方窗口与更新时间。「当前任务用量」按主回合显示已确认归属的主、子会话用量。缓存和推理 token 已含在输入和输出内。可在提醒设置打开会话费用基线，缺少官方数据时显示暂未提供。完成气泡的「回到会话」打开 Windows 注册的 codex: 链接。
 
+在「当前任务用量」还可查看按模型、服务档和缓存输入计算的 API 等值美元估算。设置中的「每日估算警戒线」按本机自然日累计已观察到的任务，超过后挥手并弹出气泡，当日提醒一次。填 0 可关闭。订阅的实际扣款以账户账单为准。
+
 ## 设置与数据
+
+「设置 → 角色」可以选择仅桌面、仅前台 Codex 窗口或两个位置，勾选「其他应用全屏时隐藏桌面桌宠」即可随全屏切换。两处使用同一份聊天、工作状态和用量。宽度、重力、弹性、地面摩擦和甩出力度可直接输入数字。右键「配图」悬停看预览，点击才会发言。「聊天」中可编辑或清空默认禁用词「地名，天气」，人设中独立写明的禁令仍然生效。
 
 托盘可以唤醒、收起、静音、退出或找回设置。Ctrl+Alt+P 默认唤醒或收起，主档案的 Ctrl+Alt+Shift+M 切换静音，Ctrl+Alt+Shift+Q 退出。位置用桌面逻辑坐标保存；显示器拔出后可从设置选择「移到鼠标所在屏幕」。设置即时生效。「打开独立伙伴档案」为每个档案分别保存设置、记忆与图片；角色来自当前用户 .codex/pets。
 
@@ -24,7 +28,7 @@
 
 ## 升级与回退
 
-Windows 安装器面向 Windows 10 1809 及以上版本和 Windows 11 x64，实测系统为 Windows 11 专业版 23H2。可在运行 0.1.0 的同一用户下直接双击新版 EXE，保留角色、人设、模型、聊天、记忆和待办。回退时退出桌宠，再运行原版本的 Windows 安装器。再次运行 0.2.0 安装包即可重新升级。
+Windows 安装器面向 Windows 10 1809 及以上版本和 Windows 11 x64，实测系统为 Windows 11 专业版 23H2。可在运行 0.2.0 的同一用户下直接双击新版 EXE，保留角色、人设、模型、聊天、记忆和待办。回退时退出桌宠，再运行原版本的 Windows 安装器。再次运行 0.2.1 安装包即可重新升级。
 
 ## 卸载
 

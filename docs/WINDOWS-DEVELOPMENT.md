@@ -67,3 +67,15 @@ python -X utf8 -B windows/qa_soak.py $guiProcessId "$outDir/soak" --installer '.
 ## 0.2.1 双端同步
 
 两端均调用 `scripts/stage_pet.py` 校验并装配同一套角色素材，使用 `src/pricing.py`、`src/api-prices.json` 和 `src/usage.py` 计量。本版的显示模式、菜单预览和设置回归入口是 `windows/qa_patch.py`。先在隔离目录安装新构建，使用已安装的嵌入式 Python 执行此脚本，再在登录的 Windows 桌面核对真正的 Codex 窗口、全屏切换和跨屏缩放。用 `windows/qa_soak.py` 完成一小时原生验收后，将同一 EXE 和 SHA256SUMS-Windows.txt 补入 v0.2.1。
+
+在原生 Windows 上，可以用安装目录中的嵌入式 Python 运行以下检查。报告路径可按需调整。
+
+```powershell
+$runtime = Join-Path $env:LOCALAPPDATA 'Programs/CartethyiaPet/runtime/python.exe'
+& $runtime -B windows/qa_patch.py --output patch.json
+& $runtime -B windows/qa_foreground.py --status
+& $runtime -B windows/qa_foreground.py --bounds-only --output native-bounds.json
+& $runtime -B windows/qa_foreground.py --output foreground.json
+```
+
+前台测试需要已解锁的桌面和已打开的 Codex 主窗口。它会临时切换两个窗口、打开图片菜单并移动鼠标，结束后恢复原窗口和鼠标位置。遇到锁屏时返回退出码 3。窗口边界检查可以在锁屏时独立运行，验证另一个真实进程的窗口在普通、全屏、恢复三种状态下的 DWM 边界。每半分钟的长稳采样同时记录桌面锁屏状态。分享结果时只保留测试汇总和脱敏采样。

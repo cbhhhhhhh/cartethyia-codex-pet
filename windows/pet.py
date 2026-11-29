@@ -104,10 +104,16 @@ class Pet(QWidget):
             if self.fading is not None: self.blend_timer.start()
         t=(now-self.blend_start)/.18
         if self.fading is not None and t<1:
-            frame=frame.copy()
-            blend=QPainter(frame)
+            incoming = frame
+            frame = QPixmap(incoming.size())
+            frame.fill(Qt.transparent)
+            blend = QPainter(frame)
+            blend.setRenderHint(QPainter.SmoothPixmapTransform)
             blend.setOpacity(1-t)
             blend.drawPixmap(frame.rect(),self.fading)
+            blend.setCompositionMode(QPainter.CompositionMode_Plus)
+            blend.setOpacity(t)
+            blend.drawPixmap(frame.rect(),incoming)
             blend.end()
         else:
             self.fading=None

@@ -11,6 +11,7 @@ import threading
 import time
 from pathlib import Path
 import psutil
+from qa_session import desktop_status
 
 parser=argparse.ArgumentParser()
 parser.add_argument("pid",type=int)
@@ -71,6 +72,7 @@ try:
             except (OSError,ValueError):
                 status={}
             row=dict(elapsed=round(elapsed,3),pid=target.pid,cpu_seconds=cpu,rss_mib=round(rss,2),children=children,
+                     desktop_locked=desktop_status()["locked"],
                      state=status.get("state","unknown"),heartbeat_age_s=round(time.time()-status.get("updated",time.time()),2))
             samples.append(row)
             log.write(json.dumps(row)+"\n")
@@ -100,6 +102,7 @@ summary=dict(start=stamp,end=end,pid=target.pid,created=datetime.datetime.fromti
              gui_rss_initial_mib=samples[0]["rss_mib"],gui_rss_final_mib=samples[-1]["rss_mib"],
              gui_rss_change_mib=round(samples[-1]["rss_mib"]-samples[0]["rss_mib"],2),
              process_tree_rss_sampled_peak_mib=max(r["rss_mib"]+sum(c["rss_mib"] for c in r["children"]) for r in samples),
+             locked_samples=sum(r["desktop_locked"] for r in samples),
              probes=sorted(probes,key=lambda x:x["minute"]))
 (args.directory/"soak-summary.json").write_text(json.dumps(summary,indent=2,ensure_ascii=False),encoding="utf8")
 print(json.dumps(summary))
