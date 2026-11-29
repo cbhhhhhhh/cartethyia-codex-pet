@@ -37,5 +37,6 @@ with ZipFile(stage / "archive.zip", "w", ZIP_DEFLATED, compresslevel=6) as archi
         archive.write(path, path.relative_to(stage))
 PYZIP
 mv "$stage/archive.zip" "$archive"
-(cd dist && shasum -a 256 "$(basename "$archive")" > SHA256SUMS)
+(cd dist && shasum -a 256 "$(basename "$archive")") > "$stage/SHA256SUMS"
+mv -f "$stage/SHA256SUMS" dist/SHA256SUMS
 echo "$archive"
