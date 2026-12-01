@@ -19,6 +19,7 @@ parser.add_argument("directory",type=Path)
 parser.add_argument("--seconds",type=int,default=3600)
 parser.add_argument("--installer",type=Path)
 parser.add_argument("--probes",action="store_true")
+parser.add_argument("--status-file",type=Path,help="Heartbeat belonging to the isolated installed profile under test")
 args=parser.parse_args()
 args.directory.mkdir(parents=True,exist_ok=True)
 target=psutil.Process(args.pid)
@@ -26,7 +27,8 @@ born=target.create_time()
 binary=Path(target.exe())
 installed=binary.parent.parent
 assert binary.name.lower()=="pythonw.exe" and (installed/"Cartethyia.exe").is_file()
-assert any(Path(v).name.lower()=="app.py" for v in target.cmdline())
+assert any(Path(v).resolve()==(installed/"windows/app.py").resolve() for v in target.cmdline() if Path(v).name.lower()=="app.py")
+identity=json.loads((installed/"windows-build.json").read_bytes())
 def sha(path):
     with path.open("rb") as f:
         return hashlib.file_digest(f,"sha256").hexdigest()
@@ -35,16 +37,21 @@ samples=[]
 issues=[]
 probes=[]
 threads=[]
-profile=Path(os.environ["LOCALAPPDATA"])/"CartethyiaPet/profiles/main/status.json"
+profile=args.status_file or Path(os.environ["LOCALAPPDATA"])/"CartethyiaPet/profiles/main/status.json"
 def check(minute):
     at=time.monotonic()
     cmd=[sys.executable,"-X","utf8","-B",str(Path(__file__).with_name("qa_probe.py")),str(installed)]
-    try:
-        job=subprocess.run(cmd,capture_output=True,timeout=125,creationflags=subprocess.CREATE_NO_WINDOW)
-        ok=job.returncode==0
-    except (OSError,subprocess.TimeoutExpired):
-        ok=False
-    probes.append(dict(minute=minute,elapsed_s=round(at-start,2),latency_s=round(time.monotonic()-at,2),ok=ok))
+    attempts=[]
+    for attempt in range(2):
+        began=time.monotonic()
+        try:
+            job=subprocess.run(cmd,capture_output=True,timeout=125,creationflags=subprocess.CREATE_NO_WINDOW)
+            ok=job.returncode==0
+        except (OSError,subprocess.TimeoutExpired):
+            ok=False
+        attempts.append(dict(duration_s=round(time.monotonic()-began,2),ok=ok))
+        if ok: break
+    probes.append(dict(minute=minute,elapsed_s=round(at-start,2),latency_s=round(time.monotonic()-at,2),ok=ok,attempts=attempts))
     (args.directory/"probes.json").write_text(json.dumps(sorted(probes,key=lambda x:x["minute"]),indent=2),encoding="utf8")
 def stats(p):
     cpu=p.cpu_times()
@@ -94,6 +101,7 @@ rates=[(b["cpu_seconds"]-a["cpu_seconds"])*100/(b["elapsed"]-a["elapsed"])
 idle=[r for r,(a,b) in zip(rates,zip(samples,samples[1:])) if a["state"]==b["state"]=="idle"]
 summary=dict(start=stamp,end=end,pid=target.pid,created=datetime.datetime.fromtimestamp(born).astimezone().isoformat(),
              gui_image="runtime/pythonw.exe",gui_sha256=sha(binary),installer_sha256=digest,
+             build=identity,largest_sample_gap_s=round(max((b["elapsed"]-a["elapsed"] for a,b in zip(samples,samples[1:])),default=0),3),
              monitored_seconds=duration,samples=len(samples),exceptions=issues,
              gui_cpu_percent_one_core=round((samples[-1]["cpu_seconds"]-samples[0]["cpu_seconds"])*100/max(duration,.001),3),
              gui_cpu_interval_peak_percent=round(max(rates,default=0),3),

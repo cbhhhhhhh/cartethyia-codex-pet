@@ -361,7 +361,9 @@ class Companion(QObject):
         self.restore_card()
 
     def present_notice(self):
-        if self.card.mode in ("input","work","usage","quota","notice","todo") or self.config["muted"] or self.config.get("asleep"):
+        if self.card.mode in ("input","work","usage","quota","todo") or self.config["muted"] or self.config.get("asleep"):
+            return
+        if self.card.mode=="notice" and getattr(self,"displayed",None) and self.displayed[2]>=4:
             return
         texts={"success":"任务完成了。","error":"这次任务遇到了问题。","waiting-for-approval":"Codex 正在等待你的审批。","timeout":"暂时没有新的工作信号。"}
         while self.notices:
@@ -494,7 +496,7 @@ class Companion(QObject):
     def delta(self,ident,text):
         if ident==self.serial and Rules(self.config).allows(text):
             self.partial=text
-            if self.card.isVisible():
+            if self.card.mode=="stream" and self.card.isVisible():
                 self.card.display("stream",text,"focused",False)
 
     def answer(self,ident,result,error):
@@ -787,6 +789,8 @@ class Companion(QObject):
 
     def mapping(self,key,value):
         self.config["mapping"][key]=value
+        if key==self.pet.stage and not self.config.get("asleep"):
+            self.pet.resume(False)
         write(self.cfgfile,self.config)
         self.pet.update()
 

@@ -35,6 +35,8 @@ process_name = bind(kernel,"QueryFullProcessImageNameW",W.BOOL,W.HANDLE,W.DWORD,
 close = bind(kernel,"CloseHandle",W.BOOL,W.HANDLE)
 visible = bind(user,"IsWindowVisible",W.BOOL,W.HWND)
 minimized = bind(user,"IsIconic",W.BOOL,W.HWND)
+maximized = bind(user,"IsZoomed",W.BOOL,W.HWND)
+window_style = bind(user,"GetWindowLongPtrW",C.c_ssize_t,W.HWND,C.c_int)
 window_class = bind(user,"GetClassNameW",C.c_int,W.HWND,W.LPWSTR,C.c_int)
 
 
@@ -74,7 +76,9 @@ def window_placement(hwnd):
     window_class(hwnd,name,256)
     if exe!="codex.exe" and not (exe=="chatgpt.exe" and "openai.codex_" in location):
         full = rect.left <= m.left and rect.top <= m.top and rect.right >= m.right and rect.bottom >= m.bottom
-        return None, full and name.value not in ("Progman","WorkerW","Shell_TrayWnd"), hwnd
+        caption=0x00c00000  # WS_CAPTION is removed by native borderless fullscreen.
+        framed_maximum=maximized(hwnd) and window_style(hwnd,-16) & caption == caption
+        return None, full and not framed_maximum and name.value not in ("Progman","WorkerW","Shell_TrayWnd"), hwnd
     # Qt can expose the monitor's EDID name, while Win32 returns a GDI device name.
     # The Windows Qt backend preserves each native monitor origin in its virtual desktop.
     origin = QPoint(m.left, m.top)

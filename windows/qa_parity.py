@@ -182,6 +182,8 @@ def check_world():
     pet.until=0;pet.advance();assert pet.purpose!="terminal"
     stage("working");owner.offer("reply","说句话",3,12);owner.offer("notice","已结束",4,10);owner.offer("todo","待办",5,11)
     assert owner.card.mode=="todo"
+    owner.delta(owner.serial,"流式更新")
+    assert owner.card.mode=="todo" and owner.card.body.text()=="待办"
     owner.end_notice();assert owner.card.body.text()=="已结束"
     owner.end_notice();assert owner.card.body.text()=="说句话"
     owner.end_notice();assert owner.card.mode=="caption"
