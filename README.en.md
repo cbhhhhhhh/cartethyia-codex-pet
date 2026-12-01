@@ -54,7 +54,7 @@
 | Quiet hours and profiles | Idle chatter is off by default. Set an interval and quiet hours when you enable it. Focus and mute pause it. Each pet profile keeps its own persona and conversation memory. |
 | Quotas and usage | In 0.2.0, **Account quota** shows the remaining allowance and reset time. **Current task usage** breaks out tokens for the main task, its subagents and the companion. Credit and cost figures appear when the official service supplies them. |
 
-**macOS 0.2.2** adds drag, park and throw inside the Codex window. The 109 animations now have six different lengths, up to 15.5 seconds for a violin performance. Chat can choose art for a reply. Chatter picks its illustration before generating the line. Work bubbles show the current step. Settings now support pasting a multiline persona and turning the pet off. The current Windows installer is 0.2.1. [Release notes](docs/RELEASE-0.2.2.md) · [Mac acceptance report](docs/QA-0.2.2.md)
+**macOS / Windows 0.2.2** adds drag, park and throw inside the Codex window. The 109 animations now have six different lengths, up to 15.5 seconds for a violin performance. Chat can choose art for a reply. Chatter picks its illustration before generating the line. Work bubbles show the current step. Settings now support pasting a multiline persona and turning the pet off. The Windows x64 installer has passed on-device acceptance. [Release notes](docs/RELEASE-0.2.2.md) · [Mac acceptance report](docs/QA-0.2.2.md)
 
 <p align="center">
   <img src="docs/qa/0.2.2/art-comparison.webp" width="710" alt="Idle, curtsy, violin and working poses at the same display size, 0.2.1 above and 0.2.2 below."><br>
@@ -78,7 +78,7 @@ The local **pet-plus** plugin listens for turn, tool and approval events through
 | Platform | Current release | OS and architecture | Tested configuration |
 | --- | --- | --- | --- |
 | macOS | **0.2.2** | macOS 27.2 or later on Apple Silicon (M-series) | Apple M4 running macOS 27.2.1 |
-| Windows | **0.2.1** | Windows 10 version 1809 (build 17763) or later, or Windows 11, on x64 | Windows 11 Pro, build 22631, x64 |
+| Windows | **0.2.2** | Windows 10 version 1809 (build 17763) or later, or Windows 11, on x64 | Windows 11 Pro, build 22631, x64 |
 
 Work updates and plugin tools require a local Codex installation with plugin support. Work notifications run without a language model. Local text chat works offline once its model is downloaded. Choosing an API or Codex model sends that channel’s messages and relevant context to the selected service.
 
@@ -86,10 +86,10 @@ Work updates and plugin tools require a local Codex installation with plugin sup
 
 | Platform | Current installer | Checksums |
 | --- | --- | --- |
-| Windows x64 | [Download Windows 0.2.1](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.2.1/Cartethyia-0.2.1-Windows-x64-Setup.exe) | [Windows SHA-256](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.2.1/SHA256SUMS-Windows.txt) |
+| Windows x64 | [Download Windows 0.2.2](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.2.2/Cartethyia-0.2.2-Windows-x64-Setup.exe) | [Windows SHA-256](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.2.2/SHA256SUMS-Windows.txt) |
 | Mac · Apple Silicon | [Download Mac 0.2.2](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.2.2/Cartethyia-Codex-Pet-macOS-arm64.zip) | [Mac SHA-256](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.2.2/SHA256SUMS) |
 
-**Windows**　Double-click the EXE to install for your account. Run it over 0.2.0 to keep your character, persona, shortcuts, chats, memory and to-dos. Open Cartethyia again from Start to see settings. To uninstall, open **Settings → Apps → Installed apps**. [Windows guide](docs/WINDOWS.md) · [Windows acceptance report](docs/QA-WINDOWS-0.2.1.md)
+**Windows**　Double-click the EXE to install for your account. Run it over 0.2.1 to keep your character, persona, shortcuts, chats, memory and to-dos. Open Cartethyia again from Start to see settings. To uninstall, open **Settings → Apps → Installed apps**. [Windows guide](docs/WINDOWS.md) · [Windows acceptance report](docs/QA-WINDOWS-0.2.2.md)
 
 **[Go to GitHub Releases](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases)**
 

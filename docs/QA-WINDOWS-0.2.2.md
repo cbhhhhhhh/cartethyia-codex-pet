@@ -13,7 +13,7 @@
 
 原生 Windows 11 专业版 23H2，build 22631，x64。Intel Core i5-14600KF，20 个逻辑处理器，RTX 5060 Ti。实际连接一台 G52E，2560×1440，Windows 缩放 125%（120 DPI）。系统同时列出虚拟显示适配器。Codex 桌面版 26.1120.6357.0，CLI 0.171.0-alpha.13.2，内嵌 Python 3.13.9、PySide6 6.9.3，Inno Setup 6.7.3。EXE 未作 Authenticode 签名。
 
-[升级前逐项基线](WINDOWS-PARITY-0.2.2.md) · [Mac 行为规范](BEHAVIOR-0.2.2.md) · [Windows 机器可读记录](qa/windows-0.2.2/results.json)
+[升级前逐项基线](WINDOWS-PARITY-0.2.2.md) · [Mac 行为规范](BEHAVIOR-0.2.2.md) · [Windows 机器可读记录](qa/windows-0.2.2/results.json) · [GitHub 公开下载回验](qa/windows-0.2.2/public-downloads.json)
 
 ## 安装、回退、数据
 

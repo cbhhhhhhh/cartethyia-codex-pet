@@ -8,7 +8,7 @@ Windows 0.2.0 沿用 0.1.0 移植，使用 v0.2.0 标签所在合并提交的动
 
 ```powershell
 python windows/build.py
-Get-FileHash .\dist\Cartethyia-0.2.1-Windows-x64-Setup.exe -Algorithm SHA256
+Get-FileHash .\dist\Cartethyia-0.2.2-Windows-x64-Setup.exe -Algorithm SHA256
 ```
 
 构建脚本固定 CPython 3.13.9 x64 embeddable、PySide6 Essentials 6.9.3、shiboken6 6.9.3 的归档摘要。构建脚本从仓库的 art/performances/pet-plus.json 与 art/repertoire.json 核对动作标题、109 条 WebP 路径和每条 24 帧的声明，复制当前插画及说明。中文地名表取自固定 SHA-256 的 jieba 词典，附带 MIT 许可。构建目录按应用版本隔离。生成的安装包附带图集、插画、动作、图标及运行环境。可选模型和 llama.cpp 引擎通过 Windows 设置页按需获取，版本和哈希在 model_store.py 中。源码署名见 NOTICE 和 windows/THIRD-PARTY.txt。
@@ -59,7 +59,7 @@ python -X utf8 -B windows/qa_transitions_isolated.py $appDir "$outDir/turns"
 ```powershell
 $lock = Join-Path $env:LOCALAPPDATA 'CartethyiaPet/instance-main.lock'
 $guiProcessId = [int](Get-Content $lock -TotalCount 1)
-python -X utf8 -B windows/qa_soak.py $guiProcessId "$outDir/soak" --installer '.\dist\Cartethyia-0.2.1-Windows-x64-Setup.exe' --probes
+python -X utf8 -B windows/qa_soak.py $guiProcessId "$outDir/soak" --installer '.\dist\Cartethyia-0.2.2-Windows-x64-Setup.exe' --probes
 ```
 
 多显示器复测使用 `windows/qa_monitors.json` 描述的 100% 主屏与左侧 150% 副屏。开发环境使用同版 PySide6 Essentials 的 platforms 插件目录设置 `QT_QPA_PLATFORM_PLUGIN_PATH`，再以 `QT_QPA_PLATFORM=offscreen:configfile=windows/qa_monitors.json` 运行 `qa_geometry.py`。单屏实测使用 Windows 原生 qwindows 后端，用 `QT_SCALE_FACTOR` 组合四种有效缩放。最终用户安装仅需原生 Windows 插件。
@@ -81,3 +81,7 @@ $runtime = Join-Path $env:LOCALAPPDATA 'Programs/CartethyiaPet/runtime/python.ex
 前台测试需要已解锁的桌面和已打开的 Codex 主窗口。它会临时切换两个窗口、打开图片菜单并移动鼠标，结束后恢复原窗口和鼠标位置。遇到锁屏时返回退出码 3。窗口边界检查可以在锁屏时独立运行，验证另一个真实进程的窗口在普通、全屏、恢复三种状态下的 DWM 边界。每半分钟的长稳采样同时记录桌面锁屏状态。分享结果时只保留测试汇总和脱敏采样。
 
 连续采样也可跨同一进程的两段观察记录。仅当原 PID、进程创建时间和安装包校验一致，两个 JSONL 相邻记录的间隔仍在正常采样周期内，并能按原起点完成全部五次账户探测时，才采用这一小时。若在第 30 分钟前接续，且首段已有第 0 和 15 分钟的探测，可用 `windows/qa_soak_continuity.py` 读取已停止的首段及继续写入的次段，核对每条记录并按原时钟完成其余探测。日常复测直接用单次 `windows/qa_soak.py` 即可。
+
+## 0.2.2 真机复测
+
+本版的实际安装、覆盖、回退、动作时间线、原生鼠标、系统显示缩放、真实 Codex 回合和一小时采样的命令见 [Windows 0.2.2 验收记录](QA-WINDOWS-0.2.2.md)。[公开附件下载回验](qa/windows-0.2.2/public-downloads.json) 记录了两个平台四个文件的字节数和 SHA-256。

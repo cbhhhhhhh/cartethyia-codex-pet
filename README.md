@@ -54,7 +54,7 @@
 | 安静陪伴 | 碎碎念默认关闭。开启后可以设定间隔和安静时段，专注或静音时会暂停。不同宠物档案各自保存人设和记忆。 |
 | 额度与用量 | 0.2.0 的「账户额度」显示剩余比例和重置时间。「当前任务用量」可分别查看主任务、子会话及桌宠自己的 token，积分与金额以官方接口实际返回的数据为准。 |
 
-**macOS 0.2.2**　在 Codex 窗内可以慢拖停住、画圈甩出和撞壁。109 段动作现在有六种时长，最长的小提琴演奏为 15.5 秒。聊天按语境选图，碎碎念先抽图再说话，工作气泡显示当前步骤。设置支持粘贴多行人设和关闭显示。Windows 当前发行版为 0.2.1。[本版说明](docs/RELEASE-0.2.2.md) · [Mac 验收记录](docs/QA-0.2.2.md)
+**macOS / Windows 0.2.2**　在 Codex 窗内可以慢拖停住、画圈甩出和撞壁。109 段动作现在有六种时长，最长的小提琴演奏为 15.5 秒。聊天按语境选图，碎碎念先抽图再说话，工作气泡显示当前步骤。设置支持粘贴多行人设和关闭显示。Windows x64 安装包已通过真机验收。[本版说明](docs/RELEASE-0.2.2.md) · [Mac 验收记录](docs/QA-0.2.2.md)
 
 <p align="center">
   <img src="docs/qa/0.2.2/art-comparison.webp" width="710" alt="待机、行礼、小提琴、工作四组，同尺寸对比。上排 0.2.1，下排 0.2.2。"><br>
@@ -78,7 +78,7 @@
 | 平台 | 当前发行版 | 系统与架构 | 已验证环境 |
 | --- | --- | --- | --- |
 | macOS | **0.2.2** | macOS 27.2 或更新版本，Apple Silicon（M 系列芯片） | Apple M4，macOS 27.2.1 |
-| Windows | **0.2.1** | Windows 10 1809（17763）及以上、Windows 11，x64 | Windows 11 专业版，版本 22631，x64 |
+| Windows | **0.2.2** | Windows 10 1809（17763）及以上、Windows 11，x64 | Windows 11 专业版，版本 22631，x64 |
 
 工作播报和插件工具需要本机安装支持本地插件的 Codex。只使用工作提醒可以不下载语言模型。本地文字模型首次下载后可离线聊天；选择 API 或 Codex 模型时，该通道的消息和所需上下文会发给所选服务。
 
@@ -86,10 +86,10 @@
 
 | 系统 | 当前安装包 | 校验文件 |
 | --- | --- | --- |
-| Windows x64 | [下载 Windows 0.2.1 安装包](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.2.1/Cartethyia-0.2.1-Windows-x64-Setup.exe) | [Windows SHA-256](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.2.1/SHA256SUMS-Windows.txt) |
+| Windows x64 | [下载 Windows 0.2.2 安装包](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.2.2/Cartethyia-0.2.2-Windows-x64-Setup.exe) | [Windows SHA-256](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.2.2/SHA256SUMS-Windows.txt) |
 | Mac · Apple Silicon | [下载 Mac 0.2.2 ZIP](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.2.2/Cartethyia-Codex-Pet-macOS-arm64.zip) | [Mac SHA-256](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.2.2/SHA256SUMS) |
 
-**Windows**　双击 EXE 安装到当前账户。从 0.2.0 升级可直接覆盖安装，角色、人设、快捷键、聊天、记忆和待办会保留。再次从开始菜单打开「卡提希娅」可进入设置。卸载请打开 Windows「设置 → 应用 → 安装的应用」。[Windows 使用手册](docs/WINDOWS.md) · [Windows 真机验收](docs/QA-WINDOWS-0.2.1.md)
+**Windows**　双击 EXE 安装到当前账户。从 0.2.1 升级可直接覆盖安装，角色、人设、快捷键、聊天、记忆和待办会保留。再次从开始菜单打开「卡提希娅」可进入设置。卸载请打开 Windows「设置 → 应用 → 安装的应用」。[Windows 使用手册](docs/WINDOWS.md) · [Windows 真机验收](docs/QA-WINDOWS-0.2.2.md)
 
 **[前往 GitHub Releases](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases)**
 
