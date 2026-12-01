@@ -92,6 +92,8 @@ if args.companion_window:
             return
         if command == "fullscreen":
             window.showFullScreen()
+        elif command=="maximized":
+            window.showMaximized()
         elif command == "normal":
             window.showNormal()
         else:
@@ -231,7 +233,7 @@ def native_bounds(area):
     flags = []
     proc = start_external(area)
     try:
-        for mode in ("normal", "fullscreen", "normal"):
+        for mode in ("normal","maximized","fullscreen","normal"):
             hwnd = external_mode(area, mode)
             expected = mode == "fullscreen"
             wait(lambda: window_placement(hwnd)[1] == expected,
@@ -300,6 +302,8 @@ def exercise(area):
         event = QMouseEvent(QEvent.MouseButtonPress, QPointF(point), QPointF(owner.copy.mapToGlobal(point)),
                             Qt.LeftButton, Qt.LeftButton, Qt.NoModifier)
         QApplication.sendEvent(owner.copy, event)
+        event=QMouseEvent(QEvent.MouseButtonRelease,QPointF(point),QPointF(owner.copy.mapToGlobal(point)),Qt.LeftButton,Qt.NoButton,Qt.NoModifier)
+        QApplication.sendEvent(owner.copy,event)
         assert owner.card is shared and owner.card_pet is owner.copy and owner.card.input.text() == "Synthetic shared draft"
         assert owner.copy.owner.work is owner.work and owner.copy.owner.history is owner.history
         owner.card.close_card()
@@ -321,6 +325,9 @@ def exercise(area):
         foreground_window(codex)
         wait(lambda: owner.copy.isVisible(), "Codex restore did not restore the attached view")
         owner.setting("hideFullscreen", True)
+        maximized=other("maximized")
+        wait(lambda:not window_placement(maximized)[1] and owner.pet.isVisible(),"Ordinary maximized window incorrectly suppressed desktop pet")
+        result["ordinary_maximize_visible"]=True
         fullscreen = other("fullscreen")
         wait(lambda: window_placement(fullscreen)[1], "External window did not genuinely cover its physical monitor")
         wait(lambda: not owner.pet.isVisible() and not owner.copy.isVisible() and not owner.pet.frame.isActive(),

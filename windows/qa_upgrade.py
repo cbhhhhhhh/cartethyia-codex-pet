@@ -27,8 +27,8 @@ local = Path(real_env["LOCALAPPDATA"])
 userapp = local / "Programs/CartethyiaPet"
 userdata = local / "CartethyiaPet"
 home = Path(os.environ.get("CODEX_HOME") or Path.home() / ".codex")
-previous_setup = repo / "dist/Cartethyia-0.2.0-Windows-x64-Setup.exe"
-current_setup = repo / "dist/Cartethyia-0.2.1-Windows-x64-Setup.exe"
+previous_setup = repo / "dist/Cartethyia-0.2.1-Windows-x64-Setup.exe"
+current_setup = repo / "dist/Cartethyia-0.2.2-Windows-x64-Setup.exe"
 
 
 def digest(p):
@@ -36,9 +36,9 @@ def digest(p):
         return hashlib.file_digest(f, "sha256").hexdigest()
 
 
-assert digest(previous_setup) == "2b96f463f02fca3dc83751be0c5a843fad11e296f3de4e3295d2eb276f248f44"
+assert digest(previous_setup) == "0c45249e233c0cae6ffad7bb2eea47c0f46c117fe35b8aa6924507aad01e2db4"
 assert digest(current_setup) == (current_setup.parent / "SHA256SUMS-Windows.txt").read_text().split()[0]
-backup = userdata / "backup" / ("before-0.2.1-" + uuid.uuid4().hex)
+backup = userdata / "backup" / ("before-0.2.2-" + uuid.uuid4().hex)
 backup.mkdir(parents=True)
 if (userdata / "profiles").is_dir():
     shutil.copytree(
@@ -143,13 +143,13 @@ result = {}
 try:
     installer(current_setup, app, env, "01-fresh")
     assert (
-        version() == "0.2.1" and gui(app) and json.loads((data / "connection.json").read_bytes())["ok"]
+        version() == "0.2.2" and gui(app) and json.loads((data / "connection.json").read_bytes())["ok"]
     )
-    result["fresh_0_2_1"] = True
+    result["fresh_0_2_2"] = True
     installer(app / "unins000.exe", app, env, "02-fresh-uninstall")
     assert not (app / "Cartethyia.exe").exists()
     installer(previous_setup, app, env, "03-baseline")
-    assert version() == "0.2.0" and gui(app)
+    assert version() == "0.2.1" and gui(app)
     shutdown()
     profile = data / "profiles/main"
     cfg = {
@@ -161,7 +161,15 @@ try:
         "muted": True,
     }
     before = json.loads((profile / "config.json").read_bytes())
-    cfg_fixture = dict(avoidWeather=True, avoidPlaces=False, blockedWords="纸伞")
+    custom=codex/"pets/qa-paper"
+    custom.mkdir(parents=True)
+    shutil.copy2(app/"art/pets/cartethyia/spritesheet.webp",custom/"spritesheet.webp")
+    (custom/"pet.json").write_text('{"id":"qa-paper","spritesheetPath":"spritesheet.webp"}')
+    custom_sha=digest(custom/"spritesheet.webp")
+    cfg.update(pack="qa-paper",persona="纸船测试员\n请记住多行。",apiURL="http://127.0.0.1:1/v1",apiModel="qa-fixture")
+    cfg_fixture = dict(replyArt=False,blockedWords="纸伞")
+    for key in ("chatImages","whisperImages"):
+        before.pop(key,None)
     (profile / "config.json").write_text(json.dumps({**before, **cfg, **cfg_fixture}), encoding="utf8")
     saved = [dict(id="synthetic", user="纸船", assistant="收到了。")]
     for n in ("history", "memory"):
@@ -173,21 +181,22 @@ try:
     with (codex / "config.toml").open("a", encoding="utf8") as f:
         f.write('\n[profiles.after_install]\nmodel_reasoning_effort="low"\n')
     for exe, ver, step in (
-        (current_setup, "0.2.1", "04-upgrade"),
-        (previous_setup, "0.2.0", "05-rollback"),
-        (current_setup, "0.2.1", "06-upgrade"),
+        (current_setup, "0.2.2", "04-upgrade"),
+        (previous_setup, "0.2.1", "05-rollback"),
+        (current_setup, "0.2.2", "06-upgrade"),
     ):
         installer(exe, app, env, step)
         assert gui(app) and version() == ver
-        conf = until_config(profile / "config.json", lambda c: ver != "0.2.1" or "avoidWeather" not in c)
-        if ver == "0.2.1":
-            assert set(conf["blockedWords"].replace("，", ",").split(",")) == {"纸伞", "天气"}
+        conf = until_config(profile / "config.json", lambda c: ver != "0.2.2" or c.get("chatImages") is False)
+        if ver == "0.2.2":
+            assert conf["blockedWords"]=="纸伞" and conf["chatImages"] is False and conf["whisperImages"] is False
+        assert digest(custom/"spritesheet.webp")==custom_sha
         assert all(conf[k] == v for k, v in cfg.items())
         assert all(
             json.loads((profile / (n + ".json")).read_bytes()) == saved for n in ("history", "memory")
         )
         assert [x["text"] for x in reminders.items(data)] == ["折纸验收"]
-        result[step] = dict(version=ver, settings=True, history=True, memory=True, todos=True)
+        result[step] = dict(version=ver, settings=True, history=True, memory=True, todos=True,custom_pack=True,api_model=True)
     installer(app / "unins000.exe", app, env, "07-remove")
     restored = tomllib.loads((codex / "config.toml").read_text(encoding="utf8"))
     assert restored == {
@@ -206,7 +215,7 @@ assert [item.pid for item in main_instances(userapp)] == [p.pid]
 result["repeated_real_install_main_instances"] = 1
 sys.path.insert(0, str(userapp / "src"))
 from dialogue import migrate_words
-assert version() == "0.2.1" and json.loads((userdata / "connection.json").read_bytes())["ok"]
+assert version() == "0.2.2" and json.loads((userdata / "connection.json").read_bytes())["ok"]
 for f in (backup / "profiles").rglob("*"):
     if not f.is_file():
         continue
@@ -230,10 +239,10 @@ from_connection = json.loads((userdata / "connection.json").read_bytes())
 manifest_path = next(path for path in userdata.glob("**/plugins/pet-plus/.codex-plugin/plugin.json")
                      if "backup" not in path.relative_to(userdata).parts)
 plugin = json.loads(manifest_path.read_bytes())
-assert plugin["name"] == "pet-plus" and plugin["version"] == "0.2.1-win.1"
+assert plugin["name"] == "pet-plus" and plugin["version"] == "0.2.2-win.1"
 assert from_connection["ok"] and len(plugin["hooks"]["hooks"]) == 7
 result["plugin"] = dict(version=plugin["version"], hooks=sorted(plugin["hooks"]["hooks"]))
-stage = repo / ".build/windows-app-0.2.1"
+stage = repo / ".build/windows-app-0.2.2"
 files = [f for f in stage.rglob("*") if f.is_file() and "__pycache__" not in f.parts]
 assert all(digest(f) == digest(userapp / f.relative_to(stage)) for f in files)
 result.update(

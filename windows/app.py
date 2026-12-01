@@ -20,7 +20,7 @@ from shiboken6 import isValid
 from PySide6.QtWidgets import (QApplication,QDialog,QInputDialog,QLabel,QMenu,QMessageBox,QSystemTrayIcon,
                                QTextEdit,QVBoxLayout,QLineEdit)
 import archive
-from dialogue import migrate_words, Rules, gallery, cue_line
+from dialogue import migrate_words, Rules, gallery, cue_line, scene_picture, eligible_pictures, work_caption
 from pet_response import answer as generate_answer
 from providers import list_models, route
 import reminders
@@ -85,6 +85,12 @@ class Companion(QObject):
         defaults=read(ROOT/"examples/config.json",{})
         saved = read(self.cfgfile, {})
         migrated = migrate_words(dict(saved))
+        if "replyArt" in migrated:
+            for key in ("chatImages","whisperImages"):
+                migrated.setdefault(key,migrated["replyArt"])
+        if saved.get("asleep") and "lastPlacement" not in saved:
+            migrated.update(lastPlacement=saved.get("placement","desktop"),placement="off",asleep=False)
+        migrated.setdefault("lastPlacement",migrated.get("placement","desktop") if migrated.get("placement")!="off" else "desktop")
         if self.cfgfile.exists() and migrated != saved:
             write(self.cfgfile, migrated)
         self.config={**defaults,"vision":VISION,"projector":PROJECTOR,"backend":"auto",**migrated}
@@ -94,6 +100,14 @@ class Companion(QObject):
         self.copy=CompanionCopy(self)
         self.card_pet=self.pet
         self.last_front=None
+        self.work_key=None
+        self.work_since=0
+        self.caption_key=None
+        self.caption=""
+        self.dismissed=False
+        self.held_cards={}
+        self.review_timer=QTimer(self,singleShot=True)
+        self.review_timer.timeout.connect(lambda:self.present_stage(self.work.last))
         self.pet.rendered.connect(self.copy_frame)
         if not self.cfgfile.exists():
             area=self.pet.bounds()
@@ -122,10 +136,14 @@ class Companion(QObject):
         self.notice_key=None
         self.usage_key=""
         self.modelList.connect(self.models_loaded)
-        self.pet.positioned.connect(self.position_cards)
-        self.pet.settled.connect(self.save_position)
-        self.pet.clicked.connect(self.pet_click)
-        self.pet.menuAt.connect(self.pet_menu)
+        for surface in (self.pet,self.copy):
+            surface.positioned.connect(self.position_cards)
+            surface.settled.connect(lambda s=surface:self.save_position(s))
+            surface.clicked.connect(lambda s=surface:self.touch(s))
+            surface.menuAt.connect(lambda pos,s=surface:self.surface_menu(s,pos))
+            surface.held.connect(lambda s=surface:self.hold(s))
+            surface.released.connect(self.release)
+            surface.impacted.connect(lambda speed:self.pet.gesture("impacts") if speed>=1200 else None)
         self.tray=QSystemTrayIcon(QApplication.windowIcon(),self)
         self.tray.setToolTip("卡提希娅 · "+profile)
         self.tray.activated.connect(lambda reason:self.open_settings() if reason==QSystemTrayIcon.DoubleClick else None)
@@ -159,12 +177,27 @@ class Companion(QObject):
         self.apply_placement()
         QApplication.instance().aboutToQuit.connect(self.shutdown)
 
+    def hold(self,surface):
+        self.pet.held_surface=surface
+        self.pet.gesture("drag")
+
+    def release(self):
+        self.pet.held_surface=None
+        if self.pet.purpose=="drag": self.pet.resume()
+
     def pet_click(self):
-        self.card_pet=self.pet
+        self.touch(self.pet)
+
+    def touch(self,surface):
+        self.card_pet=surface
+        if self.config.get("asleep"):
+            self.sleep_toggle()
+            return
+        self.pet.gesture("click")
         self.compose()
 
-    def pet_menu(self,pos):
-        self.card_pet=self.pet
+    def surface_menu(self,surface,pos):
+        self.card_pet=surface
         self.menu(pos)
 
     def copy_frame(self, frame):
@@ -173,31 +206,47 @@ class Companion(QObject):
 
     def apply_placement(self):
         mode=self.config.get("placement","desktop")
-        watch=not self.config["asleep"] and (mode!="desktop" or self.config.get("hideFullscreen"))
+        watch=mode in ("both","codex") or mode=="desktop" and self.config.get("hideFullscreen")
         if watch and not self.placement_timer.isActive():
             self.placement_timer.start()
         elif not watch:
             self.placement_timer.stop()
         rect,full,self.last_front=foreground(self.last_front) if watch else (None,False,None)
-        show=not self.config["asleep"] and ((mode!="codex" and not (full and self.config.get("hideFullscreen"))) or rect is not None)
-        previous_anchor = (self.card_pet, self.card_pet.pos())
+        show=mode!="off" and (rect is not None if mode=="codex" else not (full and self.config.get("hideFullscreen")))
         target=self.pet if mode=="codex" else self.copy
-        if rect is not None and mode!="desktop":
-            target.resize(self.pet.size())
-            x=max(rect.left(),rect.right()-target.width()-12)
-            y=max(rect.top(),rect.bottom()-target.height()-12)
-            if mode=="both" and self.pet.geometry().intersects(QRect(x,y,target.width(),target.height())):
-                x=rect.left()+12
-            target.move(x,y)
-        self.copy.setVisible(show and rect is not None and mode=="both")
-        if self.copy.isVisible():
-            self.pet.update()
-        else:
-            self.card_pet=self.pet
-        if show!=self.pet.isVisible():
+        width=self.config["size"]
+        full_size=QSize(width,round(width*208/192))
+        fitted=full_size
+        if rect is not None and mode in ("both","codex"):
+            fitted=full_size.scaled(rect.size(),Qt.KeepAspectRatio) if not (rect.width()>=full_size.width() and rect.height()>=full_size.height()) else full_size
+        self.pet.setFixedSize(fitted if mode=="codex" else full_size)
+        self.copy.setFixedSize(fitted)
+        if mode!="codex": self.pet.host_rect=None
+        if rect is not None and mode in ("codex","both") and target.host_rect!=rect:
+            previous=target.host_rect
+            if previous is not None:
+                self.config.update(codexX=max(0,min(1,(target.x()-previous.x())/max(1,previous.width()-target.width()))),
+                                   codexY=max(0,min(1,(target.y()-previous.y())/max(1,previous.height()-target.height()))))
+            target.host_rect=rect
+            dx,dy=max(0,rect.width()-target.width()),max(0,rect.height()-target.height())
+            fx=self.config.get("codexX",max(0,dx-12)/max(1,dx))
+            fy=self.config.get("codexY",max(0,dy-12)/max(1,dy))
+            target.move(rect.x()+round(dx*max(0,min(fx,1))),rect.y()+round(dy*max(0,min(fy,1))))
+            if target.physics.isActive():
+                target.fx,target.fy=target.x(),target.y()
+        if rect is None or mode!="both":
+            self.copy.physics.stop()
+            self.copy.host_rect=None
+        copy_visible=show and rect is not None and mode=="both"
+        if copy_visible!=self.copy.isVisible():
+            self.copy.setVisible(copy_visible)
+            if copy_visible:
+                self.pet.update()
+            elif self.card_pet is self.copy:
+                self.card.close_card()
+                self.card_pet=self.pet
+        if self.pet.isVisible()!=show:
             self.pet.setVisible(show)
-        if show and previous_anchor != (self.card_pet, self.card_pet.pos()):
-            self.position_cards()
         if show and not self.pet.frame.isActive(): self.pet.frame.start()
         if not show:
             self.pet.frame.stop()
@@ -234,19 +283,53 @@ class Companion(QObject):
                 pass
 
     def state(self,status):
-        if self.pet.state!=status["state"] and status["state"]!="idle":
-            self.pet.action=""
-            self.pet.travel=None
-            self.pet.frame.setInterval(125)
         self.pet.state=status["state"]
         self.pet.update()
-        if self.card.mode == "work":
-            self.work_details()
+        key=(status.get("thread"),status.get("turn"))
+        stage=status.get("presentation",status["state"])
+        self.review_timer.stop()
+        remaining=5-(time.monotonic()-self.work_since)
+        if key==self.work_key and stage=="review" and self.pet.stage=="working" and remaining>0:
+            self.review_timer.start(max(1,round(remaining*1000)))
+        else:
+            self.present_stage(status)
+        if self.card.mode=="work": self.work_details()
+
+    def present_stage(self,status):
+        stage=status.get("presentation",status.get("state","idle"))
+        key=(status.get("thread"),status.get("turn"))
+        caption_key=(key,stage,status.get("task") or status.get("tool") or "")
+        if caption_key!=self.caption_key:
+            self.caption_key=caption_key
+            self.caption=work_caption(stage,caption_key[2],self.config)
+            self.dismissed=False
+        if self.pet.stage!=stage or self.work_key!=key:
+            self.work_key=key
+            self.work_since=time.monotonic()
+            self.pet.stage=stage
+            if not self.config.get("asleep") and self.pet.drag is None and self.copy.drag is None:
+                if stage!="idle":
+                    self.pet.physics.stop()
+                    self.copy.physics.stop()
+                    self.pet.work_pose()
+                elif self.pet.purpose!="terminal":
+                    self.pet.resume()
+        if stage in ("idle","success","error") and self.card.mode=="caption":
+            self.card.close_card()
+        else:
+            self.show_caption()
+
+    def show_caption(self):
+        if (self.caption and self.pet.stage not in ("idle","success","error") and not self.dismissed
+                and self.config["notifications"] and not self.config["muted"] and not self.config.get("asleep")
+                and self.pet.isVisible() and self.card.mode in ("","caption")):
+            self.card.display("caption",self.caption)
 
     def work_details(self):
         s=self.work.last
         seconds=max(0,int(time.monotonic()-s["since"])) if s.get("since") else 0
-        self.card.display("work",f"{LABELS.get(s.get('state'),'待机')} · {seconds} 秒\n工具　{s.get('tool') or '—'}\n计划　{s.get('progress') or '—'}")
+        title="执行中" if s.get("state")=="working" else LABELS.get(s.get("state"),"待机")
+        self.card.display("work",f"{title}\n工具　{s.get('tool') or '—'}\n耗时　{seconds} 秒\n计划　{s.get('progress') or '—'}")
 
     def position_cards(self):
         if self.card.isVisible():
@@ -268,13 +351,17 @@ class Companion(QObject):
         self.present_notice()
 
     def end_notice(self):
-        if self.card.mode=="notice":
+        if (getattr(self,"voice_active",False) or time.monotonic()-getattr(self,"voice_finished",0)<1.5) and time.monotonic()<getattr(self,"voice_deadline",0):
+            self.notice_timer.start(1500)
+            return
+        if self.card.mode in ("notice","todo","reply","cue","dream"):
             self.card.close_card()
         self.notice_key=None
-        self.present_notice()
+        self.displayed=None
+        self.restore_card()
 
     def present_notice(self):
-        if self.card.mode not in ("","cue") or self.config["muted"]:
+        if self.card.mode in ("input","work","usage","quota","notice","todo") or self.config["muted"] or self.config.get("asleep"):
             return
         texts={"success":"任务完成了。","error":"这次任务遇到了问题。","waiting-for-approval":"Codex 正在等待你的审批。","timeout":"暂时没有新的工作信号。"}
         while self.notices:
@@ -284,35 +371,72 @@ class Companion(QObject):
             if kind=="waiting-for-approval" and (thread,turn) in self.work.reducer.closed:
                 continue
             self.notice_key=(thread,turn)
-            self.notify(texts[kind],thread,"voiceNotice")
+            other=any(t.thread!=thread and not t.terminal for t in self.work.reducer.turns.values())
+            line=work_caption(kind,"",self.config) or texts[kind]
+            if other: line=f"会话 {thread[:8]} · "+line
+            self.notify(line,thread,"voiceNotice",priority=4)
             self.work.record(dict(bubble=kind,thread=thread,turn=turn))
             break
 
-    def notify(self,text,thread,voice):
-        if self.config["muted"]:
-            return
+    def offer(self,mode,text,priority,seconds,emotion="calm",art=None,thread=""):
+        if not self.pet.isVisible() or self.card.mode in ("input","work","usage","quota"):
+            return False
+        now=time.monotonic()
+        record=(mode,text,priority,now+seconds,emotion,art,thread)
+        current=getattr(self,"displayed",None)
+        if current and self.card.mode==current[0] and now<current[3]:
+            if current[2]>priority:
+                self.held_cards[priority]=record
+                return False
+            if priority>current[2]:
+                self.held_cards[current[2]]=current
+        self.displayed=record
         self.last_thread=thread
-        if self.pet.isVisible() and self.card.mode not in ("input","stream","reply"):
-            self.card.display("notice",text)
-            self.notice_timer.start()
-        else:
+        self.card.display(mode,text,emotion,art=art)
+        self.notice_timer.start(max(1,round(seconds*1000)))
+        self.voice_deadline=now+50
+        return True
+
+    def restore_card(self):
+        if self.card.mode or not self.pet.isVisible() or self.config.get("asleep"):
+            return
+        self.present_notice()
+        if self.card.mode: return
+        for priority in sorted(self.held_cards,reverse=True):
+            mode,text,_,expires,emotion,art,thread=self.held_cards.pop(priority)
+            remaining=expires-time.monotonic()
+            if remaining>0:
+                self.offer(mode,text,priority,remaining,emotion,art,thread)
+                return
+        self.show_caption()
+
+    def notify(self,text,thread,voice,priority=0):
+        if self.config["muted"] or self.config.get("asleep"): return
+        priority=priority or (5 if voice=="voiceTodo" else 2)
+        shown=self.offer("todo" if priority==5 else "notice",text,priority,10,thread=thread or "")
+        if not shown and not self.pet.isVisible():
             self.tray.showMessage("卡提希娅",text)
-        if self.config.get(voice):
-            self.speak(text)
+        if shown and self.config.get(voice): self.speak(text)
 
     def speak(self,text):
         if self.config["muted"] or not Rules(self.config).allows(text):
             return
         script="[Console]::InputEncoding=[Text.Encoding]::UTF8; $v=New-Object -ComObject SAPI.SpVoice; [void]$v.Speak([Console]::In.ReadToEnd(),16)"
+        voice_id=self.voice_id=getattr(self,"voice_id",0)+1
+        self.voice_active=True
         def run():
             try:
                 subprocess.run(["powershell.exe","-NoProfile","-Command",script],input=text.encode(),creationflags=subprocess.CREATE_NO_WINDOW,timeout=90)
             except (OSError,subprocess.TimeoutExpired):
                 logging.exception("Windows speech service")
+            finally:
+                if self.voice_id==voice_id:
+                    self.voice_active=False
+                    self.voice_finished=time.monotonic()
         threading.Thread(target=run,daemon=True).start()
 
     def periodic(self):
-        if self.profile=="main" and not self.config["muted"] and self.pet.isVisible() and not self.card.isVisible():
+        if self.profile=="main" and not self.config["muted"] and self.pet.isVisible() and self.card.mode in ("","caption") and not self.config.get("asleep"):
             warning = self.work.ledger.budget_alert(self.config.get("budgetUsd"), acknowledge=False)
             if warning:
                 self.pet.play("waving")
@@ -326,34 +450,33 @@ class Companion(QObject):
             self.notify(item["text"],item["thread"],"voiceTodo")
         cfg=self.config
         if allow_whisper(time.monotonic(),self.last_whisper,cfg["minutes"],datetime.datetime.now().hour,cfg["quietStart"],cfg["quietEnd"],
-                         cfg["whispers"],cfg["muted"],cfg["focus"] or self.pet.state!="idle" or not self.pet.isVisible() or self.card.isVisible()):
+                         cfg["whispers"],cfg["muted"],cfg["focus"] or not self.pet.isVisible() or self.card.mode not in ("","caption") or self.cancel is not None or (cfg.get("asleep") and not cfg["dreams"])):
             self.last_whisper=time.monotonic()
             source,model=route(cfg,True)
             if source!="local" or (RUNTIME/model).is_file():
-                self.chat("",None,True,mode="dream" if cfg["dreams"] and random.random()<.22 else "whisper")
+                self.chat("",None,True,mode="dream" if cfg.get("asleep") else "whisper")
             else:
                 self.notify(Rules(cfg).safe_line(), None, "voiceWhisper")
-        if time.monotonic()>=self.next_action:
-            self.next_action=time.monotonic()+random.uniform(25,55)
-            if cfg.get("randomActions") and self.pet.isVisible() and self.pet.state=="idle" and self.pet.drag is None and not self.card.isVisible():
-                idle=[k for k in self.pet.idle_clips if k in self.pet.clips]
-                if idle:
-                    self.pet.play(random.choice(idle))
+        if not self.card.mode: self.restore_card()
 
     def compose(self):
-        self.card.compose()
+        if self.config.get("chat") and not self.config.get("asleep"):
+            self.card.compose()
 
     def chat(self,prompt,image,whisper=False,picture="",mode=""):
         self.cancel_chat(visible=False)
         self.serial+=1
         ident=self.serial
         cancel=self.cancel=threading.Event()
-        cfg=dict(self.config)
+        cfg=dict(self.config,_workStage=self.pet.stage)
+        self.chat_mode=mode
         history=archive.context(self.history,cfg["rounds"])
         previous=dict(self.interaction)
         self.pending=(prompt,image,whisper,picture)
         self.partial=""
-        self.card.display("stream","正在思考…","focused")
+        if not whisper:
+            self.notice_timer.stop()
+            self.card.display("stream","正在思考…","focused")
         def run():
             try:
                 rules=Rules(cfg)
@@ -396,20 +519,23 @@ class Companion(QObject):
                 record["image"]=archive.keep_image(self.folder,image)
             self.history.extend(archive.normalize([record]))
             self.save_history()
-        if clip:
-            self.perform(clip,False)
-        else:
-            self.pet.play(result["action"])
+        dream=self.chat_mode=="dream"
+        if not dream:
+            if clip: self.perform(clip,False)
+            else:
+                action=self.pet.pick(self.pet.behavior.get("whisper"),self.pet.action) or result["action"]
+                self.pet.play(action,"speech")
         if picture:
             self.interaction.update(picture=picture,kind="picture")
         self.interaction["recent"]=picture
         write(self.folder/"interaction.json",self.interaction)
-        if self.card.isVisible():
-            self.card.display("reply",result["text"],result["emotion"],art=next(iter(result.get("art",[])),None))
-        if self.config.get("voiceWhisper" if whisper else "voiceChat"):
-            self.speak(result["text"])
-        if whisper and not forced:
-            QTimer.singleShot(6500,lambda:self.card.close_card() if self.serial==ident and self.card.mode=="reply" else None)
+        if not result["text"] and clip:
+            if self.card.mode=="stream": self.card.close_card()
+        elif self.card.mode=="stream" or whisper or self.card.isVisible():
+            shown=self.offer("dream" if dream else "reply",result["text"],3,7 if whisper else 12,
+                             result["emotion"],next(iter(result.get("art",[])),None))
+            if shown and not dream and self.config.get("voiceWhisper" if whisper else "voiceChat"):
+                self.speak(result["text"])
 
     def perform(self,title,with_cue=True):
         self.pet.play(title)
@@ -417,15 +543,19 @@ class Companion(QObject):
         write(self.folder/"interaction.json",self.interaction)
         started=self.pet.started
         def cue():
-            if self.pet.started!=started or self.config["muted"] or self.card.mode not in ("","cue") or self.pet.state!="idle":
+            if self.pet.started!=started or self.config["muted"] or self.card.mode not in ("","cue","caption") or self.pet.state!="idle" or self.config.get("asleep"):
                 return
-            line=cue_line(title, Rules(self.config))
+            rules=Rules(self.config)
+            pack=self.config["pack"]
+            line=cue_line(title,rules,pack)
             if line and time.monotonic()-self.last_cue>=6:
                 self.last_cue=time.monotonic()
-                self.card.display("cue",line)
+                pics=gallery(self.folder,pack)
+                art=scene_picture(title,eligible_pictures(pics,rules),pack) if self.config.get("whisperImages") else ""
+                self.offer("cue",line,3,3,art=pics.get(art,{}).get("file"))
                 if self.config.get("voiceWhisper"):
                     self.speak(line)
-                QTimer.singleShot(2700,lambda:self.card.close_card() if self.card.mode=="cue" else None)
+
         if with_cue:
             QTimer.singleShot(660,cue)
 
@@ -494,7 +624,7 @@ class Companion(QObject):
         for title,fn in [("工作详情",self.work_details),("当前任务用量",self.show_usage),("待办事项",self.todos),("聊天记录",self.history_window),("账户额度",self.show_quota),("设置",self.open_settings)]:
             menu.addAction(title,fn)
         menu.addSeparator()
-        for title,fn in [("收起" if self.pet.isVisible() else "唤醒",self.toggle),("取消静音" if self.config["muted"] else "静音",self.mute),("退出",QApplication.quit)]:
+        for title,fn in [("叫醒卡提" if self.config.get("asleep") else "睡觉",self.sleep_toggle),("收起" if self.config.get("placement")!="off" else "唤醒",self.toggle),("取消静音" if self.config["muted"] else "静音",self.mute),("退出",QApplication.quit)]:
             menu.addAction(title,fn)
 
     def jump(self,thread):
@@ -616,12 +746,26 @@ class Companion(QObject):
 
     def setting(self,key,value):
         previous = self.config.get(key)
-        if key == "placement" and previous != "codex" and value == "codex":
-            self.config.update(x=self.pet.x(), y=self.pet.y())
+        if key=="placement" and previous!=value:
+            if previous in ("desktop","both"):
+                self.config.update(x=self.pet.x(),y=self.pet.y())
+            if value=="off" and previous!="off":
+                self.config["lastPlacement"]=previous
+            elif value!="off":
+                self.config["lastPlacement"]=value
+            self.pet.physics.stop()
+            self.copy.physics.stop()
+            self.pet.host_rect=self.copy.host_rect=None
+            if value in ("desktop","both"):
+                self.pet.move(self.config["x"],self.config["y"])
+                self.pet.constrain()
         self.config[key]=value
-        if key in ("placement","hideFullscreen","asleep"):
-            if key == "placement" and previous == "codex" and value != "codex":
-                self.pet.move(self.config["x"], self.config["y"])
+        if key in ("placement","hideFullscreen"):
+            if key=="placement" and value=="off":
+                self.notices.clear()
+                self.held_cards.clear()
+                self.notice_timer.stop()
+                self.displayed=None
             self.apply_placement()
         write(self.cfgfile,self.config)
         if key=="trackCost":
@@ -630,6 +774,8 @@ class Companion(QObject):
             self.cancel_chat()
         if key=="size":
             self.pet.set_size(value)
+            self.pet.host_rect=self.copy.host_rect=None
+            self.apply_placement()
             self.pet.constrain()
         elif key=="pack":
             self.pet.load_pack()
@@ -644,22 +790,33 @@ class Companion(QObject):
         write(self.cfgfile,self.config)
         self.pet.update()
 
-    def save_position(self):
-        if self.config.get("placement")=="codex": return
-        self.config.update(x=self.pet.x(),y=self.pet.y())
+    def save_position(self,surface=None):
+        surface=surface or self.pet
+        if surface.host_rect is not None:
+            r=surface.host_rect
+            self.config.update(codexX=max(0,min(1,(surface.x()-r.x())/max(1,r.width()-surface.width()))),
+                               codexY=max(0,min(1,(surface.y()-r.y())/max(1,r.height()-surface.height()))))
+        elif surface is self.pet and self.config.get("placement") in ("desktop","both"):
+            self.config.update(x=surface.x(),y=surface.y())
         write(self.cfgfile,self.config)
 
     def recover(self):
+        if self.config.get("placement")=="off": self.toggle()
         area=self.pet.bounds(QCursor.pos())
         self.pet.move(area.center()-self.pet.rect().center())
-        self.pet.show()
-        self.pet.frame.start()
-        self.config["asleep"]=False
-        self.apply_placement()
         self.save_position()
 
     def toggle(self):
-        self.setting("asleep",not self.config["asleep"])
+        self.setting("placement",self.config.get("lastPlacement","desktop") if self.config.get("placement")=="off" else "off")
+
+    def sleep_toggle(self):
+        sleeping=not self.config.get("asleep")
+        self.setting("asleep",sleeping)
+        self.cancel_chat(False)
+        self.card.close_card()
+        key=self.pet.pick(self.pet.library.get("bedtime" if sleeping else "waking"))
+        if key: self.pet.play(key,"bedtime" if sleeping else "waking")
+        else: self.pet.resume()
 
     def mute(self):
         self.setting("muted",not self.config["muted"])
@@ -700,7 +857,7 @@ def main():
     sys.excepthook=lambda typ,value,tb:logging.error("GUI exception",exc_info=(typ,value,tb))
     app=QApplication(sys.argv)
     app.setApplicationName("Cartethyia")
-    app.setApplicationVersion("0.2.1")
+    app.setApplicationVersion("0.2.2")
     app.setQuitOnLastWindowClosed(False)
     app.setWindowIcon(QIcon(str(ROOT/"art/cartethyia.ico")))
     app.setStyleSheet(STYLE)

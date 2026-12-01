@@ -13,7 +13,7 @@ import zipfile
 ROOT=Path(__file__).resolve().parents[1]
 CACHE=Path(tempfile.gettempdir())/"Cartethyia-build"
 BUILD=ROOT/".build"
-STAGE=BUILD/"windows-app-0.2.1"
+STAGE=BUILD/"windows-app-0.2.2"
 # Package only the manifest of this build; a removed source must never survive in staging.
 if STAGE.is_dir():
     assert STAGE.resolve().parent == BUILD.resolve() and not STAGE.is_symlink()
@@ -121,6 +121,15 @@ for f in ("LGPL-3.0-only.txt","GPL-3.0-only.txt","jieba-MIT.txt"):
 for directory in ("art", "src", "examples"):
     for metadata in (STAGE / directory).rglob("*.json"):
         metadata.write_bytes(metadata.read_bytes().replace(b"\r\n", b"\n"))
+for manifest,directory in (("character",STAGE/"art/pets/cartethyia"),("dialogue",STAGE/"src")):
+    rows=(ROOT/"docs/qa/0.2.2"/(manifest+"-sha256.txt")).read_text(encoding="utf8").splitlines()
+    for row in rows:
+        digest,relative=row.split("  ",1)
+        path=(STAGE/"art" if relative=="repertoire.json" else directory)/relative
+        if sha(path)!=digest: raise ValueError("Release resource differs: "+relative)
+commit=subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip()
+modified=subprocess.check_output(["git","status","--porcelain","--untracked-files=no","--","src","windows","scripts","art","examples","docs/WINDOWS.md"],cwd=ROOT,text=True)
+(STAGE/"windows-build.json").write_text(json.dumps(dict(version="0.2.2",commit=commit,modified=bool(modified.strip()))),encoding="utf8")
 csc=Path(os.environ["WINDIR"])/"Microsoft.NET/Framework64/v4.0.30319/csc.exe"
 subprocess.run([str(csc),"/nologo","/target:winexe","/platform:x64","/r:System.Windows.Forms.dll",
                 "/win32icon:"+str(STAGE/"art/cartethyia.ico"),"/out:"+str(STAGE/"Cartethyia.exe"),str(ROOT/"windows/Launcher.cs")],check=True)
@@ -130,11 +139,11 @@ for file in sorted(RUNTIME.rglob("*")):
     if not file.is_file() or "__pycache__" in file.parts or file.suffix==".pyc":
         continue
     rel=file.relative_to(STAGE)
-    entries.append(f'Source: "..\\.build\\windows-app-0.2.1\\{rel}"; DestDir: "{{app}}\\{rel.parent}"; '
+    entries.append(f'Source: "..\\.build\\windows-app-0.2.2\\{rel}"; DestDir: "{{app}}\\{rel.parent}"; '
                    f'Flags: ignoreversion; Check: NeedsRuntimeFile(\'{rel}\', \'{sha(file)}\')')
 (BUILD/"runtime-files.iss").write_text("\n".join(entries),encoding="utf-8-sig")
 subprocess.run([iscc,"/Qp",str(ROOT/"windows/setup.iss")],check=True)
-out=ROOT/"dist/Cartethyia-0.2.1-Windows-x64-Setup.exe"
+out=ROOT/"dist/Cartethyia-0.2.2-Windows-x64-Setup.exe"
 (out.parent/"SHA256SUMS-Windows.txt").write_text(sha(out)+"  "+out.name+"\n",encoding="ascii")
 print(out)
 

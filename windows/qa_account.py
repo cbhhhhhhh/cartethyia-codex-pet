@@ -53,7 +53,7 @@ def initialize(rpc):
     rpc.call(
         "initialize",
         {
-            "clientInfo": {"name": "cartethyia_windows_qa", "version": "0.2.1"},
+            "clientInfo": {"name": "cartethyia_windows_qa", "version": "0.2.2"},
             "capabilities": {"experimentalApi": True},
         },
     )

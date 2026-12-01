@@ -1,11 +1,14 @@
-from PySide6.QtCore import QPoint, QPointF, QRectF, Qt
-from PySide6.QtGui import QColor, QLinearGradient, QPainter, QPainterPath, QPen, QPixmap
-from PySide6.QtWidgets import (QCheckBox,QComboBox,QDateTimeEdit,QDialog,QDialogButtonBox,QFileDialog,
-    QFormLayout,QFrame,QHBoxLayout,QInputDialog,QLabel,QLineEdit,QListWidget,QMenu,QMessageBox,QPushButton,
+from PySide6.QtCore import QPoint, QPointF, QRectF, Qt, QTimer, QUrl
+from PySide6.QtGui import QDesktopServices, QColor, QLinearGradient, QPainter, QPainterPath, QPen, QPixmap
+from PySide6.QtWidgets import (QApplication,QCheckBox,QComboBox,QDateTimeEdit,QDialog,QDialogButtonBox,QFileDialog,
+    QFormLayout,QFrame,QHBoxLayout,QLayout,QInputDialog,QLabel,QLineEdit,QListWidget,QMenu,QMessageBox,QPushButton,
     QScrollArea,QDoubleSpinBox,QSpinBox,QTabWidget,QTextEdit,QVBoxLayout,QWidget)
-from common import ART, CODEX, DATA
+from common import ART, CODEX, DATA, ROOT
 from model_store import TEXT, VISION, PROJECTOR
 from pet import FLAGS, ROWS
+import ctypes
+import tempfile
+from pathlib import Path
 import datetime
 import random
 import reminders
@@ -30,37 +33,25 @@ class Illustration(QWidget):
     def __init__(self):
         super().__init__()
         self.picture=QPixmap()
-        self.setFixedHeight(108)
+        self.setFixedHeight(111)
 
     def paintEvent(self,event):
         p=QPainter(self)
         p.setRenderHints(QPainter.Antialiasing | QPainter.SmoothPixmapTransform)
-        rect=QRectF(self.rect()).adjusted(0.5,0.5,-0.5,-0.5)
-        border=QPainterPath()
-        border.addRoundedRect(rect,15,15)
-        gradient=QLinearGradient(rect.topLeft(),rect.bottomRight())
-        gradient.setColorAt(0,QColor("#fcf1df"))
-        gradient.setColorAt(1,QColor("#f6dfcf"))
-        p.setClipPath(border)
-        p.fillPath(border,gradient)
-        middle=rect.center()
-        p.setBrush(QColor("#faf4e8"))
-        p.setPen(QPen(QColor("#dfc59e"),1))
-        p.drawEllipse(middle,49,49)
-        p.setBrush(QColor("#bca173"))
-        p.setPen(Qt.NoPen)
-        for x,y,size in ((.13,.28,6),(.2,.7,3),(.82,.32,4),(.75,.76,5)):
-            cx,cy=rect.width()*x,rect.height()*y
-            star=QPainterPath(QPointF(cx,cy-size))
-            for dx,dy in ((.22,-.22),(.76,0),(.22,.22),(0,1),(-.22,.22),(-.76,0),(-.22,-.22)):
-                star.lineTo(cx+dx*size,cy+dy*size)
-            star.closeSubpath()
-            p.drawPath(star)
+        if getattr(self,"medallion",False):
+            rect=QRectF(self.rect()).adjusted(1,1,-1,-1)
+            path=QPainterPath()
+            path.addRoundedRect(rect,10,10)
+            p.setClipPath(path)
+            p.fillPath(path,QColor("#e8eeea"))
+            p.setPen(QPen(QColor("#cdbf9d"),.8))
+            p.setBrush(QColor("#faf7ee"))
+            p.drawEllipse(rect.adjusted(3,4,-3,-4))
         if not self.picture.isNull():
-            height=rect.height()*1.01
-            width=self.picture.width()*height/self.picture.height()
-            p.drawPixmap(QRectF(middle.x()-width/2,rect.bottom()-height,width,height),
-                         self.picture,QRectF(self.picture.rect()))
+            size=self.picture.size().scaled(self.size(),Qt.KeepAspectRatio)
+            left=(self.width()-size.width())/2
+            top=(self.height()-size.height())/2
+            p.drawPixmap(QRectF(left,top,size.width(),size.height()),self.picture,QRectF(self.picture.rect()))
         p.end()
 
 
@@ -116,49 +107,115 @@ class Card(QWidget):
         self.setWindowTitle("Cartethyia · 气泡")
         self.setAttribute(Qt.WA_TranslucentBackground)
         outer=QVBoxLayout(self)
+        outer.setSizeConstraint(QLayout.SetNoConstraint)
         outer.setContentsMargins(4,4,4,16)
         self.point_down=True
         self.pointer_x=145
         self.panel=QFrame()
         outer.addWidget(self.panel)
         self.box=QVBoxLayout(self.panel)
+        self.box.setContentsMargins(10,6,10,7)
+        self.box.setSpacing(4)
+        self.setStyleSheet("QPushButton{background:transparent;border:0;color:#46655f;padding:1px 3px} QPushButton:hover{background:#ebeee6} QPushButton:disabled{color:#aaa} QLineEdit{background:transparent;border:0} QScrollArea{background:transparent;border:0}")
+        def icon(glyph,title,callback):
+            w=button(glyph,callback)
+            w.setStyleSheet("font-family:'Segoe MDL2 Assets';font-size:14px")
+            w.setToolTip(title)
+            w.setAccessibleName(title)
+            w.setFixedSize(23,24)
+            return w
         head=QHBoxLayout()
-        self.portrait=Illustration()
-        self.portrait.picture=QPixmap()
         self.name=QLabel("Cartethyia",objectName="name")
-        self.name.setStyleSheet("font-family:Georgia,serif;font-style:italic;font-weight:700;font-size:16px;color:#48635b")
+        self.name.setStyleSheet("font-family:Georgia,serif;font-style:italic;font-weight:700;font-size:14px;color:#48635b")
         head.addWidget(self.name)
         head.addStretch()
-        close=button("×",self.close_card)
-        close.setStyleSheet("border:0;background:transparent;color:#496258;font-size:20px")
-        close.setFixedSize(28,26)
-        head.addWidget(close)
+        self.history_button=icon("\ue81c","聊天记录",owner.history_window)
+        head.addWidget(self.history_button)
+        self.close_btn=icon("\ue8bb","收起",self.dismiss)
+        head.addWidget(self.close_btn)
         self.box.addLayout(head)
+        self.portrait=Illustration()
         self.box.addWidget(self.portrait)
         self.body=QLabel()
         self.body.setTextFormat(Qt.PlainText)
+        self.body.setTextInteractionFlags(Qt.TextSelectableByMouse)
         self.body.setWordWrap(True)
-        self.body.setStyleSheet("font-family:'幼圆','Microsoft YaHei UI';font-weight:600;font-size:16px;padding:8px 4px")
-        self.box.addWidget(self.body)
+        self.body.setStyleSheet("font-family:'YouYuan','KaiTi','Microsoft YaHei UI';font-weight:600;font-size:17px;background:transparent")
+        self.scroll=QScrollArea()
+        self.scroll.viewport().setAutoFillBackground(False)
+        self.scroll.setWidgetResizable(True)
+        self.scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
+        self.scroll.setWidget(self.body)
+        self.box.addWidget(self.scroll,1)
         self.turns=QComboBox()
-        self.turns.currentIndexChanged.connect(lambda i: owner.usage_selection(self.turns.itemData(i)))
+        self.turns.currentIndexChanged.connect(lambda i:owner.usage_selection(self.turns.itemData(i)))
         self.box.addWidget(self.turns)
-        self.input=QLineEdit(placeholderText="和卡提说句话…",maxLength=2000)
+        self.input=QLineEdit(placeholderText="和卡提聊聊…",maxLength=2000)
         self.input.returnPressed.connect(self.submit)
-        self.box.addWidget(self.input)
+        self.inline=QHBoxLayout()
+        self.face=Illustration()
+        self.face.medallion=True
+        self.face.setFixedSize(48,46)
+        self.inline.addWidget(self.face)
+        self.inline.addWidget(self.input,1)
+        self.detail=QLabel()
+        self.detail.setWordWrap(True)
+        self.detail.setTextFormat(Qt.PlainText)
+        self.detail.setStyleSheet("font-family:'YouYuan','Microsoft YaHei UI';font-size:13px")
+        self.inline.addWidget(self.detail,1)
+        self.detail_close=icon("\ue8bb","收起",self.dismiss)
+        self.inline.addWidget(self.detail_close)
+        self.box.addLayout(self.inline)
         row=QHBoxLayout()
-        self.image=button("图片",self.pick_image)
+        self.image=icon("\ueb9f","选择本地图片",self.pick_image)
+        self.paste=icon("\ue77f","粘贴剪贴板图片",self.paste_image)
+        self.snip=icon("\ue7c3","截取屏幕区域",self.snip_image)
+        self.mic=icon("\ue720","Windows 语音输入",self.dictate)
         self.send=button("发送",self.submit)
         self.stop=button("中断",self.owner.cancel_chat)
         self.reply=button("回复",self.compose)
-        self.read_aloud=button("朗读",lambda:owner.speak(self.body.text()))
-        self.jump=button("回到会话",lambda:owner.jump(owner.last_thread))
-        for w in (self.image,self.send,self.stop,self.reply,self.jump):
+        self.read_aloud=icon("\ue767","朗读这句话",lambda:owner.speak(self.body.text()))
+        self.jump=button("打开对应会话",lambda:owner.jump(owner.last_thread))
+        for w in (self.image,self.paste,self.snip,self.mic,self.stop,self.reply,self.jump):
             row.addWidget(w)
         row.addStretch()
         row.addWidget(self.read_aloud)
+        row.addWidget(self.send)
         self.box.addLayout(row)
-        self.setFixedWidth(285)
+        self.input.textChanged.connect(lambda:self.send.setEnabled(bool(self.input.text().strip() or self.photo)))
+        self.attachment=tempfile.TemporaryDirectory(prefix="cartethyia-image-")
+
+    def dismiss(self):
+        if self.mode=="caption": self.owner.dismissed=True
+        if self.mode=="stream": self.owner.cancel_chat(False)
+        self.close_card()
+        self.owner.restore_card()
+
+    def dictate(self):
+        self.input.setFocus()
+        send=ctypes.windll.user32.keybd_event
+        for key,flags in ((0x5B,0),(0x48,0),(0x48,2),(0x5B,2)): send(key,0,flags,0)
+
+    def paste_image(self):
+        picture=QApplication.clipboard().image()
+        if not picture.isNull():
+            path=Path(self.attachment.name)/"clipboard.png"
+            if picture.save(str(path)):
+                self.photo=str(path)
+                self.image.setToolTip("已附上剪贴板图片")
+                self.send.setEnabled(True)
+
+    def snip_image(self):
+        clipboard=QApplication.clipboard()
+        def changed():
+            timer.stop()
+            clipboard.dataChanged.disconnect(changed)
+            if self.mode=="input": self.paste_image()
+        timer=QTimer(self,singleShot=True,interval=60000)
+        timer.timeout.connect(lambda:clipboard.dataChanged.disconnect(changed))
+        clipboard.dataChanged.connect(changed)
+        timer.start()
+        QDesktopServices.openUrl(QUrl("ms-screenclip:"))
 
     def paintEvent(self,event):
         p=QPainter(self)
@@ -168,47 +225,77 @@ class Card(QWidget):
         bubble=QPainterPath()
         bubble.addRoundedRect(rect,16,16)
         edge=rect.bottom() if self.point_down else rect.top()
-        tip=QPainterPath(QPointF(self.pointer_x-10,edge))
+        join=edge+(-1 if self.point_down else 1)
+        tip=QPainterPath(QPointF(self.pointer_x-10,join))
         tip.lineTo(self.pointer_x,edge+(10 if self.point_down else -10))
-        tip.lineTo(self.pointer_x+10,edge)
+        tip.lineTo(self.pointer_x+10,join)
         tip.closeSubpath()
         p.setPen(QPen(QColor("#c6cdbf"),1))
         p.setBrush(QColor("#fffcf5"))
         p.drawPath(bubble.united(tip))
         p.end()
 
+    def resizeEvent(self,event):
+        super().resizeEvent(event)
+        if self.mode and self.minimumSize()==self.maximumSize() and self.size()!=self.maximumSize():
+            QTimer.singleShot(0,self.layout_at_pet)
+
     def layout_at_pet(self):
-        self.adjustSize()
+        if self.size()!=self.maximumSize(): self.resize(self.maximumSize())
         pet=self.owner.card_pet
-        area=pet.bounds()
+        area=pet.screen().availableGeometry()
         x=max(area.left(),min(pet.x()+(pet.width()-self.width())//2,area.right()+1-self.width()))
         self.pointer_x=max(22,min(self.width()-22,pet.frameGeometry().center().x()-x))
-        y=pet.y()-self.height()+8
+        y=pet.y()-self.height()+4
         self.point_down=y>=area.top()
         if not self.point_down:
-            y=min(area.bottom()+1-self.height(),pet.y()+pet.height()-8)
+            y=min(area.bottom()+1-self.height(),pet.y()+pet.height()-3)
         self.layout().setContentsMargins(4,4 if self.point_down else 16,4,16 if self.point_down else 4)
         self.move(x,max(area.top(),y))
         self.update()
 
     def display(self,mode,text="",emotion="calm",new=True,art=None):
+        mode_changed=self.mode!=mode
         self.mode=mode
         self.body.setText(text)
-        self.body.setVisible(bool(text))
+        detail=mode=="work"
+        compose=mode=="input"
+        speech=mode in ("reply","cue","caption","notice","todo","dream","stream")
+        self.body.setAlignment(Qt.AlignHCenter|Qt.AlignTop if len(text)<45 and speech else Qt.AlignLeft|Qt.AlignTop)
+        self.scroll.setVisible(bool(text) and not detail)
+        self.detail.setVisible(detail)
+        self.detail_close.setVisible(detail)
+        self.detail.setText(text if detail else "")
+        self.name.setVisible(not detail)
+        self.close_btn.setVisible(not detail)
+        self.face.setVisible(compose or detail)
+        if compose or detail:
+            self.face.setFixedSize(65,76) if detail else self.face.setFixedSize(48,46)
+            self.face.picture=(QPixmap(str(ROOT/"src/web/portraits"/("focused-0.png" if detail else "curious-0.png")))
+                               if self.owner.config["pack"]=="cartethyia" else self.owner.pet.image())
+            self.face.update()
+        self.history_button.setVisible(compose)
+        self.send.setEnabled(bool(self.input.text().strip() or self.photo))
+        for w in (self.paste,self.snip,self.mic): w.setVisible(compose)
         if new:
             self.name.setText(self.owner.config["pack"].capitalize())
             self.portrait.picture = QPixmap(str(art)) if art else QPixmap()
             self.portrait.update()
         self.portrait.setVisible(not self.portrait.picture.isNull())
         self.turns.setVisible(mode == "usage")
-        self.read_aloud.setVisible(mode=="reply")
+        self.read_aloud.setVisible(speech and mode!="stream")
+        if compose: self.setFixedSize(312,148)
+        elif detail: self.setFixedSize(288,122)
+        elif mode in ("usage","quota"): self.setFixedSize(366,310)
+        else: self.setFixedSize(273,min(440,124+len(text)//14*22+(111 if not self.portrait.picture.isNull() else 0)))
         for widget,on in ((self.input,mode=="input"),(self.image,mode=="input"),(self.send,mode=="input"),
-                          (self.stop,mode=="stream"),(self.reply,mode in ("reply","notice")),
+                          (self.stop,mode=="stream"),(self.reply,speech and mode!="stream" and not (mode=="notice" and self.owner.last_thread)),
                           (self.jump,mode=="notice" and bool(self.owner.last_thread))):
             widget.setVisible(on)
         self.setAttribute(Qt.WA_ShowWithoutActivating,mode!="input")
         self.layout_at_pet()
         self.show()
+        if mode_changed: QTimer.singleShot(50,self.layout_at_pet)
         if mode=="input":
             self.raise_()
             self.activateWindow()
@@ -218,7 +305,7 @@ class Card(QWidget):
         self.hide()
         self.mode=""
         self.photo=None
-        self.image.setText("图片")
+        self.image.setToolTip("选择本地图片")
 
     def compose(self):
         if self.owner.cancel is not None:
@@ -230,14 +317,16 @@ class Card(QWidget):
         path,_=QFileDialog.getOpenFileName(self,"选择本地图片","","PNG / JPEG (*.png *.jpg *.jpeg)")
         if path:
             self.photo=path
-            self.image.setText("已选图片")
+            self.image.setToolTip("已选图片")
+            self.send.setEnabled(True)
 
     def submit(self):
         value=self.input.text().strip()
-        if value:
+        if value or self.photo:
+            value=value or "看看这张图。"
             photo=self.photo
             self.photo=None
-            self.image.setText("图片")
+            self.image.setToolTip("选择本地图片")
             self.input.clear()
             self.owner.chat(value,photo)
 
@@ -288,7 +377,7 @@ class Settings(QDialog):
             return field
         form=page("角色")
         switch=QComboBox()
-        for name,key in (("仅桌面","desktop"),("仅 Codex 窗口","codex"),("两个位置","both")):
+        for name,key in (("仅桌面","desktop"),("仅 Codex 窗口","codex"),("两个位置","both"),("关闭","off")):
             switch.addItem(name,key)
         switch.setCurrentIndex(max(0,switch.findData(cfg.get("placement","desktop"))))
         switch.currentIndexChanged.connect(lambda i:owner.setting("placement",switch.itemData(i)))
@@ -322,7 +411,10 @@ class Settings(QDialog):
         self.download.setWordWrap(True)
         form.addRow(self.download)
         form.addRow(button("下载并校验文字模型",lambda:owner.download(False)),button("下载并校验视觉模型",lambda:owner.download(True)))
-        check("replyArt","聊天按内容配图（连续回复限频）")
+        check("chatImages","聊天可选配图")
+        check("whisperImages","碎碎念及点播台词配图")
+        check("chatActions","聊天可选动作")
+        spin("chatImageLimit","聊天配图目录上限（0 为全部）",0,500)
         check("voiceChat","朗读聊天回复")
         check("dreams","允许偶尔说梦话")
         line("blockedWords","禁用词（逗号分隔，可清空）")
@@ -351,7 +443,7 @@ class Settings(QDialog):
         form.addRow(self.model_status)
         form=page("提醒")
         check("trackCost","向 Codex 查询每轮会话的积分和金额基线")
-        for key,label in (("notifications","任务和审批气泡"),("focus","手动专注"),("whispers","空闲时碎碎念"),
+        for key,label in (("notifications","任务和审批气泡"),("focus","手动专注"),("whispers","定时碎碎念"),
                           ("voiceNotice","朗读任务通知"),("voiceTodo","朗读待办"),("voiceWhisper","朗读碎碎念"),("localTime","聊天附上本地时间")):
             check(key,label)
         spin("minutes","碎碎念间隔（分钟）",5,360)
@@ -360,6 +452,8 @@ class Settings(QDialog):
         check("weatherEnabled","查询 Open-Meteo 天气（发送城市及坐标）")
         line("weatherCity","城市")
         form=page("动作")
+        check("randomActions","随机动作")
+        check("roaming","允许角色漫游")
         for key,label in LABELS.items():
             field=QComboBox()
             field.addItems(ROWS+list(owner.pet.clips))

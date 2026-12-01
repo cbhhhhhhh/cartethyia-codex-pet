@@ -114,7 +114,7 @@ def behavior(pack="cartethyia"):
     paths = [Path(os.environ.get("CODEX_HOME",Path.home()/".codex"))/"pets"/pack/"behavior.json",
              HERE/"pets"/pack/"behavior.json"]
     if pack == "cartethyia":
-        paths.append(HERE.parent/"art/performances/behavior.json")
+        paths.extend((HERE.parent/"art/pets/cartethyia/behavior.json", HERE.parent/"art/performances/behavior.json"))
     for path in paths:
         if path.is_file() and path.stat().st_size <= 512*1024:
             try:

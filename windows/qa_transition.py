@@ -15,7 +15,7 @@ from common import CODEX
 from app import QApplication, Companion, QIcon, QLocalServer, Qt, STYLE
 from transport import name
 
-out=Path(os.environ.get("CARTETHYIA_TURN_QA",repo/".build/windows-0.2.1/turns"))
+out=Path(os.environ.get("CARTETHYIA_TURN_QA",repo/".build/windows-0.2.2/turns"))
 out.mkdir(parents=True,exist_ok=True)
 events=out/"events.jsonl"
 os.environ["CARTETHYIA_QA_LOG"]=str(events)

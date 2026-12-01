@@ -7,7 +7,7 @@ from collections import OrderedDict, deque
 from PySide6.QtCore import QObject, QTimer, Signal
 from common import CODEX, DATA, write
 from events import History, Rollouts
-from observe import quota_view
+from observe import goal_turn_end, may_have_goal, quota_view
 from providers import account
 from state import Reducer, VALID_ID
 from usage import Ledger
@@ -34,6 +34,7 @@ class Work(QObject):
         self.seen = OrderedDict()
         self.pending = deque(maxlen=2048)
         self.requests = set()
+        self.pending_ends = {}
         self.track_cost = False
         self.audit = os.environ.get("CARTETHYIA_QA_LOG")
         self.heartbeat = 0
@@ -62,6 +63,9 @@ class Work(QObject):
             try:
                 if operation == "quota":
                     result = quota_view(account("account/rateLimits/read"))
+                elif operation == "goal":
+                    goal = account("thread/goal/get",threadId=thread).get("goal")
+                    result = (True, {k:goal.get(k) for k in ("status","updatedAt")} if goal else None)
                 else:
                     result = account("account/usage/read", threadId=thread).get("threadUsage")
             except (OSError, ValueError, RuntimeError, TimeoutError):
@@ -72,6 +76,13 @@ class Work(QObject):
     def received(self, key, result):
         self.requests.discard(key)
         operation, thread, turn, phase = key
+        if operation == "goal":
+            pending=self.pending_ends.pop((thread,turn),None)
+            if pending and self.active.get(thread)==turn:
+                event,started,deadline=pending
+                kind=goal_turn_end(result[1],started) if result and time.monotonic()<=deadline else "abort"
+                self.finish_goal(event,kind)
+            return
         if operation == "quota":
             if result:
                 self.ledger.quota = result
@@ -129,7 +140,10 @@ class Work(QObject):
             return
         if key in self.reducer.closed or (e.get("root_turn") and e["root_turn"] != turn):
             return
-        signature = (key, kind, e.get("call"), e.get("tool"), e.get("progress"))
+        if kind=="tool" and e.get("tool","").split("__")[-1] in ("request_user_input","request_user_input_async","ask_user_question"):
+            e=dict(e,kind="approval")
+            kind="approval"
+        signature = (key, kind, e.get("call"), e.get("tool"), e.get("progress"), e.get("detail"), e.get("task"))
         while self.seen and (now - next(iter(self.seen.values())) > 3 or len(self.seen)>4096):
             self.seen.popitem(last=False)
         if signature in self.seen:
@@ -143,6 +157,12 @@ class Work(QObject):
             if kind not in ("start","tool","approval","result","review"):
                 return
             if current:
+                previous=(thread,current)
+                pending=self.pending_ends.pop(previous,None)
+                if pending:
+                    self.finish_goal(pending[0],"interim")
+                elif previous in self.reducer.turns and previous not in self.reducer.closed and may_have_goal(CODEX,thread):
+                    self.finish_goal(dict(v=1,thread=thread,turn=current,source="next-turn",role="root"),"interim")
                 self.reducer.turns.pop((thread, current), None)
                 self.reducer.closed[(thread, current)] = None
             self.active[thread] = turn
@@ -150,6 +170,15 @@ class Work(QObject):
             if self.track_cost and kind == "start":
                 self.official("billing", thread, turn, "start")
         self.seen[signature] = now
+        if kind=="end" and may_have_goal(CODEX,thread):
+            if key not in self.pending_ends:
+                live=self.reducer.turns[key]
+                started=time.time()-(now-live.started) if live.started else time.time()
+                self.pending_ends[key]=(e,started,now+.32)
+                self.official("goal",thread,turn,"end")
+            return
+        if kind in ("abort","error"):
+            self.pending_ends.pop(key,None)
         self.ledger.observe(e)
         self.reducer.event(e, now)
         if kind == "stop-attempt" and key in self.reducer.turns:
@@ -161,8 +190,23 @@ class Work(QObject):
         self.refresh()
         self.usageChanged.emit()
 
+    def finish_goal(self,event,kind):
+        if (event["thread"],event["turn"]) in self.reducer.closed:
+            return
+        self.ledger.observe(dict(event,kind="abort" if kind=="interim" else kind))
+        self.reducer.event(dict(event,kind=kind),time.monotonic())
+        self.record(dict(thread=event["thread"],turn=event["turn"],kind=kind,source="goal-check"))
+        if self.track_cost:
+            self.official("billing",event["thread"],event["turn"],"end")
+        self.usageChanged.emit()
+
     def refresh(self):
         now = time.monotonic()
+        for key,(ending,_,deadline) in list(self.pending_ends.items()):
+            if now>=deadline:
+                del self.pending_ends[key]
+                if self.active.get(key[0])==key[1]:
+                    self.finish_goal(ending,"abort")
         status = self.reducer.snapshot(now)
         if self.last != status:
             self.last = status

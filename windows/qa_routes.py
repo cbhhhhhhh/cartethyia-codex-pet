@@ -12,6 +12,7 @@ install = args.install.resolve()
 sys.path[:0] = [str(install / "windows"), str(install / "src"), str(Path(__file__).resolve().parent)]
 from qa_account import account_home, initialize
 from preference import Rpc
+from qa_loopback import tool_provider
 from dialogue import Rules
 from providers import route
 from win_credentials import save_key, get_key
@@ -58,7 +59,7 @@ class Fixture(BaseHTTPRequestHandler):
             pass
 
 
-with account_home() as (home, work), tempfile.TemporaryDirectory(prefix="Cartethyia-routes-") as temp:
+with account_home() as (home, work), tempfile.TemporaryDirectory(prefix="Cartethyia-routes-") as temp, tool_provider(["wait_for_card_check"]) as options:
     (home / "sessions").mkdir()
     local = Path(temp)
     model_root = local / "CartethyiaPet/runtime"
@@ -132,28 +133,37 @@ with account_home() as (home, work), tempfile.TemporaryDirectory(prefix="Carteth
             pump()
         pump()
 
+    failures=[]
+    last_error=[]
+    owner.finished.connect(lambda ident,r,e:last_error.append(e) if e else None)
     def chat(text, **kw):
         before = len(owner.history)
-        owner.chat(text, None, **kw)
-        until(lambda: owner.cancel is None)
-        assert owner.card.mode == "reply"
+        for attempt in range(3):
+            last_error.clear()
+            owner.chat(text,None,**kw)
+            until(lambda: owner.cancel is None)
+            if not last_error: break
+            failures.append(dict(route=cfg.get("chatSource"),attempt=attempt+1))
+            if attempt==2: raise RuntimeError("Synthetic model route: "+last_error[-1][:160])
+        assert owner.card.mode == ("dream" if kw.get("mode")=="dream" else "reply"),(cfg["chatSource"],kw.get("mode"),owner.card.mode,owner.card.body.text()[:120])
         if not kw.get("whisper"):
             assert len(owner.history) == before + 1, owner.card.body.text()
         return owner.card.body.text()
 
-    rpc = Rpc(cwd=work, internal=False)
+    rpc = Rpc(options,cwd=work, internal=False)
     initialize(rpc)
 
     def hold_work():
         tool = dict(
             type="function",
-            name="wait_for_card_check",
+            name="wait_for_card_check", deferLoading=False,
             description="Wait for this local UI test to finish.",
             inputSchema={"type": "object", "properties": {}, "additionalProperties": False},
         )
         thread = rpc.call(
             "thread/start",
-            dict(cwd=str(work), approvalPolicy="never", sandbox="read-only", dynamicTools=[tool]),
+            dict(cwd=str(work), approvalPolicy="never", sandbox="read-only", dynamicTools=[tool],
+                 developerInstructions="Always call the wait_for_card_check tool with {} and wait for its result before answering."),
         )["thread"]["id"]
         turn = rpc.call(
             "turn/start",
@@ -168,13 +178,18 @@ with account_home() as (home, work), tempfile.TemporaryDirectory(prefix="Carteth
                 effort="low",
             ),
         )["turn"]["id"]
-        end = time.monotonic() + 80
+        end = time.monotonic() + 60
+        observed=[]
         while time.monotonic() < end:
             pump()
             try:
                 e = rpc.next_event(0.05)
             except queue.Empty:
                 continue
+            if e and e.get("params",{}).get("threadId")==thread:
+                p=e["params"];m=e.get("method","")
+                if "/delta" not in m: observed.append((m,p.get("tool"),(p.get("item") or {}).get("type")))
+                if m=="turn/completed": break
             if (
                 e
                 and e.get("method") == "item/tool/call"
@@ -185,7 +200,7 @@ with account_home() as (home, work), tempfile.TemporaryDirectory(prefix="Carteth
                     and owner.work.last.get("thread") == thread
                 )
                 return thread, turn, e["id"]
-        raise RuntimeError("Real fixture tool did not start")
+        raise RuntimeError("Real fixture tool did not start: "+str(observed[-10:]))
 
     def release_work(tid, turn, ident):
         rpc.send(
@@ -202,7 +217,13 @@ with account_home() as (home, work), tempfile.TemporaryDirectory(prefix="Carteth
     owner.save_history()
     try:
         for source in ("local", "api", "codex"):
-            tid, tr, request_id = hold_work()
+            for attempt in range(2):
+                try:
+                    tid,tr,request_id=hold_work()
+                    break
+                except RuntimeError as err:
+                    print(source,type(err).__name__,str(err),flush=True)
+                    if attempt: raise
             started = time.monotonic()
             before_rows = len(owner.history)
             cfg.update(chatSource=source, whisperSource="inherit", persona=block, blockedWords="地名，天气")
@@ -259,7 +280,7 @@ with account_home() as (home, work), tempfile.TemporaryDirectory(prefix="Carteth
             assert not any(r["role"] == "pet" for r in owner.work.ledger.turns.values())
             release_work(tid, tr, request_id)
             results[source] = dict(
-                real_work_active=True,
+                real_work_active=True,work_task_provider="local Responses fixture",
                 guarded_bubble_history_voice=True,
                 guarded_utterances=guarded_voices,
                 blocked_stream_leaks=0,
@@ -308,7 +329,7 @@ with account_home() as (home, work), tempfile.TemporaryDirectory(prefix="Carteth
         assert other.history == [] and other.config["persona"] != owner.config["persona"]
         other.shutdown()
         results["shared"] = dict(
-            gallery_thumbnails=10,
+            transient_model_failures=failures, gallery_thumbnails=10,
             independent_sources=True,
             cue_checked=True,
             credential_roundtrip=True,

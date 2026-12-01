@@ -3,6 +3,8 @@
 import sys
 from pathlib import Path
 import json, hashlib, time
+from unittest.mock import patch
+from collections import Counter
 
 repo = Path(__file__).resolve().parents[1]
 install = Path(sys.argv[1]).resolve()
@@ -18,6 +20,7 @@ from dialogue import gallery
 
 app = QApplication([])
 cfg = read(install / "examples/config.json", {})
+cfg.update(randomActions=False)
 pet = Pet(cfg)
 pet.show()
 app.processEvents()
@@ -50,6 +53,7 @@ def pump(seconds):
         time.sleep(0.004)
 
 
+durations=Counter()
 sheet = None
 for number, item in enumerate(catalog):
     name = item["title"]
@@ -66,17 +70,20 @@ for number, item in enumerate(catalog):
         for i in range(count)
     ]
     pet.play(name)
-    actual = []
-    for i in range(count):
-        pet.started = time.monotonic() - (i + 0.25) / spec["fps"]
-        pix = pet.image()
-        actual.append(raw(pix))
-        assert actual[-1] == raw(ref[i]), (name, i)
-    poses = (0, 6, 12, 20)
-    assert len(set(actual)) >= 20 and len({actual[i] for i in poses}) == 4
-    assert tuple(actual) not in seen
+    duration=round(pet.until-pet.started,2)
+    assert duration==round(len(spec["timeline"])/spec["fps"],2)
+    durations[duration]+=1
+    assert atlas.width()==24*288 and atlas.height()==312 and spec["fps"]==12
+    actual=[raw(frame) for frame in ref]
+    # Each authored tick runs through the native QPixmap extraction used by paintEvent.
+    with patch("pet.time.monotonic") as clock:
+        for tick, index in enumerate(spec["timeline"]):
+            clock.return_value=pet.started+(tick+.25)/spec["fps"]
+            assert raw(pet.image())==actual[index], (name,tick,index)
+    poses=(0,6,12,20)
+    assert len({actual[i] for i in poses})==4 and tuple(actual) not in seen
     seen.add(tuple(actual))
-    metrics.append(dict(name=name, unique=len(set(actual)), key_poses=4))
+    metrics.append(dict(name=name,unique=len(set(actual)),key_poses=4,ticks=len(spec["timeline"])))
     cell = number % 18
     if cell == 0:
         sheet = QImage(1260, 9 * 134, QImage.Format_RGB32)
@@ -97,7 +104,7 @@ for number, item in enumerate(catalog):
         start = pet.pos()
         pet.play(name)
         positions = []
-        for _ in range(26):
+        for _ in range(round(duration*10)+3):
             pump(0.1)
             positions.append(pet.pos())
         dx = max(abs(p.x() - start.x()) for p in positions)
@@ -121,7 +128,19 @@ report = dict(
     matched_file_orientation=True,
     portraits=len(pictures),
     travel=travel,
+    duration_counts=dict(durations),timeline_ticks=sum(x["ticks"] for x in metrics),
 )
-assert len(metrics) == 109 and len(travel) == 7
+assert len(metrics)==109 and len(travel)==7 and len(durations)==6
+for name,expected in (("character",187),("dialogue",12)):
+    reference=repo/"docs/qa/0.2.2"/(name+"-sha256.txt")
+    entries=[]
+    for line in reference.read_text().splitlines():
+        sha,rel=line.split("  ",1)
+        target=pet.cliproot/rel if name=="character" else install/("art" if rel=="repertoire.json" else "src")/rel
+        assert digest(target)==sha,rel
+        entries.append(rel)
+    assert len(entries)==expected
+    report[name+"_hashes"]=len(entries)
+assert pet.tiles is not None and len(list(pet.tiles.glob("*.webp")))==74
 (out / "art.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf8")
 print(json.dumps(report), flush=True)

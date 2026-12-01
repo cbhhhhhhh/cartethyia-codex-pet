@@ -1,11 +1,11 @@
 # 卡提希娅 · Windows 桌宠
 
-下载 Windows x64 安装包，双击 `Cartethyia-0.2.1-Windows-x64-Setup.exe`，按提示为当前用户安装。安装包内含运行环境、基础图集、10 张对话插画和 109 段扩展动作。此版本未作 Authenticode 签名。可在 PowerShell 用 `Get-FileHash` 核对安装包的 SHA-256。[下载 Windows 安装包](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.2.1/Cartethyia-0.2.1-Windows-x64-Setup.exe) · [下载校验文件](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.2.1/SHA256SUMS-Windows.txt)
+下载 Windows x64 安装包，双击 `Cartethyia-0.2.2-Windows-x64-Setup.exe`，按提示为当前用户安装。安装包内含运行环境、基础图集、10 张对话插画和 109 段扩展动作。此版本未作 Authenticode 签名。可在 PowerShell 用 `Get-FileHash` 核对安装包的 SHA-256。[下载 Windows 安装包](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.2.2/Cartethyia-0.2.2-Windows-x64-Setup.exe) · [下载校验文件](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.2.2/SHA256SUMS-Windows.txt)
 
 ## 三步体验
 
-1. 安装完成后在 Codex 开一个本机任务，例如「用 PowerShell 显示当前日期，然后结束」。右键「工作详情」看工具、耗时与计划。任务结束后她会短跳并回到待机。多个会话并行时会继续显示其他活动回合。
-2. 慢拖到桌面中间，停一下再松开。随后按住身体，快速画圈或左右摇两下，趁还在移动时松手。右键「点播动作」能找到角色包分类。
+1. 安装完成后在 Codex 开一个本机任务，例如「用 PowerShell 显示当前日期，然后结束」。右键「工作详情」看工具、耗时与计划。主回合完成时庆祝一次，随后回到待机。子任务结束和活动目标的中间轮不会触发庆祝。多个会话并行时会继续显示其他活动回合。
+2. 在设置的「显示位置」选桌面、Codex 窗内或两个位置。可分别慢拖到半空，停一下再松开；关闭后用托盘或唤醒快捷键恢复。随后按住身体，快速画圈或左右摇两下，趁还在移动时松手。右键「点播动作」能找到角色包分类。
 3. 从开始菜单打开「卡提希娅」，到「聊天」下载并校验文字模型。单击身体，在头顶输入框送出一句话，普通回复默认纯文字。右键「配图」选一张插画，或要求卡提「给我行个礼」「刚才那个再来一次」。气泡可以中断或继续回复。右键「聊天记录」可清空当前档案。图片聊天在同一页下载视觉模型，输入框旁点击「图片」即可发送本机 PNG/JPEG，最大 8 MiB。
 
 ## 工作事件与提醒
@@ -28,7 +28,7 @@
 
 ## 升级与回退
 
-Windows 安装器面向 Windows 10 1809 及以上版本和 Windows 11 x64，实测系统为 Windows 11 专业版 23H2。可在运行 0.2.0 的同一用户下直接双击新版 EXE，保留角色、人设、模型、聊天、记忆和待办。回退时退出桌宠，再运行原版本的 Windows 安装器。再次运行 0.2.1 安装包即可重新升级。
+Windows 安装器面向 Windows 10 1809 及以上版本和 Windows 11 x64，实测系统为 Windows 11 专业版 23H2。可在运行 0.2.1 的同一用户下直接双击新版 EXE，保留角色、人设、模型、聊天、记忆和待办。回退时退出桌宠，再运行原版本的 Windows 安装器。再次运行 0.2.2 安装包即可重新升级。
 
 ## 卸载
 

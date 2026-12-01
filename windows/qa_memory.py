@@ -87,6 +87,8 @@ def say(owner, text, surface=None):
             press = QMouseEvent(QEvent.MouseButtonPress, QPointF(point), QPointF(surface.mapToGlobal(point)),
                                 Qt.LeftButton, Qt.LeftButton, Qt.NoModifier)
             QApplication.sendEvent(surface, press)
+            release=QMouseEvent(QEvent.MouseButtonRelease,QPointF(point),QPointF(surface.mapToGlobal(point)),Qt.LeftButton,Qt.NoButton,Qt.NoModifier)
+            QApplication.sendEvent(surface, release)
         assert owner.card_pet is surface and owner.card.mode == "input"
         owner.card.input.setText(text)
         owner.card.input.returnPressed.emit()
@@ -145,11 +147,11 @@ try:
         b.setting("replyArt", True)
         say(b, "太好了，真开心")
         first = b.history[-1]["picture"]
-        assert first
+        assert not first
         say(b, "太好了，真开心")
         assert not b.history[-1]["picture"]
         say(b, "太好了，真开心")
-        assert b.history[-1]["picture"] and b.history[-1]["picture"] != first
+        assert not b.history[-1]["picture"]
 
         b.setting("whisperSource", "api")
         b.setting("whisperApiModel", "synthetic-gallery")
@@ -173,7 +175,7 @@ try:
             selected.add(portrait["id"])
         assert len(selected) == 10
         result = dict(
-            rate_limited_contextual_art=True,
+            unmarked_chat_remains_text_only=True,
             clicked_gallery_items_with_matching_description_and_whisper_model=len(selected),
             tray_icon_visible=True,
             process_restart=True,

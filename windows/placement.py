@@ -4,9 +4,9 @@ from ctypes import wintypes as W
 import os
 from pathlib import PureWindowsPath
 from PySide6.QtCore import QPoint, QRect, Qt
-from PySide6.QtGui import QGuiApplication
+from PySide6.QtGui import QGuiApplication, QPainter, QPixmap
 from PySide6.QtWidgets import QLabel
-from pet import FLAGS
+from pet import MotionSurface
 
 user = C.WinDLL("user32", use_last_error=True)
 kernel = C.WinDLL("kernel32", use_last_error=True)
@@ -82,23 +82,29 @@ def window_placement(hwnd):
     if not screen:
         return None,False,hwnd
     scale, area = screen.devicePixelRatio(), screen.geometry()
-    return QRect(area.x()+round((rect.left-m.left)/scale),area.y()+round((rect.top-m.top)/scale),
-                 round((rect.right-rect.left)/scale),round((rect.bottom-rect.top)/scale)),False,hwnd
+    logical = QRect(area.x()+round((rect.left-m.left)/scale),area.y()+round((rect.top-m.top)/scale),
+                 round((rect.right-rect.left)/scale),round((rect.bottom-rect.top)/scale))
+    shown=logical.intersected(screen.availableGeometry())
+    return (shown if not shown.isEmpty() else None),False,hwnd
 
 
-class CompanionCopy(QLabel):
+class CompanionCopy(MotionSurface):
     def __init__(self, owner):
-        super().__init__(None,FLAGS | Qt.WindowDoesNotAcceptFocus)
-        self.owner = owner
-        self.setAttribute(Qt.WA_TranslucentBackground)
-        self.setScaledContents(True)
+        super().__init__(owner.config)
+        self.owner=owner
+        self.setWindowTitle("Cartethyia · Codex")
+        self.picture=QPixmap()
 
-    def bounds(self):
-        return self.screen().availableGeometry()
+    def setPixmap(self, frame):
+        self.picture=frame
+        self.update()
 
-    def mousePressEvent(self, event):
-        self.owner.card_pet = self
-        if event.button()==Qt.RightButton:
-            self.owner.menu(event.globalPosition().toPoint())
-        elif event.button()==Qt.LeftButton:
-            self.owner.compose()
+    def pixmap(self):
+        return self.picture
+
+    def paintEvent(self,event):
+        if not self.picture.isNull():
+            painter=QPainter(self)
+            painter.setRenderHint(QPainter.SmoothPixmapTransform)
+            painter.drawPixmap(self.rect(),self.picture)
+            painter.end()
