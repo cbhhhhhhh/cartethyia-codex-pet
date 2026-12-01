@@ -61,6 +61,9 @@ with tempfile.TemporaryDirectory(prefix="cart-dpi-") as folder:
         report=dict(qt_device_ratio=ratio,os_hwnd_dpi=native_dpi,monitor=pet.screen().name(),logical_size=[pet.width(),pet.height()],
                     physical_window=[w,h],hit_body=True,transparent_underlay=True,hd_tile_width=384,clip_cell_width=288,owner_edges=True,
                     scale_origin="native monitor DPI multiplied by per-process Qt scale")
+        if "--native" in sys.argv[4:]:
+            assert native_dpi == round(96 * ratio) and not os.environ.get("QT_SCALE_FACTOR")
+            report["scale_origin"] = "Windows Settings display scale on the attached physical monitor"
         Path(sys.argv[3]).write_text(json.dumps(report,indent=2),encoding="utf8")
         print(json.dumps(report),flush=True)
     finally:fn("DestroyWindow",W.BOOL,W.HWND)(sink)

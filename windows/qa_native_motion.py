@@ -16,13 +16,14 @@ import win32api as A
 import win32process
 
 
-def run_native(pid):
+def run_native(pid, actual_cursor=False):
     ctypes.windll.user32.SetThreadDpiAwarenessContext(ctypes.c_void_p(-4))
     found = []
     G.EnumWindows(
         lambda h, _: (
             found.append(h)
-            if win32process.GetWindowThreadProcessId(h)[1] == pid and G.GetWindowText(h) == "Cartethyia"
+            if win32process.GetWindowThreadProcessId(h)[1] == pid and G.IsWindowVisible(h)
+            and G.GetWindowText(h) == "Cartethyia" and "QWindowTool" in G.GetClassName(h)
             else None
         ),
         None,
@@ -31,6 +32,28 @@ def run_native(pid):
     l, t, r, b = G.GetWindowRect(h)
 
     def drag(path, pause):
+        if actual_cursor:
+            from qa_session import desktop_status
+            assert not desktop_status()["locked"]
+            G.SetWindowPos(h, C.HWND_TOPMOST, 0, 0, 0, 0, C.SWP_NOMOVE | C.SWP_NOSIZE | C.SWP_NOACTIVATE)
+            x0, y0 = path[0]
+            offset = next(((dx, dy) for dy in (0, -8, 8, -16, 16) for dx in (0, -8, 8, -16, 16)
+                           if G.WindowFromPoint((x0 + dx, y0 + dy)) == h), None)
+            assert offset is not None, dict(target=G.GetWindowRect(h), visible=bool(G.IsWindowVisible(h)),
+                                           input_point=(x0,y0), hit_class=G.GetClassName(G.WindowFromPoint((x0,y0))))
+            path = [(x + offset[0], y + offset[1]) for x, y in path]
+            A.SetCursorPos(path[0])
+            assert G.WindowFromPoint(path[0]) == h, "The physical cursor must hit the pet"
+            A.mouse_event(C.MOUSEEVENTF_LEFTDOWN, 0, 0, 0, 0)
+            try:
+                for point in path[1:]:
+                    A.SetCursorPos(point)
+                    time.sleep(.012)
+                time.sleep(pause)
+            finally:
+                A.mouse_event(C.MOUSEEVENTF_LEFTUP, 0, 0, 0, 0)
+            time.sleep(.04)
+            return
         for i, point in enumerate(path):
             x, y = G.ScreenToClient(h, point)
             lp = x & 65535 | (y & 65535) << 16
@@ -44,6 +67,13 @@ def run_native(pid):
         )
 
     def drop(target):
+        if actual_cursor:
+            deadline = time.monotonic() + 15
+            while time.monotonic() < deadline:
+                last = G.GetWindowRect(h)
+                time.sleep(.2)
+                if G.GetWindowRect(h) == last:
+                    break
         l, t, r, b = G.GetWindowRect(h)
         center = ((l + r) // 2, (t + b) // 2)
         path = [
@@ -67,6 +97,8 @@ def run_native(pid):
         and abs((middle[1] + middle[3]) // 2 - center[1]) < 5
     ), (center, middle)
     out = {"slow_drop_middle": middle, "delivery": "SendMessageTimeoutW to installed layered HWND"}
+    if actual_cursor:
+        out["delivery"] = "physical desktop cursor and Windows mouse input"
     for kind in ("circle", "shake"):
         l, t, r, b = drop(center)
         x, y = (l + r) // 2, (t + b) // 2
@@ -102,6 +134,11 @@ if __name__ == "__main__":
         home = data / "codex"
         (home / "sessions").mkdir(parents=True)
         env = dict(os.environ, LOCALAPPDATA=folder, CODEX_HOME=str(home))
+        if "--actual-cursor" in sys.argv[3:]:
+            settings = data / "CartethyiaPet/profiles/qa-motion/config.json"
+            settings.parent.mkdir(parents=True)
+            settings.write_text(json.dumps(dict(x=255, y=185, size=144, randomActions=False, roaming=False,
+                                                hideFullscreen=False, placement="desktop")), encoding="utf8")
         lock = data / "CartethyiaPet" / "instance-qa-motion.lock"
         subprocess.run(
             [app / "Cartethyia.exe", "--profile", "qa-motion", "--background"], env=env, check=True
@@ -128,7 +165,13 @@ if __name__ == "__main__":
                 if windows:
                     break
                 time.sleep(0.05)
-            result = run_native(pid)
+            actual_cursor = "--actual-cursor" in sys.argv[3:]
+            previous = A.GetCursorPos() if actual_cursor else None
+            try:
+                result = run_native(pid, actual_cursor)
+            finally:
+                if previous is not None:
+                    A.SetCursorPos(previous)
             Path(sys.argv[2]).write_text(json.dumps(result, indent=2), encoding="utf8")
             print(json.dumps(result))
         finally:

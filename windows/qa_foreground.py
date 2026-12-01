@@ -241,7 +241,10 @@ def real_window_gestures(owner):
     finally:mouse(4,0,0,0,0)
     pump(.08)
     parked=target.pos();pump(.42)
-    assert parked==target.pos() and bounds.contains(target.geometry()) and not target.physics.isActive()
+    assert parked==target.pos() and bounds.contains(target.geometry()) and not target.physics.isActive(), dict(
+        parked=parked.toTuple(), later=target.pos().toTuple(), rect=target.geometry().getRect(),
+        bounds=bounds.getRect(), active=target.physics.isActive(), visible=target.isVisible(),
+        foreground=int(user.GetForegroundWindow() or 0), host=int(owner.copy.host_handle or 0) if hasattr(owner.copy,"host_handle") else None)
     assert abs(target.geometry().center().x()-(p.x()+44))<=3
     p=down()
     try:

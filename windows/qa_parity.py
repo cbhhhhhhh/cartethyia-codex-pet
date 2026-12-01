@@ -20,7 +20,7 @@ from qa_session import desktop_status
 scratch=tempfile.TemporaryDirectory(prefix="cart-render-")
 os.environ.update(LOCALAPPDATA=scratch.name,CODEX_HOME=str(Path(scratch.name)/"codex"))
 from PySide6.QtCore import QEvent,QPoint,QPointF,QRect,Qt
-from PySide6.QtGui import QColor,QFontInfo,QImage,QKeyEvent,QMouseEvent,QPainter,QPixmap
+from PySide6.QtGui import QColor,QFontInfo,QImage,QMouseEvent,QPainter,QPixmap
 from PySide6.QtNetwork import QLocalServer
 from PySide6.QtWidgets import QApplication,QScrollArea,QTextEdit
 import app as host
@@ -68,20 +68,49 @@ def check_world():
     # Clipboard in this test holds synthetic text only. Restore the user's clipboard afterward.
     unlocked=not desktop_status()["locked"]
     if unlocked:
+        from ctypes import wintypes
+        user=ctypes.windll.user32
+        user.GetForegroundWindow.restype=wintypes.HWND
+        user.SetForegroundWindow.argtypes=[wintypes.HWND]
+        user.keybd_event.argtypes=[wintypes.BYTE,wintypes.BYTE,wintypes.DWORD,ctypes.c_size_t]
+        hwnd=int(owner.settings.winId())
+        previous=user.GetForegroundWindow()
+        owner.settings.raise_()
+        owner.settings.activateWindow()
+        user.SetForegroundWindow(hwnd)
+        pump(.12)
+        if user.GetForegroundWindow()!=hwnd:
+            user.keybd_event(0x12,0,0,0)
+            user.keybd_event(0x12,0,2,0)
+            user.SetForegroundWindow(hwnd)
+            pump(.15)
+        field.setFocus()
+        assert user.GetForegroundWindow()==hwnd and qt.focusWidget() is field
         clipboard=qt.clipboard()
         ole=ctypes.OleDLL("ole32")
         original=ctypes.c_void_p()
         ole.OleGetClipboard(ctypes.byref(original))
         try:
             clipboard.setText(text)
-            for kind in (QEvent.KeyPress,QEvent.KeyRelease):
-                QApplication.sendEvent(field,QKeyEvent(kind,Qt.Key_V,Qt.ControlModifier))
+            assert user.GetForegroundWindow()==hwnd and qt.focusWidget() is field
+            for key,flags in ((0x11,0),(ord("V"),0),(ord("V"),2),(0x11,2)):
+                user.keybd_event(key,0,flags,0)
+            pump(.15)
             assert field.toPlainText()==text and read(stored,{})["persona"]==text
         finally:
-            ole.OleSetClipboard(original)
+            for attempt in range(30):
+                try:
+                    ole.OleSetClipboard(original)
+                    break
+                except OSError:
+                    if attempt == 29:
+                        raise
+                    pump(.05)
             if original.value:
                 vtable=ctypes.cast(original,ctypes.POINTER(ctypes.POINTER(ctypes.c_void_p))).contents
                 ctypes.WINFUNCTYPE(ctypes.c_ulong,ctypes.c_void_p)(vtable[2])(original)
+            if previous and user.GetForegroundWindow()==hwnd:
+                user.SetForegroundWindow(previous)
     else:
         field.setPlainText(text)
         assert read(stored,{})["persona"]==text
