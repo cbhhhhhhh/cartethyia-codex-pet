@@ -1,22 +1,14 @@
-# 安装卡提希娅桌宠 0.2.2
+# Codex Pet Plus for macOS
 
-适用于 M 系列芯片、macOS 27.2 或更新版本，以及装有 Codex 桌面版的 Mac。查看「苹果菜单 → 关于本机」可核对系统与芯片。
+需要 Apple Silicon（M 系列）、macOS 27.2 或更新版本，以及支持本地插件的 Codex 桌面应用。
 
-1. 从 [0.2.2 发布页](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/tag/v0.2.2) 下载 `Cartethyia-Codex-Pet-macOS-arm64.zip` 并解压。
-2. 双击解压目录里的 **安装.command**，选择完整安装。本地文字聊天首次约下载 1.1 GB 的 llama.cpp 与 Qwen 模型，以后可离线运行。只想看工作状态可选「仅事件」。这条安装路径也支持之后直接在设置中选用 API 或 Codex 聊天。安装到当前账户的「应用程序」，无需管理员权限。
-3. 在 Codex 的「设置 → Hooks」审阅 pet-plus 的 hooks，再发一条新消息。单击卡提聊天，右键点播动作、预览配图、查询账户额度或当前任务用量。工作详情移到了右键菜单。
-4. 从应用列表打开 **Codex Pet Plus** 进入设置。「聊天」可以编辑人设与禁用话题。「模型」可以分别选择聊天和碎碎念的来源。本地默认使用 Qwen2.5-1.5B-Instruct。选择 API 或 Codex 后，该通道才会向所选服务发送生成所需的数据。
+1. 下载 macOS arm64 的 DMG 及同名 `.sha256`。在下载目录执行 `shasum -a 256 -c Codex-Pet-Plus-0.3.0-macOS-arm64.dmg.sha256`。
+2. 打开磁盘映像，将 **Codex Pet Plus.app** 拖到 **Applications**。从 0.2.2 升级时，先退出旧桌宠，再用新版替换 **原来同一位置** 的应用。早期安装器默认放在个人主目录的「应用程序」中。
+3. 从应用程序打开，先选角色和摆放位置，点「下一步」后选择陪伴方式，再点 **连接本机 Codex**。若 Codex 提示审阅 hooks，在 Codex 的设置中确认，然后开启一个新回合。桌宠使用本地签名。若 macOS 阻止首次打开，在核对校验值后，到「系统设置 → 隐私与安全性」对这个应用使用「仍要打开」。
+4. 在桌宠右键或菜单栏进 **角色库**，预览动作、切换角色、导入 `.petpack` 或检查该角色的更新。点击「仅工作提醒」模式下的设置可按需开启 Codex 账户或 API。API 密钥存入钥匙串或由指定环境变量提供。
+5. 旧版档案在首次读取时迁入卡提的角色目录。旧模型可在「设置 → 模型」查看容量并手动移入废纸篓。聊天中途切换角色会中断当前回复。角色更新保留用户填写的人设和历史。
+6. **完全卸载**会删除角色设置和记忆。若要保留，先退出应用并复制整个 `~/Library/Application Support/CodexPetPlus`。执行 `bash "$HOME/Library/Application Support/CodexPetPlus/installer/uninstall.sh" --local-only` 卸载本机插件与应用。需要恢复以前明确同步过的 Codex 宠物偏好时，去掉 `--local-only`。
 
-可用发布页的 `SHA256SUMS` 校验压缩包。在存有两个下载文件的目录运行 `shasum -a 256 -c SHA256SUMS`。应用采用本地签名。若系统提示无法验证开发者，核对来源与校验值后，可在「系统设置 → 隐私与安全性」查看本次打开选项。也可以下载同版本源码，安装 Apple Command Line Tools 后运行 `./install.sh --full`。
+## English
 
-## 更新、回退与卸载
-
-直接运行新版安装器会保留角色设置和聊天。回退时从[版本列表](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases)下载所需的 Mac 安装包，退出桌宠后运行该版安装器。建议先复制 `~/Library/Application Support/CodexPetPlus/profiles/` 留存新版配置和记忆。
-
-只想收起卡提时按 Control + Option + P。菜单栏的 ♧ 可再次显示她。完整卸载会删除桌宠、下载的模型、本地聊天与本地插件。安装器在首次改写 Codex 配置前备份原文件，卸载时保留用户后来添加的其他配置。
-
-```sh
-/bin/bash "$HOME/Library/Application Support/CodexPetPlus/installer/uninstall.sh"
-```
-
-自己保存到钥匙串的兼容 API 密钥可在「钥匙串访问」中按服务名 `local.cartethyia.petplus.api` 查找并删除。
+Requires Apple Silicon, macOS 27.2 or newer, and Codex Desktop with local plugin support. Verify the DMG against its SHA-256 file, drag the app to Applications, then launch the installed copy. On upgrade, quit the old pet and replace the copy in its original Applications folder. In the welcome window choose a character and placement. On the second screen choose reminder/chat mode, then select **Connect local Codex**. Review the pet hooks in Codex if prompted. This release is locally signed. If macOS blocks the verified application, use **Open Anyway** in Privacy & Security. The character library is available in the pet and menu-bar menus. To uninstall, back up your support directory if you want to keep your memories, then run the command above.

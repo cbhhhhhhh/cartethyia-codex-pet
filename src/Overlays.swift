@@ -18,7 +18,7 @@ final class CardState: ObservableObject {
   @Published var tipX: CGFloat = 120
   @Published var mode = PetCard.details
   @Published var message = ""
-  @Published var speaker = "Cartethyia"
+  @Published var speaker = ""
   @Published var target = ""
   @Published var art: ChatPair?
   @Published var recording = false
@@ -72,7 +72,7 @@ struct PetCardView: View {
       } else {
         HStack {
           Text(card.mode == .todos ? "待办事项" : card.mode == .usage ? "当前任务用量" : card.speaker)
-            .font(card.speaker == "Cartethyia" && card.mode != .todos
+            .font(card.speaker == state.character.nameEN && card.mode != .todos
                   ? .system(size: 13, weight: .semibold, design: .serif).italic() : PetLettering.title(14))
           Spacer()
           if card.mode == .compose { icon("聊天记录", "clock.arrow.circlepath") { host.showHistory() } }
@@ -117,7 +117,7 @@ struct PetCardView: View {
       case .compose:
         HStack(spacing: 8) {
           CardPortrait(sprite: host.sprite, mood: .curious, variant: card.variant).frame(width: 48,height: 46)
-          PetInput(text: $state.draft, submit: submit).frame(height: 28)
+          PetInput(text: $state.draft, name:state.character.shortName, submit: submit).frame(height: 28)
         }
         if let url = state.attachment {
           HStack {
@@ -260,7 +260,7 @@ extension Host {
     if panel.frame.size != desired { panel.setContentSize(desired) }
     panel.title =
       mode == .details
-      ? "卡提 · 工作详情" : mode == .compose ? "卡提 · 输入" : mode == .todos ? "卡提 · 待办" : "卡提 · 气泡"
+      ? s.character.shortName+" · 工作详情" : mode == .compose ? s.character.shortName+" · 输入" : mode == .todos ? s.character.shortName+" · 待办" : s.character.shortName+" · 气泡"
     panel.ignoresMouseEvents = false
     let parent = useWindowPet && windowPet.isVisible ? windowPet : overlay
     if panel.parent !== parent {
@@ -330,7 +330,7 @@ extension Host {
     refreshHoverKeys()
   }
   func showSpoken(
-    _ text: String, title: String = "Cartethyia", target: String = "", duration: Double = 9,
+    _ text: String, title: String = "", target: String = "", duration: Double = 9,
     art: ChatPair? = nil, mood: CardMood = .calm, picture: String = "", priority:Int = 3
   ) {
     if !overlay.isVisible {
@@ -357,7 +357,7 @@ extension Host {
     card.picture = picture
     card.art = art
     card.message = text
-    card.speaker = title
+    card.speaker = title.isEmpty ? s.character.nameEN : title
     card.target = target
     surface(.speech)
     if duration > 0 {
@@ -392,8 +392,9 @@ extension Host {
       return i
     }
     m.autoenablesItems = false
-    add(sleeping ? "叫醒卡提" : "睡觉", "sleep")
-    add("和卡提说话　T", "chat", nil, !sleeping && s.config.chat && chatModelReady)
+    add("角色库…","library")
+    add(sleeping ? "叫醒"+s.character.shortName : "睡觉", "sleep")
+    add(s.config.chat && chatModelReady ? "和"+s.character.shortName+"说话　T" : "选择聊天方式…", "chat", nil, !sleeping)
     add("说句碎碎念", "whisper", nil, !sleeping && whisperModelReady)
     add("待办事项　D", "todos", nil, !sleeping)
     add("工作详情", "details", nil, !sleeping)
@@ -460,7 +461,7 @@ extension Host {
     }
     if cmd.hasPrefix("picture:"), !sleeping {
       if !whisperModelReady {
-        showSpoken("配图可以预览。启用碎碎念模型后，点图还可以听卡提说一句。", duration: 6)
+        showSpoken("配图可以预览。启用碎碎念模型后，点图还可以听"+s.character.shortName+"说一句。", duration: 6)
         return
       }
       closeCard()
@@ -517,6 +518,7 @@ extension Host {
       }
     case "roam": s.config.roaming = !(s.config.roaming ?? false)
     case "history": showHistory()
+    case "library": openLibrary()
     case "settings": settings()
     case "hide": toggle()
     case "codex":
@@ -526,8 +528,7 @@ extension Host {
       }
     case "reload":
       send(["op":"gallery-refresh"])
-      if let data = try? Data(contentsOf: s.folder.appendingPathComponent("config.json")),
-        let cfg = try? JSONDecoder().decode(Config.self, from: data)
+      if let cfg = Config.load(s.folder.appendingPathComponent("config.json"))
       {
         currentPack = ""
         s.config = cfg

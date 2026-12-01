@@ -56,11 +56,11 @@ class Behavior022(unittest.TestCase):
                 def stub(*args,**kwargs):
                     captured.append(str(args))
                     return dict(text="我陪你。[动作:提裙行骑士礼][图:送你一颗心]",emotion="happy",action="waving")
-                provider={"local":"generate","api":"api_chat","codex":"codex_chat"}[cfg.get("chatSource","local")]
+                provider={"api":"api_chat","codex":"codex_chat"}[cfg["chatSource"]]
                 with patch("pet_response."+provider,side_effect=stub):
                     result=answer(folder,folder,cfg,[],"你好",whisper,mode,None,forced,"","",threading.Event(),lambda _:None)
                 return result,captured[0]
-            for route in ("local","api","codex"):
+            for route in ("api","codex"):
                 cfg=dict(chatSource=route,model="local",apiModel="api",codexModel="codex",chatImages=True,chatActions=True)
                 result,prompt=call(cfg)
                 self.assertEqual((result["picture"],result["clip"]),("happy-1","提裙行骑士礼"))
@@ -111,9 +111,9 @@ class Behavior022(unittest.TestCase):
         self.assertEqual(r.snapshot(3)["task"],"当前计划")
 
     def test_action_only_reply_does_not_invent_a_line(self):
-        with tempfile.TemporaryDirectory() as tmp, patch("pet_response.generate",return_value=dict(text="[动作:提裙行骑士礼]",emotion="calm",action="idle")):
+        with tempfile.TemporaryDirectory() as tmp, patch("pet_response.api_chat",return_value=dict(text="[动作:提裙行骑士礼]",emotion="calm",action="idle")):
             folder=Path(tmp)
-            result=answer(folder,folder,{},[],"你好",False,"",None,"","","",threading.Event(),lambda _:None)
+            result=answer(folder,folder,{"chatSource":"api"},[],"你好",False,"",None,"","","",threading.Event(),lambda _:None)
             self.assertEqual((result["text"],result["clip"],result["picture"]),("","提裙行骑士礼",""))
 
     def test_work_result_after_parallel_tools(self):

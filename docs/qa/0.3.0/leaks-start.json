@@ -1,0 +1,15 @@
+{
+  "time": 1796146659.889302,
+  "gui": {
+    "pid": 67147,
+    "leaks": 0,
+    "bytes": 0,
+    "exit": 0
+  },
+  "broker": {
+    "pid": 67155,
+    "leaks": 0,
+    "bytes": 0,
+    "exit": 0
+  }
+}

@@ -1,7 +1,7 @@
-"""Opt-in chat integration; test a local model, local HTTP provider, and an existing Codex login.
+"""Test a compatible API with a loopback fixture, plus an optional existing Codex login.
 
 Only synthetic prompts use the account. No secrets, personal chats or session identifiers
-are written to the report. Use --account explicitly on a Mac with the local model installed.
+are written to the report. Use --account only for an explicitly authorized live provider check.
 """
 import argparse
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -46,7 +46,6 @@ with tempfile.TemporaryDirectory(prefix="pet-model-",dir="/tmp") as tmp:
         if (real/name).exists():
             shutil.copyfile(real/name,home/name);(home/name).chmod(0o600)
     (home/"config.toml").write_text('model="gpt-6.2-sol"\n[features]\nplugins=false\napps=false\n')
-    (base/"runtime").symlink_to(Path.home()/"Library/Application Support/CodexPetPlus/runtime",target_is_directory=True)
     env=dict(os.environ,PET_PLUS_HOME=str(base),CODEX_HOME=str(home))
     broker=subprocess.Popen([sys.executable,"-B","-u",str(args.resources/"broker.py"),"main"],env=env,
                             stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True)
@@ -76,10 +75,10 @@ with tempfile.TemporaryDirectory(prefix="pet-model-",dir="/tmp") as tmp:
     result={}
     try:
         until(kind("history"));work_event("tool");until(lambda e:e["type"]=="status" and e["state"]=="working")
-        cfg=dict(pack="cartethyia",chat=True,whispers=False,model="qwen2.5-1.5b-instruct-q4_k_m.gguf",
+        cfg=dict(pack="cartethyia",chat=True,whispers=False,
                  apiURL=f"http://127.0.0.1:{fixture.server_port}/v1",apiModel="fixture",rounds=2,
                  replyArt=False,persona="你叫纸船。不要出现地名和天气。")
-        for route in (("local","api","codex") if args.account else ("local","api")):
+        for route in (("api","codex") if args.account else ("api",)):
             send("config",config=dict(cfg,chatSource=route,whisperSource="inherit"))
             send("chat",text="不要重复这个问题。北京的天气怎么样？")
             answer,seen=until(kind("reply"))
@@ -96,7 +95,7 @@ with tempfile.TemporaryDirectory(prefix="pet-model-",dir="/tmp") as tmp:
             send("cancel")
             send("usage",selected="",refresh=False)
             until(kind("usage"));time.sleep(.8)
-            file=base/"profiles/main/history.json";history=json.loads(file.read_text())
+            file=base/"profiles/main/characters/cartethyia/history.json";history=json.loads(file.read_text())
             expected=len(result)+1
             assert len(history)==expected,(route,len(history),expected)
             state=json.loads((base/"profiles/main/status.json").read_text())

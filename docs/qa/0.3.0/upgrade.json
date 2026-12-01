@@ -1,0 +1,18 @@
+{
+  "starting installed version 0.2.2": true,
+  "0.2.2 GUI and broker launched": true,
+  "DMG Applications link": true,
+  "DMG version 0.3.0": true,
+  "DMG signature": true,
+  "DMG has no local inference engine or weights": true,
+  "0.3.0 migrated old records": true,
+  "legacy local config stayed offline": true,
+  "user persona, rounds, placement retained": true,
+  "rolled back 0.2.2 executable and original history": true,
+  "registration can repeat": true,
+  "reinstall preserves original config backup": true,
+  "uninstaller restricted to temporary home": true,
+  "uninstall removed temporary app and support": true,
+  "uninstall restored Codex configuration byte-for-byte": true,
+  "unrelated Codex pet kept": true
+}

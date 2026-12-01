@@ -49,15 +49,18 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
   var globalMouse: Any?, localMouse: Any?
   var lastAdvance = 0.0
   var muteHot: EventHotKeyRef?, quitHot: EventHotKeyRef?, syncing = false
+  let libraryControls=LibraryControls(), cleanupControls=CleanupControls()
+  var libraryWindow:NSWindow?, wizardWindow:NSWindow?
+  var roleToken=UUID().uuidString
   var eventMode: Bool {
     FileManager.default.fileExists(atPath: support.appendingPathComponent("events-only").path)
   }
   var chatModelReady: Bool {
-    !eventMode || ["api", "codex"].contains(s.config.chatSource ?? "local")
+    ["api", "codex"].contains(s.config.chatSource ?? "")
   }
   var whisperModelReady: Bool {
     let source = s.config.whisperSource ?? "inherit"
-    return !eventMode || (source == "inherit" ? chatModelReady : ["api", "codex"].contains(source))
+    return (source == "inherit" ? chatModelReady : ["api", "codex"].contains(source))
   }
   var nativeMode: Bool {
     guard let data = try? Data(contentsOf: support.appendingPathComponent("native-account.json")),
@@ -79,15 +82,13 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
     }
     try? FileManager.default.createDirectory(
       at: s.folder, withIntermediateDirectories: true, attributes: [.posixPermissions: 0o700])
-    if let d = try? Data(contentsOf: s.folder.appendingPathComponent("config.json")),
-      let cfg = try? JSONDecoder().decode(Config.self, from: d)
-    {
+    if let cfg = Config.load(s.folder.appendingPathComponent("config.json")) {
       s.config = cfg
     } else if s.packList.contains(s.profile) {
-      s.config.pack = s.profile
+      s.config.select(s.profile)
     }
     s.config.migrateWords()
-    overlay.title = "Cartethyia Companion"
+    overlay.title = s.character.nameEN + " Companion"
     overlay.isOpaque = false
     overlay.backgroundColor = .clear
     overlay.hasShadow = false
@@ -99,7 +100,7 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
     overlay.contentView = sprite
     item = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
     item.button?.title = "♧"
-    item.button?.toolTip = "卡提桌面伙伴"
+    item.button?.toolTip = "Codex Pet Plus"
     UNUserNotificationCenter.current().delegate = self
     s.changed = { [weak self] in self?.apply() }
     apply()
@@ -126,7 +127,20 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
     }
     installEditMenu()
     installPetInputs()
-    startBroker()
+    if FileManager.default.isExecutableFile(atPath:support.appendingPathComponent("runtime/python/bin/python3").path) {
+      startBroker()
+    } else {
+      runResource("configure-app.sh",["--runtime"]) { ok,msg in
+        if ok {self.startBroker()} else {self.s.health=msg; self.showWizard()}
+      }
+    }
+    if s.profile=="main" && setupComplete {
+      let installed=Bundle.main.bundleURL.resolvingSymlinksInPath().standardizedFileURL
+      let recorded=support.appendingPathComponent("active-app").resolvingSymlinksInPath().standardizedFileURL
+      if installed.path != recorded.path && !installed.path.hasPrefix("/Volumes/") && !installed.path.contains("/AppTranslocation/") {
+        runResource("configure-app.sh",[]) { ok,text in if !ok {self.s.health=text;self.showWizard()} }
+      }
+    }
     menu()
     heartbeatTimer = Timer.scheduledTimer(withTimeInterval: 3, repeats: true) { [weak self] _ in
       guard let self = self, let p = self.process, p.isRunning,
@@ -142,10 +156,10 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
       forName: NSApplication.didChangeScreenParametersNotification, object: nil, queue: .main
     ) { [weak self] _ in self?.settle() }
     // Finder/Launchpad opens the controls even on a cold launch. Auxiliary profiles start quietly.
-    if CommandLine.arguments.count == 1 { settings() }
+    if s.profile=="main" && !setupComplete {showWizard()} else if CommandLine.arguments.count == 1 { settings() }
   }
   func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows: Bool) -> Bool {
-    settings()
+    if setupComplete {settings()} else {showWizard()}
     return false
   }
   func timers(_ on: Bool) {
@@ -233,7 +247,10 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
     if !cfg.chat && s.talking { cancel() }
     guard cfg.size.isFinite && cfg.x.isFinite && cfg.y.isFinite else { return }
     if cfg.pack != currentPack {
-      if sprite.load(cfg.pack) { currentPack = cfg.pack } else { s.health = "宠物包无法读取：" + cfg.pack }
+      if sprite.load(cfg.pack) {
+        if !currentPack.isEmpty {resetCharacterSurface()}
+        currentPack = cfg.pack;overlay.title=s.character.nameEN+" Companion";chatWindow?.title=s.character.shortName+" · 聊天记录"
+      } else { s.health = "宠物包无法读取：" + cfg.pack }
     }
     if cfg.shortcut != currentShortcut { bindHotkey(cfg.shortcut) }
     let h = max(88, min(288, cfg.size))
@@ -252,6 +269,7 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
     if let d = try? JSONEncoder().encode(s.config),
       var cfg = try? JSONSerialization.jsonObject(with: d) as? [String: Any]
     {
+      cfg.removeValue(forKey:"rolePreferences");cfg["roleToken"]=roleToken
       if !chatModelReady { cfg["chat"] = false }
       if !whisperModelReady { cfg["whispers"] = false; cfg["dreams"] = false }
       cfg["whisperReady"] = whisperModelReady
@@ -271,9 +289,11 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
       let e = m.addItem(withTitle: title, action: action, keyEquivalent: "")
       e.target = self
     }
-    add((s.config.placement == "off" || surfaceHidden) ? "唤醒卡提" : "收起卡提", #selector(toggle))
-    add("和卡提说话", #selector(showChat))
+    add((s.config.placement == "off" || surfaceHidden) ? "唤醒"+s.character.shortName : "收起"+s.character.shortName, #selector(toggle))
+    add(s.config.chat && chatModelReady ? "和"+s.character.shortName+"说话" : "选择聊天方式…", #selector(showChat))
     add("聊天记录", #selector(showHistory))
+    add("角色库…", #selector(openLibrary))
+    add("初次设置…", #selector(showWizard))
     add("设置…", #selector(settings))
     add(s.config.muted ? "取消静音" : "静音", #selector(mute))
     add("新建独立伙伴窗口", #selector(extra))
@@ -534,7 +554,7 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
     } else {
       act("waving")
     }
-    if s.config.chat && chatModelReady { showChat() } else { sayBubble("我在这里。", thread: "") }
+    if (s.config.chat && chatModelReady) || s.config.pendingProviderChoice==true { showChat() } else { sayBubble("我在这里。", thread: "") }
   }
   func workPose() {
     let state = presentedWork
@@ -567,24 +587,28 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
     return w
   }
   @objc func settings() {
-    if settingsWindow == nil { settingsWindow = window("卡提 · 设置", Settings(state: s, host: self)) }
+    if settingsWindow == nil { settingsWindow = window("Codex Pet Plus · 设置", Settings(state: s, host: self)) }
     present(settingsWindow)
   }
   @objc func showChat() {
-    guard !sleeping, s.config.chat, chatModelReady else { return }
+    guard !sleeping else {return}
+    guard s.config.chat && chatModelReady else {
+      if s.config.pendingProviderChoice==true{s.config.pendingProviderChoice=false}
+      s.settingsTab=chatModelReady ? "聊天" : "模型";settings();return
+    }
     if !overlay.isVisible { toggle() }
     if s.talking {
       showSpoken(s.partial.isEmpty ? "…" : s.partial, duration: 0)
       return
     }
     bubbleTimer?.invalidate()
-    card.speaker = "Cartethyia"
+    card.speaker = s.character.nameEN
     card.note = ""
     surface(.compose, focus: true)
   }
   @objc func showHistory() {
     if chatWindow == nil {
-      chatWindow = window("卡提 · 聊天记录", ChatView(state: s, host: self, edits: historyEdits))
+      chatWindow = window(s.character.shortName+" · 聊天记录", ChatView(state: s, host: self, edits: historyEdits))
     }
     present(chatWindow)
   }
@@ -706,6 +730,8 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
   func handle(_ m: [String: Any]) {
     let text = m["text"] as? String ?? ""
     let thread = m["thread"] as? String ?? ""
+    if let type=m["type"] as? String, ["gallery","history","partial","reply","whisper","dream","archive-entry","interrupted","failure","action-line"].contains(type),
+       m["roleToken"] as? String != roleToken { return }
     switch m["type"] as? String {
     case "web-presence":
       browserActive = m["active"] as? Bool == true
@@ -904,7 +930,7 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
   }
   func notify(_ text: String, _ id: String) {
     let c = UNMutableNotificationContent()
-    c.title = "Cartethyia"
+    c.title = s.character.name
     c.body = text
     c.userInfo = ["thread": id]
     if s.config.sound { c.sound = .default }

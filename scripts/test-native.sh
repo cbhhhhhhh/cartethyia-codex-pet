@@ -2,8 +2,13 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 mkdir -p .build/qa
-scratch=$(mktemp -d "${TMPDIR:-/tmp}/cppqa.XXXXXXXX")
-trap 'rm -rf "$scratch"' EXIT
+scratch=$(mktemp -d /tmp/cppqa.XXXXXXXX)
+fixture_pid=""
+cleanup() {
+  if [[ -n "$fixture_pid" ]]; then kill "$fixture_pid" 2>/dev/null || true; fi
+  rm -rf "$scratch"
+}
+trap cleanup EXIT
 out="$scratch/Test.app/Contents"
 mkdir -p "$out/MacOS" "$out/Resources" "$scratch/data"
 export PET_PLUS_CLI_TEST="$PWD/tests/local-codex.py"
@@ -14,21 +19,15 @@ cp ".build/Codex Pet Plus.app/Contents/Info.plist" "$out/"
 /usr/libexec/PlistBuddy -c 'Set CFBundleIdentifier local.cartethyia.test' "$out/Info.plist"
 swiftc -O -swift-version 5 $(find src -name "*.swift" ! -name main.swift) tests/native/Release022.swift tests/native/main.swift -o "$out/MacOS/Companion"
 clang -Os -DPET_PLUS_TEST -fobjc-arc -Wno-incompatible-pointer-types -framework Foundation src/hook.m -o "$out/MacOS/pet-hook"
+cp -cR ".build/Codex Pet Plus.app/Contents/Resources/." "$out/Resources/"
 cp tests/fixtures/behavior-0.2.2.json "$out/Resources/behavior-fixture.json"
-cp scripts/pet-python "$out/Resources/"
-cp src/*.py src/api-prices.json art/repertoire.json "$out/Resources/"
 cp ".build/Codex Pet Plus.app/Contents/MacOS/pet-place" "$out/MacOS/"
-ditto src/web "$out/Resources/web"
-ditto ".build/Codex Pet Plus.app/Contents/Resources/pets" "$out/Resources/pets"
-model_dir="$HOME/Library/Application Support/CodexPetPlus/runtime"
-if [[ ! -f "$model_dir/qwen2.5-1.5b-instruct-q4_k_m.gguf" ]]; then model_dir="$PWD/.runtime"; fi
-ln -s "$model_dir" "$PET_PLUS_HOME/runtime"
-if [[ -d "$HOME/Library/Application Support/CodexPetPlus/appearance" ]]; then
- ln -s "$HOME/Library/Application Support/CodexPetPlus/appearance" "$PET_PLUS_HOME/appearance"
-elif [[ -d "$PWD/.build/character-repertoire" ]]; then
- mkdir -p "$PET_PLUS_HOME/appearance/cartethyia"
- ln -s "$PWD/.build/character-repertoire" "$PET_PLUS_HOME/appearance/cartethyia/current"
-fi
+"$out/Resources/configure-app.sh" --runtime
+ln -s "$scratch/Test.app" "$PET_PLUS_HOME/active-app"
+echo '{}' > "$PET_PLUS_HOME/onboarding-v3.json"
+python3 -B tests/fixtures/native-chat.py "$PET_PLUS_HOME/profiles/main/config.json" &
+fixture_pid=$!
+for ((i=0;i<60;i++)); do [[ ! -s "$PET_PLUS_HOME/profiles/main/config.json" ]] || break; sleep 0.05; done
 codesign --force --sign - "$scratch/Test.app"
 "$out/MacOS/Companion" release022 > .build/qa/release022.json
 if [[ "${1:-}" == "--release022" ]]; then exit 0; fi

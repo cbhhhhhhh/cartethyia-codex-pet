@@ -1,6 +1,12 @@
 # 架构与本机勘察
 
 
+## macOS 0.3.0
+
+`src/characters.py` resolves bundled, independently updated and loose local characters. Pack imports verify a bounded data-only archive, dimensions, frame indices and file hashes before committing the version pointer. The app stores defaults and art in the pack; per-profile user overrides, dialogue, images and memory live under Application Support. Switching inside the library rotates a session token, cancels model generation and reloads the visible character. The work reducer and token ledger continue monitoring the same real Codex turns. The local browser and native windows use the same authenticated character gallery.
+
+`src/Characters.swift` provides the character library and a separate sprite renderer for previews. `src/Onboarding.swift` registers the local plugin through Codex's CLI and controls initial placement and explicit provider choice. The signed DMG contains the Mac app, both complete packs and a checksum-pinned CPython archive. The protected interpreter processes local events. Chat and whispers use the selected Codex account or compatible API. [Data format](docs/CHARACTER-PACKS.md)
+
 ## macOS 0.2.2
 
 角色数据集中在 `behavior.json` 和带逐帧时间线的 `pet-plus.json`。AppKit 只显示跨平台工作归约器提供的事件，在本地安排展示延迟、人物动作、气泡优先级及与 Codex 窗口相对的位置。两个窗口共用同一个合成时间线和聊天档案。高清基础图按需加载，旧宠物或基础图哈希不同的自定义宠物沿用自身图集。[事件、图像与调度契约](docs/BEHAVIOR-0.2.2.md) · [Windows 对齐要求](docs/WINDOWS-HANDOFF-0.2.2.md)
@@ -20,7 +26,7 @@
 - `art/performances/` 包含 109 个独立 WebP 帧条及清单。每段有四个独立绘制的姿势，过渡和停顿在制作时烘焙。AppKit 解码成功后切换片段，Core Animation 在一个图层上切换当前帧的矩形区域，窗口隐藏时移除动画。写字和书法片段保持原方向，带 `travel` 的点播动作同时改变窗口位置。自定义角色包的清单优先于随应用分发的清单，旧版自动生成缓存排在最后。
 - `src/web/gallery.json` 为十张配图提供名称、表情和描述，另可从当前档案的 `stickers/` 读取本地 PNG/JPEG。点击配图会锁定资源 ID，将允许的描述交给碎碎念模型。普通聊天、连续配图和显式回看使用不同选择条件。历史保留实际展示的图和动作。
 - `src/pet_response.py` 负责统一组装人设、允许的短期上下文和动作请求。`src/dialogue.py` 负责禁谈规则、图库和动作名。明确的天气、地名、禁用词规则存在时，先过滤环境与记忆，再检查整句并在必要时重写一次。仍不合规时从本机选择符合规则的短句。系统 Natural Language 实体识别为地名规则补充检测，一般性文风仍由所选模型实现。
-- `src/providers.py` 支持本地 llama.cpp、兼容 Chat Completions 的 SSE，以及登录 Codex 的临时、只读 app-server 回合。后者使用空工作目录、隔离线程、受限工具和独立会话标记。正常工作计量排除桌宠模型线程。外部 API 的凭据通过指定环境变量或按服务原点隔离的 macOS 钥匙串条目读取；服务连接测试仅读取模型列表。
+- `src/providers.py` 支持兼容 Chat Completions 的 SSE，以及登录 Codex 的临时、只读 app-server 回合。后者使用空工作目录、隔离线程、受限工具和独立会话标记。正常工作计量排除桌宠模型线程。外部 API 的凭据通过指定环境变量或按服务原点隔离的 macOS 钥匙串条目读取；服务连接测试仅读取模型列表。
 
 ## 桌面交互 2.1
 
@@ -54,7 +60,7 @@ Codex 七项官方 hook → pet-hook → 带短期 token 的 Unix datagram ┐
 本地 rollout JSONL → 只读增量解析、过滤历史及重复事件         ├→ 单一 Reducer → 管道 → AppKit 浮窗
 Codex 的 update_plan、使用量快照 → 可用时显示详情             │
 本地 stdio MCP → SQLite 到期待办 → 提醒及庆祝                 ┘
-窗口聊天或定时闲聊 → 本机 llama-server → 结构化流式文字、情绪和动作
+窗口聊天或定时闲聊 → 用户选择的 Codex 或 API → 结构化流式文字、情绪和动作
 ```
 
 事件版本 `v=1`。包内保留 thread、turn、kind、call、tool、source 等字段。每次运行重建认证 token，Unix socket 及本地数据目录仅所属用户可读写。hook 忽略过大的 stdin，不保存 prompt、工具参数或输出。macOS 通过 kqueue 的 vnode 写入和目录变更事件通知尾读器，空闲期间无需反复遍历会话树。单实例最多监视 2,048 个路径，超过上限、目录尚未创建或系统缺少 kqueue 时回退到增量轮询。JSONL 尾读器从 EOF 开始，只投影相关事件；恢复旧会话时可以向前找最近的 turn ID，旧对话不会触发动画。JSONL 是兼容层，Codex 更新后可通过本机真实 CLI 测试发现字段变化。
@@ -80,7 +86,7 @@ AppKit 的 LSUIElement 应用包含透明无边框 NSPanel、菜单栏入口和 
 
 ## 聊天与数据
 
-窗口和 broker 使用继承的进程管道。选择本地模型时，每次推理在临时的 127.0.0.1 端口启动 llama.cpp，使用随机 token 与仅所属用户可读的临时 key 文件。生成结束或中断时释放模型进程。默认模型是 Qwen2.5-1.5B-Instruct Q4_K_M。模型按 JSON Schema 返回文字、emotion、action，文字逐步解码，两者组合选择兼容动作。完整回复才进入记忆。清空或取消使旧流失效，避免迟到的字符重新出现。默认不调用云端模型。模型推理使用的统一内存要单独计算，超过 200 MB。
+窗口与 broker 通过继承的进程管道通信。Codex 与 API 返回 text、emotion、action，文字逐步解码，完整且通过人设规则的回复进入本角色的记忆。
 
 主档案接收 hook、待办及日志。额外档案独立持有设置、记忆、窗口和日志观察器。主服务会经私有 socket 向运行中的其他档案转发已验证的 hook，包括审批事件。主伙伴退出后，额外档案继续使用只读日志。工作聊天内通过标准 deep link 跳到经过 UUID 校验的 thread。同步内置宠物只在显式授权的安装、切换或卸载时运行，调用官方 app-server 的 `mcpServer/tool/call` 和 `pets.select_pet`。使用临时本地会话承载 MCP，不启动模型回合。需要恢复的 ID 存于用户私有目录。
 

@@ -127,7 +127,7 @@ _ = Timer.scheduledTimer(withTimeInterval: 0.5, repeats: false) { _ in
     host.applyPlacement(mode:"desktop",codex:nil,fullscreen:false)
     check(host.overlay.isVisible && host.anim?.isValid == true, "desktop_resumes")
     host.s.config.hideFullscreen = false
-    let file = Bundle.main.resourceURL!.appendingPathComponent("web/portraits")
+    let file = petDirectory(host.s.config.pack).appendingPathComponent("portraits")
     let picture = try! FileManager.default.contentsOfDirectory(at:file,includingPropertiesForKeys:nil).first { $0.pathExtension == "png" }!
     host.s.pictures = [PetPicture(id:"test",title:"预览",description:"预览",file:picture.path)]
     let menu=host.petMenu().item(withTitle:"配图")!.submenu!
@@ -597,7 +597,7 @@ _ = Timer.scheduledTimer(withTimeInterval: 0.5, repeats: false) { _ in
           "local_reply_selects_emotional_portrait_and_character_gesture")
     check(host.card.picture.isEmpty, "ordinary_chat_is_text_only")
     let previous = host.lastChatGesture
-    host.handle(["type":"reply","text":host.card.message,"emotion":host.s.emotion,"action":"idle"])
+    host.handle(["roleToken":host.roleToken,"type":"reply","text":host.card.message,"emotion":host.s.emotion,"action":"idle"])
     check(!host.lastChatGesture.isEmpty && host.lastChatGesture != previous, "consecutive_chat_gestures_vary")
     report["intermediate_text_observed"] = partialSeen
     snapshot("reply")

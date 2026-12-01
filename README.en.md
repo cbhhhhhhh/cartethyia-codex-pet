@@ -4,9 +4,9 @@
 
 <p align="center"><img src="docs/v21-icon.png" width="112" height="112" alt="Cartethyia app icon"></p>
 
-<h1 align="center">Cartethyia for Codex</h1>
+<h1 align="center">Codex Pet Plus · Cartethyia &amp; Lily</h1>
 
-<p align="center">A desktop companion from <em>Wuthering Waves</em> who keeps you company while Codex works.</p>
+<p align="center">Bring Cartethyia or Lily from <em>Wuthering Waves</em> to your desktop while Codex works.</p>
 
 <p align="center">
   <img src="https://img.shields.io/github/v/release/cbhhhhhhh/cartethyia-codex-pet?style=flat-square&amp;label=release&amp;color=476b5e" alt="Latest release">
@@ -14,6 +14,8 @@
 </p>
 
 ## 📸 Interface preview
+
+<p align="center"><img src="docs/qa/0.3.0/library.png" width="580" alt="Character Library previewing Lily while Cartethyia remains active"><br><sub>The macOS character library. Select a character and an action to preview before switching.</sub></p>
 
 <table width="100%">
   <tr>
@@ -40,6 +42,8 @@
 
 ## ✨ Features in action
 
+<p align="center"><img src="docs/qa/0.3.0/characters.webp" width="328" alt="Cartethyia and Lily"><br><sub>A greeting, an instrument and a work animation from each shipped pack.</sub></p>
+
 <p align="center">
   <img src="docs/qa/0.2.0/actions.gif" width="546" alt="Cartethyia curtsies, writes in a notebook and unties the ribbon on a gift"><br>
   <sub>A curtsy, a handwritten note and an unwrapped gift from the macOS 0.2.0 animation library</sub>
@@ -49,10 +53,12 @@
 | --- | --- |
 | Desktop gestures | Drag slowly to leave Cartethyia in the middle of the screen. Draw a quick circle and release to send her bouncing off an edge. Click through the transparent space around her. |
 | Work updates | Her pose changes as Codex thinks, uses tools, waits for approval and finishes a task. Click a completion bubble to return to its chat. In 0.2.0, a subagent can finish while the main task keeps running. Cartethyia celebrates when the main turn ends. |
-| Animations and illustrations | Version 0.2.0 has 109 individually animated actions. Ask for a curtsy with “给我行个礼”. Right-click **配图** (Illustrations) to pick one of ten pictures. She writes a line to go with your choice. On Mac 0.2.2, the chat model can select a fitting illustration and action. |
-| Chat and idle chatter | Click Cartethyia to start a chat. You can edit her persona, interrupt a reply or clear her memory. The default local text model is Qwen2.5-1.5B-Instruct. In 0.2.0, chat and idle chatter can each use a local GGUF model, a compatible API or a model from your Codex account. |
+| Character library | Cartethyia and Lily each have 109 action clips, ten dialogue illustrations and a unique persona. Preview actions, switch companions, import a local pack or check a single character for updates. |
+| Chat and idle chatter | Mac starts in reminder-only mode. Enable your Codex account or a compatible API in Settings. Streaming replies, editable personas, interruption and multi-turn memory are scoped to the selected character. |
 | Quiet hours and profiles | Idle chatter is off by default. Set an interval and quiet hours when you enable it. Focus and mute pause it. Each pet profile keeps its own persona and conversation memory. |
 | Quotas and usage | In 0.2.0, **Account quota** shows the remaining allowance and reset time. **Current task usage** breaks out tokens for the main task, its subagents and the companion. Credit and cost figures appear when the official service supplies them. |
+
+**macOS 0.3.0** includes both characters in the DMG. In the library, preview Lily turning a glass dropper before you switch. When you return to Cartethyia, you can pick up your earlier conversation. [Release notes](docs/RELEASE-0.3.0.md) · [Mac acceptance report](docs/QA-0.3.0.md)
 
 **macOS / Windows 0.2.2** adds drag, park and throw inside the Codex window. The 109 animations now have six different lengths, up to 15.5 seconds for a violin performance. Chat can choose art for a reply. Chatter picks its illustration before generating the line. Work bubbles show the current step. Settings now support pasting a multiline persona and turning the pet off. The Windows x64 installer has passed on-device acceptance. [Release notes](docs/RELEASE-0.2.2.md) · [Mac acceptance report](docs/QA-0.2.2.md)
 
@@ -77,26 +83,31 @@ The local **pet-plus** plugin listens for turn, tool and approval events through
 
 | Platform | Current release | OS and architecture | Tested configuration |
 | --- | --- | --- | --- |
-| macOS | **0.2.2** | macOS 27.2 or later on Apple Silicon (M-series) | Apple M4 running macOS 27.2.1 |
+| macOS | **0.3.0** | macOS 27.2 or later on Apple Silicon (M-series) | Apple M4 running macOS 27.2.1 |
 | Windows | **0.2.2** | Windows 10 version 1809 (build 17763) or later, or Windows 11, on x64 | Windows 11 Pro, build 22631, x64 |
 
-Work updates and plugin tools require a local Codex installation with plugin support. Work notifications run without a language model. Local text chat works offline once its model is downloaded. Choosing an API or Codex model sends that channel’s messages and relevant context to the selected service.
+Work updates and plugin tools require local Codex with plugin support. Reminder-only mode uses no language model. Chat sends the active character’s persona, recent messages and chosen attachment to the provider you enable.
 
 ## 📥 Installation
 
 | Platform | Current installer | Checksums |
 | --- | --- | --- |
 | Windows x64 | [Download Windows 0.2.2](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.2.2/Cartethyia-0.2.2-Windows-x64-Setup.exe) | [Windows SHA-256](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.2.2/SHA256SUMS-Windows.txt) |
-| Mac · Apple Silicon | [Download Mac 0.2.2](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.2.2/Cartethyia-Codex-Pet-macOS-arm64.zip) | [Mac SHA-256](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.2.2/SHA256SUMS) |
+| Mac · Apple Silicon | [Download Mac 0.3.0 DMG](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.3.0/Codex-Pet-Plus-0.3.0-macOS-arm64.dmg) | [Mac SHA-256](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.3.0/Codex-Pet-Plus-0.3.0-macOS-arm64.dmg.sha256) |
+
+**macOS**　Open the DMG, drag **Codex Pet Plus** to Applications and launch the installed app. For an upgrade, quit the old app and replace the copy in its original location. The welcome window registers the local Codex plugin and lets you choose a character, placement and chat mode. This build is locally signed. [Mac installation and removal](docs/INSTALL-macOS.md) · [0.3.0 acceptance](docs/QA-0.3.0.md)
 
 **Windows**　Double-click the EXE to install for your account. Run it over 0.2.1 to keep your character, persona, shortcuts, chats, memory and to-dos. Open Cartethyia again from Start to see settings. To uninstall, open **Settings → Apps → Installed apps**. [Windows guide](docs/WINDOWS.md) · [Windows acceptance report](docs/QA-WINDOWS-0.2.2.md)
 
 **[Go to GitHub Releases](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases)**
 
+**Character downloads**　[Cartethyia 1.0.0](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/tag/pack-cartethyia-v1.0.0) · [Lily 1.0.0](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/tag/pack-lily-v1.0.0) · [Pack format / 角色包格式](docs/CHARACTER-PACKS.md)
+
 ## 🗂️ Project structure
 
 ```text
 art/         Character sprite sheets, app icons and animation clips
+characters/  Public per-character update catalog and SHA-256 hashes
 src/         Native macOS UI and services for events, chat and reminders
   mcp.py     The three pet-plus MCP tools
   web/       Optional local browser stage and bubble illustrations
@@ -111,4 +122,4 @@ Further reading in Chinese · [macOS user guide](docs/GUIDE-macOS.md) · [Window
 
 ## 📄 License
 
-The project's original software is licensed under the **MIT License**. Cartethyia is a character from Kuro Games’ *Wuthering Waves*. The character illustrations, icons and derived animations remain subject to their respective rights. Bundled runtimes, models and third-party components carry their own licenses. [MIT License](LICENSE) · [Artwork and dependency notices](NOTICE) · [Windows third-party licenses](windows/THIRD-PARTY.txt)
+The project's original software is licensed under the **MIT License**. Cartethyia and Lily are characters from Kuro Games’ *Wuthering Waves*. The character illustrations, icons and derived animations remain subject to their respective rights. Bundled runtimes, models and third-party components carry their own licenses. [MIT License](LICENSE) · [Artwork and dependency notices](NOTICE) · [Windows third-party licenses](windows/THIRD-PARTY.txt)

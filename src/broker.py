@@ -12,6 +12,7 @@ import fcntl
 import hmac
 from pathlib import Path
 from state import Reducer, allow_whisper
+from characters import profile_folder, local_role, metadata, root as character_root
 from archive import context, normalize, keep_image
 import uuid
 from observe import Tail, goal_turn_end, may_have_goal
@@ -56,11 +57,14 @@ def save(f, data):
     tmp.replace(f)
 
 
+role_token = ""
+
 def emit(message_type, **data):
-    print(json.dumps(dict(type=message_type, **data), ensure_ascii=False), flush=True)
+    print(json.dumps(dict(type=message_type, roleToken=role_token, **data), ensure_ascii=False), flush=True)
 
 
 def run():
+    global role_token
     clock_origin = time.time() - time.monotonic()
     primary = profile == "main"
     sel = selectors.DefaultSelector()
@@ -85,7 +89,13 @@ def run():
     ledger = Ledger(folder)
     usage_view = None
     pending_reads = set()
-    interaction_file = folder / "interaction.json"
+    initial_cfg = load(folder / "config.json", {})
+    try:
+        initial_role = local_role(initial_cfg.get("pack", "cartethyia"))
+    except ValueError:
+        initial_role = "cartethyia"
+    role_folder = profile_folder(folder,initial_role)
+    interaction_file = role_folder / "interaction.json"
     interaction = load(interaction_file, {})
     last_performed = interaction.get("clip", "")
     last_picture = interaction.get("picture", "")
@@ -193,8 +203,8 @@ def run():
     jobs = queue.Queue()
     cancel = None
     serial = 0
-    history_file = folder / "memory.json"
-    archive_file = folder / "history.json"
+    history_file = role_folder / "memory.json"
+    archive_file = role_folder / "history.json"
     history = normalize(load(archive_file, load(history_file, [])))
     save(archive_file, history)
 
@@ -202,11 +212,11 @@ def run():
         save(archive_file, history)
         save(history_file, context(history, cfg.get("rounds", 10)))
         live = {p.get("image") for p in history}
-        for f in (folder / "images").glob("*"):
+        for f in (role_folder / "images").glob("*"):
             if str(f) not in live:
                 f.unlink(missing_ok=True)
 
-    emit("history", pairs=history)
+    emit("history",pairs=history)
     workers = []
     from weather import Weather
 
@@ -221,6 +231,7 @@ def run():
         current, guard = serial, cancel
         opts = dict(cfg)
         opts["_workStage"] = (prev or {}).get("state", "idle")
+        request_folder = role_folder
         memory = list(history)
         previous_action, previous_picture = last_performed, last_picture
         previous_kind, recent_art = last_kind, recent_picture
@@ -231,7 +242,7 @@ def run():
                 if (not whisper and opts.get("weatherEnabled") and not rules.places and not rules.weather
                         and any(word in user for word in ("天气", "气温", "降雨"))):
                     weather_line = weather.current(opts.get("weatherCity", ""))
-                result = answer(base, folder, opts, memory, user, whisper, mode, image, picture,
+                result = answer(base, request_folder, opts, memory, user, whisper, mode, image, picture,
                                 previous_action, previous_picture, guard,
                                 lambda part: jobs.put((current, "part", part)), weather_line, previous_kind, recent_art,
                                 lambda phase, route, count: jobs.put((current, "meter", (phase, route, count))))
@@ -329,7 +340,7 @@ def run():
                                 stage = LocalStage(
                                     folder,
                                     lambda m: jobs.put((0, "control", m)),
-                                    lambda: stage_view.copy(),
+                                    lambda: stage_view.copy(), role_folder,
                                 )
                             emit("web-url", url=stage.url, open=m.get("open", True))
                         if op == "web-event" and stage:
@@ -364,7 +375,7 @@ def run():
                             else:
                                 emit("ui-error", text="这段旧文字涉及当前人设禁用的话题。")
                         if op == "gallery-refresh":
-                            items = list(gallery(folder, cfg.get("pack","cartethyia")).values())
+                            items = list(gallery(role_folder, cfg.get("pack","cartethyia")).values())
                             emit("gallery", items=items)
                             stage_view["gallery"] = [{k:v for k,v in item.items() if k != "file"} for item in items]
                         if op == "action-line" and isinstance(m.get("clip"), str):
@@ -373,7 +384,7 @@ def run():
                                 rules=Rules(cfg)
                                 line = cue_line(m["clip"],rules,pack)
                                 if line:
-                                    pool=eligible_pictures(gallery(folder,pack),rules) if cfg.get("chatImages",cfg.get("replyArt",True)) else []
+                                    pool=eligible_pictures(gallery(role_folder,pack),rules) if cfg.get("chatImages",cfg.get("replyArt",True)) else []
                                     emit("action-line",text=line,clip=m["clip"],picture=scene_picture(m["clip"],pool,pack))
                         if op == "performed" and isinstance(m.get("clip"), str):
                             last_performed = m["clip"][:100]
@@ -400,9 +411,43 @@ def run():
                                 ("persona", "avoidWeather", "avoidPlaces", "blockedWords", "chatSource",
                                  "whisperSource", "apiURL", "apiKeyEnv", "apiModel", "codexModel", "chatImages",
                                  "whisperImages", "chatActions", "chatImageLimit", "pack"))
-                            cfg = m["config"]
+                            incoming = m["config"]
+                            try:
+                                selected = local_role(incoming.get("pack", "cartethyia"))
+                            except ValueError:
+                                continue
+                            token_changed = role_token != incoming.get("roleToken", "")
+                            role_token = incoming.get("roleToken", "")
+                            cfg = dict(incoming,pack=selected)
+                            if old_pack != selected or token_changed:
+                                if cancel:
+                                    cancel.set()
+                                serial += 1
+                                cancel = None
+                                kind_job = ""
+                                prev, caption_key = None, None
+                                role_folder = profile_folder(folder,selected)
+                                interaction_file = role_folder / "interaction.json"
+                                record = load(interaction_file,{})
+                                last_performed, last_picture, last_kind = (record.get(k,"") for k in ("clip","picture","kind"))
+                                recent_picture = ""
+                                history_file, archive_file = role_folder/"memory.json", role_folder/"history.json"
+                                history = normalize(load(archive_file,load(history_file,[])))
+                                persist()
+                                emit("history",pairs=history)
+                                stage_view.update(text="",bubble="",picture="",clip="",mood="",chat=[],gallery=[],bubbleId=stage_view.get("bubbleId",0)+1)
+                                try:
+                                    stage_view["roleToken"] = role_token
+                                    stage_view["characterName"] = metadata(character_root(selected))["shortName"]
+                                except (OSError,ValueError,KeyError):
+                                    stage_view["characterName"] = selected
+                                if stage:
+                                    with stage.guard:
+                                        stage.folder = role_folder
+                                        stage.events.clear()
+
                             if old_pack != cfg.get("pack") or not stage_view.get("gallery"):
-                                items = list(gallery(folder, cfg.get("pack", "cartethyia")).values())
+                                items = list(gallery(role_folder, cfg.get("pack", "cartethyia")).values())
                                 emit("gallery", items=items)
                                 stage_view["gallery"] = [{k:v for k,v in item.items() if k != "file"} for item in items]
                             stage_view.update(
@@ -679,7 +724,7 @@ def run():
                             )
                             if image:
                                 try:
-                                    pair["image"] = keep_image(folder, image)
+                                    pair["image"] = keep_image(role_folder, image)
                                 except (ValueError, OSError):
                                     pass
                             pair.update(clip=result["clip"], picture=result["picture"], art=result["art"])

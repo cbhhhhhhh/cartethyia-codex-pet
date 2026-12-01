@@ -20,9 +20,13 @@ struct ModelSettings: View {
     Binding(get: { state.config[keyPath: field] ?? fallback }, set: { state.config[keyPath: field] = $0 })
   }
   func route(_ title: String, _ field: WritableKeyPath<Config, String?>, whisper: Bool) -> some View {
-    Picker(title, selection: option(field, whisper ? "inherit" : "local")) {
+    Picker(title, selection: Binding(get:{state.config[keyPath:field] ?? (whisper ? "inherit" : "off")},set:{ source in
+      var cfg=state.config;cfg[keyPath:field]=source
+      if !whisper {cfg.chat=["api","codex"].contains(source);cfg.pendingProviderChoice=false}
+      state.config=cfg
+    })) {
       if whisper { Text("跟随聊天").tag("inherit") }
-      Text("本地 GGUF").tag("local")
+      Text(whisper ? "关闭" : "仅工作提醒").tag("off")
       Text("兼容 API").tag("api")
       Text("Codex 账户").tag("codex")
     }
@@ -48,12 +52,8 @@ struct ModelSettings: View {
       Form {
         route("对话来源", \.chatSource, whisper: false)
         route("碎碎念与梦话", \.whisperSource, whisper: true)
-        let chat = state.config.chatSource ?? "local"
+        let chat = state.config.chatSource ?? "off"
         let whisper = state.config.whisperSource ?? "inherit"
-        if chat == "local" { TextField("聊天 GGUF", text: $state.config.model) }
-        if whisper == "local" || (state.config.whisperSource == nil && chat == "local") {
-          TextField("碎碎念 GGUF（留空跟随聊天）", text: option(\.whisperModel))
-        }
         if chat == "api" || whisper == "api" {
           Divider()
           TextField("API 基址（含 /v1）", text: option(\.apiURL))
@@ -75,8 +75,9 @@ struct ModelSettings: View {
           if chat == "codex" { selectModel("codex", \.codexModel, "聊天 Codex 模型（留空使用账户默认）") }
           if whisper == "codex" { selectModel("codex", \.whisperCodexModel, "碎碎念 Codex 模型") }
         }
+        LegacyModelCleanup(model:host.cleanupControls)
         if !state.modelFeedback.isEmpty { Text(state.modelFeedback).font(.caption) }
-        if chat != "local" || ["api","codex"].contains(whisper) {
+        if ["api","codex"].contains(chat) || ["api","codex"].contains(whisper) {
           Text("所选服务会收到该通道的人设、消息和选用的上下文，使用量按服务账户规则计算。")
             .font(.caption).foregroundStyle(.secondary)
         }

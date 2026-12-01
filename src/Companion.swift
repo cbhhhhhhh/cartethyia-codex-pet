@@ -19,9 +19,18 @@ let packs = codexDirectory.appendingPathComponent("pets")
 let shippedPacks = Bundle.main.bundleURL.appendingPathComponent("Contents/Resources/pets")
 
 func petDirectory(_ name: String) -> URL {
-  let custom = packs.appendingPathComponent(name)
-  if FileManager.default.fileExists(atPath: custom.appendingPathComponent("pet.json").path) { return custom }
-  return shippedPacks.appendingPathComponent(name)
+  guard name.range(of:#"^[\w-][\w -]{0,63}$"#,options:.regularExpression) != nil else { return shippedPacks.appendingPathComponent("invalid") }
+  let shipped=shippedPacks.appendingPathComponent(name)
+  let managed=support.appendingPathComponent("characters/"+name)
+  if let d=try? Data(contentsOf:managed.appendingPathComponent("current.json")),
+     let record=try? JSONDecoder().decode([String:String].self,from:d), let v=record["version"], let installed=characterVersion(v) {
+    let root=managed.appendingPathComponent("versions/"+v)
+    let bundled=(try? Data(contentsOf:shipped.appendingPathComponent("character.json"))).flatMap{try? JSONDecoder().decode(CharacterInfo.self,from:$0)}
+    if !installed.lexicographicallyPrecedes(characterVersion(bundled?.version ?? "") ?? []),
+       FileManager.default.fileExists(atPath:root.appendingPathComponent("character.json").path) {return root}
+  }
+  if FileManager.default.fileExists(atPath:shipped.appendingPathComponent("pet.json").path) {return shipped}
+  return packs.appendingPathComponent(name)
 }
 let names = [
   "idle", "running-right", "running-left", "waving", "jumping", "failed", "waiting", "running",
@@ -32,7 +41,6 @@ let standardMap = [
   "idle": "idle", "thinking": "review", "working": "running", "waiting-for-approval": "waiting",
   "review": "review", "success": "jumping", "error": "failed",
 ]
-let modelName = "qwen2.5-1.5b-instruct-q4_k_m.gguf"
 let titles = [
   "idle": "空闲", "thinking": "思考中", "working": "执行中", "waiting-for-approval": "等待审批",
   "review": "检查结果", "success": "任务完成", "error": "任务失败", "timeout": "已停止接收事件",
@@ -80,15 +88,17 @@ struct PersonaEditor: NSViewRepresentable {
 
 struct Config: Codable {
   var size = 144.0, x = 80.0, y = 80.0
-  var chat = true, whispers = false, notifications = true, sound = false, muted = false,
+  var chat = false, whispers = false, notifications = true, sound = false, muted = false,
     focus = false, localTime = false, snap = false
   var voiceWhisper = false, voiceNotice = false, voiceTodo = false, volume = 0.45
   var rounds = 10, minutes = 45, quietStart = 22, quietEnd = 8
   var persona = "你是卡提希娅，一位温柔而坚定的流浪骑士。以第一人称说话，句子简短自然。"
-  var model = modelName, pack = "cartethyia", shortcut = "P"
-  var weatherCity: String?, weatherEnabled: Bool?, projector: String?
-  var roaming: Bool?, randomActions: Bool?, asleep: Bool?, voiceChat: Bool?, voiceName: String?,
-    whisperModel: String?
+  var pendingProviderChoice:Bool?
+  var characterSchema:Int? = 1
+  var rolePreferences:[String:RolePreferences]?
+  var pack = "cartethyia", shortcut = "P"
+  var weatherCity: String?, weatherEnabled: Bool?
+  var roaming: Bool?, randomActions: Bool?, asleep: Bool?, voiceChat: Bool?, voiceName: String?
   var gravity: Double?, rebound: Double?, friction: Double?, throwForce: Double?
   var lockScreen: Bool?, replyArt: Bool?, artLimit: Int?, automaticQuota: Bool?, dreams: Bool?
   var chatSource: String?, whisperSource: String?, apiURL: String?, apiModel: String?, apiKeyEnv: String?
@@ -138,19 +148,16 @@ class CompanionState: ObservableObject {
   @Published var emotion = ""
   @Published var weather = ""
   var visionAvailable: Bool {
-    if ["api","codex"].contains(config.chatSource ?? "") { return true }
-    if !(config.projector ?? "").isEmpty { return true }
-    let runtime = support.appendingPathComponent("runtime")
-    return ["Qwen3VL-2B-Instruct-Q4_K_M.gguf", "mmproj-Qwen3VL-2B-Instruct-Q8_0.gguf"].allSatisfy {
-      FileManager.default.fileExists(atPath: runtime.appendingPathComponent($0).path)
-    }
+    ["api","codex"].contains(config.chatSource ?? "")
   }
+  @Published var settingsTab="桌面"
+  @Published var libraryRevision=0
   @Published var attachment: URL?
   var changed: (() -> Void)?
   var profile = "main"
   var folder: URL { support.appendingPathComponent("profiles/" + profile) }
   var packList: [String] {
-    let available = [packs, shippedPacks].flatMap {
+    let available = [packs, shippedPacks, support.appendingPathComponent("characters")].flatMap {
       (try? FileManager.default.contentsOfDirectory(atPath: $0.path)) ?? []
     }
     return Set(available).filter {
@@ -178,7 +185,7 @@ class Sprite: NSView {
   var start = CGPoint.zero, origin = CGPoint.zero, dragged = false, held = false
   override func isAccessibilityElement() -> Bool { true }
   override func accessibilityRole() -> NSAccessibility.Role? { .button }
-  override func accessibilityLabel() -> String? { "卡提希娅，打开聊天" }
+  override func accessibilityLabel() -> String? { (host?.s.character.name ?? "桌宠") + "，打开聊天" }
   override func accessibilityValue() -> Any? { names[row] }
   override func accessibilityPerformPress() -> Bool {
     host?.tap()
@@ -241,6 +248,7 @@ class Sprite: NSView {
       }
     }
     loadClipLibrary(dir)
+    effect=nil;activeScene=nil;mirrored=false;row=0;effectEnd=0
     frames = all
     baseMask = SpriteAlpha(atlas)
     index = 0
@@ -403,11 +411,9 @@ struct Settings: View {
     }
   }
   var body: some View {
-    TabView {
+    TabView(selection:$state.settingsTab) {
       Form {
-        Picker("角色", selection: $state.config.pack) {
-          ForEach(state.packList, id: \.self) { Text($0).tag($0) }
-        }
+        Button("角色库 · "+state.character.name) { host.openLibrary() }
         number("大小", $state.config.size, 88...288, 4)
         Picker("显示位置", selection: option(\.placement, "desktop")) {
           Text("仅桌面").tag("desktop"); Text("仅 Codex 窗口").tag("codex"); Text("两个位置").tag("both"); Text("关闭").tag("off")
@@ -424,7 +430,7 @@ struct Settings: View {
         Toggle("工作通知", isOn: $state.config.notifications)
         Toggle("提示音", isOn: $state.config.sound)
         Button("启用系统通知") { host.requestNotifications() }
-      }.tabItem { Text("桌面") }
+      }.tabItem { Text("桌面") }.tag("桌面")
       Form {
         Toggle("空闲漫游", isOn: option(\.roaming, false))
         Toggle("随机角色动作", isOn: option(\.randomActions, true))
@@ -433,17 +439,13 @@ struct Settings: View {
         number("弹性", option(\.rebound, 0.78), 0.1...0.94, 0.02)
         number("地面摩擦", option(\.friction, 2.5), 0.5...8, 0.25)
         number("甩出力度", option(\.throwForce, 1), 0.25...2, 0.05)
-      }.tabItem { Text("运动") }
+      }.tabItem { Text("运动") }.tag("运动")
       Form {
         Toggle("点击聊天", isOn: $state.config.chat)
         Text("人设")
         PersonaEditor(text:$state.config.persona).frame(height:68)
         Stepper(
           "发送给模型最近 " + String(state.config.rounds) + " 轮", value: $state.config.rounds, in: 0...50)
-        TextField(
-          "可选视觉投影 GGUF",
-          text: Binding(get: { state.config.projector ?? "" }, set: { state.config.projector = $0 })
-        )
         Toggle("聊天时由模型选择配图", isOn: option(\.chatImages, true))
         Toggle("碎碎念先抽配图再说话", isOn: option(\.whisperImages, true))
         Toggle("聊天时允许模型点播动作", isOn: option(\.chatActions, true))
@@ -452,8 +454,8 @@ struct Settings: View {
         }
         TextField("额外禁用词（以逗号分隔）", text: option(\.blockedWords, "地名，天气"))
         Toggle("允许使用本地时间", isOn: $state.config.localTime)
-      }.tabItem { Text("聊天") }
-      ModelSettings(state: state, host: host).tabItem { Text("模型") }
+      }.tabItem { Text("聊天") }.tag("聊天")
+      ModelSettings(state: state, host: host).tabItem { Text("模型") }.tag("模型")
       Form {
         TextField(
           "城市名称",
@@ -466,7 +468,7 @@ struct Settings: View {
           ))
         Text("手动查询或明确询问天气时按城市查询。人设限制优先，结果缓存一小时。").font(.caption)
 
-      }.tabItem { Text("环境") }
+      }.tabItem { Text("环境") }.tag("环境")
       Form {
         Toggle("允许梦话", isOn: option(\.dreams, false))
         Toggle("空闲时碎碎念", isOn: $state.config.whispers)
@@ -490,7 +492,7 @@ struct Settings: View {
         Toggle("朗读通知", isOn: $state.config.voiceNotice)
         Toggle("朗读待办", isOn: $state.config.voiceTodo)
         number("音量", $state.config.volume, 0...1, 0.05)
-      }.tabItem { Text("声音与提醒") }
+      }.tabItem { Text("声音与提醒") }.tag("声音与提醒")
       Form {
         ForEach(standardMap.keys.sorted(), id: \.self) { key in
           Picker(
@@ -504,7 +506,7 @@ struct Settings: View {
             ) { Text($0).tag($0) }
           }
         }
-      }.tabItem { Text("动作") }
+      }.tabItem { Text("动作") }.tag("动作")
     }.padding().frame(width: 575, height: 565)
   }
 }

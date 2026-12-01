@@ -1,0 +1,50 @@
+{
+  "cartethyia": {
+    "clips": 109,
+    "frames_per_clip": [
+      24
+    ],
+    "minimum_distinct_frames": 24,
+    "minimum_distinct_keyposes": 4,
+    "blank_frames": 0,
+    "cell_sizes": [
+      [
+        288,
+        312
+      ]
+    ],
+    "duration_range_seconds": [
+      2.0,
+      15.5
+    ],
+    "distinct_timings": 6,
+    "cues": 32,
+    "pictured_cues": 14,
+    "portraits": 10,
+    "gaze_directions": 16
+  },
+  "lily": {
+    "clips": 109,
+    "frames_per_clip": [
+      24
+    ],
+    "minimum_distinct_frames": 24,
+    "minimum_distinct_keyposes": 4,
+    "blank_frames": 0,
+    "cell_sizes": [
+      [
+        288,
+        312
+      ]
+    ],
+    "duration_range_seconds": [
+      2.0,
+      15.5
+    ],
+    "distinct_timings": 6,
+    "cues": 45,
+    "pictured_cues": 26,
+    "portraits": 10,
+    "gaze_directions": 16
+  }
+}

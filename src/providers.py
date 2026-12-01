@@ -15,7 +15,7 @@ import threading
 import time
 from urllib.parse import urlsplit
 
-from chat import ACTIONS, EMOTIONS, SCHEMA, partial_text
+from reply_schema import ACTIONS, EMOTIONS, SCHEMA, partial_text
 from preference import Rpc, codex_error
 from state import VALID_ID
 
@@ -41,7 +41,7 @@ def server(cwd=None, isolate=False):
                 options += ["-c", "mcp_servers." + name + ".enabled=false"]
     rpc = Rpc(options, cwd)
     try:
-        rpc.call("initialize", {"clientInfo": {"name": "cartethyia_companion", "version": "0.2.2"},
+        rpc.call("initialize", {"clientInfo": {"name": "cartethyia_companion", "version": "0.3.0"},
                                 "capabilities": {"experimentalApi": True}})
         rpc.send({"method": "initialized", "params": {}})
         yield rpc
@@ -55,17 +55,15 @@ def account(method, **params):
 
 
 def route(cfg, whisper):
-    source = cfg.get("chatSource") or "local"
-    if whisper and cfg.get("whisperSource") in ("local", "api", "codex"):
+    source = cfg.get("chatSource")
+    if whisper and cfg.get("whisperSource") not in (None, "", "inherit"):
         source = cfg["whisperSource"]
-    key = {"local": "model", "api": "apiModel", "codex": "codexModel"}.get(source)
-    if not key:
-        raise ValueError("模型来源无效")
-    override = {"local": "whisperModel", "api": "whisperApiModel", "codex": "whisperCodexModel"}[source]
-    # Pre-0.2.0 profiles may already have a GGUF exclusively for whispers.
-    separate = cfg.get("whisperSource") == source or (not cfg.get("whisperSource") and source == "local")
-    model = (cfg.get(override) if whisper and separate else None) or cfg.get(key) or ""
-    return source, model
+    if source not in ("api", "codex"):
+        raise ValueError("当前仅工作提醒。在模型设置中选择 Codex 账户或兼容 API。")
+    main = "apiModel" if source == "api" else "codexModel"
+    separate = "whisperApiModel" if source == "api" else "whisperCodexModel"
+    model = cfg.get(separate) if whisper and cfg.get("whisperSource") == source else ""
+    return source, model or cfg.get(main) or ""
 
 
 def endpoint(cfg):

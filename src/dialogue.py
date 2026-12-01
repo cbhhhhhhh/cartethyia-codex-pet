@@ -1,4 +1,5 @@
 """Persona constraints, the shared picture gallery, and explicit references to performed actions."""
+from characters import root as role_root
 from functools import lru_cache
 import json
 import os
@@ -95,9 +96,10 @@ class Rules:
 
 def gallery(folder, pack="cartethyia"):
     pictures = {}
-    if pack == "cartethyia":
-        for item in json.loads((HERE / "web/gallery.json").read_text(encoding="utf8")):
-            file = HERE / "web/portraits" / (item["id"] + ".png")
+    assets = role_root(pack)
+    if (assets / "gallery.json").is_file():
+        for item in json.loads((assets / "gallery.json").read_text(encoding="utf8")):
+            file = assets / "portraits" / (item["id"] + ".png")
             if file.is_file():
                 pictures[item["id"]] = dict(item, file=str(file))
     for path in sorted((folder / "stickers").glob("*")):
@@ -107,20 +109,19 @@ def gallery(folder, pack="cartethyia"):
     return pictures
 
 
-@lru_cache(maxsize=8)
+@lru_cache(maxsize=24)
+def load_behavior(path, changed):
+    return json.loads(path.read_text(encoding="utf8"))
+
+
 def behavior(pack="cartethyia"):
-    if not re.fullmatch(r"[\w-]+", pack):
-        return {}
-    paths = [Path(os.environ.get("CODEX_HOME",Path.home()/".codex"))/"pets"/pack/"behavior.json",
-             HERE/"pets"/pack/"behavior.json"]
-    if pack == "cartethyia":
-        paths.extend((HERE.parent/"art/pets/cartethyia/behavior.json", HERE.parent/"art/performances/behavior.json"))
-    for path in paths:
-        if path.is_file() and path.stat().st_size <= 512*1024:
-            try:
-                return json.loads(path.read_text(encoding="utf8"))
-            except (ValueError,OSError):
-                pass
+    try:
+        path = role_root(pack)/"behavior.json"
+        info = path.stat()
+        if info.st_size <= 512*1024:
+            return load_behavior(path,info.st_mtime_ns)
+    except (OSError, ValueError):
+        pass
     return {}
 
 
@@ -168,7 +169,7 @@ def reply_media(text, pool, names):
     return body.strip(),None,selected_action
 
 
-def action_request(text, catalogue, last=""):
+def action_request(text, catalogue, last="", pack="cartethyia"):
     if last in catalogue and re.search(r"再来一次|再[表演播做]一次|再来一遍|刚才那个再|刚刚那个再", text):
         return last
     if text.strip(" 。，！!?？") in catalogue:
@@ -176,8 +177,10 @@ def action_request(text, catalogue, last=""):
     if "换个动作" in text:
         pool = [k for k in catalogue if k != last]
         return random.choice(pool) if pool else ""
-    aliases = {"行礼": "提裙行骑士礼", "行个礼": "提裙行骑士礼", "鞠躬": "提裙行骑士礼", "写字": "写下旅途一笔",
-               "拆礼物": "拆开丝带礼物", "吹笛": "吹响旅人的短笛", "拉小提琴": "拉一段小提琴", "跳支舞": "城堡里的圆舞曲"}
+    try:
+        aliases=json.loads((role_root(pack)/"character.json").read_text(encoding="utf8")).get("actionAliases",{})
+    except (OSError,ValueError):
+        aliases={}
     for term, title in aliases.items():
         if term in text and title in catalogue:
             return title

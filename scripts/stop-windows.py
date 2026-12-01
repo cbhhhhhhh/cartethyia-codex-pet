@@ -7,7 +7,7 @@ import subprocess
 import sys
 import time
 
-target = str(Path.home() / "Applications/Codex Pet Plus.app/Contents/MacOS/Companion")
+target = str((Path(sys.argv[1]) if len(sys.argv)>1 else Path.home() / "Applications/Codex Pet Plus.app") / "Contents/MacOS/Companion")
 rows = subprocess.check_output(["ps", "-axo", "pid=,comm="], text=True)
 pids = []
 for row in rows.splitlines():

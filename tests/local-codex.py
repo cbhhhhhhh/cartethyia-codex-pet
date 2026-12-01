@@ -17,7 +17,10 @@ class Response(http.server.BaseHTTPRequestHandler):
         pass
 
     def do_POST(self):
-        self.rfile.read(int(self.headers.get("Content-Length", 0)))
+        body = self.rfile.read(int(self.headers.get("Content-Length",0)))
+        if hasattr(self.server,"requests"):
+            self.server.requests.append(json.loads(body))
+        reply = getattr(self.server,"reply","OK")
         self.send_response(200)
         self.send_header("Content-Type", "text/event-stream")
         self.end_headers()
@@ -36,7 +39,7 @@ class Response(http.server.BaseHTTPRequestHandler):
             id="msg_local_pet",
             type="message",
             role="assistant",
-            content=[dict(type="output_text", text="OK", annotations=[])],
+            content=[dict(type="output_text", text=reply, annotations=[])],
             status="completed",
         )
         event(
@@ -49,7 +52,7 @@ class Response(http.server.BaseHTTPRequestHandler):
             item_id=item["id"],
             output_index=0,
             content_index=0,
-            delta="OK",
+            delta=reply,
         )
         event("response.output_item.done", output_index=0, item=item)
         event(

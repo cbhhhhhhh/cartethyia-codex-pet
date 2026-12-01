@@ -1,0 +1,9 @@
+{
+  "id": "lily",
+  "displayName": "Lily",
+  "description": "白百合花冠与紫粉长辫的小小调香师。",
+  "spriteVersionNumber": 2,
+  "spritesheetPath": "spritesheet.webp",
+  "displayBaseSHA256": "7905fa224ab699f818f7b37e56685ad174965b797bc85ab9e18b3849bd7d8df2",
+  "displayTiles": "display"
+}

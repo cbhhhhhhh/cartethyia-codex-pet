@@ -10,17 +10,16 @@ from collections import deque
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit, unquote
+from characters import root as role_root
 
 STAGE = Path(__file__).resolve().parent / "web"
 SHIPPED_PETS = STAGE.parent / "pets"
 
 def pet_roots(name):
     home = Path(os.environ.get("CODEX_HOME", Path.home() / ".codex"))
-    return home / "pets" / name, SHIPPED_PETS / name
+    return role_root(name), SHIPPED_PETS / name
 
 PUBLIC = {"/": "index.html", "/stage.js": "stage.js", "/stage.css": "stage.css"}
-PUBLIC.update({f"/portraits/{m}-{v}.png": f"portraits/{m}-{v}.png"
-               for m in ("calm","happy","curious","focused","sad") for v in (0,1)})
 CONTROL = {
     "say",
     "play",
@@ -50,8 +49,8 @@ DIRECTED = {"say", "play", "move", "throw", "dismiss", "sequence", "stop-sequenc
 
 
 class LocalStage:
-    def __init__(self, folder, submit, read):
-        self.folder, self.submit, self.read = folder, submit, read
+    def __init__(self, folder, submit, read, character_folder=None):
+        self.folder, self.submit, self.read = character_folder or folder, submit, read
         self.token = secrets.token_urlsafe(32)
         self.lease = None
         self.menus = {}
@@ -132,7 +131,7 @@ class LocalStage:
                         )
                     if path.startswith("/v1/picture/"):
                         from dialogue import gallery
-                        pic = gallery(folder, snapshot.get("pack", "cartethyia")).get(unquote(path[len("/v1/picture/"):]))
+                        pic = gallery(stage.folder, snapshot.get("pack", "cartethyia")).get(unquote(path[len("/v1/picture/"):]))
                         if pic:
                             img = Path(pic["file"])
                             try:
@@ -214,7 +213,7 @@ class LocalStage:
                         return self.answer(200, items(folder.parent.parent))
                     if path == "/v1/history":
                         try:
-                            history = json.loads((folder / "history.json").read_text())
+                            history = json.loads((stage.folder / "history.json").read_text())
                         except (OSError, ValueError):
                             history = []
                         return self.answer(200, history)
@@ -228,17 +227,10 @@ class LocalStage:
                             config = json.loads((folder / "config.json").read_text())
                         except (OSError, ValueError):
                             config = {}
+                        config.pop("rolePreferences",None)
                         return self.answer(200, config)
                     if path == "/v1/models":
-                        return self.answer(
-                            200,
-                            sorted(
-                                p.name
-                                for p in (folder.parent.parent / "runtime").glob(
-                                    "*.gguf"
-                                )
-                            ),
-                        )
+                        return self.answer(200, ["codex","api"])
                 return self.answer(404, {})
 
             def do_POST(self):

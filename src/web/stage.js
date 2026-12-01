@@ -26,7 +26,7 @@ let state = {},
   mode = "",
   lastBubble = "",
   bubbleTimer = 0,
-  pack = "",
+  pack = "", roleToken = "",
   atlas = "",
   row = 0,
   frame = 0,
@@ -70,20 +70,10 @@ function show(kind, txt) {
     face.className = "cameo";
     face.setAttribute("aria-hidden", "true");
     const figure = document.createElement("i");
-    if (kind === "speech" && state.picture) {
-      fetch("/v1/picture/" + encodeURIComponent(state.picture), {headers:{Authorization:"Bearer "+token}})
-        .then(r => r.ok ? r.blob() : Promise.reject()).then(blob => {
-          if (!figure.isConnected) return;
-          const image = new Image(), url = URL.createObjectURL(blob);
-          image.onload = image.onerror = () => URL.revokeObjectURL(url);
-          image.src = url;
-          image.style.cssText = "width:100%;height:100%;object-fit:contain";
-          figure.append(image);
-        }).catch(() => {});
-      figure.className = "illustration";
-    } else if (pack === "cartethyia" && ["calm","happy","curious","focused","sad"].includes(mood)) {
-      figure.style.backgroundImage = "url(/portraits/" + mood + "-" + ((Number(state.variant)||0)%2) + ".png)";
-      figure.className = "illustration";
+    const id = kind === "speech" ? state.picture : mood+"-"+((Number(state.variant)||0)%2);
+    if (id && (state.gallery || []).some(p=>p.id===id)) {
+      showPortrait(figure,id,0);
+      figure.className="illustration";
     } else if (atlas) {
       const r = {calm: 0, happy: 3, curious: 6, focused: 8, sad: 5}[mood] ?? 0;
       const frame = (Number(state.variant) || 0) % counts[r];
@@ -209,7 +199,7 @@ async function listCard(kind) {
           line,
         );
       } else {
-        line.textContent = "你　" + item.user + "\n卡提　" + item.assistant;
+        line.textContent = "你　" + item.user + "\n"+(state.characterName || "伙伴")+"　" + item.assistant;
         li.append(line);
       }
       const del = button("删除", async () => {
@@ -253,28 +243,23 @@ let clips = {},
   clipName = "",
   clipURL = "",
   clipStarted = 0;
+function showPortrait(target, id, size) {
+  const requestedRole=state.roleToken;
+  api("picture/"+encodeURIComponent(id)).then(r=>r.ok?r.blob():Promise.reject()).then(blob=>{
+    if (!target.isConnected || state.roleToken!==requestedRole) return;
+    const img=new Image(), url=URL.createObjectURL(blob);
+    img.onload=img.onerror=()=>URL.revokeObjectURL(url);
+    img.style.cssText="object-fit:contain;width:"+(size?size+"px":"100%")+";height:"+(size?size+"px":"100%");
+    img.src=url;target.prepend(img);
+  }).catch(()=>{});
+}
 function galleryCard() {
   show("gallery", "");
   for (const p of state.gallery || []) {
     const button = document.createElement("button");
     button.textContent = p.title;
     button.title = p.description;
-    if (/^(calm|curious|happy|sad|focused)-[01]$/.test(p.id)) {
-      const img = document.createElement("img");
-      img.src = "/portraits/" + p.id + ".png";
-      img.width = 36;
-      img.height = 36;
-      img.style.objectFit = "contain";
-      button.prepend(img);
-    } else {
-      fetch("/v1/picture/" + encodeURIComponent(p.id), {headers:{Authorization:"Bearer "+token}})
-        .then(r => r.ok ? r.blob() : Promise.reject()).then(blob => {
-          if (!button.isConnected) return;
-          const img = new Image(36,36), url = URL.createObjectURL(blob);
-          img.onload = img.onerror = () => URL.revokeObjectURL(url);
-          img.style.objectFit = "contain"; img.src = url; button.prepend(img);
-        }).catch(() => {});
-    }
+    showPortrait(button,p.id,36);
     button.onclick = () => { show(""); cmd("whisper",{picture:p.id}); };
     card.append(button);
   }
@@ -491,7 +476,17 @@ async function poll() {
         error: "出错",
         "waiting-for-approval": "等待审批",
       }[state.state] || "空闲";
-    if (pack !== state.pack && state.pack) {
+    if ((pack !== state.pack || roleToken!==state.roleToken) && state.pack) {
+      if (pack) show("");
+      roleToken=state.roleToken;
+      const name=state.characterName || state.pack;
+      document.title=name+" · 本机舞台";
+      document.querySelector("h1").textContent=name;
+      pet.setAttribute("aria-label","和"+name+"说话");
+      const composeButton=document.querySelector('[data-op="compose"]');if(composeButton)composeButton.textContent="和"+name+"说话";
+      const field=document.querySelector("[placeholder]");if(field)field.placeholder="和"+name+"聊聊…";
+      if(clipURL){URL.revokeObjectURL(clipURL);clipURL="";}
+
       const blob = await (await api("sprite")).blob(),
         url = URL.createObjectURL(blob),
         img = new Image();

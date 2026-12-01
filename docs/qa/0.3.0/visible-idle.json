@@ -1,0 +1,12 @@
+{
+  "seconds": 144.06,
+  "gui_and_broker_mean_cpu_percent": 1.638,
+  "peak_12s_cpu_percent": 2.322,
+  "RSS_max_MiB": 172.28,
+  "first_minute_median_RSS_MiB": 170.19,
+  "last_minute_median_RSS_MiB": 172.28,
+  "samples": 12,
+  "same_gui_and_broker": true,
+  "automatic_character_animations": true,
+  "window_requested_visible": true
+}

@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "characters": [
+    {
+      "id": "cartethyia",
+      "version": "1.0.0",
+      "sha256": "ae5a0a9dfcceac6748d1b3946b63f295e1b0442bf5bec5744d2e717859bd1743",
+      "name": "卡提希娅",
+      "url": "https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-cartethyia-v1.0.0/cartethyia-1.0.0.petpack"
+    },
+    {
+      "id": "lily",
+      "version": "1.0.0",
+      "sha256": "93b5f7451bc57acfa84a9c3f679ab9365bcddcf4c0cd727efedb94999f4d55e7",
+      "name": "莉莉",
+      "url": "https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-lily-v1.0.0/lily-1.0.0.petpack"
+    }
+  ]
+}

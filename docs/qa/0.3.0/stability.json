@@ -1,0 +1,37 @@
+{
+  "seconds": 3600.06,
+  "samples": 121,
+  "same_gui_and_broker": true,
+  "idle_sample_count": 22,
+  "idle_cpu": {
+    "median": 0.4,
+    "p95": 5.9,
+    "max": 10.1
+  },
+  "warm_resident_MiB": {
+    "median": 161.0,
+    "p95": 161.78,
+    "max": 162.56
+  },
+  "first_10m_median_rss": 146.01,
+  "last_10m_median_rss": 161.0,
+  "codex_probe_count": 5,
+  "codex_probes_passed": 5,
+  "cli_seconds": {
+    "median": 1.69,
+    "p95": 1.69,
+    "max": 1.689
+  },
+  "final_leaks": {
+    "gui": {
+      "returncode": 0,
+      "count": 0,
+      "bytes": 0
+    },
+    "broker": {
+      "returncode": 0,
+      "count": 0,
+      "bytes": 0
+    }
+  }
+}

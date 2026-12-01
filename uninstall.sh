@@ -1,7 +1,11 @@
 #!/bin/bash
 set -euo pipefail
-base="$HOME/Library/Application Support/CodexPetPlus"
+base=${PET_PLUS_HOME:-"$HOME/Library/Application Support/CodexPetPlus"}
 app="$HOME/Applications/Codex Pet Plus.app"
+if [[ -L "$base/active-app" ]]; then
+ installed=$(readlink "$base/active-app")
+ if [[ -f "$installed/Contents/Info.plist" && "$(/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' "$installed/Contents/Info.plist")" == local.cartethyia.petplus ]]; then app=$installed; fi
+fi
 cfg="${CODEX_HOME:-$HOME/.codex}/config.toml"
 [[ -f "$base/owned" ]] || { echo "未安装"; exit 0; }
 cd "$(dirname "$0")"
@@ -12,7 +16,7 @@ if [[ -x "$base/runtime/python/bin/python3" ]]; then pet_python="$base/runtime/p
 if [[ -f "$base/native-account.json" && "${1:-}" != "--local-only" ]]; then
  "$pet_python" -B src/preference.py restore || { echo "恢复偏好失败。稍后重试，或明确选择 --local-only 只卸载本地文件。" >&2; exit 1; }
 fi
-"$pet_python" -B scripts/stop-windows.py
+"$pet_python" -B scripts/stop-windows.py "$app"
 exact=false
 if [[ -f "$base/backup/config.after" ]] && cmp -s "$cfg" "$base/backup/config.after"; then exact=true; fi
 if grep -Fqx '[plugins."pet-plus@cartethyia-local"]' "$cfg" 2>/dev/null; then

@@ -1,0 +1,343 @@
+"""Data-only character packs, per-role storage and explicit public Release updates."""
+import argparse
+import contextlib
+import hashlib
+import json
+import os
+from pathlib import Path, PurePosixPath
+import re
+import shutil
+import stat
+import sys
+import tempfile
+from urllib.parse import urlsplit
+from urllib.request import Request, urlopen
+import zipfile
+
+HERE = Path(__file__).resolve().parent
+REPO = "cbhhhhhhh/cartethyia-codex-pet"
+INDEX = f"https://raw.githubusercontent.com/{REPO}/main/characters/index.json"
+ID = re.compile(r"[a-z0-9][a-z0-9_-]{0,63}")
+VERSION = re.compile(r"(?:0|[1-9]\d{0,5})(?:\.(?:0|[1-9]\d{0,5})){2}")
+MAX_BYTES = 256 * 1024 * 1024
+META = "character.json"
+SUMS = "checksums.json"
+
+
+def support():
+    return Path(os.getenv("PET_PLUS_HOME", Path.home() / "Library/Application Support/CodexPetPlus"))
+
+
+def bundled():
+    path = HERE / "pets"
+    return path if path.is_dir() else HERE.parent / "art/pets"
+
+
+def read(path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def put(path, value):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile(dir=path.parent, delete=False, mode="w", encoding="utf8") as tmp:
+        json.dump(value, tmp, ensure_ascii=False, indent=2)
+        tmp.write("\n")
+    os.replace(tmp.name, path)
+
+
+def version(value):
+    if not isinstance(value, str) or not VERSION.fullmatch(value):
+        raise ValueError("角色版本应为 X.Y.Z")
+    return tuple(map(int, value.split(".")))
+
+
+def role_id(value):
+    if not isinstance(value, str) or not ID.fullmatch(value):
+        raise ValueError("无效的角色 ID")
+    return value
+
+
+def local_role(value):
+    if not isinstance(value,str) or not re.fullmatch(r"[\w-][\w -]{0,63}",value):
+        raise ValueError("无效的本地角色目录")
+    return value
+
+
+def base_path(role):
+    return support() / "characters" / role_id(role)
+
+
+def root(role):
+    local_role(role)
+    shipped = bundled() / role
+    slot = support() / "characters" / role
+    try:
+        active = read(slot / "current.json")["version"]
+        newer = version(active)
+        candidate = slot / "versions" / active
+        if (candidate / META).is_file() and (not (shipped / META).exists() or newer >= version(read(shipped / META)["version"])):
+            return candidate
+    except (OSError, ValueError, KeyError, TypeError):
+        pass
+    if (shipped / "pet.json").is_file():
+        return shipped
+    return Path(os.getenv("CODEX_HOME", Path.home()/".codex")) / "pets" / role
+
+
+def metadata(path):
+    data = read(path / META)
+    if data.get("schemaVersion") != 1:
+        raise ValueError("不支持的角色包格式")
+    role_id(data.get("id"))
+    version(data.get("version"))
+    for key in ("name", "nameEN", "shortName", "persona", "description"):
+        if not isinstance(data.get(key), str) or not 0 < len(data[key]) <= 4096:
+            raise ValueError("角色字段无效 " + key)
+    return data
+
+
+def digest(path):
+    h = hashlib.sha256()
+    with path.open("rb") as f:
+        for block in iter(lambda: f.read(1024*1024), b""):
+            h.update(block)
+    return h.hexdigest()
+
+
+def safe_name(value):
+    p = PurePosixPath(value)
+    if (not value or not value.isascii() or not re.fullmatch(r"[A-Za-z0-9_./-]+", value)
+            or p.is_absolute() or str(p) != value or any(v.startswith(".") for v in p.parts)
+            or p.suffix not in (".json", ".webp", ".png")):
+        raise ValueError("角色包文件路径无效")
+    return value
+
+
+def image_size(file):
+    with file.open("rb") as f:
+        data = f.read(32)
+    if file.suffix == ".png" and data[:8] == b"\x89PNG\r\n\x1a\n" and data[12:16] == b"IHDR":
+        return int.from_bytes(data[16:20],"big"),int.from_bytes(data[20:24],"big")
+    if data[:4] == b"RIFF" and data[8:12] == b"WEBP":
+        codec = data[12:16]
+        if codec == b"VP8X":
+            return 1+int.from_bytes(data[24:27],"little"),1+int.from_bytes(data[27:30],"little")
+        if codec == b"VP8L" and data[20:21]==b"\x2f":
+            bits=int.from_bytes(data[21:25],"little")
+            return 1+(bits & 0x3fff),1+((bits >> 14) & 0x3fff)
+        if codec == b"VP8 " and data[23:26]==b"\x9d\x01\x2a":
+            return int.from_bytes(data[26:28],"little") & 0x3fff,int.from_bytes(data[28:30],"little") & 0x3fff
+    raise ValueError("图片格式无效 " + file.name)
+
+
+def validate(path):
+    m = metadata(path)
+    pet = read(path/"pet.json")
+    if pet["id"] != m["id"] or pet["spritesheetPath"] != "spritesheet.webp":
+        raise ValueError("基础图集与角色不符")
+    required = {"spritesheet.webp", safe_name(m["cover"])}
+    clips = read(path/"pet-plus.json")["clips"]
+    entries = read(path/"repertoire.json")
+    pictures = read(path/"gallery.json")
+    if not clips or set(clips) != {x["title"] for x in entries} or len(entries) != len(clips):
+        raise ValueError("动作目录与动画不一致")
+    for clip in clips.values():
+        name = safe_name(clip["file"])
+        n = clip["frames"]
+        if not name.startswith("clips/") or not 1 <= n <= 48 or not 1 <= clip.get("fps",8) <= 30:
+            raise ValueError("动作规格无效")
+        line = clip.get("timeline", list(range(n)))
+        if not line or len(line) > 1800 or any(type(i) != int or not 0 <= i < n for i in line):
+            raise ValueError("动作时间轴无效")
+        required.add(name)
+    ids = {role_id(p["id"]) for p in pictures}
+    if len(ids) != len(pictures):
+        raise ValueError("配图标识重复")
+    required.update("portraits/" + i + ".png" for i in ids)
+    behavior = read(path/"behavior.json")
+    refs = [item for key in ("idle","turn","moves","whisper","click","drag","impacts")
+            for item in behavior.get(key, [])]
+    refs += [title for group in behavior.get("categories",[]) for title in group["actions"]]
+    refs += [title for phase in behavior.get("work",{}).values() for title in phase["clips"]]
+    refs += list(behavior.get("cues",{}))
+    if set(refs) - clips.keys() or any(set(c.get("pictures",[]))-ids for c in behavior.get("cues",{}).values()):
+        raise ValueError("行为引用了缺失的动作或配图")
+    for name in required:
+        file = path/name
+        if not file.is_file() or file.is_symlink():
+            raise ValueError("缺少素材 " + name)
+        width,height=image_size(file)
+        if width*height>8_388_608 or min(width,height)<1:
+            raise ValueError("图片尺寸超限 "+name)
+        if name=="spritesheet.webp" and (width!=1536 or height not in (1872,2288)):
+            raise ValueError("基础图集尺寸无效")
+    for clip in clips.values():
+        width,height=image_size(path/clip["file"])
+        if width%clip["frames"] or width//clip["frames"]>512 or height>512:
+            raise ValueError("动画图集与帧数不匹配")
+    for key in ("idle","sleep","waking","bedtime"):
+        if set(read(path/"pet-plus.json").get(key,[]))-clips.keys():
+            raise ValueError("缺少休息动作")
+    if any(v not in clips for v in m.get("actionAliases",{}).values()):
+        raise ValueError("动作别名错误")
+    return m
+
+
+def export(path, output):
+    m = validate(path)
+    files = sorted(p for p in path.rglob("*") if p.is_file() and not p.name.startswith(".") and p.name != SUMS)
+    sums = {safe_name(p.relative_to(path).as_posix()): digest(p) for p in files}
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with zipfile.ZipFile(output,"w") as z:
+        for name in [*sums, SUMS]:
+            data = (json.dumps(sums, sort_keys=True).encode() if name == SUMS else (path/name).read_bytes())
+            info = zipfile.ZipInfo(name, (2024,1,1,0,0,0))
+            info.external_attr = 0o100644 << 16
+            z.writestr(info, data, compress_type=zipfile.ZIP_DEFLATED, compresslevel=3)
+    return dict(id=m["id"], version=m["version"], sha256=digest(output))
+
+
+def install(archive, expected=None):
+    if archive.stat().st_size > MAX_BYTES:
+        raise ValueError("角色包过大")
+    home = support()/"characters"
+    home.mkdir(parents=True, exist_ok=True, mode=0o700)
+    with tempfile.TemporaryDirectory(dir=home) as temp:
+        work = Path(temp)
+        with zipfile.ZipFile(archive) as z:
+            files = z.infolist()
+            if len(files)>2048 or sum(i.file_size for i in files)>MAX_BYTES:
+                raise ValueError("角色包容量超限")
+            names = set()
+            for i in files:
+                name = safe_name(i.filename)
+                if name.casefold() in names or stat.S_ISLNK(i.external_attr >> 16) or i.file_size > 32*1024*1024:
+                    raise ValueError("包内出现重复文件或无效文件")
+                names.add(name.casefold())
+                p = work/name
+                p.parent.mkdir(parents=True, exist_ok=True)
+                with z.open(i) as src, p.open("xb") as dst:
+                    shutil.copyfileobj(src, dst)
+        sums = read(work/SUMS)
+        actual = {p.relative_to(work).as_posix(): digest(p) for p in work.rglob("*") if p.is_file() and p.name != SUMS}
+        if actual != sums:
+            raise ValueError("角色包校验失败")
+        m = validate(work)
+        if expected and (expected["id"], expected["version"]) != (m["id"], m["version"]):
+            raise ValueError("角色包与更新目录不符")
+        slot = base_path(m["id"])
+        (slot/"versions").mkdir(parents=True, exist_ok=True)
+        with (slot/"write.lock").open("a") as lock:
+            if os.name == "posix":
+                import fcntl
+                fcntl.flock(lock, fcntl.LOCK_EX)
+            previous = root(m["id"])
+            if (previous/META).is_file():
+                installed = metadata(previous)["version"]
+                if version(installed)>version(m["version"]):
+                    raise ValueError("已安装较新版本")
+                if installed == m["version"]:
+                    before = {name:digest(previous/name) for name in actual if (previous/name).is_file()}
+                    if before != actual or set(actual) != {p.relative_to(previous).as_posix() for p in previous.rglob("*") if p.is_file() and p.name != SUMS and not p.name.startswith(".")}:
+                        raise ValueError("同版本素材不一致，请提高角色包版本")
+                    return m
+            dest = slot/"versions"/m["version"]
+            if not dest.exists():
+                os.rename(work,dest)
+            elif read(dest/SUMS) != sums:
+                raise ValueError("本机存在内容不同的同版本角色包")
+            put(slot/"current.json", {"version":m["version"]})
+        return m
+
+
+def profile_folder(profile, role):
+    parent = profile/"characters"
+    parent.mkdir(exist_ok=True, parents=True)
+    target = parent/local_role(role)
+    if target.exists():
+        return target
+    with tempfile.TemporaryDirectory(dir=parent) as tmp:
+        staging = Path(tmp)/"content"
+        staging.mkdir()
+        if role == "cartethyia":
+            for name in ("history.json","memory.json","interaction.json","images","stickers"):
+                source = profile/name
+                if source.is_file():
+                    try:
+                        data = read(source)
+                    except (ValueError,OSError):
+                        # Keep the original on disk. A damaged archive must not prevent fetching tasks.
+                        continue
+                    if isinstance(data, list):
+                        for pair in data:
+                            if isinstance(pair,dict) and isinstance(pair.get("art"),list):
+                                rewritten=[]
+                                for old in pair["art"]:
+                                    f=Path(old)
+                                    if f.parent.name=="portraits" and (root(role)/"portraits"/f.name).is_file():
+                                        f=root(role)/"portraits"/f.name
+                                    elif f.parent==profile/"stickers":
+                                        f=target/"stickers"/f.name
+                                    rewritten.append(str(f))
+                                pair["art"]=rewritten
+                            if isinstance(pair,dict) and pair.get("image") and Path(pair["image"]).parent == profile/"images":
+                                pair["image"] = str(target/"images"/Path(pair["image"]).name)
+                    put(staging/name,data)
+                elif source.is_dir() and not source.is_symlink():
+                    shutil.copytree(source, staging/name, ignore=shutil.ignore_patterns(".*"))
+        try:
+            staging.rename(target)
+        except FileExistsError:
+            pass
+    return target
+
+
+def remote_index():
+    with urlopen(Request(INDEX,headers={"User-Agent":"CodexPetPlus/0.3.0"}),timeout=20) as response:
+        data = json.loads(response.read(256*1024))
+    return data["characters"]
+
+
+def update(role, apply):
+    role_id(role)
+    entry = next((m for m in remote_index() if m["id"] == role),None)
+    if not entry:
+        raise ValueError("公开目录中没有这个角色")
+    v = entry["version"]
+    version(v)
+    expected = f"https://github.com/{REPO}/releases/download/pack-{role}-v{v}/{role}-{v}.petpack"
+    if entry.get("url")!=expected or not re.fullmatch("[0-9a-f]{64}",entry["sha256"]):
+        raise ValueError("更新来源无效")
+    current = metadata(root(role))["version"]
+    if version(current)>=version(v) or not apply:
+        return dict(current=current,available=v,updated=False)
+    with tempfile.TemporaryDirectory() as td:
+        p = Path(td)/"update.petpack"
+        with urlopen(Request(expected,headers={"User-Agent":"CodexPetPlus/0.3.0"}),timeout=45) as src,p.open("wb") as dst:
+            while chunk := src.read(1024*1024):
+                if dst.tell()+len(chunk)>MAX_BYTES:
+                    raise ValueError("下载超过角色包大小限制")
+                dst.write(chunk)
+        if digest(p)!=entry["sha256"]:
+            raise ValueError("下载的角色包校验失败")
+        install(p,entry)
+    return dict(current=v,available=v,updated=True)
+
+
+if __name__=="__main__":
+    parser=argparse.ArgumentParser()
+    parser.add_argument("operation",choices=["import","check","update","export"])
+    parser.add_argument("value")
+    parser.add_argument("output",nargs="?")
+    args=parser.parse_args()
+    try:
+        if args.operation=="import":
+            result=install(Path(args.value))
+        elif args.operation=="export":
+            result=export(Path(args.value), Path(args.output))
+        else:
+            result=update(args.value,args.operation=="update")
+        print(json.dumps(result, ensure_ascii=False))
+    except (ValueError, OSError, RuntimeError, KeyError, TypeError, zipfile.BadZipFile) as e:
+        print(str(e), file=sys.stderr)
+        sys.exit(1)

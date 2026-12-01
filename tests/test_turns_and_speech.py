@@ -112,14 +112,15 @@ class TurnOwnership(unittest.TestCase):
 
 class SpeechAndGallery(unittest.TestCase):
     def test_all_paths_guard_partial_archive_and_cues(self):
-        cfg=dict(persona="你叫小卡。不要出现地名以及天气。",model="local",localTime=False,replyArt=True)
+        cfg=dict(persona="你叫小卡。不要出现地名以及天气。",chatSource="api",localTime=False,replyArt=True)
         with tempfile.TemporaryDirectory() as tmp:
             folder=Path(tmp)
             for mode in ("chat","manual","auto","dream"):
                 observations=[];published=[]
-                def generate(base,model,persona,memory,prompt,cancel,callback,**kw):
+                def generate(config,model,messages,cancel,callback,image=None):
+                    persona,memory,prompt=messages[0]["content"],messages[1:-1],messages[-1]["content"]
                     observations.append((persona,memory,prompt));callback("上海");return dict(text="上海有雨。",emotion="happy",action="waving",usageTokens=8)
-                with patch("pet_response.generate",side_effect=generate):
+                with patch("pet_response.api_chat",side_effect=generate):
                     got=answer(folder,folder,cfg,[dict(user="去北京吗",assistant="巴黎下雨")],
                                "北京天气好吗",mode!="chat",mode,None,"","","",threading.Event(),published.append,"气温 28℃")
                 self.assertFalse(published);self.assertTrue(Rules(cfg).allows(got["text"]))
@@ -137,7 +138,7 @@ class SpeechAndGallery(unittest.TestCase):
         for word,name in (("写字","写下旅途一笔"),("给我行个礼","提裙行骑士礼"),("拆礼物","拆开丝带礼物")):
             self.assertEqual(action_request(word,actions()),name)
             self.assertEqual(action_request("再来一次",actions(),name),name)
-        self.assertEqual(route({"model":"m","whisperModel":"w"},True),("local","w"))
+        with self.assertRaises(ValueError): route({"model":"m","whisperModel":"w"},True)
         self.assertEqual(route({"chatSource":"codex","codexModel":"c","whisperSource":"inherit"},True),("codex","c"))
         self.assertEqual(route({"chatSource":"local","whisperSource":"api","whisperApiModel":"w"},True),("api","w"))
 

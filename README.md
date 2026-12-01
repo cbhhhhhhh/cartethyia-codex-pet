@@ -4,9 +4,9 @@
 
 <p align="center"><img src="docs/v21-icon.png" width="112" height="112" alt="卡提希娅桌宠图标"></p>
 
-<h1 align="center">卡提希娅 Codex 桌宠</h1>
+<h1 align="center">Codex Pet Plus · 卡提希娅与莉莉</h1>
 
-<p align="center">让《鸣潮》的卡提希娅住在桌面上，陪你看 Codex 写代码。</p>
+<p align="center">让《鸣潮》的卡提希娅或莉莉住在桌面上，一起看 Codex 工作。</p>
 
 <p align="center">
   <img src="https://img.shields.io/github/v/release/cbhhhhhhh/cartethyia-codex-pet?style=flat-square&amp;label=release&amp;color=476b5e" alt="最新版本">
@@ -14,6 +14,8 @@
 </p>
 
 ## 📸 界面预览
+
+<p align="center"><img src="docs/qa/0.3.0/library.png" width="580" alt="卡提仍在桌面时，在角色库预览莉莉轻闻百合的动作"><br><sub>Mac 0.3.0 角色库。图中正在使用卡提，可以先看莉莉的动作，再决定是否切换。</sub></p>
 
 <table width="100%">
   <tr>
@@ -40,6 +42,8 @@
 
 ## ✨ 功能预览
 
+<p align="center"><img src="docs/qa/0.3.0/characters.webp" width="328" alt="Cartethyia and Lily"><br><sub>两位角色各自的行礼、演奏和工作动作，取自随包动画。</sub></p>
+
 <p align="center">
   <img src="docs/qa/0.2.0/actions.gif" width="546" alt="卡提依次提裙行礼、执笔写字、解开礼盒缎带的实际动画"><br>
   <sub>提裙行礼 · 执笔写字 · 拆开礼物　|　macOS 0.2.0 动作节选</sub>
@@ -49,10 +53,12 @@
 | --- | --- |
 | 桌面互动 | 慢拖，把卡提放在屏幕中间；按住她快速画圈再松手，看她飞向屏幕边缘并反弹。角色周围的透明区域可以点穿。 |
 | 工作播报 | 思考、使用工具、等待审批和任务结束各有对应动作。点完成气泡可以回到关联的 Codex 会话。0.2.0 会等主回合结束再庆祝，子智能体完成时主任务仍可继续。 |
-| 动作与配图 | 0.2.0 的 109 个点播动作各有独立动画。说「给我行个礼」就能点播；右键「配图」可以从 10 张插画里选一张，让她看着图说一句。Mac 0.2.2 聊天可按语境选图与动作。 |
-| 聊天与碎碎念 | 单击卡提开始对话，可编辑人设、中断回复或清空记忆。默认本地文字模型为 Qwen2.5-1.5B-Instruct。0.2.0 可分别为对话和碎碎念选择本地 GGUF、兼容 API 或 Codex 账户模型。 |
+| 角色库、动作与配图 | 卡提与莉莉各有 109 种独立点播动作、10 张对话插画及专属人设。可在角色库预览、切换、本地导入角色包和单独更新。 |
+| 聊天与碎碎念 | Mac 新装默认仅工作提醒。在设置中选择 Codex 账户或兼容 API 后可以流式聊天、打断回复。人设与记忆按角色保存。 |
 | 安静陪伴 | 碎碎念默认关闭。开启后可以设定间隔和安静时段，专注或静音时会暂停。不同宠物档案各自保存人设和记忆。 |
 | 额度与用量 | 0.2.0 的「账户额度」显示剩余比例和重置时间。「当前任务用量」可分别查看主任务、子会话及桌宠自己的 token，积分与金额以官方接口实际返回的数据为准。 |
+
+**macOS 0.3.0**　DMG 内置两位角色。角色库里可以让莉莉先演示「轻转玻璃滴管」，再决定是否切换。切回卡提时，她仍记得你们之前聊过的事。[版本说明](docs/RELEASE-0.3.0.md) · [Mac 验收记录](docs/QA-0.3.0.md)
 
 **macOS / Windows 0.2.2**　在 Codex 窗内可以慢拖停住、画圈甩出和撞壁。109 段动作现在有六种时长，最长的小提琴演奏为 15.5 秒。聊天按语境选图，碎碎念先抽图再说话，工作气泡显示当前步骤。设置支持粘贴多行人设和关闭显示。Windows x64 安装包已通过真机验收。[本版说明](docs/RELEASE-0.2.2.md) · [Mac 验收记录](docs/QA-0.2.2.md)
 
@@ -77,26 +83,31 @@
 
 | 平台 | 当前发行版 | 系统与架构 | 已验证环境 |
 | --- | --- | --- | --- |
-| macOS | **0.2.2** | macOS 27.2 或更新版本，Apple Silicon（M 系列芯片） | Apple M4，macOS 27.2.1 |
+| macOS | **0.3.0** | macOS 27.2 或更新版本，Apple Silicon（M 系列芯片） | Apple M4，macOS 27.2.1 |
 | Windows | **0.2.2** | Windows 10 1809（17763）及以上、Windows 11，x64 | Windows 11 专业版，版本 22631，x64 |
 
-工作播报和插件工具需要本机安装支持本地插件的 Codex。只使用工作提醒可以不下载语言模型。本地文字模型首次下载后可离线聊天；选择 API 或 Codex 模型时，该通道的消息和所需上下文会发给所选服务。
+工作提醒与插件工具需要本机 Codex 支持本地插件。仅工作提醒无需语言模型。开启聊天后，所选通道会收到当前角色的人设、近期消息与主动添加的附件。
 
 ## 📥 安装
 
 | 系统 | 当前安装包 | 校验文件 |
 | --- | --- | --- |
 | Windows x64 | [下载 Windows 0.2.2 安装包](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.2.2/Cartethyia-0.2.2-Windows-x64-Setup.exe) | [Windows SHA-256](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.2.2/SHA256SUMS-Windows.txt) |
-| Mac · Apple Silicon | [下载 Mac 0.2.2 ZIP](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.2.2/Cartethyia-Codex-Pet-macOS-arm64.zip) | [Mac SHA-256](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.2.2/SHA256SUMS) |
+| Mac · Apple Silicon | [下载 Mac 0.3.0 DMG](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.3.0/Codex-Pet-Plus-0.3.0-macOS-arm64.dmg) | [Mac SHA-256](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.3.0/Codex-Pet-Plus-0.3.0-macOS-arm64.dmg.sha256) |
+
+**macOS**　打开 DMG，把 **Codex Pet Plus** 拖入「应用程序」，从那里启动。升级时先退出桌宠，替换原位置的 App。首次向导负责连接本机 Codex，并让你选择角色、摆放位置和聊天方式。本版采用本地签名。[Mac 安装与卸载](docs/INSTALL-macOS.md) · [0.3.0 验收](docs/QA-0.3.0.md)
 
 **Windows**　双击 EXE 安装到当前账户。从 0.2.1 升级可直接覆盖安装，角色、人设、快捷键、聊天、记忆和待办会保留。再次从开始菜单打开「卡提希娅」可进入设置。卸载请打开 Windows「设置 → 应用 → 安装的应用」。[Windows 使用手册](docs/WINDOWS.md) · [Windows 真机验收](docs/QA-WINDOWS-0.2.2.md)
 
 **[前往 GitHub Releases](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases)**
 
+**独立角色包**　[Cartethyia 1.0.0](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/tag/pack-cartethyia-v1.0.0) · [Lily 1.0.0](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/tag/pack-lily-v1.0.0) · [Pack format / 角色包格式](docs/CHARACTER-PACKS.md)
+
 ## 🗂️ 项目结构
 
 ```text
 art/         角色图集、应用图标、动作清单和透明动画帧
+characters/  单角色更新目录与下载校验值
 src/         macOS 原生窗口，以及事件、聊天与提醒服务
   mcp.py     pet-plus 的三个 MCP 工具
   web/       可选的本地网页舞台和气泡插画
@@ -111,4 +122,4 @@ docs/        使用手册、发行说明、平台验收记录与截图
 
 ## 📄 开源协议
 
-项目原创程序代码采用 **MIT 许可证**。卡提希娅是库洛游戏《鸣潮》的角色，角色插画、图标与衍生动画的权利归相应权利人。随包运行时、模型及第三方组件各自适用其许可证。[MIT 全文](LICENSE) · [素材与依赖署名](NOTICE) · [Windows 第三方许可](windows/THIRD-PARTY.txt)
+项目原创程序代码采用 **MIT 许可证**。卡提希娅与莉莉是库洛游戏《鸣潮》的角色，角色插画、图标与衍生动画的权利归相应权利人。随包运行时、模型及第三方组件各自适用其许可证。[MIT 全文](LICENSE) · [素材与依赖署名](NOTICE) · [Windows 第三方许可](windows/THIRD-PARTY.txt)

@@ -19,7 +19,7 @@ write(
     p / ".agents/plugins/marketplace.json",
     dict(
         name=name,
-        interface=dict(displayName="Cartethyia Local"),
+        interface=dict(displayName="Codex Pet Plus"),
         plugins=[
             dict(
                 name="pet-plus",
@@ -51,8 +51,8 @@ write(
     plugin / ".codex-plugin/plugin.json",
     dict(
         name="pet-plus",
-        version="1.0.0",
-        description="Local Cartethyia desktop companion",
+        version="1.1.0",
+        description="Local work events and reminders for Codex Pet Plus",
         hooks={"hooks": hooks},
         mcpServers="./.mcp.json",
         skills="./skills",

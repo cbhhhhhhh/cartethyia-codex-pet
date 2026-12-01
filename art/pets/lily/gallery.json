@@ -1,0 +1,62 @@
+[
+  {
+    "id": "calm-0",
+    "title": "轻闻百合",
+    "description": "把一朵白百合凑近鼻尖，安静陪伴",
+    "mood": "calm"
+  },
+  {
+    "id": "calm-1",
+    "title": "托腮听你说",
+    "description": "合起双手侧着脸倾听",
+    "mood": "calm"
+  },
+  {
+    "id": "curious-0",
+    "title": "瓶里的秘密",
+    "description": "举起试香瓶，盯着里面的细小光点",
+    "mood": "curious"
+  },
+  {
+    "id": "curious-1",
+    "title": "让我瞧仔细",
+    "description": "拿起小镜片，好奇地凑近",
+    "mood": "curious"
+  },
+  {
+    "id": "happy-0",
+    "title": "花瓣也在笑",
+    "description": "笑着把双手和花朵举高",
+    "mood": "happy"
+  },
+  {
+    "id": "happy-1",
+    "title": "花束分你一半",
+    "description": "抱着一小束花，眉眼弯弯",
+    "mood": "happy"
+  },
+  {
+    "id": "focused-0",
+    "title": "只加一滴",
+    "description": "专心调配两滴香液",
+    "mood": "focused"
+  },
+  {
+    "id": "focused-1",
+    "title": "我记下了",
+    "description": "抬起食指，认真核对笔记",
+    "mood": "focused"
+  },
+  {
+    "id": "sad-0",
+    "title": "抱紧小花",
+    "description": "眼眶微湿，捧着垂下来的花",
+    "mood": "sad"
+  },
+  {
+    "id": "sad-1",
+    "title": "让我陪陪你",
+    "description": "双手放在心口，带一点担心",
+    "mood": "sad"
+  }
+]

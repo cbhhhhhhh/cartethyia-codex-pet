@@ -24,7 +24,7 @@ struct PairArt: View {
         host.sprite.frames.indices.contains(row), let frame = host.sprite.frames[row].first
       {
         Image(nsImage: frame).resizable().scaledToFit().frame(height: 52).accessibilityLabel(
-          "卡提的表情")
+          host.s.character.shortName+"的表情")
       }
     }
   }
@@ -74,7 +74,7 @@ struct ChatView: View {
                     Image(nsImage: img).resizable().scaledToFit().frame(maxHeight: 76)
                   }.buttonStyle(.plain)
                 }
-                Text("卡提　" + pair.assistant).textSelection(.enabled)
+                Text(state.character.shortName+"　" + pair.assistant).textSelection(.enabled)
                 PairArt(pair: pair, host: host)
               }
               Spacer()
@@ -91,7 +91,7 @@ struct ChatView: View {
       HStack {
         Text("模型上下文　\(state.config.rounds) 轮").font(.caption)
         Spacer()
-        Button("和卡提说话") { host.showChat() }
+        Button("和"+state.character.shortName+"说话") { host.showChat() }
       }
     }.padding().frame(minWidth: 410, minHeight: 320)
       .alert("清空这个角色的全部聊天记录？", isPresented: $edits.confirmClear) {

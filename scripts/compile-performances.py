@@ -12,7 +12,7 @@ import numpy as np
 from PIL import Image, ImageFilter
 
 ROOT = Path(__file__).resolve().parents[1]
-CATALOG = json.loads((ROOT / "art/repertoire.json").read_text())
+CATALOG = json.loads((ROOT / "art/pets/cartethyia/repertoire.json").read_text())
 ORDER = [11, 19, 37, 72] + [i for i in range(len(CATALOG)) if i not in (11, 19, 37, 72)]
 WIDTH, HEIGHT = 288, 312
 FEET, STANDING_HEIGHT = 298, 255
@@ -139,7 +139,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source",type=Path)
     args=parser.parse_args()
-    out=ROOT/"art/performances"
+    out=ROOT/"art/pets/cartethyia"
     dest=out/"clips"
     dest.mkdir(parents=True,exist_ok=True)
     index={a["title"]:i for i,a in enumerate(CATALOG)}

@@ -99,7 +99,7 @@ try {
     });
   await until("!document.querySelector('#menu').hidden");
   await evaluate("document.querySelector('[data-op=compose]').click()");
-  await until("document.activeElement?.placeholder==='和卡提聊聊…'");
+  await until("document.activeElement?.getAttribute('aria-label')==='聊天内容'");
   await rpc("Input.insertText", { text: "你好，卡提。" });
   for (let type of ["keyDown", "keyUp"])
     await rpc("Input.dispatchKeyEvent", {

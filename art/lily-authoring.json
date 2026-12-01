@@ -1,0 +1,656 @@
+[
+  {
+    "id": "lily-001",
+    "group": "待机",
+    "title": "轻闻指间的百合",
+    "description": "raise the lily near the chin, close eyes to sniff, then reopen and lower"
+  },
+  {
+    "id": "lily-002",
+    "group": "待机",
+    "title": "听花穗轻轻响",
+    "description": "touch an ear and incline her head left then right to listen to a seed rattle"
+  },
+  {
+    "id": "lily-003",
+    "group": "转向",
+    "title": "提起裙摆转身",
+    "description": "lift skirt hems and pivot through a three quarter view to a side profile with skirt trailing"
+  },
+  {
+    "id": "lily-004",
+    "group": "转向",
+    "title": "绕着花梗回头",
+    "description": "turn around a single tall lily stalk, look over shoulder and bring her braid round"
+  },
+  {
+    "id": "lily-005",
+    "group": "移动",
+    "title": "提着花篮侧步",
+    "description": "carry a little woven flower basket and step sideways with alternating knees and swinging braid"
+  },
+  {
+    "id": "lily-006",
+    "group": "移动",
+    "title": "踮脚追花瓣",
+    "description": "tiptoe after one drifting pink petal, reach forward then lean back to catch it"
+  },
+  {
+    "id": "lily-007",
+    "group": "移动",
+    "title": "踱出安静的拍子",
+    "description": "slow gentle walking steps side view, alternating boot lengths, hands folded"
+  },
+  {
+    "id": "lily-008",
+    "group": "触碰",
+    "title": "害羞藏进花束",
+    "description": "raise a posy over her mouth, pink cheeks, slowly peek out sideways"
+  },
+  {
+    "id": "lily-009",
+    "group": "触碰",
+    "title": "朝你招招小手",
+    "description": "lift hand palm outward then wave left and right, bright open smile"
+  },
+  {
+    "id": "lily-010",
+    "group": "触碰",
+    "title": "轻点鼻尖笑起来",
+    "description": "touch her nose with one gloved fingertip, blink and laugh"
+  },
+  {
+    "id": "lily-011",
+    "group": "触碰",
+    "title": "送出一颗指尖爱心",
+    "description": "form a tiny finger heart, wink and extend the hand"
+  },
+  {
+    "id": "lily-012",
+    "group": "触碰",
+    "title": "双手捧住脸颊",
+    "description": "surprised face then cup both cheeks, open her eyes brightly"
+  },
+  {
+    "id": "lily-013",
+    "group": "拖动",
+    "title": "被拎起时护住小花",
+    "description": "arms catch her falling flower crown, legs dangle and tuck in"
+  },
+  {
+    "id": "lily-014",
+    "group": "碰壁",
+    "title": "花瓣被撞得飞起",
+    "description": "startled by a bump, hands shoot up as petals scatter then settle"
+  },
+  {
+    "id": "lily-015",
+    "group": "碰壁",
+    "title": "踉跄着扶稳花瓶",
+    "description": "stumble, catch a tilted violet vase with both arms, sigh with relief"
+  },
+  {
+    "id": "lily-016",
+    "group": "睡觉",
+    "title": "盖好小花毯",
+    "description": "kneel down, wrap a small lilac quilt over shoulders and settle sitting"
+  },
+  {
+    "id": "lily-017",
+    "group": "睡觉",
+    "title": "枕着百合做梦",
+    "description": "rest sleeping curled on a lily shaped cushion, slow breathing, eyes shut"
+  },
+  {
+    "id": "lily-018",
+    "group": "睡觉",
+    "title": "睡眼惺忪伸懒腰",
+    "description": "wake on a small cushion, rub eyes, stretch arms high"
+  },
+  {
+    "id": "lily-019",
+    "group": "说话",
+    "title": "把悄悄话捧给你",
+    "description": "cup hands around her mouth and lean forward to whisper"
+  },
+  {
+    "id": "lily-020",
+    "group": "说话",
+    "title": "歪头讲一个小秘密",
+    "description": "lean head to the side, touch lips and offer a conspiratorial smile"
+  },
+  {
+    "id": "lily-021",
+    "group": "说话",
+    "title": "举起花签轻声念",
+    "description": "lift one narrow paper scent strip and read it aloud, head and hand move"
+  },
+  {
+    "id": "lily-022",
+    "group": "工作",
+    "title": "捧着香谱想一想",
+    "description": "hold open a small violet notebook, look up thinking, tap cheek with a pen"
+  },
+  {
+    "id": "lily-023",
+    "group": "工作",
+    "title": "埋头填写调香记录",
+    "description": "sit at a small writing desk with a vial, write several lines using a quill"
+  },
+  {
+    "id": "lily-024",
+    "group": "工作",
+    "title": "对着光核对色样",
+    "description": "hold up two translucent scent vials in turn in the light, compare and nod"
+  },
+  {
+    "id": "lily-025",
+    "group": "工作",
+    "title": "托住沙漏等你点头",
+    "description": "cup a tiny hourglass, glance at it, glance back with expectant face"
+  },
+  {
+    "id": "lily-026",
+    "group": "工作",
+    "title": "指间转着等待的花环",
+    "description": "turn a tiny daisy ring between fingers while looking expectantly outward"
+  },
+  {
+    "id": "lily-027",
+    "group": "工作",
+    "title": "守着铃铛等回音",
+    "description": "lean over a little handbell then wait with folded hands"
+  },
+  {
+    "id": "lily-028",
+    "group": "工作",
+    "title": "抛起满怀的小花瓣",
+    "description": "gather rose and lilac petals, throw them high in celebration with a twirl"
+  },
+  {
+    "id": "lily-029",
+    "group": "工作",
+    "title": "抱紧花束垂下眼睛",
+    "description": "hug bouquet close with drooped shoulders, look down and breathe out"
+  },
+  {
+    "id": "lily-030",
+    "group": "花艺",
+    "title": "给百合系一条缎带",
+    "description": "wrap a lavender ribbon around a stem, tie a bow and show it"
+  },
+  {
+    "id": "lily-031",
+    "group": "花艺",
+    "title": "给花枝换上清水",
+    "description": "tilt a small pitcher over a clear vase then return an upright lily"
+  },
+  {
+    "id": "lily-032",
+    "group": "花艺",
+    "title": "把小花压进书页",
+    "description": "open a thick book, press a violet between pages and close it gently"
+  },
+  {
+    "id": "lily-033",
+    "group": "花艺",
+    "title": "轻转玻璃滴管",
+    "description": "draw a drop of pale pink perfume and squeeze it into a tiny flask"
+  },
+  {
+    "id": "lily-034",
+    "group": "花艺",
+    "title": "叠一朵纸百合",
+    "description": "fold white paper corners and unfurl one origami lily"
+  },
+  {
+    "id": "lily-035",
+    "group": "花艺",
+    "title": "在瓶口封一小圈蜡",
+    "description": "tilt a wax spoon over a cork, press a round little seal"
+  },
+  {
+    "id": "lily-036",
+    "group": "花艺",
+    "title": "为小花梳理花瓣",
+    "description": "gently arrange individual lily petals with a fine brush"
+  },
+  {
+    "id": "lily-037",
+    "group": "花艺",
+    "title": "把干花装进香囊",
+    "description": "drop dry lavender into a drawstring pouch, pull strings and sniff"
+  },
+  {
+    "id": "lily-038",
+    "group": "花艺",
+    "title": "将书签夹进香谱",
+    "description": "slide a pressed-flower bookmark into a purple perfume book"
+  },
+  {
+    "id": "lily-039",
+    "group": "花艺",
+    "title": "给玻璃瓶擦出亮光",
+    "description": "buff a round violet perfume flask with white cloth then polish top"
+  },
+  {
+    "id": "lily-040",
+    "group": "花艺",
+    "title": "把花束分成两份",
+    "description": "divide a large bouquet into two small posies and offer one"
+  },
+  {
+    "id": "lily-041",
+    "group": "花艺",
+    "title": "在窗台摆一排花盆",
+    "description": "crouch and line up three small different potted flowers"
+  },
+  {
+    "id": "lily-042",
+    "group": "花艺",
+    "title": "晃一晃试香小瓶",
+    "description": "swirl a tiny pink atomizer and test a puff over her wrist"
+  },
+  {
+    "id": "lily-043",
+    "group": "花艺",
+    "title": "把花冠戴得端正",
+    "description": "adjust white lily crown with both hands and admire"
+  },
+  {
+    "id": "lily-044",
+    "group": "花艺",
+    "title": "绕好一小卷花梗线",
+    "description": "wind pale green florist wire on a miniature wooden spool"
+  },
+  {
+    "id": "lily-045",
+    "group": "花艺",
+    "title": "剪出几片软毡叶子",
+    "description": "use small craft scissors to cut green felt leaves spread on lap"
+  },
+  {
+    "id": "lily-046",
+    "group": "花艺",
+    "title": "翻开香味手账",
+    "description": "sit crosslegged opening a thick journal, flipping pages with floral sketches"
+  },
+  {
+    "id": "lily-047",
+    "group": "花艺",
+    "title": "安放一朵浮水花",
+    "description": "lower one flower into a shallow water bowl, tap and watch ripples"
+  },
+  {
+    "id": "lily-048",
+    "group": "花艺",
+    "title": "用银镊挑起小花籽",
+    "description": "use tweezers to place seeds into a little seed envelope"
+  },
+  {
+    "id": "lily-049",
+    "group": "花艺",
+    "title": "给小藤架打个结",
+    "description": "reach up and tie a little climbing vine to a miniature wooden trellis"
+  },
+  {
+    "id": "lily-050",
+    "group": "游艺",
+    "title": "转起星星八音盒",
+    "description": "wind a violet music box and watch a star rotate, sway to the tune"
+  },
+  {
+    "id": "lily-051",
+    "group": "游艺",
+    "title": "跟着丝带跳圆舞曲",
+    "description": "dance a graceful waltz holding a lavender ribbon with broad sweeping arcs"
+  },
+  {
+    "id": "lily-052",
+    "group": "游艺",
+    "title": "拨动小小的竖琴",
+    "description": "sit behind a small flower shaped harp and pluck alternating strings"
+  },
+  {
+    "id": "lily-053",
+    "group": "游艺",
+    "title": "让玻璃风铃唱歌",
+    "description": "reach up and tap hanging blue and pink glass wind chimes"
+  },
+  {
+    "id": "lily-054",
+    "group": "游艺",
+    "title": "吹出彩虹泡泡",
+    "description": "dip a ring in a bubble bottle, blow iridescent bubbles, follow one"
+  },
+  {
+    "id": "lily-055",
+    "group": "游艺",
+    "title": "和纸蝴蝶捉迷藏",
+    "description": "hide a little paper butterfly behind her braid then let it flutter out"
+  },
+  {
+    "id": "lily-056",
+    "group": "游艺",
+    "title": "折一只小纸船",
+    "description": "fold a sheet into a paper boat, release it into a shallow blue basin"
+  },
+  {
+    "id": "lily-057",
+    "group": "游艺",
+    "title": "把丝绒小兔抱起来",
+    "description": "pick up a floppy lavender plush rabbit and nuzzle it"
+  },
+  {
+    "id": "lily-058",
+    "group": "游艺",
+    "title": "追着毛线球转圈",
+    "description": "follow a rolling pink yarn ball, catch it with both arms"
+  },
+  {
+    "id": "lily-059",
+    "group": "游艺",
+    "title": "在掌心转起花陀螺",
+    "description": "spin a flower-shaped top, kneel to watch and stop it gently"
+  },
+  {
+    "id": "lily-060",
+    "group": "游艺",
+    "title": "踮脚捉住小星灯",
+    "description": "toe stretch to catch one flickering star on a short string"
+  },
+  {
+    "id": "lily-061",
+    "group": "游艺",
+    "title": "玩一串木珠算盘",
+    "description": "slide colorful wooden beads left then right on a tiny abacus"
+  },
+  {
+    "id": "lily-062",
+    "group": "游艺",
+    "title": "给布偶梳小辫子",
+    "description": "sit beside a small soft doll and braid its lilac wool hair"
+  },
+  {
+    "id": "lily-063",
+    "group": "游艺",
+    "title": "把小拼图合起来",
+    "description": "turn a large puzzle piece and fit it into a little flower puzzle"
+  },
+  {
+    "id": "lily-064",
+    "group": "游艺",
+    "title": "摇摇手里的铃鼓",
+    "description": "raise and shake a miniature floral tambourine while bouncing"
+  },
+  {
+    "id": "lily-065",
+    "group": "游艺",
+    "title": "在画板描一朵百合",
+    "description": "draw a white lily on a small easel with several visible brush strokes"
+  },
+  {
+    "id": "lily-066",
+    "group": "游艺",
+    "title": "跟着节拍踩花步",
+    "description": "lightly dance a four-beat tap step, point boots out in turn"
+  },
+  {
+    "id": "lily-067",
+    "group": "游艺",
+    "title": "轻摇月牙形秋千",
+    "description": "sit on a little crescent-shaped swing, swing forwards and backwards"
+  },
+  {
+    "id": "lily-068",
+    "group": "游艺",
+    "title": "从手帕里变出花朵",
+    "description": "show empty silk handkerchief and pull a daisy out from underneath"
+  },
+  {
+    "id": "lily-069",
+    "group": "游艺",
+    "title": "让指偶点点头",
+    "description": "wear two tiny flower finger puppets and make them greet one another"
+  },
+  {
+    "id": "lily-070",
+    "group": "茶点",
+    "title": "把花形饼干送给你",
+    "description": "hold out a flower-shaped biscuit on a saucer, smile at the recipient"
+  },
+  {
+    "id": "lily-071",
+    "group": "茶点",
+    "title": "搅动一杯蜂蜜茶",
+    "description": "stir golden honey tea with a teaspoon, lift the spoon and taste"
+  },
+  {
+    "id": "lily-072",
+    "group": "茶点",
+    "title": "烘暖手中的小面包",
+    "description": "warm hands around a small bread roll and break it into two"
+  },
+  {
+    "id": "lily-073",
+    "group": "茶点",
+    "title": "给松饼淋一圈糖浆",
+    "description": "pour a little syrup spiral over a stack of pancakes"
+  },
+  {
+    "id": "lily-074",
+    "group": "茶点",
+    "title": "挑一颗草莓放上去",
+    "description": "place a strawberry on top of a miniature cake and straighten it"
+  },
+  {
+    "id": "lily-075",
+    "group": "茶点",
+    "title": "把糖果包进花纸",
+    "description": "wrap a lilac sweet in striped paper and twist both ends"
+  },
+  {
+    "id": "lily-076",
+    "group": "茶点",
+    "title": "舀起一勺香草布丁",
+    "description": "dip spoon into a small vanilla pudding and take a happy bite"
+  },
+  {
+    "id": "lily-077",
+    "group": "茶点",
+    "title": "吹凉一碗玉米浓汤",
+    "description": "blow gently across warm yellow soup then sip from a spoon"
+  },
+  {
+    "id": "lily-078",
+    "group": "茶点",
+    "title": "把百合花瓣摆成小碟",
+    "description": "arrange edible white petals in a bowl with a little flower fork"
+  },
+  {
+    "id": "lily-079",
+    "group": "茶点",
+    "title": "在茶盏放一片柠檬",
+    "description": "slice one lemon wheel and drop it into a transparent tea cup"
+  },
+  {
+    "id": "lily-080",
+    "group": "茶点",
+    "title": "把果酱抹在小吐司上",
+    "description": "spread red jam on toast with a butter knife and display it"
+  },
+  {
+    "id": "lily-081",
+    "group": "茶点",
+    "title": "拿起花糖轻轻敲",
+    "description": "tap a crystallized sugar flower with a spoon and listen"
+  },
+  {
+    "id": "lily-082",
+    "group": "茶点",
+    "title": "托着奶泡画一朵云",
+    "description": "pour foamed milk into a cup and trace a cloud with the spout"
+  },
+  {
+    "id": "lily-083",
+    "group": "茶点",
+    "title": "给茶壶织一件暖套",
+    "description": "pull a cozy knitted cover over a small purple teapot and pat it"
+  },
+  {
+    "id": "lily-084",
+    "group": "茶点",
+    "title": "晃动果冻看它摇摆",
+    "description": "set down a small pink jelly on a plate, poke it and giggle"
+  },
+  {
+    "id": "lily-085",
+    "group": "茶点",
+    "title": "装好两层小点心盒",
+    "description": "pack colorful pastries into a two-tiered tin and close the lid"
+  },
+  {
+    "id": "lily-086",
+    "group": "四季",
+    "title": "放飞一盏莲花灯",
+    "description": "cup a warm lotus lantern, set it down on water, wave"
+  },
+  {
+    "id": "lily-087",
+    "group": "四季",
+    "title": "把红纸叠成小灯笼",
+    "description": "fold a red paper lantern and hold it by a golden thread"
+  },
+  {
+    "id": "lily-088",
+    "group": "四季",
+    "title": "替雪兔点上红眼睛",
+    "description": "kneel by a tiny snow bunny, add two berries for eyes"
+  },
+  {
+    "id": "lily-089",
+    "group": "四季",
+    "title": "摇出一阵银铃雪",
+    "description": "shake a tiny snow globe and peer at snow around a tree"
+  },
+  {
+    "id": "lily-090",
+    "group": "四季",
+    "title": "收集第一片金色落叶",
+    "description": "catch one broad golden ginkgo leaf and press it against her cheek"
+  },
+  {
+    "id": "lily-091",
+    "group": "四季",
+    "title": "把彩蛋藏在篮子里",
+    "description": "paint a little lavender egg then nestle it in a basket"
+  },
+  {
+    "id": "lily-092",
+    "group": "四季",
+    "title": "给小树挂上星星",
+    "description": "reach on tiptoe and place a gold star atop a tiny evergreen"
+  },
+  {
+    "id": "lily-093",
+    "group": "四季",
+    "title": "在雨伞下听雨滴",
+    "description": "open a pale umbrella, look up at rain and catch one drop"
+  },
+  {
+    "id": "lily-094",
+    "group": "四季",
+    "title": "在团扇上绘花枝",
+    "description": "paint a branch of white blooms on a round silk fan and fan herself"
+  },
+  {
+    "id": "lily-095",
+    "group": "四季",
+    "title": "用红线穿起祝福结",
+    "description": "thread a red ribbon through a flower knot then show it"
+  },
+  {
+    "id": "lily-096",
+    "group": "四季",
+    "title": "对着蜡烛许个愿",
+    "description": "clasp hands before a small birthday candle and gently blow it out"
+  },
+  {
+    "id": "lily-097",
+    "group": "四季",
+    "title": "做一张小花贺卡",
+    "description": "brush petals onto a folded card and offer it with both hands"
+  },
+  {
+    "id": "lily-098",
+    "group": "四季",
+    "title": "捻起三色绒球",
+    "description": "pick up three colored pompoms and hang them from a short garland"
+  },
+  {
+    "id": "lily-099",
+    "group": "四季",
+    "title": "抱着小南瓜纸灯",
+    "description": "lift a pumpkin lantern, peer through its cutout and smile"
+  },
+  {
+    "id": "lily-100",
+    "group": "絮语",
+    "title": "要不要闻闻这一瓶",
+    "description": "offer a perfume bottle, remove cap and gesture gently nearer"
+  },
+  {
+    "id": "lily-101",
+    "group": "絮语",
+    "title": "让我陪你歇一会儿",
+    "description": "pat the seat on a little cushion next to her and sit"
+  },
+  {
+    "id": "lily-102",
+    "group": "絮语",
+    "title": "今天想听哪种花香",
+    "description": "compare two perfume strips, one in each hand, offering a choice"
+  },
+  {
+    "id": "lily-103",
+    "group": "絮语",
+    "title": "用手比出一点点",
+    "description": "pinch thumb and forefinger a little way apart and nod teasingly"
+  },
+  {
+    "id": "lily-104",
+    "group": "絮语",
+    "title": "把鼓励藏在花里",
+    "description": "hide a tiny heart charm in a flower and reveal it"
+  },
+  {
+    "id": "lily-105",
+    "group": "絮语",
+    "title": "悄声数到三",
+    "description": "count to three slowly on fingers near her lips"
+  },
+  {
+    "id": "lily-106",
+    "group": "絮语",
+    "title": "我在这里听着",
+    "description": "lean forward to listen attentively, hand against her ear, nod"
+  },
+  {
+    "id": "lily-107",
+    "group": "絮语",
+    "title": "给你留一枚花印",
+    "description": "stamp a small flower seal into a blank piece of paper and show"
+  },
+  {
+    "id": "lily-108",
+    "group": "絮语",
+    "title": "把好消息举高高",
+    "description": "raise a blank envelope with floral seal over her head, beaming"
+  },
+  {
+    "id": "lily-109",
+    "group": "絮语",
+    "title": "向你认真行花礼",
+    "description": "hold bouquet close, dip into a courteous bow, return upright"
+  }
+]

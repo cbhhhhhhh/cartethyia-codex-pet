@@ -103,12 +103,13 @@ struct CardPortrait: View {
   var large = false
   private static let portraits = NSCache<NSString,NSImage>()
   private var illustration: NSImage? {
-    guard sprite.host?.currentPack == "cartethyia" else { return nil }
-    let key = "\(mood.rawValue)-\(variant % 2)"
-    if let found = Self.portraits.object(forKey:key as NSString) { return found }
-    guard let file = Bundle.main.url(forResource:key,withExtension:"png",subdirectory:"web/portraits"),
-          let image = NSImage(contentsOf:file) else { return nil }
-    Self.portraits.setObject(image,forKey:key as NSString)
+    guard let host=sprite.host else {return nil}
+    let root=petDirectory(host.s.config.pack)
+    let file=root.appendingPathComponent("portraits/\(mood.rawValue)-\(variant % 2).png")
+    let key=file.path as NSString
+    if let found=Self.portraits.object(forKey:key){return found}
+    guard let image=NSImage(contentsOf:file) else{return nil}
+    Self.portraits.setObject(image,forKey:key)
     return image
   }
   var body: some View {

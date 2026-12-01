@@ -22,7 +22,7 @@ with tempfile.TemporaryDirectory() as d:
     (folder / "history.json").write_text(
         json.dumps([dict(user="舞台记录", assistant="好。")])
     )
-    state = dict(pack="cartethyia", state="idle", action="idle", bubble="")
+    state = dict(pack="cartethyia", characterName="卡提", roleToken="qa-cart", state="idle", action="idle", bubble="")
 
     state["gallery"] = [{k:v for k,v in item.items() if k!="file"} for item in gallery(folder).values()]
     def send(m):

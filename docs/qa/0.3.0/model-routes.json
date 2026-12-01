@@ -1,0 +1,27 @@
+{
+  "api_loopback": {
+    "api": {
+      "guarded_reply": true,
+      "text_only": true,
+      "protected_stream": true,
+      "chosen_picture_retained": true,
+      "interrupt_after_visible_delta": true,
+      "cancelled_turn_excluded_from_history": true,
+      "work_continued": true
+    },
+    "companion_calls_separate": true
+  },
+  "codex_appserver_loopback": {
+    "cartethyia": {
+      "correct_persona": true,
+      "structured_reply": true,
+      "streamed": true
+    },
+    "lily": {
+      "correct_persona": true,
+      "structured_reply": true,
+      "streamed": true
+    },
+    "ephemeral_companion_threads_marked": true
+  }
+}

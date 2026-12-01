@@ -4,6 +4,7 @@ import SwiftUI
 // Keep the field editor attached to the floating panel when another app was frontmost.
 struct PetInput: NSViewRepresentable {
   @Binding var text: String
+  let name:String
   let submit: () -> Void
   func makeCoordinator() -> Coordinator { Coordinator(self) }
   final class Coordinator: NSObject, NSTextFieldDelegate {
@@ -28,7 +29,7 @@ struct PetInput: NSViewRepresentable {
   }
   func makeNSView(context: Context) -> NSTextField {
     let f = Field()
-    f.placeholderString = "和卡提聊聊…"
+    f.placeholderString = "和"+name+"聊聊…"
     f.isBezeled = false
     f.drawsBackground = false
     f.font = NSFont(name: PetLettering.face, size: 16) ?? .systemFont(ofSize: 16)
@@ -36,10 +37,11 @@ struct PetInput: NSViewRepresentable {
     f.target = context.coordinator
     f.action = #selector(Coordinator.enter(_:))
     f.cell?.sendsActionOnEndEditing = false
-    f.setAccessibilityLabel("和卡提聊聊")
+    f.setAccessibilityLabel("和"+name+"聊聊")
     return f
   }
   func updateNSView(_ f: NSTextField, context: Context) {
+    f.placeholderString="和"+name+"聊聊…";f.setAccessibilityLabel("和"+name+"聊聊")
     context.coordinator.owner = self
     if f.stringValue != text { f.stringValue = text }
   }
