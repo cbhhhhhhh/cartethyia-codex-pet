@@ -1,5 +1,10 @@
 # 架构与本机勘察
 
+
+## macOS 0.2.2
+
+角色数据集中在 `behavior.json` 和带逐帧时间线的 `pet-plus.json`。AppKit 只显示跨平台工作归约器提供的事件，在本地安排展示延迟、人物动作、气泡优先级及与 Codex 窗口相对的位置。两个窗口共用同一个合成时间线和聊天档案。高清基础图按需加载，旧宠物或基础图哈希不同的自定义宠物沿用自身图集。[事件、图像与调度契约](docs/BEHAVIOR-0.2.2.md) · [Windows 对齐要求](docs/WINDOWS-HANDOFF-0.2.2.md)
+
 ## 0.2.0 的事件归属与计量
 
 本地 hook 经带令牌的 Unix datagram 发送最小事件。Codex 插件没有订阅桌面客户端所有会话的接口。独立启动的 app-server 能看见它自己发起的回合，其他 Codex 客户端由本机只读 JSONL 观察器补全。观察器在文件末尾接续，首先验证 `session_meta` 的身份、父会话和继承边界。真实分叉会用新的时间戳重写继承记录，因此须按 `subagent_history_start_ordinal` 跳过前缀。

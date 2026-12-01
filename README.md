@@ -18,8 +18,8 @@
 <table width="100%">
   <tr>
     <td align="center" valign="bottom" width="50%">
-      <img src="docs/qa/0.2.0/composer.png" width="310" alt="卡提头顶的输入框，可输入文字或附上图片"><br>
-      <strong>头顶聊天输入框</strong><br><sub>macOS 0.2.0</sub>
+      <img src="docs/qa/0.2.2/composer.png" width="310" alt="卡提头顶的输入框，可输入文字或附上图片"><br>
+      <strong>头顶聊天输入框</strong><br><sub>macOS 0.2.2</sub>
     </td>
     <td align="center" valign="bottom" width="50%">
       <img src="docs/windows-qa/reply.png" width="310" alt="Windows 桌宠的回复气泡，内有角色插画、回复与朗读按钮"><br>
@@ -28,12 +28,12 @@
   </tr>
   <tr>
     <td align="center" valign="bottom" width="50%">
-      <img src="docs/qa/0.2.0/work-details.png" width="310" alt="卡提抱着打字机，工作详情显示演示工具、耗时和 1/2 计划进度"><br>
-      <strong>右键查看工具、耗时与计划</strong><br><sub>macOS 0.2.0</sub>
+      <img src="docs/qa/0.2.2/work-details.png" width="310" alt="卡提抱着打字机，工作详情显示演示工具、耗时和 1/2 计划进度"><br>
+      <strong>右键查看工具、耗时与计划</strong><br><sub>macOS 0.2.2</sub>
     </td>
     <td align="center" valign="bottom" width="50%">
-      <img src="docs/qa/0.2.0/action-cue.png" width="310" alt="卡提提起裙边行礼，气泡里写着「向你致意。」"><br>
-      <strong>点播行礼时的台词</strong><br><sub>macOS 0.2.0</sub>
+      <img src="docs/qa/0.2.2/action-cue.png" width="310" alt="卡提提起裙边行礼，气泡里写着「请收下小骑士的敬意。」"><br>
+      <strong>点播行礼时的台词</strong><br><sub>macOS 0.2.2</sub>
     </td>
   </tr>
 </table>
@@ -49,12 +49,17 @@
 | --- | --- |
 | 桌面互动 | 慢拖，把卡提放在屏幕中间；按住她快速画圈再松手，看她飞向屏幕边缘并反弹。角色周围的透明区域可以点穿。 |
 | 工作播报 | 思考、使用工具、等待审批和任务结束各有对应动作。点完成气泡可以回到关联的 Codex 会话。0.2.0 会等主回合结束再庆祝，子智能体完成时主任务仍可继续。 |
-| 动作与配图 | 0.2.0 的 109 个点播动作各有独立动画。说「给我行个礼」就能点播；右键「配图」可以从 10 张插画里选一张，让她看着图说一句。普通聊天默认用文字。 |
+| 动作与配图 | 0.2.0 的 109 个点播动作各有独立动画。说「给我行个礼」就能点播；右键「配图」可以从 10 张插画里选一张，让她看着图说一句。Mac 0.2.2 聊天可按语境选图与动作。 |
 | 聊天与碎碎念 | 单击卡提开始对话，可编辑人设、中断回复或清空记忆。默认本地文字模型为 Qwen2.5-1.5B-Instruct。0.2.0 可分别为对话和碎碎念选择本地 GGUF、兼容 API 或 Codex 账户模型。 |
 | 安静陪伴 | 碎碎念默认关闭。开启后可以设定间隔和安静时段，专注或静音时会暂停。不同宠物档案各自保存人设和记忆。 |
 | 额度与用量 | 0.2.0 的「账户额度」显示剩余比例和重置时间。「当前任务用量」可分别查看主任务、子会话及桌宠自己的 token，积分与金额以官方接口实际返回的数据为准。 |
 
-**0.2.1 新增（macOS 与 Windows）**　悬停配图可看大图。桌面、前台 Codex 窗口或两处同时显示均可选择，还可为已观测任务的 API 估算花费设置每日提醒。[本版说明](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/tag/v0.2.1)
+**macOS 0.2.2**　在 Codex 窗内可以慢拖停住、画圈甩出和撞壁。109 段动作现在有六种时长，最长的小提琴演奏为 15.5 秒。聊天按语境选图，碎碎念先抽图再说话，工作气泡显示当前步骤。设置支持粘贴多行人设和关闭显示。Windows 当前发行版为 0.2.1。[本版说明](docs/RELEASE-0.2.2.md) · [Mac 验收记录](docs/QA-0.2.2.md)
+
+<p align="center">
+  <img src="docs/qa/0.2.2/art-comparison.webp" width="710" alt="待机、行礼、小提琴、工作四组，同尺寸对比。上排 0.2.1，下排 0.2.2。"><br>
+  <sub>同尺寸角色对比。上排为 0.2.1，下排为 0.2.2。</sub>
+</p>
 
 ## 🔌 Codex 插件功能
 
@@ -72,17 +77,17 @@
 
 | 平台 | 当前发行版 | 系统与架构 | 已验证环境 |
 | --- | --- | --- | --- |
-| macOS | **0.2.1** | macOS 27.2 或更新版本，Apple Silicon（M 系列芯片） | Apple M4，macOS 27.2.1 |
+| macOS | **0.2.2** | macOS 27.2 或更新版本，Apple Silicon（M 系列芯片） | Apple M4，macOS 27.2.1 |
 | Windows | **0.2.1** | Windows 10 1809（17763）及以上、Windows 11，x64 | Windows 11 专业版，版本 22631，x64 |
 
 工作播报和插件工具需要本机安装支持本地插件的 Codex。只使用工作提醒可以不下载语言模型。本地文字模型首次下载后可离线聊天；选择 API 或 Codex 模型时，该通道的消息和所需上下文会发给所选服务。
 
 ## 📥 安装
 
-| 系统 | 0.2.1 安装包 | 校验文件 |
+| 系统 | 当前安装包 | 校验文件 |
 | --- | --- | --- |
-| Windows x64 | [下载 EXE 安装包](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.2.1/Cartethyia-0.2.1-Windows-x64-Setup.exe) | [Windows SHA-256](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.2.1/SHA256SUMS-Windows.txt) |
-| Mac · Apple Silicon | [下载 Mac ZIP](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.2.1/Cartethyia-Codex-Pet-macOS-arm64.zip) | [Mac SHA-256](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.2.1/SHA256SUMS) |
+| Windows x64 | [下载 Windows 0.2.1 安装包](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.2.1/Cartethyia-0.2.1-Windows-x64-Setup.exe) | [Windows SHA-256](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.2.1/SHA256SUMS-Windows.txt) |
+| Mac · Apple Silicon | [下载 Mac 0.2.2 ZIP](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.2.2/Cartethyia-Codex-Pet-macOS-arm64.zip) | [Mac SHA-256](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.2.2/SHA256SUMS) |
 
 **Windows**　双击 EXE 安装到当前账户。从 0.2.0 升级可直接覆盖安装，角色、人设、快捷键、聊天、记忆和待办会保留。再次从开始菜单打开「卡提希娅」可进入设置。卸载请打开 Windows「设置 → 应用 → 安装的应用」。[Windows 使用手册](docs/WINDOWS.md) · [Windows 真机验收](docs/QA-WINDOWS-0.2.1.md)
 

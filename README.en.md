@@ -18,8 +18,8 @@
 <table width="100%">
   <tr>
     <td align="center" valign="bottom" width="50%">
-      <img src="docs/qa/0.2.0/composer.png" width="310" alt="The chat box above Cartethyia with a text field and image attachment button"><br>
-      <strong>Chat above the pet</strong><br><sub>macOS 0.2.0</sub>
+      <img src="docs/qa/0.2.2/composer.png" width="310" alt="The chat box above Cartethyia with a text field and image attachment button"><br>
+      <strong>Chat above the pet</strong><br><sub>macOS 0.2.2</sub>
     </td>
     <td align="center" valign="bottom" width="50%">
       <img src="docs/windows-qa/reply.png" width="310" alt="A Windows reply bubble with a portrait, a reply button and a read-aloud button"><br>
@@ -28,12 +28,12 @@
   </tr>
   <tr>
     <td align="center" valign="bottom" width="50%">
-      <img src="docs/qa/0.2.0/work-details.png" width="310" alt="Cartethyia at a typewriter with a demo tool, elapsed time and one of two plan steps complete"><br>
-      <strong>Tool, elapsed time and plan progress</strong><br><sub>macOS 0.2.0</sub>
+      <img src="docs/qa/0.2.2/work-details.png" width="310" alt="Cartethyia at a typewriter with a demo tool, elapsed time and one of two plan steps complete"><br>
+      <strong>Tool, elapsed time and plan progress</strong><br><sub>macOS 0.2.2</sub>
     </td>
     <td align="center" valign="bottom" width="50%">
-      <img src="docs/qa/0.2.0/action-cue.png" width="310" alt="Cartethyia lifts her skirt in a curtsy and says “My greetings to you”"><br>
-      <strong>A curtsy with a timed line of dialogue</strong><br><sub>macOS 0.2.0</sub>
+      <img src="docs/qa/0.2.2/action-cue.png" width="310" alt="Cartethyia lifts her skirt in a curtsy and says “Please accept a little knight’s respect”"><br>
+      <strong>A curtsy with a timed line of dialogue</strong><br><sub>macOS 0.2.2</sub>
     </td>
   </tr>
 </table>
@@ -49,12 +49,17 @@
 | --- | --- |
 | Desktop gestures | Drag slowly to leave Cartethyia in the middle of the screen. Draw a quick circle and release to send her bouncing off an edge. Click through the transparent space around her. |
 | Work updates | Her pose changes as Codex thinks, uses tools, waits for approval and finishes a task. Click a completion bubble to return to its chat. In 0.2.0, a subagent can finish while the main task keeps running. Cartethyia celebrates when the main turn ends. |
-| Animations and illustrations | Version 0.2.0 has 109 individually animated actions. Ask for a curtsy with “给我行个礼”. Right-click **配图** (Illustrations) to pick one of ten pictures. She writes a line to go with your choice. Ordinary replies are text by default. |
+| Animations and illustrations | Version 0.2.0 has 109 individually animated actions. Ask for a curtsy with “给我行个礼”. Right-click **配图** (Illustrations) to pick one of ten pictures. She writes a line to go with your choice. On Mac 0.2.2, the chat model can select a fitting illustration and action. |
 | Chat and idle chatter | Click Cartethyia to start a chat. You can edit her persona, interrupt a reply or clear her memory. The default local text model is Qwen2.5-1.5B-Instruct. In 0.2.0, chat and idle chatter can each use a local GGUF model, a compatible API or a model from your Codex account. |
 | Quiet hours and profiles | Idle chatter is off by default. Set an interval and quiet hours when you enable it. Focus and mute pause it. Each pet profile keeps its own persona and conversation memory. |
 | Quotas and usage | In 0.2.0, **Account quota** shows the remaining allowance and reset time. **Current task usage** breaks out tokens for the main task, its subagents and the companion. Credit and cost figures appear when the official service supplies them. |
 
-**New in 0.2.1 on macOS and Windows.** Hover over an illustration in the menu for a larger preview. Choose a desktop pet, a view attached to the foreground Codex window, or both. Set a daily USD alert for observed tasks at published API rates. [Release notes](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/tag/v0.2.1)
+**macOS 0.2.2** adds drag, park and throw inside the Codex window. The 109 animations now have six different lengths, up to 15.5 seconds for a violin performance. Chat can choose art for a reply. Chatter picks its illustration before generating the line. Work bubbles show the current step. Settings now support pasting a multiline persona and turning the pet off. The current Windows installer is 0.2.1. [Release notes](docs/RELEASE-0.2.2.md) · [Mac acceptance report](docs/QA-0.2.2.md)
+
+<p align="center">
+  <img src="docs/qa/0.2.2/art-comparison.webp" width="710" alt="Idle, curtsy, violin and working poses at the same display size, 0.2.1 above and 0.2.2 below."><br>
+  <sub>Four poses at the same display size. Version 0.2.1 above, version 0.2.2 below.</sub>
+</p>
 
 ## 🔌 Codex plugin
 
@@ -72,17 +77,17 @@ The local **pet-plus** plugin listens for turn, tool and approval events through
 
 | Platform | Current release | OS and architecture | Tested configuration |
 | --- | --- | --- | --- |
-| macOS | **0.2.1** | macOS 27.2 or later on Apple Silicon (M-series) | Apple M4 running macOS 27.2.1 |
+| macOS | **0.2.2** | macOS 27.2 or later on Apple Silicon (M-series) | Apple M4 running macOS 27.2.1 |
 | Windows | **0.2.1** | Windows 10 version 1809 (build 17763) or later, or Windows 11, on x64 | Windows 11 Pro, build 22631, x64 |
 
 Work updates and plugin tools require a local Codex installation with plugin support. Work notifications run without a language model. Local text chat works offline once its model is downloaded. Choosing an API or Codex model sends that channel’s messages and relevant context to the selected service.
 
 ## 📥 Installation
 
-| Platform | 0.2.1 installer | Checksums |
+| Platform | Current installer | Checksums |
 | --- | --- | --- |
-| Windows x64 | [Download the Windows installer](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.2.1/Cartethyia-0.2.1-Windows-x64-Setup.exe) | [Windows SHA-256](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.2.1/SHA256SUMS-Windows.txt) |
-| Mac · Apple Silicon | [Download the Mac ZIP](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.2.1/Cartethyia-Codex-Pet-macOS-arm64.zip) | [Mac SHA-256](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.2.1/SHA256SUMS) |
+| Windows x64 | [Download Windows 0.2.1](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.2.1/Cartethyia-0.2.1-Windows-x64-Setup.exe) | [Windows SHA-256](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.2.1/SHA256SUMS-Windows.txt) |
+| Mac · Apple Silicon | [Download Mac 0.2.2](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.2.2/Cartethyia-Codex-Pet-macOS-arm64.zip) | [Mac SHA-256](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.2.2/SHA256SUMS) |
 
 **Windows**　Double-click the EXE to install for your account. Run it over 0.2.0 to keep your character, persona, shortcuts, chats, memory and to-dos. Open Cartethyia again from Start to see settings. To uninstall, open **Settings → Apps → Installed apps**. [Windows guide](docs/WINDOWS.md) · [Windows acceptance report](docs/QA-WINDOWS-0.2.1.md)
 

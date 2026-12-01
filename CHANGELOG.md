@@ -2,6 +2,7 @@
 
 | 版本 | 平台 | 发行内容 |
 | --- | --- | --- |
+| [0.2.2](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/tag/v0.2.2) | macOS · Apple Silicon | 窗内拖放和反弹、高清角色与六种动作时长、工作与聊天分档选图、人设粘贴和保持上次显示位置的关闭选项。[本版说明](docs/RELEASE-0.2.2.md) · [Mac 验收](docs/QA-0.2.2.md) · [Windows 移植交接](docs/WINDOWS-HANDOFF-0.2.2.md) |
 | [0.2.1](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/tag/v0.2.1) | macOS · Apple Silicon、Windows x64 | 动作过渡、悬停配图预览、三种显示位置、按 token 定价的本日费用提醒、数字设置与禁用词迁移。[本版说明](docs/RELEASE-0.2.1.md) · [Windows 实测](docs/QA-WINDOWS-0.2.1.md) · [Windows 构建源码](https://github.com/cbhhhhhhh/cartethyia-codex-pet/tree/8518b126443796a63a9fe8b9f00c380bd5f98e8b) |
 | [0.2.0](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/tag/v0.2.0) | macOS · Apple Silicon、Windows x64 | 109 段重新绘制的角色动作、可点选的配图、人设约束、本地/API/Codex 三条模型线路、主子回合归属与任务用量。[本版说明](docs/RELEASE-0.2.0.md) · [Windows 实测](docs/QA-WINDOWS-0.2.0.md) · [Windows 构建源码](https://github.com/cbhhhhhhh/cartethyia-codex-pet/tree/08a276f18961296d5fee4bac81a07b3e8ec774df) |
 | [0.1.0](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/tag/v0.1.0) | macOS、Windows | 可移植的 Mac 安装包、内置角色与运行时，以及随后补入的 Windows x64 发行资产。[双平台发行说明](docs/RELEASE-0.1.0.md) |

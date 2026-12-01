@@ -1,0 +1,14 @@
+{
+  "clips": 109,
+  "standing_fraction": 0.8221,
+  "first_pose_height_fraction": {
+    "min": 0.5545,
+    "median": 0.8141,
+    "max": 0.8173
+  },
+  "retina_tiles": 74,
+  "action_cell": [
+    288,
+    312
+  ]
+}
