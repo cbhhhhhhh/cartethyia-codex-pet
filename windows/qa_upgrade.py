@@ -17,7 +17,9 @@ import psutil
 
 parser = argparse.ArgumentParser()
 parser.add_argument("directory", type=Path)
-parser.add_argument("--upgrade-user", action="store_true", required=True)
+modes = parser.add_mutually_exclusive_group(required=True)
+modes.add_argument("--upgrade-user", action="store_true")
+modes.add_argument("--isolated-only", action="store_true", help="Preserve the daily installation and its running PID")
 args = parser.parse_args()
 out = args.directory.resolve()
 out.mkdir(parents=True, exist_ok=True)
@@ -39,15 +41,16 @@ def digest(p):
 assert digest(previous_setup) == "0c45249e233c0cae6ffad7bb2eea47c0f46c117fe35b8aa6924507aad01e2db4"
 assert digest(current_setup) == (current_setup.parent / "SHA256SUMS-Windows.txt").read_text().split()[0]
 backup = userdata / "backup" / ("before-0.2.2-" + uuid.uuid4().hex)
-backup.mkdir(parents=True)
-if (userdata / "profiles").is_dir():
-    shutil.copytree(
-        userdata / "profiles",
-        backup / "profiles",
-        ignore=shutil.ignore_patterns("status.json", "*.lock"),
-    )
-if (home / "config.toml").exists():
-    shutil.copy2(home / "config.toml", backup / "codex.toml")
+if args.upgrade_user:
+    backup.mkdir(parents=True)
+    if (userdata / "profiles").is_dir():
+        shutil.copytree(
+            userdata / "profiles",
+            backup / "profiles",
+            ignore=shutil.ignore_patterns("status.json", "*.lock"),
+        )
+    if (home / "config.toml").exists():
+        shutil.copy2(home / "config.toml", backup / "codex.toml")
 
 
 def todos(path):
@@ -60,7 +63,7 @@ def todos(path):
 
 
 dbpath = userdata / "reminders.sqlite3"
-if dbpath.exists():
+if args.upgrade_user and dbpath.exists():
     with (
         sqlite3.connect(dbpath.as_uri() + "?mode=ro", uri=True) as src,
         sqlite3.connect(backup / "reminders.sqlite3") as dest,
@@ -139,6 +142,22 @@ def shutdown():
     time.sleep(1)
 
 
+def registration():
+    with winreg.OpenKey(winreg.HKEY_CURRENT_USER, reg) as key:
+        return {name: (value, kind) for name, value, kind in
+                (winreg.EnumValue(key, i) for i in range(winreg.QueryInfoKey(key)[1]))}
+
+
+if args.isolated_only:
+    from qa_session import desktop_status
+    before_session = desktop_status()
+    assert not before_session["locked"] and before_session["foreground_available"]
+    registry_backup = out / "daily-uninstall-registration.reg"
+    subprocess.run(["reg.exe", "export", "HKCU\\" + reg, str(registry_backup), "/y"], check=True,
+                   stdout=subprocess.DEVNULL)
+    original_registry = registration()
+    initial_instances = [(proc.pid, proc.create_time()) for proc in main_instances(userapp)]
+
 result = {}
 try:
     installer(current_setup, app, env, "01-fresh")
@@ -206,7 +225,19 @@ try:
     assert not (app / "Cartethyia.exe").exists()
     result["uninstall_preserved_later_config"] = True
 finally:
-    installer(current_setup, userapp, real_env, "08-real-upgrade")
+    if args.isolated_only:
+        subprocess.run(["reg.exe", "import", str(registry_backup)], check=True, stdout=subprocess.DEVNULL)
+        assert original_registry == registration()
+    else:
+        installer(current_setup, userapp, real_env, "08-real-upgrade")
+if args.isolated_only:
+    assert initial_instances == [(proc.pid, proc.create_time()) for proc in main_instances(userapp)]
+    assert not desktop_status()["locked"]
+    result.update(unlocked_before_and_after=True, daily_registration_restored=True, daily_instance_continuous=True,
+                  installer_sha256=digest(current_setup))
+    (out / "result.json").write_text(json.dumps(result, indent=2), encoding="utf8")
+    print(json.dumps(result), flush=True)
+    sys.exit(0)
 gui(userapp)
 installer(current_setup, userapp, real_env, "09-repeat-user-install")
 p = gui(userapp)

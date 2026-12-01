@@ -1,0 +1,97 @@
+{
+  "composer": {
+    "card": [
+      312,
+      148
+    ],
+    "pet": [
+      155,
+      168
+    ],
+    "picture": false,
+    "font": "KaiTi",
+    "dpr": 1.25,
+    "capture_px": [
+      656,
+      656
+    ],
+    "silhouette_iou": 0.909,
+    "sprite_mean_abs_rgb": 5.79
+  },
+  "plain-reply": {
+    "card": [
+      273,
+      124
+    ],
+    "pet": [
+      155,
+      168
+    ],
+    "picture": false,
+    "font": "KaiTi",
+    "dpr": 1.25,
+    "capture_px": [
+      578,
+      608
+    ],
+    "silhouette_iou": 0.89,
+    "sprite_mean_abs_rgb": 7.26
+  },
+  "illustrated-reply": {
+    "card": [
+      273,
+      257
+    ],
+    "pet": [
+      155,
+      168
+    ],
+    "picture": true,
+    "font": "KaiTi",
+    "dpr": 1.25,
+    "capture_px": [
+      578,
+      874
+    ],
+    "silhouette_iou": 0.917,
+    "sprite_mean_abs_rgb": 6.94
+  },
+  "action-cue": {
+    "card": [
+      273,
+      124
+    ],
+    "pet": [
+      155,
+      168
+    ],
+    "picture": false,
+    "font": "KaiTi",
+    "dpr": 1.25,
+    "capture_px": [
+      578,
+      608
+    ],
+    "silhouette_iou": 0.897,
+    "sprite_mean_abs_rgb": 6.3
+  },
+  "work-details": {
+    "card": [
+      288,
+      122
+    ],
+    "pet": [
+      133,
+      144
+    ],
+    "picture": false,
+    "font": "KaiTi",
+    "dpr": 1.25,
+    "capture_px": [
+      608,
+      556
+    ],
+    "silhouette_iou": 0.924,
+    "sprite_mean_abs_rgb": 4.76
+  }
+}
