@@ -57,6 +57,8 @@ try:
             raise RuntimeError(scenario+" verification failed")
         pump(1.0)
         r=json.loads(report.read_bytes())
+        if r.get("status")=="probe-timeout":
+            raise RuntimeError(scenario+" did not receive an official terminal before the service deadline")
         t=r["thread"]
         log=next((CODEX/"sessions").rglob("*"+t+".jsonl"))
         stamps={}

@@ -117,7 +117,7 @@ try:
         result["sent"]=time.time()
         turn=response(call("turn/start",turn_params))["turn"]["id"]
         result["turn"]=turn
-        until=time.monotonic()+100
+        until=time.monotonic()+300
         interrupt_at=time.monotonic()+1.5
         interrupted=False
         while time.monotonic()<until:

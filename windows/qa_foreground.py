@@ -3,6 +3,7 @@ import argparse
 import ctypes as C
 from ctypes import wintypes as W
 import json
+import math
 import os
 from pathlib import Path
 import subprocess
@@ -13,6 +14,7 @@ import time
 parser = argparse.ArgumentParser()
 parser.add_argument("--output", type=Path)
 parser.add_argument("--status", action="store_true")
+parser.add_argument("--observe-pid",type=int,help="Also verify visibility of this already-running installed pet")
 parser.add_argument("--bounds-only", action="store_true", help="Check real external window bounds without changing foreground")
 parser.add_argument("--companion-window", type=Path)
 args = parser.parse_args()
@@ -196,6 +198,69 @@ def test_actual_menu(owner):
     return {"real_right_click":True, "real_cursor_hover_leave_cycles":2, "hover_chat_starts":0}
 
 
+def observe_installed(expected):
+    if not args.observe_pid: return
+    def matches():
+        hits=[]
+        @C.WINFUNCTYPE(W.BOOL,W.HWND,W.LPARAM)
+        def inspect(h,_):
+            pid=W.DWORD();owner_pid(h,C.byref(pid))
+            if pid.value==args.observe_pid:
+                title=C.create_unicode_buffer(128)
+                user.GetWindowTextW(h,title,len(title))
+                cls=C.create_unicode_buffer(128);class_name(h,cls,len(cls))
+                if title.value=="Cartethyia" and "QWindowTool" in cls.value: hits.append(bool(visible(h)))
+            return True
+        user.EnumWindows(inspect,0)
+        return hits==[expected]
+    wait(matches,f"Installed PID did not become visible={expected}")
+
+def real_window_gestures(owner):
+    target=owner.copy
+    bounds=target.host_rect
+    assert bounds and target.isVisible()
+    old=owner.pet.pos()
+    target.move(bounds.center()-target.rect().center())
+    owner.save_position(target)
+    pump(.08)
+    native_point=bind(user,"GetCursorPos",W.BOOL,C.POINTER(W.POINT))
+    at=bind(user,"WindowFromPoint",W.HWND,W.POINT)
+    mouse=bind(user,"mouse_event",None,W.DWORD,W.DWORD,W.DWORD,W.DWORD,C.c_size_t)
+    def down():
+        p=target.mapToGlobal(target.rect().center())
+        set_pointer(p);pump(.03)
+        physical=W.POINT();native_point(C.byref(physical))
+        assert at(physical)==int(target.winId()),"Cursor must be over the isolated attached pet"
+        mouse(2,0,0,0,0)
+        return p
+    p=down()
+    try:
+        for i in range(1,12):
+            set_pointer(p+QPoint(i*4,i*2));pump(.024)
+        pump(.24)
+    finally:mouse(4,0,0,0,0)
+    pump(.08)
+    parked=target.pos();pump(.42)
+    assert parked==target.pos() and bounds.contains(target.geometry()) and not target.physics.isActive()
+    assert abs(target.geometry().center().x()-(p.x()+44))<=3
+    p=down()
+    try:
+        for i in range(1,27):
+            angle=math.tau*i/26
+            set_pointer(p+QPoint(round(38*(math.cos(angle)-1)),round(38*math.sin(angle))))
+            pump(.009)
+    finally:mouse(4,0,0,0,0)
+    wait(target.physics.isActive,"Real circle did not launch attached pet")
+    positions=[]
+    until=time.monotonic()+2.0
+    while time.monotonic()<until:
+        pump(.015);positions.append(target.x())
+        assert bounds.contains(target.geometry())
+    target.physics.stop()
+    assert any(b>a+2 for a,b in zip(positions,positions[1:])) and any(b<a-2 for a,b in zip(positions,positions[1:]))
+    assert owner.pet.pos()==old
+    return dict(real_attached_slow_park=True,independent_desktop_position=True,real_circle_rebounded=True,span=max(positions)-min(positions))
+
 def external_mode(area, mode):
     request = area / "requested"
     temporary = request.with_suffix(".tmp")
@@ -291,6 +356,7 @@ def exercise(area):
         wait(lambda: owner.copy.pixmap() is not None and not owner.copy.pixmap().isNull(), "Dual view has no rendered frame")
         result["real_window_visible_counts"] = [1, 1, 2]
         result["codex_window_logical_size"] = [rect.width(), rect.height()]
+        result["cursor_drag"]=real_window_gestures(owner)
         owner.pet_click()
         shared = owner.card
         owner.card.input.setText("Synthetic shared draft")
@@ -330,6 +396,7 @@ def exercise(area):
         result["ordinary_maximize_visible"]=True
         fullscreen = other("fullscreen")
         wait(lambda: window_placement(fullscreen)[1], "External window did not genuinely cover its physical monitor")
+        observe_installed(False)
         wait(lambda: not owner.pet.isVisible() and not owner.copy.isVisible() and not owner.pet.frame.isActive(),
              "Pets did not hide for a real external fullscreen window")
         owner.setting("hideFullscreen", False)
@@ -337,6 +404,8 @@ def exercise(area):
         owner.setting("hideFullscreen", True)
         wait(lambda: not owner.pet.isVisible(), "Re-enabling fullscreen hiding did not take effect")
         normal = other("normal")
+        observe_installed(True)
+        if args.observe_pid: result["observed_installed_pid"]=args.observe_pid
         wait(lambda: not window_placement(normal)[1] and owner.pet.isVisible() and owner.pet.frame.isActive(),
              "Leaving actual fullscreen did not restore pets")
         foreground_window(codex)

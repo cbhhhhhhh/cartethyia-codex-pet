@@ -60,7 +60,7 @@ def initialize(rpc):
     rpc.send({"method": "initialized", "params": {}})
 
 
-def probe():
+def probe(timeout_s=100):
     from preference import Rpc
 
     with account_home() as (_, work):
@@ -86,7 +86,7 @@ def probe():
                 ),
             )["turn"]["id"]
             text = ""
-            end = time.monotonic() + 100
+            end = time.monotonic() + timeout_s
             while time.monotonic() < end:
                 try:
                     m = rpc.next_event(0.5)

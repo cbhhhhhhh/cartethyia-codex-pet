@@ -20,7 +20,11 @@ parser.add_argument("--seconds",type=int,default=3600)
 parser.add_argument("--installer",type=Path)
 parser.add_argument("--probes",action="store_true")
 parser.add_argument("--status-file",type=Path,help="Heartbeat belonging to the isolated installed profile under test")
+parser.add_argument("--probe-timeout", type=int, default=100,
+                    help="Allow the official server time to finish a throttled turn")
 args=parser.parse_args()
+if not 10 <= args.probe_timeout <= 360:
+    parser.error("--probe-timeout must be between 10 and 360 seconds")
 args.directory.mkdir(parents=True,exist_ok=True)
 target=psutil.Process(args.pid)
 born=target.create_time()
@@ -40,12 +44,12 @@ threads=[]
 profile=args.status_file or Path(os.environ["LOCALAPPDATA"])/"CartethyiaPet/profiles/main/status.json"
 def check(minute):
     at=time.monotonic()
-    cmd=[sys.executable,"-X","utf8","-B",str(Path(__file__).with_name("qa_probe.py")),str(installed)]
+    cmd=[sys.executable,"-X","utf8","-B",str(Path(__file__).with_name("qa_probe.py")),str(installed),str(args.probe_timeout)]
     attempts=[]
     for attempt in range(2):
         began=time.monotonic()
         try:
-            job=subprocess.run(cmd,capture_output=True,timeout=125,creationflags=subprocess.CREATE_NO_WINDOW)
+            job=subprocess.run(cmd,capture_output=True,timeout=args.probe_timeout+25,creationflags=subprocess.CREATE_NO_WINDOW)
             ok=job.returncode==0
         except (OSError,subprocess.TimeoutExpired):
             ok=False

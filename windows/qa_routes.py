@@ -7,6 +7,8 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 parser = argparse.ArgumentParser()
 parser.add_argument("install", type=Path)
 parser.add_argument("out", type=Path)
+parser.add_argument("--sources", nargs="+", choices=("local", "api", "codex"),
+                    default=["local", "api", "codex"], help="Model routes to exercise in this run")
 args = parser.parse_args()
 install = args.install.resolve()
 sys.path[:0] = [str(install / "windows"), str(install / "src"), str(Path(__file__).resolve().parent)]
@@ -216,7 +218,7 @@ with account_home() as (home, work), tempfile.TemporaryDirectory(prefix="Carteth
     owner.history = [user_seed]
     owner.save_history()
     try:
-        for source in ("local", "api", "codex"):
+        for source in dict.fromkeys(args.sources):
             for attempt in range(2):
                 try:
                     tid,tr,request_id=hold_work()
@@ -312,18 +314,13 @@ with account_home() as (home, work), tempfile.TemporaryDirectory(prefix="Carteth
         until(lambda: owner.card.mode == "cue", 5)
         assert Rules(cfg).allows(owner.card.body.text())
         roots = owner.work.ledger.view()["options"]
-        assert len(roots) == 3, len(roots)
-        assert all(
-            k in owner.work.ledger.pet
-            for k in (
-                "聊天 · local",
-                "聊天 · api",
-                "聊天 · codex",
-                "碎碎念 · local",
-                "碎碎念 · api",
-                "碎碎念 · codex",
-            )
-        )
+        assert len(roots) == len(set(args.sources)), len(roots)
+        measured_routes = {
+            label + " · " + source
+            for label in ("聊天", "碎碎念")
+            for source in args.sources
+        }
+        assert measured_routes.issubset(owner.work.ledger.pet), tuple(owner.work.ledger.pet)
         settings = owner.folder / "config.json"
         owner.setting("persona", "合成档案A")
         assert read(settings, {})["persona"] == "合成档案A"
@@ -335,7 +332,7 @@ with account_home() as (home, work), tempfile.TemporaryDirectory(prefix="Carteth
             independent_sources=True,
             cue_checked=True,
             credential_roundtrip=True,
-            separate_pet_meters=6,
+            separate_pet_meters=len(measured_routes),
             work_roots_excluding_all_pet_calls=len(roots),
             persisted_history_rounds=len(read(owner.folder / "history.json", [])),
             isolated_profile=True,

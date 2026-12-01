@@ -44,6 +44,7 @@ with tempfile.TemporaryDirectory(prefix="cart-idle-") as d:
     env = dict(os.environ, LOCALAPPDATA=d, CODEX_HOME=str(home))
     data = folder / "CartethyiaPet"
     profile = "qa-visible-idle"
+    launched_at = time.monotonic()
     subprocess.run([app / "Cartethyia.exe", "--profile", profile, "--background"], env=env, check=True)
     lock = data / ("instance-" + profile + ".lock")
     wait(lambda: lock.is_file() and lock.stat().st_size)
@@ -52,6 +53,8 @@ with tempfile.TemporaryDirectory(prefix="cart-idle-") as d:
     try:
         status = data / "profiles" / profile / "status.json"
         wait(lambda: status.is_file() and any(title == "Cartethyia" for _, title in windows(pid)))
+        first_window_s = time.monotonic() - launched_at
+        cold_peak_mib = p.memory_info().peak_wset / 1048576
         for _ in range(3):
             subprocess.run([app / "Cartethyia.exe", "--profile", profile], env=env, check=True)
         h = wait(lambda: next((h for h, t in windows(pid) if t == "卡提希娅 · 设置"), None))
@@ -76,6 +79,8 @@ with tempfile.TemporaryDirectory(prefix="cart-idle-") as d:
         measured = 100 * (samples[-1]["cpu"] - samples[0]["cpu"]) / duration
         result = dict(
             default_visible=True,
+            startup_to_visible_and_ready_s=round(first_window_s, 3),
+            startup_peak_working_set_mib=round(cold_peak_mib, 2),
             same_pid_after_three_launches=True,
             settings_window_opened=True,
             elapsed_s=duration,
