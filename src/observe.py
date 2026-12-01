@@ -3,6 +3,8 @@
 import json
 import time
 import re
+import sqlite3
+from contextlib import closing
 from datetime import datetime, timedelta
 from state import VALID_ID
 
@@ -41,6 +43,76 @@ def quota_view(data, stamp=None):
         return None
     return {"text": "\n\n".join(t for t, _ in rows) + "\n\n更新于 " +
             datetime.fromtimestamp(updated).strftime("%m-%d %H:%M"), "used": max(n for _, n in rows)}
+
+
+def tool_detail(name, arguments):
+    """Describe the operation locally; never put raw shell arguments in a speech bubble."""
+    import shlex
+    from pathlib import PurePosixPath
+    try:
+        args=json.loads(arguments) if isinstance(arguments,str) else arguments
+    except ValueError:
+        args=None
+    args=args if isinstance(args,dict) else {}
+    short=name.rsplit("__",1)[-1]
+    if short in ("update_plan","request_user_input","ask_user_question","update_goal","create_goal"):
+        return ""
+    if short in ("exec_command","shell_command","pwsh"):
+        command=args.get("cmd") or args.get("command")
+        if not isinstance(command,str) or any(ch in command for ch in "\n;&|`$<>"):
+            return ""
+        try:
+            words=shlex.split(command)
+        except ValueError:
+            return ""
+        if not words:
+            return ""
+        program=PurePosixPath(words[0]).name.lower()
+        if program in ("rg","grep","find"): return "我在查找需要的内容。"
+        if program in ("cat","head","tail","sed"): return "我在翻阅文件。"
+        if program in ("pytest","swift","swiftc","xcodebuild","cmake","cargo"): return "我在检查构建和测试。"
+        if program=="git" and len(words)>1 and words[1] in ("status","diff","log","show"): return "我在核对版本记录。"
+        return "我在运行本地命令。"
+    if short in ("read_file","write_file","edit_file","view_image"):
+        raw=args.get("path") or args.get("file_path")
+        word={"read_file":"阅读","write_file":"写入","edit_file":"修改","view_image":"查看"}[short]
+        if isinstance(raw,str):
+            target=PurePosixPath(raw.replace("\\","/")).name
+            if target and len(target)<=15: return "正在"+word+" "+target
+        return "我在"+word+"文件。"
+    if short=="apply_patch": return "我在修改文件。"
+    if short in ("web_search","search_query"): return "我在查找资料。"
+    return ""
+
+
+def may_have_goal(home, thread):
+    """Skip an extra local app-server process when Codex has no goal for this chat."""
+    path=home/"goals_1.sqlite"
+    if not path.is_file():
+        return any(home.glob("goals_*.sqlite"))
+    try:
+        with closing(sqlite3.connect(path.resolve().as_uri()+"?mode=ro",uri=True,timeout=0.03)) as db:
+            return db.execute("SELECT 1 FROM thread_goals WHERE thread_id=? LIMIT 1",(thread,)).fetchone() is not None
+    except sqlite3.Error:
+        return True  # Busy or changed storage: rely on the official response.
+
+
+def goal_turn_end(goal, started_at):
+    """Map the official thread/goal/get result without retaining the objective."""
+    if not isinstance(goal,dict):
+        return "end"
+    status=goal.get("status")
+    if status=="active":
+        return "interim"
+    updated=goal.get("updatedAt")
+    if not isinstance(updated,(int,float)):
+        return "end"
+    stamp=updated/1000 if updated>100_000_000_000 else updated
+    if stamp+1 < started_at:
+        return "end"
+    if status in ("blocked","usageLimited","budgetLimited"):
+        return "error"
+    return "abort" if status=="paused" else "end"
 
 
 class Tail:
@@ -309,6 +381,7 @@ class Tail:
                                 kind="result" if typ.endswith("output") else "tool",
                                 call=p.get("call_id", ""),
                                 tool=name,
+                                detail=tool_detail(name,p.get("arguments")) if not typ.endswith("output") else "",
                             )
                             if name == "update_plan" and typ == "function_call":
                                 plan = json.loads(p.get("arguments", "{}")).get(
@@ -321,6 +394,8 @@ class Tail:
                                         completed=all(
                                             x.get("status") == "completed" for x in plan
                                         ),
+                                        task=next((str(x["step"]) for status in ("in_progress","pending") for x in (reversed(plan) if status == "in_progress" else plan)
+                                                   if x.get("status") == status and x.get("step")), "").strip(),
                                         progress=f"{sum(x.get('status') == 'completed' for x in plan)}/{len(plan)}"
                                         + next(
                                             (

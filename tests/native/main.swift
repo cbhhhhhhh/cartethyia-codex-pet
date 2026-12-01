@@ -107,7 +107,8 @@ let phase = CommandLine.arguments.last ?? ""
 app.setActivationPolicy(.accessory)
 app.delegate = host
 _ = Timer.scheduledTimer(withTimeInterval: 0.5, repeats: false) { _ in
-  if phase == "release021" {
+  if phase == "release022" { exercise022() }
+  else if phase == "release021" {
     host.s.config.notifications = false
     host.s.config.randomActions = false
     let rect = NSScreen.main!.visibleFrame.insetBy(dx:100,dy:90)
@@ -464,13 +465,28 @@ _ = Timer.scheduledTimer(withTimeInterval: 0.5, repeats: false) { _ in
     check(
       travelArea(on: f0, body: body, displays: [f0, f1], locked: true) == f0,
       "lock_to_display_geometry")
-    let slingStart = center()
+    // Grab an opaque pixel of the current pose. The center can be empty during an airborne action.
+    func gripPoint() -> CGPoint {
+      let f=host.overlay.frame
+      for y in [0.5,0.65,0.4,0.7] {
+        for x in [0.5,0.4,0.6] {
+          let p=CGPoint(x:f.minX+f.width*x,y:f.minY+f.height*y)
+          if host.sprite.hit(p) { return p }
+        }
+      }
+      return center()
+    }
+    let slingStart=gripPoint(), centerBeforePull=center()
+    host.updateHit(slingStart)
     dispatch(.leftMouseDown, slingStart, 2)
     let pull = CGPoint(x: slingStart.x + 65, y: slingStart.y)
     dispatch(.leftMouseDragged, pull, 2)
     dispatch(.leftMouseUp, pull, 2)
-    spin(0.08)
-    check(host.flight != nil && center().x < pull.x - 5, "double_drag_launches_opposite")
+    _ = wait { host.flight != nil && center().x < centerBeforePull.x+60 }
+    if host.flight == nil || center().x >= centerBeforePull.x+60 {
+      FileHandle.standardError.write(Data("sling state held=\(host.sprite.held) drag=\(host.sprite.dragged) sling=\(host.sprite.sling) flight=\(host.flight != nil) offset=\(center().x-centerBeforePull.x)\n".utf8))
+    }
+    check(host.flight != nil && center().x < centerBeforePull.x+60, "double_drag_launches_opposite")
     host.stopFlight()
     let left = CGPoint(x: screen.maxX - size.width / 2 - 115, y: screen.minY + size.height / 2 + 45)
     host.place(CGPoint(x: left.x - size.width / 2, y: left.y - size.height / 2))

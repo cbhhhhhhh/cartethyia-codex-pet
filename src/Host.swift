@@ -7,7 +7,10 @@ import UserNotifications
 
 final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDelegate {
   let s = CompanionState(), sprite = Sprite(), speech = AVSpeechSynthesizer()
-  var pendingNotices = [(text: String, thread: String, turn: String, mood: CardMood, picture: String, expires: Double)]()
+  var pendingNotices = [(text: String, thread: String, turn: String, mood: CardMood, picture: String, priority:Int, expires: Double)]()
+  var cardPriority = 0, workDismissed = false
+  var showingUntil = 0.0
+  var heldSpeech: [Int:(text:String,title:String,target:String,expires:Double,mood:CardMood,picture:String)] = [:]
   var shownNotice: (thread: String, turn: String)?
   var lastCue = -100.0
   var lastChatGesture = ""
@@ -34,7 +37,11 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
   let windowPet = NSPanel(contentRect:.zero, styleMask:[.borderless,.nonactivatingPanel], backing:.buffered, defer:false)
   let windowImage = WindowPet()
   var surfaceHidden = false, useWindowPet = false
-  var previousFront: NSRunningApplication?, anchored: NSPoint?, placementTimer: Timer?
+  var previousFront: NSRunningApplication?, codexBounds: NSRect?, placementTimer: Timer?
+  var attachedFraction: CGPoint?, flightIsCopy = false
+  var lastWorkKey = "", workCaption = "", showingWork = false, lastRandomClip = "", facingRight = false
+  var completedTurn = false, neutralAfterEvent = false, terminalUntil = 0.0
+  var presentedWork = "idle", pendingReview: Timer?, lastWorkChange = 0.0
   var previousPlacement = ""
   var lastBudgetCheck = -10.0
   var galleryPreview: NSPanel?
@@ -109,6 +116,15 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
         self.send(["op":"budget-check"])
       }
     }
+    for name in [NSWorkspace.activeSpaceDidChangeNotification, NSWorkspace.didActivateApplicationNotification] {
+      NSWorkspace.shared.notificationCenter.addObserver(forName: name, object: nil, queue: .main) { [weak self] note in
+        guard let self else { return }
+        if let app = note.userInfo?[NSWorkspace.applicationUserInfoKey] as? NSRunningApplication,
+           app.processIdentifier != ProcessInfo.processInfo.processIdentifier { self.previousFront = app }
+        self.updatePlacement()
+      }
+    }
+    installEditMenu()
     installPetInputs()
     startBroker()
     menu()
@@ -168,13 +184,13 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
           }
         }
       } else if !self.leased && self.overrideUntil <= self.uptime {
-        self.workPose()
+        if self.s.status == "idle" { self.idleStep() } else if !self.sprite.held && !self.windowImage.held { self.workPose() }
       }
       let step =
         self.sprite.activeClip.map { 1 / $0.fps }
         ?? (self.s.status == "idle" && self.overrideUntil <= self.uptime ? 0.45 : 0.16)
       if self.uptime - self.lastAdvance >= step {
-        self.idleLife()
+
         self.sprite.advance()
         if !self.sprite.held && self.overlay.frame.contains(NSEvent.mouseLocation) {
           self.updateHit(NSEvent.mouseLocation)
@@ -192,17 +208,19 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
       track()
       return evt
     }
-    do {
-      hitTimer = Timer.scheduledTimer(withTimeInterval: 0.14, repeats: true) { _ in track() }
+    var lastPoint=CGPoint(x:CGFloat.infinity,y:CGFloat.infinity)
+    hitTimer = Timer.scheduledTimer(withTimeInterval:0.23,repeats:true) { _ in
+      let point=NSEvent.mouseLocation
+      if point != lastPoint { lastPoint=point; track() }
     }
     hitTimer?.tolerance = 0.025
     anim?.tolerance = 0.025
     track()
   }
   func updateHit(_ point: CGPoint) {
-    if windowPet.isVisible {
-      let rel = CGPoint(x: point.x-windowPet.frame.minX+overlay.frame.minX,
-                        y: point.y-windowPet.frame.minY+overlay.frame.minY)
+    if windowPet.isVisible && !windowImage.held {
+      let rel = CGPoint(x:(point.x-windowPet.frame.minX)/max(1,windowPet.frame.width)*overlay.frame.width+overlay.frame.minX,
+                        y:(point.y-windowPet.frame.minY)/max(1,windowPet.frame.height)*overlay.frame.height+overlay.frame.minY)
       windowPet.ignoresMouseEvents = !sprite.hit(rel)
     }
     sprite.look(toward: point)
@@ -220,7 +238,9 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
     if cfg.shortcut != currentShortcut { bindHotkey(cfg.shortcut) }
     let h = max(88, min(288, cfg.size))
     overlay.setContentSize(NSSize(width: h * 192 / 208, height: h))
-    if !sprite.held && flight == nil { place(CGPoint(x: cfg.x, y: cfg.y)) }
+    if !sprite.held && flight == nil && (cfg.placement ?? "desktop") != "codex" {
+      place(CGPoint(x: cfg.x, y: cfg.y))
+    }
     if let d = try? JSONEncoder().encode(cfg) {
       try? d.write(to: s.folder.appendingPathComponent("config.json"), options: .atomic)
     }
@@ -235,7 +255,8 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
       if !chatModelReady { cfg["chat"] = false }
       if !whisperModelReady { cfg["whispers"] = false; cfg["dreams"] = false }
       cfg["whisperReady"] = whisperModelReady
-      cfg["hidden"] = !overlay.isVisible && !browserActive
+      cfg["hidden"] = s.config.placement == "off" || (!overlay.isVisible && !browserActive)
+      if leased { cfg["whispers"]=false; cfg["dreams"]=false }
       if sleeping {
         cfg["whispers"] = false
         cfg["focus"] = true
@@ -250,7 +271,7 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
       let e = m.addItem(withTitle: title, action: action, keyEquivalent: "")
       e.target = self
     }
-    add(overlay.isVisible ? "收起卡提" : "唤醒卡提", #selector(toggle))
+    add((s.config.placement == "off" || surfaceHidden) ? "唤醒卡提" : "收起卡提", #selector(toggle))
     add("和卡提说话", #selector(showChat))
     add("聊天记录", #selector(showHistory))
     add("设置…", #selector(settings))
@@ -350,7 +371,8 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
         guard let self = self else { return }
         self.syncing = false
         if job.terminationStatus == 0 {
-          if self.overlay.isVisible == restore { self.toggle() }
+          self.surfaceHidden = restore
+          self.updatePlacement()
           self.s.health = ""
         } else {
           self.s.health = "官方 Pets 未确认切换，可检查 Codex 登录和网络后重试。"
@@ -367,39 +389,43 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
     }
   }
   @discardableResult func warnBudget(_ text: String) -> Bool {
-    guard overlay.isVisible, bubble?.isVisible != true, !s.config.muted else { return false }
+    guard overlay.isVisible, (bubble?.isVisible != true || showingWork), !s.config.muted else { return false }
     overrideUntil = uptime + 1
     sprite.pose("waving")
-    showSpoken(text, title:"今日花费提醒", duration:10, mood:.curious)
+    showSpoken(text, title:"今日花费提醒", duration:10, mood:.curious, priority:2)
     return bubble?.isVisible == true
   }
   @objc func mute() {
     s.config.muted.toggle()
     if s.config.muted {
+      heldSpeech.removeAll(); pendingNotices.removeAll()
       speech.stopSpeaking(at: .immediate)
       bubble?.orderOut(nil)
     }
   }
   @objc func toggle() {
-    surfaceHidden.toggle()
-    if surfaceHidden {
-      revokeLease()
-      stopFlight()
-      dismissHover()
-      dictation.cancel()
-      overlay.orderOut(nil)
-      bubble?.orderOut(nil)
-      timers(false)
+    if (s.config.placement ?? "desktop") == "off" || surfaceHidden {
+      surfaceHidden = false
+      s.config.placement = s.config.previousVisiblePlacement ?? "desktop"
     } else {
-      updatePlacement()
+      var cfg = s.config
+      cfg.previousVisiblePlacement = cfg.placement ?? "desktop"
+      cfg.placement = "off"
+      s.config = cfg
     }
     updatePlacement()
-    sendConfig()
-    menu()
   }
   @objc func quit() { NSApp.terminate(nil) }
-  func place(_ p: CGPoint, screenAt point: CGPoint? = nil) {
-    if let anchored, s.config.placement == "codex" { overlay.setFrameOrigin(anchored); return }
+  func place(_ p: CGPoint, screenAt point: CGPoint? = nil, copy: Bool = false) {
+    if copy || s.config.placement == "codex" {
+      guard let area = codexBounds else { return }
+      let panel = copy ? windowPet : overlay
+      let pos = confinedOrigin(p, size: panel.frame.size, area: area)
+      attachedFraction = relativeOrigin(pos, size: panel.frame.size, area: area)
+      panel.setFrameOrigin(pos)
+      anchorCard()
+      return
+    }
     let screens = NSScreen.screens
     let probe =
       point ?? CGPoint(x: p.x + overlay.frame.width / 2, y: p.y + overlay.frame.height / 2)
@@ -417,18 +443,21 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
         y: max(f.minY, min(p.y, f.maxY - overlay.frame.height))))
     anchorCard()
   }
-  func settle() {
+  func settle(copy: Bool = false) {
     stopFlight()
-    var p = overlay.frame.origin
-    if s.config.snap, let f = overlay.screen?.visibleFrame {
-      if abs(p.x - f.minX) < 24 { p.x = f.minX }
-      if abs(p.x + overlay.frame.width - f.maxX) < 24 { p.x = f.maxX - overlay.frame.width }
+    let panel = copy ? windowPet : overlay
+    var p = panel.frame.origin
+    let attached = copy || s.config.placement == "codex"
+    if s.config.snap, let f = attached ? codexBounds : panel.screen?.visibleFrame {
+      if abs(p.x-f.minX) < 24 { p.x = f.minX }
+      if abs(p.x+panel.frame.width-f.maxX) < 24 { p.x = f.maxX-panel.frame.width }
     }
-    place(p)
+    place(p, copy: copy)
     var cfg = s.config
-    guard anchored == nil else { return }
-    cfg.x = overlay.frame.minX
-    cfg.y = overlay.frame.minY
+    if attached {
+      guard let point = attachedFraction else { return }
+      cfg.codexX = point.x; cfg.codexY = point.y
+    } else { cfg.x = panel.frame.minX; cfg.y = panel.frame.minY }
     s.config = cfg
   }
   func resetPosition() {
@@ -439,44 +468,58 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
     flight?.invalidate()
     flight = nil
   }
-  func fling(_ initial: CGVector) {
+  func fling(_ initial: CGVector, copy: Bool = false) {
     stopFlight()
+    flightIsCopy = copy
     var v = initial
     var last = uptime
     flight = Timer.scheduledTimer(withTimeInterval: 1 / 60, repeats: true) { [weak self] _ in
-      guard let self = self, let current = self.overlay.screen else { return }
+      guard let self else { return }
+      let panel = copy ? self.windowPet : self.overlay
+      guard panel.isVisible, let current = panel.screen else { self.stopFlight(); return }
       let dt = min(0.035, self.uptime - last)
       last = self.uptime
       v.dy -= (self.s.config.gravity ?? 1400) * dt
-      var p = self.overlay.frame.origin
+      var p = panel.frame.origin
       p.x += v.dx * dt
       p.y += v.dy * dt
-      let w = self.overlay.frame.width
-      let h = self.overlay.frame.height
-      let f = travelArea(
-        on: current.visibleFrame, body: self.overlay.frame,
+      let w = panel.frame.width
+      let h = panel.frame.height
+      let f = (copy || self.s.config.placement == "codex" ? self.codexBounds : nil) ?? travelArea(
+        on: current.visibleFrame, body: panel.frame,
         displays: NSScreen.screens.map(\.visibleFrame), locked: self.s.config.lockScreen == true)
       let bounce = self.s.config.rebound ?? 0.78
       if p.x <= f.minX && v.dx < 0 || p.x + w >= f.maxX && v.dx > 0 {
-        v.dx *= -bounce
-        self.sprite.bump()
+        self.impact(abs(v.dx)); v.dx *= -bounce
       }
-      if p.y + h >= f.maxY { v.dy = -abs(v.dy) * bounce }
+      if p.y + h >= f.maxY && v.dy>0 { self.impact(abs(v.dy)); v.dy = -abs(v.dy) * bounce }
       if p.y <= f.minY {
-        if abs(v.dy) > 80 { self.sprite.bump() }
+        if abs(v.dy) > 80 { self.impact(abs(v.dy)) }
         v.dy = abs(v.dy) * bounce
         if v.dy < 36 { v.dy = 0 }
         v.dx *= exp(-(self.s.config.friction ?? 2.5) * dt)
       }
       p.x = min(max(f.minX, p.x), f.maxX - w)
       p.y = min(max(f.minY, p.y), f.maxY - h)
-      self.collide(p, &v)
-      self.overlay.setFrameOrigin(p)
+      if copy || self.s.config.placement == "codex" { self.place(p, copy: copy) }
+      else { self.collide(p, &v); self.overlay.setFrameOrigin(p) }
       self.anchorCard()
       if self.windowPet.isVisible { self.windowImage.display(self.sprite) }
       self.sharePose()
-      if p.y <= f.minY + 0.5 && abs(v.dx) < 8 && v.dy == 0 { self.settle() }
+      if p.y <= f.minY + 0.5 && abs(v.dx) < 8 && v.dy == 0 { self.settle(copy: copy) }
     }
+  }
+  func impact(_ speed:Double) {
+    sprite.bump()
+    guard speed>=1200, !sleeping, !leased, let pool=sprite.behavior?.impacts,
+          !pool.contains(sprite.activeClip?.key ?? ""), let key=sprite.pickClip(pool) else { return }
+    neutralAfterEvent=true; completedTurn=false; sprite.mirrored=false
+    _=sprite.playClip(key)
+  }
+  func dragPose() {
+    guard !leased, !sleeping, let key=sprite.pickClip(sprite.behavior?.drag) else { return }
+    completedTurn=false; neutralAfterEvent=true; sprite.mirrored=false
+    _=sprite.playClip(key)
   }
   func tap() {
     if bubble?.isVisible == true && card.mode == .todos { return }
@@ -484,7 +527,8 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
       toggleSleep()
       return
     }
-    if let clip = sprite.clipLibrary?.clips.filter({ $0.value.group == "触碰" }).keys.randomElement()
+    neutralAfterEvent = true; completedTurn = false; sprite.mirrored=false
+    if let clip = sprite.pickClip(sprite.behavior?.click,excluding:sprite.activeClip?.key) ?? sprite.clipLibrary?.clips.filter({ $0.value.group == "触碰" }).keys.randomElement()
     {
       _ = sprite.playClip(clip)
     } else {
@@ -493,20 +537,21 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
     if s.config.chat && chatModelReady { showChat() } else { sayBubble("我在这里。", thread: "") }
   }
   func workPose() {
-    let mapped = s.config.mapping[s.status] ?? "idle"
-    let stories = [
-      "thinking": "思考时冒出气泡", "working": "认真敲动按键", "review": "把完成的记录归档",
-      "waiting-for-approval": "等你点头时踱步", "success": "收好剑鞘庆祝", "error": "垂下眼睛轻轻叹气",
-    ]
-    if mapped == standardMap[s.status], let key = stories[s.status],
-      sprite.clipLibrary?.clips[key] != nil
-    {
-      if sprite.activeClip?.key == key { return }
+    let state = presentedWork
+    let mapped = s.config.mapping[state] ?? standardMap[state] ?? "idle"
+    completedTurn = false
+    sprite.mirrored = false
+    neutralAfterEvent = false
+    if state == "idle" { sprite.pose(mapped); nextIdleAction = uptime+2.7; return }
+    if mapped == standardMap[state], let pool=sprite.behavior?.work[state]?.clips,
+       let key = sprite.pickClip(pool,excluding:sprite.activeClip?.key) {
+      if pool.count == 1 && sprite.activeClip?.key == key {
+        overrideUntil = .greatestFiniteMagnitude
+        return
+      }
       sprite.pose(mapped)
-      _ = sprite.playClip(key, loop: true)
-    } else {
-      sprite.pose(mapped)
-    }
+      _ = sprite.playClip(key,loop:pool.count==1 && state != "success" && state != "error")
+    } else { sprite.pose(mapped) }
   }
   func act(_ name: String) {
     guard names.contains(name) else { return }
@@ -644,7 +689,10 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
     s.progress = ""
     s.thread = ""
     s.since = 0
-    if card.mode == .work || card.mode == .details || s.talking { bubble?.orderOut(nil) }
+    pendingReview?.invalidate(); pendingReview=nil
+    presentedWork="idle"; workCaption=""; lastWorkKey=""
+    if showingWork || card.mode == .work || card.mode == .details || s.talking { bubble?.orderOut(nil) }
+    showingWork=false
   }
   func receive(_ data: Data) {
     buffer.append(data)
@@ -690,15 +738,15 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
       s.tool = m["tool"] as? String ?? ""
       s.progress = m["progress"] as? String ?? ""
       s.since = m["since"] as? Double ?? 0
-      if !sleeping && !leased {
-        overrideUntil = 0
-        workPose()
-      }
+      let stage = m["presentation"] as? String ?? s.status
+      let key = thread + "/" + (m["turn"] as? String ?? "")
+      receiveWork(stage,caption:m["caption"] as? String ?? "",key:key)
     case "turn-start":
       let turn = m["turn"] as? String ?? ""
       pendingNotices.removeAll { $0.thread == thread && $0.turn != turn }
       if let n = shownNotice, n.thread == thread && n.turn != turn {
         shownNotice = nil
+        terminalUntil = 0
         if card.mode == .speech && card.target == thread { bubble?.orderOut(nil) }
       }
     case "gallery":
@@ -726,7 +774,7 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
       }
     case "action-line":
       if sprite.activeClip?.key == m["clip"] as? String, !s.talking, !sleeping, !s.config.muted,
-        (bubble?.isVisible != true || card.mode == .speech), s.status == "idle" { lastCue = uptime; showSpoken(text, duration: 4) }
+        (bubble?.isVisible != true || card.mode == .speech), s.status == "idle" { lastCue = uptime; showSpoken(text, duration: 4, picture:m["picture"] as? String ?? "") }
     case "interrupted":
       s.partial = ""
       s.talking = false
@@ -744,11 +792,12 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
       s.emotion = m["emotion"] as? String ?? ""
       let action = m["action"] as? String ?? "idle"
       let mood = CardMood(emotion: s.emotion, action: action)
-      if !leased && s.status == "idle" && (!whisper || !s.config.muted) {
-        let choices = mood.gestures.filter { $0 != lastChatGesture && sprite.clipLibrary?.clips[$0] != nil }
-        if let key = m["clip"] as? String, !key.isEmpty, performClip(key, speak: false) { lastChatGesture = key }
-        else if let key = choices.randomElement(), sprite.playClip(key) { lastChatGesture = key }
-        else { act(action) }
+      if !leased && (!whisper || !s.config.muted || m["manual"] as? Bool == true) && uptime >= terminalUntil {
+        completedTurn = false; neutralAfterEvent = true; sprite.mirrored=false
+        if let key = m["clip"] as? String, !key.isEmpty, performClip(key,speak:false) { lastChatGesture=key }
+        else if let key=sprite.pickClip(sprite.behavior?.whisper,excluding:lastChatGesture) {
+          _ = sprite.playClip(key); lastChatGesture=key
+        }
       }
       if whisper {
         if (!s.config.muted || m["manual"] as? Bool == true) && !leased {
@@ -759,6 +808,10 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
       } else {
         s.partial = ""
         s.talking = false
+        if text.isEmpty {
+          if card.mode == .speech && !showingWork && cardPriority == 3 { closeCard() }
+          return
+        }
         showSpoken(
           text, duration: max(9, min(40, Double(text.count) * 0.22)),
           mood: mood, picture: m["picture"] as? String ?? "")
@@ -778,7 +831,9 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
         if m["otherActive"] as? Bool == true { message += "（其他回合仍在进行）" }
       }
       if !sleeping && !leased && s.config.notifications && !s.config.muted {
-        sayBubble(message, thread: thread, turn: m["turn"] as? String ?? "", mood: CardMood(status: state))
+        if let caption=m["caption"] as? String, !caption.isEmpty { message += " · " + caption }
+        if state=="success" || state=="error" { terminalUntil=uptime+10 }
+        sayBubble(message, thread: thread, turn: m["turn"] as? String ?? "", mood:CardMood(status:state), priority:state=="waiting-for-approval" ? 3 : 4)
         notify(message, thread)
         speak(message, s.config.voiceNotice)
       }
@@ -791,7 +846,7 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
     case "ui-error":
       card.note = text
       s.health = text
-    case "manual-weather": if !sleeping { showSpoken(text, title: "天气") }
+    case "manual-weather": if !sleeping { showSpoken(text, title:"天气",priority:1) }
     case "dream": if sleeping { showSpoken(text, title: "梦话", duration: 7) }
     case "weather": s.weather = text
     case "quota":
@@ -799,16 +854,16 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
       if let used = m["used"] as? Double {
         let t = min(5, max(0, Int(used / 20)))
         if t != quotaTier && quotaTier != nil && s.config.automaticQuota == true && !leased
-          && !sleeping && !s.config.muted
+          && !sleeping && !s.config.muted && (bubble?.isVisible != true || cardPriority<=2)
         {
           sprite.playScene(PetScene.allCases.filter { $0.group == "额度" }[t])
-          showSpoken(text, title: "Codex 额度")
+          showSpoken(text, title:"Codex 额度",priority:2)
         }
         quotaTier = t
       }
     case "todo":
       if !sleeping && !leased && !s.config.muted {
-        sayBubble(text, thread: thread)
+        sayBubble(text, thread:thread, priority:5)
         speak(text, s.config.voiceTodo)
         if m["completed"] as? Bool == true { act("jumping") }
       }
@@ -825,15 +880,15 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
       speech.speak(u)
     }
   }
-  func sayBubble(_ text: String, thread: String, turn: String = "", mood: CardMood = .calm, picture: String = "") {
+  func sayBubble(_ text: String, thread: String, turn: String = "", mood: CardMood = .calm, picture: String = "", priority:Int=3) {
     if s.talking || (bubble?.isVisible == true && (card.mode == .compose || card.mode == .todos || card.mode == .usage)) {
       pendingNotices.removeAll { $0.text == text && $0.thread == thread }
       if pendingNotices.count >= 4 { pendingNotices.removeFirst() }
-      pendingNotices.append((text, thread, turn, mood, picture, uptime + 14))
+      pendingNotices.append((text, thread, turn, mood, picture, priority, uptime + 14))
       return
     }
-    shownNotice = thread.isEmpty ? nil : (thread, turn)
-    showSpoken(text, target: thread, duration: 10, mood: mood, picture: picture)
+    showSpoken(text,target:thread,duration:10,mood:mood,picture:picture,priority:priority)
+    if card.message == text { shownNotice = thread.isEmpty ? nil : (thread,turn) }
   }
   @objc func bubbleClick() {
     if bubbleThread.isEmpty { showChat() } else { openThread(bubbleThread) }

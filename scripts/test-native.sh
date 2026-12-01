@@ -12,8 +12,9 @@ export PET_PLUS_HOME="$scratch/data" CODEX_HOME="$scratch/codex" PET_PLUS_PREVIE
 if (( ${#PET_PLUS_HOME} > 80 )); then echo "测试目录过长" >&2; exit 1; fi
 cp ".build/Codex Pet Plus.app/Contents/Info.plist" "$out/"
 /usr/libexec/PlistBuddy -c 'Set CFBundleIdentifier local.cartethyia.test' "$out/Info.plist"
-swiftc -O -swift-version 5 $(find src -name "*.swift" ! -name main.swift) tests/native/main.swift -o "$out/MacOS/Companion"
+swiftc -O -swift-version 5 $(find src -name "*.swift" ! -name main.swift) tests/native/Release022.swift tests/native/main.swift -o "$out/MacOS/Companion"
 clang -Os -DPET_PLUS_TEST -fobjc-arc -Wno-incompatible-pointer-types -framework Foundation src/hook.m -o "$out/MacOS/pet-hook"
+cp tests/fixtures/behavior-0.2.2.json "$out/Resources/behavior-fixture.json"
 cp scripts/pet-python "$out/Resources/"
 cp src/*.py src/api-prices.json art/repertoire.json "$out/Resources/"
 cp ".build/Codex Pet Plus.app/Contents/MacOS/pet-place" "$out/MacOS/"
@@ -29,6 +30,8 @@ elif [[ -d "$PWD/.build/character-repertoire" ]]; then
  ln -s "$PWD/.build/character-repertoire" "$PET_PLUS_HOME/appearance/cartethyia/current"
 fi
 codesign --force --sign - "$scratch/Test.app"
+"$out/MacOS/Companion" release022 > .build/qa/release022.json
+if [[ "${1:-}" == "--release022" ]]; then exit 0; fi
 rm -f .build/native.json .build/native-exercise.log
 open -n -W -a "$scratch/Test.app" --env "PET_PLUS_HOME=$PET_PLUS_HOME" --env "CODEX_HOME=$CODEX_HOME" --env "PET_PLUS_PREVIEW=$PET_PLUS_PREVIEW" --stdout "$scratch/qa.json" --stderr "$scratch/qa.log" --args exercise
 cp "$scratch/qa.json" .build/native.json

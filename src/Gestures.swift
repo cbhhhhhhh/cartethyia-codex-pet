@@ -98,6 +98,7 @@ extension Sprite {
   }
   func renderFrame() {
     guard frames.indices.contains(row) else { return }
+    NSGraphicsContext.current?.imageInterpolation = .high
     if let clip = activeClip {
       lastPoseRect = bounds
       lastPoseTransform = .identity

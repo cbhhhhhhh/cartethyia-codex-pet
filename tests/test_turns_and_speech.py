@@ -11,7 +11,7 @@ from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from dialogue import Rules, action_request, cue_line, gallery, gallery_pick
+from dialogue import Rules, action_request, cue_line, gallery, eligible_pictures, whisper_picture, reply_media
 from observe import Tail, quota_view
 from pet_response import answer, actions
 from providers import api_chat, list_models, route
@@ -126,10 +126,11 @@ class SpeechAndGallery(unittest.TestCase):
                 self.assertEqual(got["reported"],[8,8]);self.assertFalse(observations[0][1])
                 self.assertNotIn("北京",observations[0][2]);self.assertNotIn("28℃",observations[0][2])
             self.assertFalse(cue_line("未收录",Rules(cfg)))
-            self.assertFalse(gallery_pick(gallery(folder),"普通你好","happy","","",True,False,Rules(cfg)))
-            forced=gallery_pick(gallery(folder),"","calm","","happy-1",False,True,Rules(cfg))
+            pool=eligible_pictures(gallery(folder),Rules(cfg))
+            self.assertIsNone(reply_media("普通你好",pool,[])[1])
+            forced=whisper_picture(pool,"happy-1",False)
             self.assertEqual(forced["title"],"送你一颗心")
-            self.assertNotEqual(gallery_pick(gallery(folder),"换一张","happy","happy-1","",True,False,Rules(cfg))["id"],"happy-1")
+            self.assertEqual(reply_media("给你。[图:送你一颗心]",pool,[])[1]["id"],"happy-1")
 
     def test_action_resolution_and_models(self):
         self.assertEqual(len(actions()),109)

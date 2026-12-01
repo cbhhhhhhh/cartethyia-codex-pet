@@ -4,6 +4,7 @@ import argparse
 import json
 import os
 import subprocess
+import statistics
 import tempfile
 import time
 from pathlib import Path
@@ -13,7 +14,9 @@ actual = Path.home() / "Library/Application Support/CodexPetPlus"
 parser = argparse.ArgumentParser()
 parser.add_argument("--binary", type=Path, default=Path.home()/"Applications/Codex Pet Plus.app/Contents/MacOS/Companion")
 parser.add_argument("--output", type=Path, default=root/".build/qa/isolated-idle.json")
+parser.add_argument("--duration",type=int,default=144,help="Seconds to measure after warmup (12 or more)")
 args = parser.parse_args()
+if args.duration<12: parser.error("duration must be at least 12 seconds")
 binary = args.binary.resolve()
 
 
@@ -37,6 +40,7 @@ def sample(pid):
         time.monotonic(),
         sum(cpu(r[2]) for r in (gui, broker)),
         sum(int(r[3]) for r in (gui, broker)) / 1024,
+        (int(gui[0]),int(broker[0])),
     )
 
 
@@ -60,10 +64,11 @@ with tempfile.TemporaryDirectory(dir="/tmp") as d:
         prev = first
         rates = []
         rss = []
-        for _ in range(12):
-            time.sleep(12)
+        while prev[0]-first[0] < args.duration:
+            time.sleep(min(12,max(0,args.duration-(prev[0]-first[0]))))
             cur = sample(p.pid)
             assert json.loads((op / "status.json").read_text())["state"] == "idle"
+            assert cur[3]==first[3], "GUI or broker restarted during visible idle run"
             rates.append(100 * (cur[1] - prev[1]) / (cur[0] - prev[0]))
             rss.append(cur[2])
             prev = cur
@@ -73,7 +78,10 @@ with tempfile.TemporaryDirectory(dir="/tmp") as d:
                 100 * (cur[1] - first[1]) / (cur[0] - first[0]), 3
             ),
             peak_12s_cpu_percent=round(max(rates), 3),
-            RSS_max_MiB=round(max(rss), 2),
+            RSS_max_MiB=round(max(rss),2),
+            first_minute_median_RSS_MiB=round(statistics.median(rss[:5]),2),
+            last_minute_median_RSS_MiB=round(statistics.median(rss[-5:]),2),
+            samples=len(rates),same_gui_and_broker=True,
             automatic_character_animations=cfg["randomActions"],
             window_requested_visible=True,
         )

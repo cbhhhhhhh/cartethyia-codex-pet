@@ -1,11 +1,13 @@
 import AppKit
 
 extension Host {
-  @discardableResult func performClip(_ name: String, speak: Bool) -> Bool {
+  @discardableResult func performClip(_ name: String, speak: Bool, remember: Bool = true) -> Bool {
+    sprite.mirrored = !remember && facingRight
+    if remember { completedTurn=false; neutralAfterEvent=true }
     guard let spec = sprite.clipLibrary?.clips[name], sprite.playClip(name) else { return false }
-    send(["op": "performed", "clip": name])
-    if let travel = spec.travel, overlay.isVisible, !sprite.held, s.status == "idle" {
-      startClipTravel(travel, name: name, duration: Double(spec.frames) / max(1, spec.fps ?? 10))
+    if remember { send(["op": "performed", "clip": name]) }
+    if let travel = spec.travel, (remember || s.config.roaming == true), overlay.isVisible, !sprite.held, s.status == "idle" {
+      startClipTravel(travel, name:name, automatic:!remember, duration: sprite.activeClip?.duration ?? 2.4)
     }
     if speak && uptime - lastCue >= 6 {
       let start = sprite.activeClip?.start
@@ -19,14 +21,14 @@ extension Host {
     return true
   }
 
-  private func startClipTravel(_ motion: String, name: String, duration: Double) {
+  private func startClipTravel(_ motion: String, name: String, automatic: Bool, duration: Double) {
     guard let screen = overlay.screen else { return }
     stopFlight()
     let start = overlay.frame.origin, size = overlay.frame.size
-    let region = travelArea(on: screen.visibleFrame, body: overlay.frame,
+    let region = (s.config.placement == "codex" ? codexBounds : nil) ?? travelArea(on: screen.visibleFrame, body: overlay.frame,
                             displays: NSScreen.screens.map(\.visibleFrame), locked: s.config.lockScreen == true)
     let right = region.maxX - size.width - start.x, left = start.x - region.minX
-    let direction: CGFloat = right < 70 ? -1 : left < 70 ? 1 : Bool.random() ? 1 : -1
+    let direction: CGFloat = right < 70 ? -1 : left < 70 ? 1 : (automatic ? facingRight : Bool.random()) ? 1 : -1
     let distance = min(motion == "float" ? 70.0 : 126.0, max(0, direction > 0 ? right : left))
     let rise = min(44.0, max(0, region.maxY - size.height - start.y))
     let begin = uptime

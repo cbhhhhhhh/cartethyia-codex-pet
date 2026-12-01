@@ -3,5 +3,7 @@
   "displayName": "Cartethyia",
   "description": "Q版卡提希娅，浅金长发与精灵耳，穿贝雷帽、米色叶纹开衫和格纹裙，陪伴任务工作。",
   "spriteVersionNumber": 2,
-  "spritesheetPath": "spritesheet.webp"
+  "spritesheetPath": "spritesheet.webp",
+  "displayBaseSHA256": "e9bde1369004b3e94cf578b2db8b11c367aca53b73eeefecb11fb4508fa23d10",
+  "displayTiles": "display"
 }

@@ -67,7 +67,7 @@ struct PetCardView: View {
             }
           }
           Spacer()
-          icon("收起", "xmark") { host.closeCard() }
+          icon("收起", "xmark") { host.dismissCard() }
         }
       } else {
         HStack {
@@ -76,7 +76,7 @@ struct PetCardView: View {
                   ? .system(size: 13, weight: .semibold, design: .serif).italic() : PetLettering.title(14))
           Spacer()
           if card.mode == .compose { icon("聊天记录", "clock.arrow.circlepath") { host.showHistory() } }
-          icon("收起", "xmark") { host.closeCard() }
+          icon("收起", "xmark") { host.dismissCard() }
         }.foregroundStyle(cardPine)
       }
       switch card.mode {
@@ -297,18 +297,28 @@ extension Host {
       panel.setFrameOrigin(pos)
     }
   }
+  func dismissCard() {
+    if showingWork { workDismissed = true }
+    closeCard()
+  }
   func closeCard() {
     if stageReady { send(["op": "display", "bubble": ""]) }
     if card.mode == .usage { send(["op":"usage-close"]) }
     dictation.cancel()
     bubbleTimer?.invalidate()
     bubble?.orderOut(nil)
+    showingWork = false; cardPriority=0
+    heldSpeech = heldSpeech.filter { $0.value.expires > uptime }
     pendingNotices.removeAll { $0.expires < uptime }
+    pendingNotices.sort { $0.priority > $1.priority }
     if !sleeping && !s.config.muted && !s.talking && overlay.isVisible && !pendingNotices.isEmpty {
       let n = pendingNotices.removeFirst()
       shownNotice = (n.thread, n.turn)
-      showSpoken(n.text, target: n.thread, duration: 10, mood: n.mood, picture: n.picture)
-    } else { shownNotice = nil }
+      showSpoken(n.text, target: n.thread, duration: 10, mood:n.mood,picture:n.picture,priority:n.priority)
+    } else if !sleeping && !s.config.muted, let k=heldSpeech.keys.max(), let held=heldSpeech.removeValue(forKey:k) {
+      shownNotice=nil
+      showSpoken(held.text,title:held.title,target:held.target,duration:held.expires-uptime,mood:held.mood,picture:held.picture,priority:k)
+    } else { shownNotice = nil; showWorkCaption() }
   }
   func dismissHover() {
     overPet = false
@@ -321,12 +331,28 @@ extension Host {
   }
   func showSpoken(
     _ text: String, title: String = "Cartethyia", target: String = "", duration: Double = 9,
-    art: ChatPair? = nil, mood: CardMood = .calm, picture: String = ""
+    art: ChatPair? = nil, mood: CardMood = .calm, picture: String = "", priority:Int = 3
   ) {
-    if stageReady { send(["op": "display", "bubble": text, "duration": duration, "mood": mood.rawValue, "variant": card.variant, "picture": picture]) }
-    guard overlay.isVisible else { return }
-    bubbleTimer?.invalidate()
+    if !overlay.isVisible {
+      if browserActive && stageReady && s.config.placement != "off" {
+        send(["op":"display","bubble":text,"duration":duration,"mood":mood.rawValue,"picture":picture])
+      }
+      return
+    }
     if bubble?.isVisible == true && (card.mode == .todos || card.mode == .compose || card.mode == .usage) { return }
+    if card.mode == .speech && bubble?.isVisible == true {
+      if priority < cardPriority {
+        if priority > 0 && duration>0 { heldSpeech[priority]=(text,title,target,uptime+duration,mood,picture) }
+        return
+      }
+      if priority>cardPriority && cardPriority>0 && showingUntil>uptime {
+        heldSpeech[cardPriority]=(card.message,card.speaker,card.target,showingUntil,card.mood,card.picture)
+      }
+    }
+    if stageReady { send(["op":"display","bubble":text,"duration":duration,"mood":mood.rawValue,"variant":card.variant,"picture":picture]) }
+    cardPriority=priority; showingUntil=uptime+duration
+    showingWork = false
+    bubbleTimer?.invalidate()
     if card.mood != mood { card.mood = mood }
     card.picture = picture
     card.art = art
@@ -335,21 +361,24 @@ extension Host {
     card.target = target
     surface(.speech)
     if duration > 0 {
+      let deadline = uptime + 50
       bubbleTimer = Timer.scheduledTimer(withTimeInterval: duration, repeats: false) {
         [weak self] _ in
         guard let self = self, self.card.mode == .speech else { return }
         if self.speech.isSpeaking {
-          self.waitForVoice()
+          self.waitForVoice(until:deadline)
         } else {
           self.closeCard()
         }
       }
     }
   }
-  func waitForVoice() {
+  func waitForVoice(until deadline: Double) {
     bubbleTimer = Timer.scheduledTimer(withTimeInterval: 0.6, repeats: false) { [weak self] _ in
       guard let self = self, self.card.mode == .speech else { return }
-      if self.speech.isSpeaking { self.waitForVoice() } else { self.closeCard() }
+      if self.uptime >= deadline { self.closeCard() }
+      else if self.speech.isSpeaking { self.waitForVoice(until:deadline) }
+      else { self.bubbleTimer = Timer.scheduledTimer(withTimeInterval:min(1.5,deadline-self.uptime),repeats:false) { [weak self] _ in self?.closeCard() } }
     }
   }
   func petMenu() -> NSMenu {
@@ -372,7 +401,7 @@ extension Host {
     add("当前任务用量", "usage", nil, !sleeping)
     let gallery = NSMenu()
     m.addItem(withTitle: "配图", action: nil, keyEquivalent: "").submenu = gallery
-    let caption = add(s.config.replyArt == true ? "可用于对话与碎碎念" : "手动点选配图", "", gallery, false)
+    let caption = add((s.config.chatImages == true || s.config.whisperImages == true) ? "可用于对话或碎碎念" : "手动点选配图", "", gallery, false)
     caption.isEnabled = false
     gallery.autoenablesItems = false
     gallery.delegate = self
@@ -508,7 +537,7 @@ extension Host {
   }
   func toggleSleep() {
     endSequence("interrupted")
-    pendingNotices.removeAll()
+    pendingNotices.removeAll(); heldSpeech.removeAll()
     stopFlight()
     cancel()
     closeCard()
@@ -620,52 +649,6 @@ extension Host {
         return nil
       }
       return e
-    }
-  }
-  func idleLife() {
-    guard uptime >= nextIdleAction else { return }
-    nextIdleAction = uptime + (s.config.roaming == true ? Double.random(in: 14...36) : Double.random(in: 40...76))
-    guard s.status == "idle", !leased, !sleeping, !sprite.held, flight == nil, !overPet,
-      bubble?.isVisible != true, overlay.isVisible
-    else { return }
-    if s.config.roaming == true, let screen = overlay.screen {
-      let work = travelArea(
-        on: screen.visibleFrame, body: overlay.frame,
-        displays: NSScreen.screens.map(\.visibleFrame), locked: s.config.lockScreen == true)
-      let start = overlay.frame.origin
-      let edge = overlay.frame.width * 0.5
-      let forward: Double =
-        start.x < work.minX + edge
-        ? 1 : overlay.frame.maxX > work.maxX - edge ? -1 : Bool.random() ? 1 : -1
-      let goal = max(
-        work.minX,
-        min(work.maxX - overlay.frame.width, start.x + forward * Double.random(in: 70...230)))
-      let begin = uptime
-      let duration = max(0.4, abs(goal - start.x) / 95)
-      sprite.pose(forward > 0 ? "running-right" : "running-left")
-      overrideUntil = begin + duration
-      flight = Timer.scheduledTimer(withTimeInterval: 1 / 30, repeats: true) { [weak self] _ in
-        guard let self = self else { return }
-        if self.s.status != "idle" || self.sleeping || self.overPet {
-          self.settle()
-          return
-        }
-        let t = min(1, (self.uptime - begin) / duration)
-        self.overlay.setFrameOrigin(CGPoint(x: start.x + (goal - start.x) * t, y: start.y))
-        self.anchorCard()
-        self.sharePose()
-        if t >= 1 { self.settle() }
-      }
-    } else if s.config.randomActions ?? true, let clip = sprite.pickClip(sprite.clipLibrary?.idle) {
-      _ = sprite.playClip(clip)
-    } else if s.config.randomActions ?? true,
-      let trick = PetTrick.allCases.filter({ $0 != .nap }).randomElement()
-    {
-      if Bool.random(), let scene = PetScene.allCases.filter({ $0.group != "额度" }).randomElement() {
-        sprite.playScene(scene)
-      } else {
-        sprite.play(trick)
-      }
     }
   }
 }

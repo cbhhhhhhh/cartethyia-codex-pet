@@ -33,12 +33,15 @@ class Turn:
     changed: float
     expires: float
     tools: dict = field(default_factory=dict)
+    details: dict = field(default_factory=dict)
     approvals: set = field(default_factory=set)
     unnamed_approvals: set = field(default_factory=set)
     stopping: bool = False
     completed_names: dict = field(default_factory=dict)
     finished_tools: set = field(default_factory=set)
     progress: str = ""
+    task: str = ""
+    result_ready: bool = False
     started: float = 0
     terminal: bool = False
     origin: str = ""
@@ -63,12 +66,14 @@ class Reducer:
         if key in self.closed:
             return
         t = self.turns.get(key)
-        if kind == "end" or kind == "abort" or kind == "error":
+        if kind in ("end","abort","error","interim"):
             self.closed[key] = None
             if len(self.closed) > 4096:
                 self.closed.popitem(last=False)
             self.turns.pop(key, None)
-            if kind != "abort":
+            if kind == "interim":
+                self.turns[key]=Turn(thread,turn,"review",now,now+0.35,stopping=True,origin=e.get("source",""))
+            elif kind != "abort":
                 state = "success" if kind == "end" else "error"
                 self.turns[key] = Turn(
                     thread,
@@ -109,6 +114,7 @@ class Reducer:
                 return
             if kind == "result":
                 t.finished_tools.add(call)
+                t.details.pop(call,None)
                 name = t.tools.pop(call, "") or e.get("tool", "")
                 t.completed_names[name] = now
                 t.unnamed_approvals.discard(name)
@@ -126,8 +132,10 @@ class Reducer:
                 t.unnamed_approvals.add(name)
             else:
                 t.tools[call] = e.get("tool", "")[:90]
+                if e.get("detail"): t.details[call] = e["detail"][:40]
                 if kind == "approval":
                     t.approvals.add(call)
+            t.result_ready = kind == "result" and not (t.tools or t.approvals or t.unnamed_approvals)
             t.state = (
                 "waiting-for-approval"
                 if t.approvals or t.unnamed_approvals
@@ -141,9 +149,11 @@ class Reducer:
         elif kind == "review" and not (t.tools or t.unnamed_approvals):
             t.state = "review"
         elif kind == "plan":
-            t.progress = e.get("progress", "")[:120]
+            t.progress = str(e.get("progress", ""))[:120]
+            t.task = str(e.get("task", ""))[:500]
         elif kind == "start" and not (t.tools or t.approvals or t.unnamed_approvals):
             t.state = "thinking"
+            t.result_ready = False
         if prior != t.state:
             t.changed = now
         t.origin = e.get("source", "")
@@ -168,6 +178,8 @@ class Reducer:
             turn=t.turn,
             tool=next(iter(t.unnamed_approvals), next(reversed(t.tools.values()), "")),
             progress=t.progress,
+            task=next(reversed(t.details.values()),t.task) if t.state=="working" else t.task,
+            presentation="review" if t.result_ready and t.state == "thinking" else t.state,
             since=t.started,
             source=t.origin,
         )

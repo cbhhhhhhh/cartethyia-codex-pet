@@ -107,20 +107,65 @@ def gallery(folder, pack="cartethyia"):
     return pictures
 
 
-def gallery_pick(pictures, user, emotion, previous, forced, enabled, whisper, rules, recent=None):
+@lru_cache(maxsize=8)
+def behavior(pack="cartethyia"):
+    if not re.fullmatch(r"[\w-]+", pack):
+        return {}
+    paths = [Path(os.environ.get("CODEX_HOME",Path.home()/".codex"))/"pets"/pack/"behavior.json",
+             HERE/"pets"/pack/"behavior.json"]
+    if pack == "cartethyia":
+        paths.append(HERE.parent/"art/performances/behavior.json")
+    for path in paths:
+        if path.is_file() and path.stat().st_size <= 512*1024:
+            try:
+                return json.loads(path.read_text(encoding="utf8"))
+            except (ValueError,OSError):
+                pass
+    return {}
+
+
+def eligible_pictures(pictures, rules):
+    return [p for p in pictures.values() if rules.allows(p["title"]) and rules.allows(p["description"])]
+
+
+def whisper_picture(pool, forced, enabled):
     if forced:
-        return pictures.get(forced)
-    asks = bool(re.search(r"(?:发|看|来|给|换).{0,6}(?:表情|插画|配图|张图|一张)|换一张", user))
-    if not enabled and not asks:
-        return None
-    expressive = emotion in ("happy", "sad") and bool(re.search(r"庆祝|抱抱|安慰|开心|太好|好难过", user))
-    if not (asks or expressive or whisper and random.random() < .15):
-        return None
-    if not asks and (previous if recent is None else recent):
-        return None
-    pool = [p for p in pictures.values() if rules.allows(p["description"]) and p["id"] != previous]
-    match = [p for p in pool if p["mood"] == emotion or p["title"] in user]
-    return random.choice(match or pool) if pool else None
+        return next((p for p in pool if p["id"] == forced), None)
+    return random.choice(pool) if enabled and pool else None
+
+
+def suggested_pictures(pool, enabled, limit):
+    if not enabled:
+        return []
+    return pool[:limit] if limit > 0 else pool
+
+
+MEDIA_TAG = re.compile(r"\[(图|动作)[:：]\s*([^\]\n]*)\]")
+
+
+def visible_text(text):
+    # A stream may end anywhere inside a control marker, even just after '['.
+    clean = MEDIA_TAG.sub("", text)
+    return re.sub(r"\[(?:动(?:作(?:[:：][^\]\n]*)?)?|图(?:[:：][^\]\n]*)?)?$", "",clean).rstrip()
+
+
+def reply_media(text, pool, names):
+    selected_action=""
+    def take_action(match):
+        nonlocal selected_action
+        name=match[1].strip()
+        if not selected_action and name in names:
+            selected_action=name
+        return ""
+    body=re.sub(r"\[动作[:：]\s*([^\]\n]+?)\s*\]",take_action,text)
+    if body!=text:
+        body=re.sub(r"\n{2,}","\n",re.sub(r"[ \t]+$","",body,flags=re.M)).strip()
+    match=re.search(r"\[图[:：]\s*([^\]\n]+?)\s*\]\s*$",body)
+    if match and body[:match.start()].strip():
+        hit=next((p for p in pool if p["title"]==match[1].strip()),None)
+        if hit:
+            return body[:match.start()].strip(),hit,selected_action
+    return body.strip(),None,selected_action
 
 
 def action_request(text, catalogue, last=""):
@@ -145,31 +190,22 @@ def action_request(text, catalogue, last=""):
     ranked = sorted(((score(name), name) for name in catalogue), reverse=True)
     return ranked[0][1] if ranked and ranked[0][0] >= 2 else ""
 
-# Lines accompany a specific beat and share the profile's speech restrictions.
-CUES = {
-    "提裙行骑士礼": ("向你致意。", "请收下小骑士的敬意。"),
-    "写下旅途一笔": ("写好了，这一页留给你。", "等我把这一笔收好。"),
-    "拆开丝带礼物": ("拉这头就能解开……给你看！", "我猜不出来，一起拆吧。"),
-    "挥笔写下福字": ("最后一笔，该收锋了。", "墨还没干，先放在这里。"),
-    "拉一段小提琴": ("这句旋律，你听到了吗？", "下一小节，送给你。"),
-    "蹲下来摸猫": ("它把下巴递过来了。", "嘘，让它再靠一会儿。"),
-    "偷吃一块饼干": ("唔……你也要一块吗？", "被你发现啦。"),
-    "在棋盘上落子": ("这一步，轮到你了。", "我想好啦，就放这里。"),
-    "被小兔子围住": ("慢一点，一个一个来。", "它的耳朵蹭到我啦。"),
-    "掌心绽开一朵花": ("伸出手，送给你。", "你看，它开了。"),
-    "轻轻别过脸": ("……我听见了。", "再喊我一次嘛。"),
-    "见到你开心一跳": ("你来啦！", "我一直给你留着位置。"),
-    "陪小车跑一段": ("跟上啦，小车！", "一、二，出发。"),
-    "帮你敲几行代码": ("敲完这行，我们一起看看。", "最后一个括号也合上了。"),
-    "举高小手问好": ("在这边！", "见到你真好。"),
-    "遮住一个哈欠": ("陪我伸个懒腰吧。", "我只眯了一小下。"),
-    "让蝴蝶落在花上": ("轻轻的……它停住了。", "先别动，它过来啦。"),
-    "翻出红心纸牌": ("记住这张牌哦。", "猜猜我的手心里有什么？"),
-    "切开清凉西瓜": ("这块尖尖的，留给你。", "一人一半，刚刚好。"),
-    "揉揉眼睛伸懒腰": ("嗯，我醒啦。", "再陪你一会儿。"),
-}
+def cue_line(name, rules, pack="cartethyia"):
+    entry=behavior(pack).get("cues",{}).get(name,{})
+    choices=[x for x in entry.get("lines",[]) if rules.allows(x)]
+    return random.choice(choices) if choices else ""
 
 
-def cue_line(name, rules):
-    choices = [line for line in CUES.get(name, ()) if rules.allows(line)]
+def scene_picture(name, pool, pack="cartethyia"):
+    ids=behavior(pack).get("cues",{}).get(name,{}).get("pictures",[])
+    choices=[p["id"] for p in pool if p["id"] in ids]
+    return random.choice(choices) if choices and random.random()<.5 else ""
+
+
+def work_caption(stage, task, cfg):
+    rules=Rules(cfg)
+    if task and rules.allows(task):
+        return task[:40] + ("…" if len(task)>40 else "")
+    lines=behavior(cfg.get("pack","cartethyia")).get("work",{}).get(stage,{}).get("lines",[])
+    choices=[line for line in lines if rules.allows(line)]
     return random.choice(choices) if choices else ""

@@ -528,21 +528,25 @@ async function poll() {
     requesting = false;
   }
 }
-setInterval(() => {
-  if (document.hidden || !atlas) return;
-  if (clipName && clips[clipName]) {
-    const { frames, fps } = clips[clipName];
-    const i =
-      Math.floor(((performance.now() - clipStarted) * (fps || 8)) / 1000) %
-      frames;
-    pet.style.backgroundPosition =
-      (frames > 1 ? (100 * i) / (frames - 1) : 0) + "% 0%";
-    return;
+let paintTimer;
+function paint() {
+  clearTimeout(paintTimer);
+  if (document.hidden) return;
+  let delay = 170;
+  if (atlas && clipName && clips[clipName]) {
+    const {frames, fps = 8, timeline} = clips[clipName];
+    delay = 1000 / Math.max(1, Math.min(30, fps));
+    const tick = Math.floor((performance.now() - clipStarted) / delay);
+    const cell = timeline?.length ? timeline[tick % timeline.length] : tick % frames;
+    pet.style.backgroundPosition = (frames > 1 ? 100 * cell / (frames - 1) : 0) + "% 0%";
+  } else if (atlas) {
+    frame=(frame+1)%counts[row];
+    pet.style.backgroundPosition = (frame/7)*100 + "% " + (row/(heightRows-1))*100 + "%";
   }
-  frame = (frame + 1) % counts[row];
-  pet.style.backgroundPosition =
-    (frame / 7) * 100 + "% " + (row / (heightRows - 1)) * 100 + "%";
-}, 170);
+  paintTimer = setTimeout(paint, delay);
+}
+document.addEventListener("visibilitychange", paint);
+paint();
 setInterval(poll, 750);
 window.addEventListener("resize", position);
 home();

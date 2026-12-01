@@ -14,6 +14,7 @@ def stage_pet(root, destination):
     destination.mkdir(parents=True, exist_ok=True)
     for name in ("spritesheet.webp", "pet.json"):
         shutil.copy2(base / name, destination / name)
+    shutil.copytree(base / "display", destination / "display", dirs_exist_ok=True)
     for spec in manifest["clips"].values():
         rel = Path(spec["file"])
         file = (actions / rel).resolve()
@@ -23,7 +24,8 @@ def stage_pet(root, destination):
             raise ValueError("Invalid action timing")
         (destination / rel).parent.mkdir(exist_ok=True)
         shutil.copy2(file, destination / rel)
-    shutil.copy2(actions / "pet-plus.json", destination / "pet-plus.json")
+    for name in ("behavior.json","pet-plus.json"):
+        shutil.copy2(actions / name, destination / name)
 
 
 if __name__ == "__main__":

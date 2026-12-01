@@ -1,5 +1,4 @@
 {
-  "artLimit": 1,
   "asleep": false,
   "automaticQuota": false,
   "chat": true,
@@ -29,7 +28,6 @@
   "quietStart": 22,
   "randomActions": true,
   "rebound": 0.78,
-  "replyArt": false,
   "roaming": false,
   "rounds": 10,
   "shortcut": "P",
@@ -61,5 +59,9 @@
   "trackCost": false,
   "budgetUsd": 0,
   "placement": "desktop",
-  "hideFullscreen": false
+  "hideFullscreen": false,
+  "chatImages": true,
+  "whisperImages": true,
+  "chatActions": true,
+  "chatImageLimit": 20
 }

@@ -5,6 +5,7 @@ extension Host {
     endSequence("interrupted")
     if leased {
       leased = false
+      sendConfig()
       send(["op": "web-revoke"])
     }
   }
@@ -14,6 +15,7 @@ extension Host {
     switch op {
     case "lease":
       leased = cmd["held"] as? Bool == true
+      sendConfig()
       if !leased { endSequence("released") }
       if leased {
         if sleeping { toggleSleep() }
@@ -139,7 +141,7 @@ extension Host {
       endSequence("unknown-action")
       return
     }
-    let duration = max(0.1, min(12, steps[i]["seconds"] as? Double ?? 2.4))
+    let duration = max(0.1,min(30,steps[i]["seconds"] as? Double ?? sprite.activeClip?.duration ?? 2.4))
     overrideUntil = uptime + duration
     send(["op": "playback", "id": id, "status": "playing", "index": i])
     sequenceTimer = Timer.scheduledTimer(withTimeInterval: duration, repeats: false) {

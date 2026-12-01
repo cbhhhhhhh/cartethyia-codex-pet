@@ -14,9 +14,9 @@ from pathlib import Path
 from state import Reducer, allow_whisper
 from archive import context, normalize, keep_image
 import uuid
-from observe import Tail
+from observe import Tail, goal_turn_end, may_have_goal
 from pet_response import answer
-from dialogue import Rules, gallery, cue_line
+from dialogue import Rules, gallery, cue_line, scene_picture, work_caption, eligible_pictures
 from providers import account, list_models
 from usage import Ledger
 from observe import quota_view
@@ -94,6 +94,8 @@ def run():
     def remember():
         save(interaction_file, dict(clip=last_performed, picture=last_picture, kind=last_kind))
     active_turns = {}
+    pending_ends = {}
+
     def official(operation, tid="", phase="", turn=""):
         key = (operation, tid, phase, turn)
         if key in pending_reads or len(pending_reads) >= 8:
@@ -106,6 +108,9 @@ def run():
             try:
                 if operation == "quota":
                     result = quota_view(account("account/rateLimits/read"))
+                elif operation == "goal":
+                    goal=account("thread/goal/get",threadId=tid).get("goal")
+                    result = {k:goal.get(k) for k in ("status","updatedAt")} if goal else None
                 elif operation == "billing":
                     result = account("account/usage/read", threadId=tid).get("threadUsage")
                 else:
@@ -163,13 +168,25 @@ def run():
                 return
             if kind in ("end", "error") and e["role"] != "root":
                 return
+        if kind == "tool" and e.get("tool","").split("__")[-1] in ("request_user_input","ask_user_question"):
+            e = dict(e,kind="approval")
+        if kind=="end" and (tid,turn) not in reducer.closed and may_have_goal(tail.base.parent,tid):
+            if (tid,turn) not in pending_ends:
+                live=reducer.turns.get((tid,turn))
+                started=time.time()-(now-live.started) if live and live.started else time.time()
+                pending_ends[(tid,turn)] = (dict(e),started,now+0.32)
+                official("goal",tid,"end",turn)
+            return
+        if kind in ("abort","error"):
+            pending_ends.pop((tid,turn),None)
         reducer.event(e, now)
         if reducer.notice:
             what, thread = reducer.notice
-            emit("notice", state=what, thread=thread, turn=reducer.notice_turn, otherActive=any(t.thread != thread and not t.terminal for t in reducer.turns.values()))
+            emit("notice", state=what, thread=thread, turn=reducer.notice_turn, caption=work_caption(what,"",cfg), otherActive=any(t.thread != thread and not t.terminal for t in reducer.turns.values()))
             stage_view["notice"] = dict(state=what, thread=thread, turn=reducer.notice_turn, time=time.time())
             reducer.notice = None
     prev = None
+    caption_key, caption = None, ""
     last = time.monotonic()
     next_poll = 0
     cfg = {}
@@ -203,6 +220,7 @@ def run():
         serial += 1
         current, guard = serial, cancel
         opts = dict(cfg)
+        opts["_workStage"] = (prev or {}).get("state", "idle")
         memory = list(history)
         previous_action, previous_picture = last_performed, last_picture
         previous_kind, recent_art = last_kind, recent_picture
@@ -351,9 +369,12 @@ def run():
                             stage_view["gallery"] = [{k:v for k,v in item.items() if k != "file"} for item in items]
                         if op == "action-line" and isinstance(m.get("clip"), str):
                             if not cfg.get("muted") and not cfg.get("asleep"):
-                                line = cue_line(m["clip"], Rules(cfg))
+                                pack=cfg.get("pack","cartethyia")
+                                rules=Rules(cfg)
+                                line = cue_line(m["clip"],rules,pack)
                                 if line:
-                                    emit("action-line", text=line, clip=m["clip"])
+                                    pool=eligible_pictures(gallery(folder,pack),rules) if cfg.get("chatImages",cfg.get("replyArt",True)) else []
+                                    emit("action-line",text=line,clip=m["clip"],picture=scene_picture(m["clip"],pool,pack))
                         if op == "performed" and isinstance(m.get("clip"), str):
                             last_performed = m["clip"][:100]
                             last_kind = "clip"
@@ -377,7 +398,8 @@ def run():
                             old_pack = cfg.get("pack")
                             policy_changed = bool(cfg) and any(cfg.get(k) != m["config"].get(k) for k in
                                 ("persona", "avoidWeather", "avoidPlaces", "blockedWords", "chatSource",
-                                 "whisperSource", "apiURL", "apiKeyEnv", "apiModel", "codexModel"))
+                                 "whisperSource", "apiURL", "apiKeyEnv", "apiModel", "codexModel", "chatImages",
+                                 "whisperImages", "chatActions", "chatImageLimit", "pack"))
                             cfg = m["config"]
                             if old_pack != cfg.get("pack") or not stage_view.get("gallery"):
                                 items = list(gallery(folder, cfg.get("pack", "cartethyia")).values())
@@ -534,6 +556,12 @@ def run():
                 except OSError:
                     pass
                 hook_seen = {k: v for k, v in hook_seen.items() if now - v < 2}
+            for key,(ending,_,deadline) in list(pending_ends.items()):
+                if now>=deadline:
+                    del pending_ends[key]
+                    # Release the UI on time. Without a verified goal disposition, skip celebration.
+                    if active_turns.get(key[0],key[1])==key[1]:
+                        reducer.event(dict(ending,kind="abort"),now)
             s = reducer.snapshot(now)
             if s["since"]:
                 s["since"] += clock_origin
@@ -541,17 +569,20 @@ def run():
                 stage_view.update(s)
                 stage_view["action"] = cfg.get("mapping", {}).get(s["state"], "idle")
                 save(folder / "status.json", s)
-                emit("status", **s)
+                next_key = (s.get("presentation",s["state"]),s.get("task",""),s["thread"],s.get("turn",""))
+                if next_key != caption_key:
+                    caption_key = next_key
+                    caption = work_caption(next_key[0],next_key[1],cfg)
+                emit("status",caption=caption,**s)
                 prev = s
             ledger.flush()
             if reducer.notice:
                 what, thread = reducer.notice
                 stage_view["notice"] = dict(state=what, thread=thread, time=time.time())
-                emit("notice", state=what, thread=thread, turn=reducer.notice_turn)
+                emit("notice",state=what,thread=thread,turn=reducer.notice_turn,caption=work_caption(what,"",cfg),otherActive=any(t.thread!=thread and not t.terminal for t in reducer.turns.values()))
                 reducer.notice = None
             if kind_job == "whisper" and (
-                s["state"] != "idle"
-                or cfg.get("hidden")
+                cfg.get("hidden")
                 or cfg.get("focus")
                 or not allow_whisper(
                     now,
@@ -582,6 +613,13 @@ def run():
                     key, result, problem = data
                     pending_reads.discard(key)
                     op, tid, phase, turn = key
+                    if op == "goal":
+                        pending=pending_ends.pop((tid,turn),None)
+                        if pending and active_turns.get(tid,turn)==turn and (tid,turn) not in reducer.closed:
+                            ending,started,_=pending
+                            outcome="abort" if problem else goal_turn_end(result,started)
+                            reducer.event(dict(ending,kind=outcome),now)
+                        continue
                     if op == "quota":
                         if result:
                             ledger.quota = result
@@ -681,7 +719,7 @@ def run():
                     int(cfg.get("quietEnd", 8)),
                     cfg.get("whispers"),
                     cfg.get("muted"),
-                    s["state"] != "idle" or cfg.get("hidden") or cfg.get("focus"),
+                    cfg.get("hidden") or cfg.get("focus"),
                 )
             ):
                 last = now

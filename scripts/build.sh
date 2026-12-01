@@ -19,7 +19,7 @@ ditto src/web "$app/Resources/web"
 python3 - "$app/Info.plist" <<'PY'
 import plistlib,sys
 with open(sys.argv[1],'wb') as f:
- plistlib.dump(dict(CFBundleIdentifier='local.cartethyia.petplus',CFBundleName='Codex Pet Plus',CFBundleExecutable='Companion',CFBundlePackageType='APPL',CFBundleShortVersionString='0.2.1',CFBundleVersion='7',LSMinimumSystemVersion='27.2',CFBundleInfoDictionaryVersion='6.0',CFBundleDisplayName='Codex Pet Plus',CFBundleIconFile='Cartethyia.icns',CFBundleIconName='Cartethyia',NSMicrophoneUsageDescription='按住话筒时在本机识别语音。',NSSpeechRecognitionUsageDescription='将语音在本机转换为对话草稿。',LSUIElement=True,NSHighResolutionCapable=True),f)
+ plistlib.dump(dict(CFBundleIdentifier='local.cartethyia.petplus',CFBundleName='Codex Pet Plus',CFBundleExecutable='Companion',CFBundlePackageType='APPL',CFBundleShortVersionString='0.2.2',CFBundleVersion='8',LSMinimumSystemVersion='27.2',CFBundleInfoDictionaryVersion='6.0',CFBundleDisplayName='Codex Pet Plus',CFBundleIconFile='Cartethyia.icns',CFBundleIconName='Cartethyia',NSMicrophoneUsageDescription='按住话筒时在本机识别语音。',NSSpeechRecognitionUsageDescription='将语音在本机转换为对话草稿。',LSUIElement=True,NSHighResolutionCapable=True),f)
 PY
 codesign --force --sign - "$stage/Codex Pet Plus.app"
 codesign --verify --deep --strict "$stage/Codex Pet Plus.app"

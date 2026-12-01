@@ -129,11 +129,31 @@ try {
   await evaluate("document.querySelector('[data-op=library]').click()");
   await until("document.querySelector('#card select')?.options.length===109");
   await evaluate(
-    "(()=>{document.querySelector('#card select').value='牵着线放风筝';document.querySelector('#card button').click()})()",
+    "(()=>{document.querySelector('#card select').value='拉一段小提琴';document.querySelector('#card button').click()})()",
   );
   await until(
     "document.querySelector('#pet').style.backgroundSize.startsWith('2400%')",
   );
+  const followsTimeline = await evaluate('(' + (async () => {
+    const score = clips["拉一段小提琴"];
+    if (!score || score.timeline.length / score.fps !== 15.5) return false;
+    const deadline = performance.now() + 4100;
+    let matches = 0, last = -1;
+    while (performance.now() < deadline) {
+      await new Promise(resolve => setTimeout(resolve, 70));
+      const tick = Math.floor((performance.now() - clipStarted) * score.fps / 1000);
+      if (tick < 25 || tick === last) continue;
+      const actual = Math.round(parseFloat(pet.style.backgroundPositionX) * (score.frames - 1) / 100);
+      const allowed = [tick, tick-1, tick-2].map(i => score.timeline[i % score.timeline.length]);
+      const legacy = [tick, tick-1, tick-2].map(i => i % score.frames);
+      if (allowed.includes(actual) && !legacy.includes(actual)) {
+        last = tick;
+        if (++matches >= 3) return true;
+      }
+    }
+    return false;
+  }).toString() + ')()');
+  if (!followsTimeline) throw Error("长动作在浏览器中没有按发行包的帧序播放");
   await evaluate("document.querySelector('[data-op=home]').click()");
   const point = await evaluate("(()=>{const b=document.querySelector('#pet').getBoundingClientRect();return{x:b.x+b.width/2,y:b.y+b.height/2}})()");
   await rpc("Input.dispatchMouseEvent", {...point,type:"mousePressed",button:"left",buttons:1,clickCount:1});
@@ -162,6 +182,7 @@ try {
     selected_gallery_illustration: true,
     circle_rebounds: rebound,
     full_character_library: true,
+    long_animation_follows_authored_timeline: followsTimeline,
     right_click: true,
     focused_composer: true,
     enter_to_bubble: true,

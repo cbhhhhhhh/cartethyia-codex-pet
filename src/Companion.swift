@@ -1,3 +1,4 @@
+import CryptoKit
 import AVFoundation
 import AppKit
 import Carbon
@@ -36,6 +37,47 @@ let titles = [
   "idle": "空闲", "thinking": "思考中", "working": "执行中", "waiting-for-approval": "等待审批",
   "review": "检查结果", "success": "任务完成", "error": "任务失败", "timeout": "已停止接收事件",
 ]
+final class PersonaTextView: NSTextView {
+  override func performKeyEquivalent(with event:NSEvent) -> Bool {
+    let flags=event.modifierFlags.intersection([.command,.shift,.control,.option])
+    if window?.firstResponder === self, flags == .command, event.charactersIgnoringModifiers?.lowercased() == "v" {
+      pasteAsPlainText(nil)
+      return true
+    }
+    return super.performKeyEquivalent(with:event)
+  }
+}
+struct PersonaEditor: NSViewRepresentable {
+  @Binding var text:String
+  final class Coordinator:NSObject,NSTextViewDelegate {
+    var value:Binding<String>
+    init(_ value:Binding<String>) { self.value=value }
+    func textDidChange(_ note:Notification) {
+      if let editor=note.object as? NSTextView { value.wrappedValue=editor.string }
+    }
+  }
+  func makeCoordinator()->Coordinator { Coordinator($text) }
+  func makeNSView(context:Context)->NSScrollView {
+    let scroll=NSScrollView()
+    scroll.hasVerticalScroller=true; scroll.autohidesScrollers=true; scroll.borderType = .bezelBorder
+    let field=PersonaTextView(frame:scroll.bounds)
+    field.isRichText=false; field.allowsUndo=true; field.isVerticallyResizable=true
+    field.isHorizontallyResizable=false; field.autoresizingMask = [.width]
+    field.textContainer?.widthTracksTextView=true; field.textContainerInset=NSSize(width:4,height:4)
+    field.maxSize=NSSize(width:CGFloat.greatestFiniteMagnitude,height:CGFloat.greatestFiniteMagnitude)
+    field.font = .systemFont(ofSize:NSFont.systemFontSize); field.setAccessibilityLabel("聊天人设")
+    field.string=text; field.delegate=context.coordinator
+    scroll.documentView=field
+    return scroll
+  }
+  func updateNSView(_ scroll:NSScrollView,context:Context) {
+    context.coordinator.value=$text
+    if let field=scroll.documentView as? NSTextView, field.string != text && !field.hasMarkedText() {
+      field.string=text
+    }
+  }
+}
+
 struct Config: Codable {
   var size = 144.0, x = 80.0, y = 80.0
   var chat = true, whispers = false, notifications = true, sound = false, muted = false,
@@ -53,6 +95,8 @@ struct Config: Codable {
   var codexModel: String?, whisperApiModel: String?, whisperCodexModel: String?, blockedWords: String?
   var avoidWeather: Bool?, avoidPlaces: Bool?, trackCost: Bool?
   var placement: String?, hideFullscreen: Bool?, budgetUsd: Double?
+  var previousVisiblePlacement: String?, codexX: Double?, codexY: Double?
+  var chatImages: Bool?, whisperImages: Bool?, chatActions: Bool?, chatImageLimit: Int?
   mutating func migrateWords() {
     if avoidPlaces != nil || avoidWeather != nil {
       var words = (blockedWords ?? "").components(separatedBy: CharacterSet(charactersIn: "，,、\n")).filter { !$0.isEmpty }
@@ -63,6 +107,9 @@ struct Config: Codable {
       avoidPlaces = nil
     }
     if blockedWords == nil { blockedWords = "地名，天气" }
+    if chatImages == nil { chatImages = replyArt ?? true }
+    if whisperImages == nil { whisperImages = replyArt ?? true }
+    if chatActions == nil { chatActions = true }
   }
   var mapping = standardMap
 }
@@ -113,12 +160,15 @@ class CompanionState: ObservableObject {
 }
 class Sprite: NSView {
   weak var host: Host?
-  var frames = [[NSImage]](), masks = [[NSBitmapImageRep]]()
-  var gazeImages = [NSImage](), gazeMasks = [NSBitmapImageRep](), gaze: Int?
+  var frames = [[NSImage]](), baseMask: SpriteAlpha?
+  let displayCache = NSCache<NSURL,NSImage>()
+  var gazeImages = [NSImage](), gaze: Int?
   var gestureLean = 0.0, gestureStretch = 0.0
   var row = 0, index = 0
   var clipRoot: URL?, clipLibrary: ClipLibrary?
   let clipLayer = CALayer()
+  var mirrored = false
+  var behavior: PetBehavior?
   var activeClip: ClipPlayer? { didSet { refreshClipLayer(visible: window?.isVisible == true) } }
   var lastPoseTransform = CGAffineTransform.identity
   var lastPoseRect: NSRect?
@@ -148,25 +198,37 @@ class Sprite: NSView {
       let atlas = CGImageSourceCreateImageAtIndex(source, 0, nil), atlas.width == 1536,
       [1872, 2288].contains(atlas.height)
     else { return false }
+    let tiles = displayDirectory(for:dir, baseURL:url)
+    displayCache.removeAllObjects()
+    displayCache.totalCostLimit = 8*1024*1024; displayCache.countLimit = 12
+    func displayCrop(_ col:Int, _ row:Int, _ fallback:CGImage) -> NSImage {
+      let size = NSSize(width:192,height:208)
+      guard let file=tiles?.appendingPathComponent("\(row)-\(col).webp"),
+            FileManager.default.fileExists(atPath:file.path) else { return NSImage(cgImage:fallback,size:size) }
+      let cache = displayCache
+      let image = NSImage(size:size,flipped:false) { rect in
+        let key=file as NSURL
+        if let frame=cache.object(forKey:key) { frame.draw(in:rect); return true }
+        let source=CGImageSourceCreateWithURL(file as CFURL,nil)
+        let cg=source.flatMap { CGImageSourceCreateImageAtIndex($0,0,nil) } ?? fallback
+        let frame=NSImage(cgImage:cg,size:size)
+        cache.setObject(frame,forKey:key,cost:cg.width*cg.height*4)
+        frame.draw(in:rect); return true
+      }
+      image.cacheMode = .never
+      return image
+    }
     var all = [[NSImage]]()
-    var bitmaps = [[NSBitmapImageRep]]()
     for (r, count) in counts.enumerated() {
       var images = [NSImage]()
-      var masks = [NSBitmapImageRep]()
       for c in 0..<count {
         guard let crop = atlas.cropping(to: CGRect(x: c * 192, y: r * 208, width: 192, height: 208))
         else { return false }
-        let bitmap = NSBitmapImageRep(cgImage: crop)
-        let image = NSImage(size: NSSize(width: 192, height: 208))
-        image.addRepresentation(bitmap)
-        images.append(image)
-        masks.append(bitmap)
+        images.append(displayCrop(c,r,crop))
       }
       all.append(images)
-      bitmaps.append(masks)
     }
     gazeImages = []
-    gazeMasks = []
     gaze = nil
     if atlas.height == 2288 {
       for direction in 0..<16 {
@@ -175,20 +237,32 @@ class Sprite: NSView {
             to: CGRect(
               x: direction % 8 * 192, y: (9 + direction / 8) * 208, width: 192, height: 208))
         else { continue }
-        gazeMasks.append(NSBitmapImageRep(cgImage: c))
-        gazeImages.append(NSImage(cgImage: c, size: .zero))
+        gazeImages.append(displayCrop(direction%8,9+direction/8,c))
       }
     }
     loadClipLibrary(dir)
     frames = all
-    masks = bitmaps
+    baseMask = SpriteAlpha(atlas)
     index = 0
     needsDisplay = true
     return true
   }
+  private func displayDirectory(for dir:URL,baseURL:URL) -> URL? {
+    guard let bytes=try? Data(contentsOf:baseURL) else { return nil }
+    let hash=SHA256.hash(data:bytes).map{String(format:"%02x",$0)}.joined()
+    for root in [dir,shippedPacks.appendingPathComponent(dir.lastPathComponent)] {
+      guard let data=try? Data(contentsOf:root.appendingPathComponent("pet.json")),
+            let meta=try? JSONSerialization.jsonObject(with:data) as? [String:Any],
+            let name=meta["displayTiles"] as? String, !name.contains("/"), !name.hasPrefix("."),
+            meta["displayBaseSHA256"] as? String == hash else { continue }
+      return root.appendingPathComponent(name)
+    }
+    return nil
+  }
   func pose(_ name: String) {
     if !name.hasPrefix("clip:"), activeClip != nil || names[row] != name { blendFrom(currentImage) }
 
+    mirrored = false
     if name != "idle" { gaze = nil }
     if name.hasPrefix("clip:") {
       let key = String(name.dropFirst(5))
@@ -212,7 +286,8 @@ class Sprite: NSView {
     if clipLayer.superlayer != nil {
       CATransaction.begin()
       CATransaction.setDisableActions(true)
-      clipLayer.frame = bounds
+      clipLayer.bounds = CGRect(origin:.zero,size:bounds.size)
+      clipLayer.position = CGPoint(x:bounds.midX,y:bounds.midY)
       lastPoseRect = bounds
       CATransaction.commit()
     }
@@ -221,21 +296,21 @@ class Sprite: NSView {
     if activeClip == nil || clipLayer.superlayer == nil { renderFrame() }
   }
   func hit(_ screen: CGPoint) -> Bool {
-    guard let w = window, w.frame.contains(screen), masks.count > row else { return false }
+    guard let w = window, w.frame.contains(screen), let baseMask else { return false }
     let p = w.convertPoint(fromScreen: screen).applying(lastPoseTransform.inverted())
     let rect = lastPoseRect ?? bounds
     guard rect.contains(p) else { return false }
 
-    let mask =
-      activeClip?.mask ?? gaze.flatMap {
-        gazeMasks.indices.contains($0) ? gazeMasks[$0] : nil
-      } ?? masks[row][index]
-    let width = mask.pixelsWide / (activeClip?.frames.count ?? 1)
-    let height = mask.pixelsHigh
-    let x = (activeClip?.frame ?? 0) * width + min(width - 1, max(0, Int((p.x - rect.minX) / rect.width * Double(width))))
-    let y = min(
-      height - 1, max(0, height - 1 - Int((p.y - rect.minY) / rect.height * Double(height))))
-    return (mask.colorAt(x: x, y: y)?.alphaComponent ?? 0) > 0.12
+    let clip = activeClip
+    guard let mask = clip == nil ? baseMask : clip?.mask else { return false }
+    let width = clip.map { $0.atlas.width/$0.frames.count } ?? 192
+    let height = clip?.atlas.height ?? 208
+    let pixel = min(width-1,max(0,Int((p.x-rect.minX)/rect.width*Double(width))))
+    let col = clip?.frame ?? gaze.map { $0%8 } ?? index
+    let line = clip != nil ? 0 : gaze.map { 9+$0/8 } ?? row
+    let x = col*width + (clip != nil && mirrored ? width-1-pixel : pixel)
+    let y = line*height + min(height-1,max(0,height-1-Int((p.y-rect.minY)/rect.height*Double(height))))
+    return mask.contains(x:x,y:y)
   }
   override func acceptsFirstMouse(for event: NSEvent?) -> Bool { true }
   override func mouseDown(with e: NSEvent) {
@@ -259,7 +334,7 @@ class Sprite: NSView {
     guard let window = window else { return }
     let p = window.convertPoint(toScreen: e.locationInWindow)
     trail.append(p, e.timestamp)
-    if hypot(p.x - start.x, p.y - start.y) > 3 { dragged = true }
+    if !dragged && hypot(p.x-start.x,p.y-start.y)>3 { dragged = true; host?.dragPose() }
     if dragged {
       gestureLean = max(-11, min(11, (p.x - start.x) / 12))
       gestureStretch = sling ? min(0.14, hypot(p.x - start.x, p.y - start.y) / 600) : 0
@@ -292,6 +367,7 @@ class Sprite: NSView {
   }
   override func rightMouseDown(with event: NSEvent) {
     guard let host = host else { return }
+    host.useWindowPet = false
     host.dismissHover()
     NSMenu.popUpContextMenu(host.petMenu(), with: event, for: self)
   }
@@ -334,7 +410,7 @@ struct Settings: View {
         }
         number("大小", $state.config.size, 88...288, 4)
         Picker("显示位置", selection: option(\.placement, "desktop")) {
-          Text("仅桌面").tag("desktop"); Text("仅 Codex 窗口").tag("codex"); Text("两个位置").tag("both")
+          Text("仅桌面").tag("desktop"); Text("仅 Codex 窗口").tag("codex"); Text("两个位置").tag("both"); Text("关闭").tag("off")
         }
         Toggle("其他应用全屏时隐藏桌面桌宠", isOn: option(\.hideFullscreen, false))
         number("每日任务估算警戒线（美元，0 为关闭）", option(\.budgetUsd, 0), 0...100000, 0.1)
@@ -361,14 +437,19 @@ struct Settings: View {
       Form {
         Toggle("点击聊天", isOn: $state.config.chat)
         Text("人设")
-        TextEditor(text: $state.config.persona).frame(height: 68)
+        PersonaEditor(text:$state.config.persona).frame(height:68)
         Stepper(
           "发送给模型最近 " + String(state.config.rounds) + " 轮", value: $state.config.rounds, in: 0...50)
         TextField(
           "可选视觉投影 GGUF",
           text: Binding(get: { state.config.projector ?? "" }, set: { state.config.projector = $0 })
         )
-        Toggle("允许聊天和碎碎念按内容配图", isOn: option(\.replyArt, false))
+        Toggle("聊天时由模型选择配图", isOn: option(\.chatImages, true))
+        Toggle("碎碎念先抽配图再说话", isOn: option(\.whisperImages, true))
+        Toggle("聊天时允许模型点播动作", isOn: option(\.chatActions, true))
+        if state.config.chatImages ?? true {
+          Stepper("提供给模型的配图数（0 为全部） · " + String(state.config.chatImageLimit ?? 20), value: option(\.chatImageLimit, 20), in: 0...100)
+        }
         TextField("额外禁用词（以逗号分隔）", text: option(\.blockedWords, "地名，天气"))
         Toggle("允许使用本地时间", isOn: $state.config.localTime)
       }.tabItem { Text("聊天") }
