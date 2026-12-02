@@ -69,6 +69,7 @@ class Fixture(BaseHTTPRequestHandler):
     def log_message(self,*args): pass
     def do_GET(self):
         assert self.path=="/v1/models"
+        self.server.model_auth=self.headers.get("Authorization")
         self.send_response(200);self.end_headers()
         self.wfile.write(b'{"data":[{"id":"paper-model"}]}')
     def do_POST(self):
@@ -131,6 +132,18 @@ try:
     choose("chatSource","api");choose("whisperSource","codex")
     assert not win.model_rows["apiModel"].isHidden() and not win.model_rows["whisperCodexModel"].isHidden()
     choose("whisperSource","inherit")
+    from win_credentials import get_key,save_key
+    origin=f"http://127.0.0.1:{server.server_port}"
+    assert not get_key(origin)
+    try:
+        win.password.setText("synthetic-paper-key")
+        win.save_secret()
+        assert not win.password.text() and get_key(origin)=="synthetic-paper-key"
+        win.request_models("api")
+        until(lambda:server.model_auth=="Bearer synthetic-paper-key" if hasattr(server,"model_auth") else False)
+    finally:
+        save_key(origin,"")
+    assert not get_key(origin)
     win.request_models("api");until(lambda:"读取到 1" in win.model_status.text())
     win.tabs.setCurrentIndex(1);win.close();owner.open_settings()
     assert owner.settings is win and win.tabs.currentIndex()==1
@@ -178,7 +191,7 @@ try:
     report=dict(pages=7,illustrated_states=9,voice_choices=win.fields["voiceName"].count(),
                 font="LXGW WenKai",height_144_width_133=True,preview_independent=True,
                 settings_singleton=True,multiline_paste_undo=True,conditional_limits=True,
-                model_routes_both_mixes=True,explicit_model_list=True,menu_chat_whisper=True,
+                model_routes_both_mixes=True,credential_manager_origin_and_clear=True,explicit_model_list=True,menu_chat_whisper=True,
                 role_roundtrip=True,late_stream_dropped=True,isolated_images_history_persona_mapping=True,
                 blocked_words_clear=True,loopback_stream_image=True,screen_percent=args.screens)
     (out/"summary.json").write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding="utf8")

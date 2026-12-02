@@ -39,7 +39,7 @@ with tempfile.TemporaryDirectory(prefix="cart-ownership-") as d:
     server.setSocketOptions(QLocalServer.UserAccessOption)
     assert server.listen(name("qa-ownership"))
     gui = Companion("qa-ownership", server)
-    gui.config.update(notifications=True, muted=False, randomActions=False)
+    gui.config.update(notifications=True, muted=False, randomActions=False,chat=True,chatSource="api")
     w = gui.work
     w.timer.stop()
     gui.tick.stop()
@@ -89,7 +89,10 @@ with tempfile.TemporaryDirectory(prefix="cart-ownership-") as d:
 
     try:
         root, one, child, two, root2, parallel, foreign = (uid() for _ in range(7))
-        pump(0.05)
+        for _ in range(50):
+            pump(.04)
+            if gui.broker.pid: break
+        assert gui.broker.pid
         events(root, meta(root, source="cli"), task(one, "task_started"))
         pump()
         assert w.last["thread"] == root
@@ -132,7 +135,7 @@ with tempfile.TemporaryDirectory(prefix="cart-ownership-") as d:
         w.accept(
             dict(
                 v=1, source="jsonl", thread=root, turn=one, kind="plan", progress="2/2", completed=True
-            )
+            ), origin={"role":"root"}
         )
         assert not any(k == "success" for k, t, u in notices) and w.last["state"] != "success"
         assert child + "/" + one not in w.ledger.turns and child + "/" + foreign not in w.ledger.turns

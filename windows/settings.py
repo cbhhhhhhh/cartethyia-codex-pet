@@ -37,6 +37,7 @@ class Settings(QDialog):
         layout.setContentsMargins(12, 12, 12, 12)
         layout.addWidget(self.tabs)
         self.fields, self.forms, self.mapping_fields = {}, {}, {}
+        self.numeric_rows = {}
         self.model_rows = {}
         self.model_sequence = 0
         self.voices_loaded = False
@@ -62,7 +63,11 @@ class Settings(QDialog):
             form.setFieldGrowthPolicy(QFormLayout.AllNonFixedFieldsGrow)
             form.setHorizontalSpacing(12)
             form.setVerticalSpacing(6)
-            center.addLayout(form)
+            if title == "动作":
+                center.addLayout(form)
+                center.setAlignment(form, Qt.AlignHCenter)
+            else:
+                center.addLayout(form)
             center.addStretch()
             self.forms[title] = form
         self.form = self.forms["桌面"]
@@ -158,6 +163,7 @@ class Settings(QDialog):
     def button(self, text, callback):
         btn = QPushButton(text)
         btn.setAutoDefault(False)
+        btn.setSizePolicy(QSizePolicy.Maximum,QSizePolicy.Fixed)
         btn.clicked.connect(lambda: callback())
         return btn
 
@@ -190,7 +196,14 @@ class Settings(QDialog):
         field.setMaximumWidth(100 if key=="budgetUsd" else 84)
         field.setKeyboardTracking(False)
         field.setButtonSymbols(QAbstractSpinBox.UpDownArrows)
-        self.field(key,title,field)
+        row = QWidget()
+        layout = QHBoxLayout(row)
+        layout.setContentsMargins(0,0,0,0)
+        layout.addStretch()
+        layout.addWidget(field)
+        self.form.addRow(title,row)
+        self.numeric_rows[key] = row
+        self.fields[key] = field
         field.valueChanged.connect(lambda v: self.set_value(key,v))
 
     def line(self,key,title):
@@ -200,13 +213,14 @@ class Settings(QDialog):
 
     def choice(self,key,title,items):
         field = self.field(key,title,QComboBox())
+        field.setMaximumWidth(270 if key=="voiceName" else 190)
         for text,value in items:
             field.addItem(text,value)
         field.currentIndexChanged.connect(lambda i: self.set_value(key,field.itemData(i)) if i>=0 else None)
 
     def note(self,text):
         label = QLabel(text, wordWrap=True)
-        label.setStyleSheet("color:palette(mid)")
+        label.setStyleSheet("color:palette(text);font-size:12px")
         self.form.addRow(label)
         return label
 
@@ -216,7 +230,8 @@ class Settings(QDialog):
 
     def conditional(self):
         cfg = self.owner.config
-        self.forms["聊天"].setRowVisible(self.fields["chatImageLimit"], bool(cfg["chatImages"]))
+        self.forms["聊天"].setRowVisible(self.numeric_rows["chatImageLimit"], bool(cfg["chatImages"]))
+        self.fields["chatImageLimit"].setVisible(bool(cfg["chatImages"]))
         a,b = cfg["chatSource"],cfg["whisperSource"]
         api = "api" in (a,b)
         form = self.forms["模型"]

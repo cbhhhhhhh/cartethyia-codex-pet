@@ -55,12 +55,16 @@ def version(value):
 def role_id(value):
     if not isinstance(value, str) or not ID.fullmatch(value):
         raise ValueError("无效的角色 ID")
+    if os.name == "nt" and os.path.isreserved(value):
+        raise ValueError("无效的 Windows 角色 ID")
     return value
 
 
 def local_role(value):
     if not isinstance(value,str) or not re.fullmatch(r"[\w-][\w -]{0,63}",value):
         raise ValueError("无效的本地角色目录")
+    if os.name == "nt" and os.path.isreserved(value):
+        raise ValueError("无效的 Windows 角色目录")
     return value
 
 

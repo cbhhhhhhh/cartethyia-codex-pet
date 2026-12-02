@@ -14,6 +14,7 @@ from qa_session import desktop_status
 parser = argparse.ArgumentParser()
 parser.add_argument("install", type=Path)
 parser.add_argument("output", type=Path)
+parser.add_argument("--settings", action="store_true",help="Capture all nine settings states at native 100% and 150%")
 args = parser.parse_args()
 assert not desktop_status()["locked"]
 args.output.mkdir(parents=True, exist_ok=True)
@@ -69,12 +70,17 @@ env = dict(os.environ)
 env.pop("QT_SCALE_FACTOR", None)
 measures = {}
 try:
-    for number in (100, 150, 200):
+    for number in ((100,150) if args.settings else (100,150,200)):
         choose(number)
         out = args.output / f"{number}.json"
         subprocess.run([runtime, "-X", "utf8", "-B", child, "--child", str(number / 100), out, "--native"],
                        env=env, check=True, timeout=20)
         measures[str(number)] = json.loads(out.read_bytes())
+        if args.settings:
+            page_dir=args.output/str(number)
+            subprocess.run([runtime,"-X","utf8","-B",str(Path(__file__).with_name("qa_settings030.py")),
+                str(args.install.resolve()),str(page_dir.resolve()),"--screens",str(number)],env=env,check=True,timeout=90)
+            assert len(list(page_dir.glob("*.png")))==9
 finally:
     choose(original)
     assert selection() == original

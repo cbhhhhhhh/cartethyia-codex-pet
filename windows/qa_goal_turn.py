@@ -89,13 +89,13 @@ with account_home() as (home,empty), tempfile.TemporaryDirectory(prefix="cart-go
                 rpc.call("turn/interrupt",dict(threadId=thread,turnId=t["id"]))
         controlled={}
         work=owner.work
-        with patch.object(work.history,"origin",return_value=dict(role="root")),patch("core.may_have_goal",return_value=True),patch.object(work,"official"):
+        with patch("core.may_have_goal",return_value=True),patch.object(work,"official"):
             for state,expected in (("active",None),("complete","success"),("blocked","error"),("paused",None),("unavailable",None)):
                 tid,tr=str(uuid.uuid4()),str(uuid.uuid4())
                 event=dict(v=1,thread=tid,turn=tr,source="hook")
-                work.accept(dict(event,kind="start"))
-                work.accept(dict(event,kind="end"))
-                work.accept(dict(event,kind="end",source="jsonl"))
+                work.accept(dict(event,kind="start"),origin={"role":"root"})
+                work.accept(dict(event,kind="end"),origin={"role":"root"})
+                work.accept(dict(event,kind="end",source="jsonl"),origin={"role":"root"})
                 key=("goal",tid,tr,"end")
                 if state=="unavailable":
                     e,started,_=work.pending_ends[(tid,tr)]

@@ -41,6 +41,10 @@ for row in read(root/"characters/index.json",{})["characters"]:
     assert pic.size().width()==1536 and pic.height()==2288
     # Check atlas cells and the same time-index function used by the real renderer.
     clip_frames=0
+    timings=set()
+    distinct=[]
+    keyposes=[]
+    blank=0
     for title,clip in pet.clips.items():
         cell=QImage(str(payload/clip["file"]))
         assert not cell.isNull() and cell.width()%clip["frames"]==0 and clip["frames"]==24
@@ -49,6 +53,16 @@ for row in read(root/"characters/index.json",{})["characters"]:
         pet.play(title)
         assert abs(pet.until-pet.started-len(timeline)/clip["fps"])<.00001
         clip_frames+=clip["frames"]
+        timings.add(round(pet.until-pet.started,4))
+        w=cell.width()//clip["frames"]
+        signatures=[]
+        for idx in range(clip["frames"]):
+            im=cell.copy(idx*w,0,w,cell.height()).convertToFormat(QImage.Format_RGBA8888)
+            pixels=bytes(im.constBits())
+            if not any(pixels[3::4]):blank+=1
+            signatures.append(hashlib.sha256(pixels).digest())
+        distinct.append(len(set(signatures)))
+        keyposes.append(len({signatures[i] for i in (0,6,12,18)}))
     def signature(image):
         return hashlib.sha256(bytes(image.constBits())).hexdigest()
     gaze={signature(pic.copy(i%8*192,(9+i//8)*208,192,208)) for i in range(16)}
@@ -56,8 +70,11 @@ for row in read(root/"characters/index.json",{})["characters"]:
     pics=read(payload/"gallery.json",[])
     assert len(pet.clips)==109 and len(pics)==10 and len(ROWS)==9
     assert all((payload/"portraits"/(p["id"]+".png")).is_file() for p in pics)
+    assert min(distinct)==24 and min(keyposes)==4 and not blank and len(timings)==6
+    cues=pet.behavior.get("cues",{})
     result[role]=dict(version=info["version"],pack_sha256=row["sha256"],verified_files=len(names),independent_clips=len(pet.clips),
-        animated_frames=clip_frames,actual_timeline_durations=109,base_states=len(ROWS),distinct_gaze_cells=len(gaze),illustrations=len(pics))
+        animated_frames=clip_frames,distinct_frames_min=min(distinct),distinct_keyposes_min=min(keyposes),blank_frames=blank,
+        duration_seconds=sorted(timings),action_cues=len(cues),pictured_cues=sum(bool(c.get("pictures")) for c in cues.values()),actual_timeline_durations=109,base_states=len(ROWS),distinct_gaze_cells=len(gaze),illustrations=len(pics))
     pet.close()
 args.output.write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding="utf8")
 print(json.dumps(result))
