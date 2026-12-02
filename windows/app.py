@@ -78,6 +78,7 @@ class Companion(QObject):
     stream=Signal(int,str)
     finished=Signal(int,object,str)
     registrationDone=Signal(bool)
+    weatherReady=Signal(int,str,str)
     def __init__(self,profile,server):
         super().__init__()
         self.profile=profile
@@ -93,7 +94,9 @@ class Companion(QObject):
         self.library = self.wizard = None
         self.speech_cancel = threading.Event()
         self.pet=Pet(self.config)
+        self.pet.setWindowTitle(self.character["nameEN"])
         self.copy=CompanionCopy(self)
+        self.copy.setWindowTitle(self.character["nameEN"]+" · Codex")
         self.card_pet=self.pet
         self.last_front=None
         self.work_key=None
@@ -161,6 +164,7 @@ class Companion(QObject):
         self.stream.connect(self.delta)
         self.finished.connect(self.answer)
         self.registrationDone.connect(self.registration_finished)
+        self.weatherReady.connect(self.weather_ready)
         self.tick=QTimer(self,interval=2000)
         self.tick.timeout.connect(self.periodic)
         self.tick.start()
@@ -457,10 +461,34 @@ class Companion(QObject):
         if not self.card.mode: self.restore_card()
 
     def compose(self):
+        if self.config.get("asleep"):
+            return
         if self.config["chatSource"]=="off":
             self.open_settings(3)
-        elif not self.config.get("asleep"):
+        else:
+            if self.config.get("placement")=="off": self.toggle()
             self.card.compose()
+
+    def manual_weather(self):
+        cfg=self.config
+        rules=Rules(cfg)
+        if not cfg["weatherEnabled"] or rules.weather or rules.places:
+            self.offer("notice","当前设置已限制此话题。",2,5)
+            return
+        city=cfg.get("weatherCity","").strip()
+        if not city:
+            self.open_settings(4)
+            return
+        generation=self.card.generation
+        def fetch():
+            self.weatherReady.emit(generation,city,self.weather.current(city))
+        threading.Thread(target=fetch,daemon=True).start()
+
+    def weather_ready(self,generation,city,reply):
+        if (generation==self.card.generation and self.config["weatherEnabled"]
+                and city==self.config.get("weatherCity","").strip() and Rules(self.config).allows(reply)):
+            self.offer("notice",reply or "暂时没有查询结果。",2,9)
+
 
     def chat(self,prompt,image,whisper=False,picture="",mode=""):
         try:
@@ -486,7 +514,7 @@ class Companion(QObject):
         def run():
             try:
                 rules=Rules(cfg)
-                weather=self.weather.current(cfg["weatherCity"]) if cfg["weatherEnabled"] and not whisper and re.search(r"天气|气温|下雨|weather|forecast",prompt,re.I) and not (rules.weather or rules.places) else ""
+                weather=self.weather.current(cfg["weatherCity"]) if cfg["weatherEnabled"] and not whisper and re.search(r"天气|气温|降雨|下雨|weather|forecast",prompt,re.I) and not (rules.weather or rules.places) else ""
                 result=generate_answer(DATA,folder,cfg,history,prompt,whisper,mode,image,picture,
                     previous.get("clip",""),previous.get("picture",""),cancel,lambda text:self.stream.emit(ident,text),
                     retrieved_weather=weather,last_kind=previous.get("kind",""),recent_picture=previous.get("recent",""),
@@ -599,7 +627,7 @@ class Companion(QObject):
         self.logwindow.raise_()
 
     def clear(self):
-        if QMessageBox.question(self.logwindow,"清空聊天","清空当前档案的聊天、图片和记忆？")==QMessageBox.Yes:
+        if QMessageBox.question(self.logwindow,"清空聊天","清空"+self.character["name"]+"在当前档案的聊天、图片和记忆？")==QMessageBox.Yes:
             self.cancel_chat(False)
             self.card.close_card()
             for item in self.history:
@@ -621,8 +649,8 @@ class Companion(QObject):
         menu.addAction("对话",self.compose)
         menu.addAction("碎碎念",lambda:self.chat("",None,True,mode="manual"))
         menu.addAction("角色库…",self.open_library)
-        if not (DATA/"registration.json").exists() and self.profile=="main":
-            menu.addAction("首次设置…",self.open_wizard)
+        if self.config["chatSource"]=="off":
+            menu.addAction("选择聊天方式…",lambda:self.open_settings(3))
         actions=menu.addMenu("点播动作")
         for r in ROWS:
             actions.addAction(r,lambda checked=False,r=r:self.pet.play(r))
@@ -640,6 +668,10 @@ class Companion(QObject):
             action.setData(pic["file"])
         for title,fn in [("工作详情",self.work_details),("当前任务用量",self.show_usage),("待办事项",self.todos),("聊天记录",self.history_window),("账户额度",self.show_quota),("设置",self.open_settings)]:
             menu.addAction(title,fn)
+        if self.config.get("weatherEnabled"):
+            menu.addAction("查询城市天气",self.manual_weather)
+        menu.addAction("新建独立伙伴窗口",self.new_profile)
+        if self.profile=="main": menu.addAction("首次设置…",self.open_wizard)
         menu.addSeparator()
         for title,fn in [("叫醒"+self.character["shortName"] if self.config.get("asleep") else "睡觉",self.sleep_toggle),("收起" if self.config.get("placement")!="off" else "唤醒",self.toggle),("取消静音" if self.config["muted"] else "静音",self.mute),("退出",QApplication.quit)]:
             menu.addAction(title,fn)
@@ -719,6 +751,8 @@ class Companion(QObject):
         self.history=archive.normalize(read(self.role_folder/"history.json",[]))
         self.interaction=read(self.role_folder/"interaction.json",{})
         self.pet.load_pack()
+        self.pet.setWindowTitle(self.character["nameEN"])
+        self.copy.setWindowTitle(self.character["nameEN"]+" · Codex")
         self.pet.last_image=self.pet.fading=self.pet.drawn_key=None
         self.pet.last_random=""
         self.pet.resume(False)
@@ -740,6 +774,7 @@ class Companion(QObject):
         self.tasks.raise_()
 
     def open_settings(self,tab=None):
+        if isinstance(tab,bool): tab=None
         if self.settings is None:
             self.settings=Settings(self)
         self.settings.show_front(tab)
@@ -752,7 +787,8 @@ class Companion(QObject):
             self.open_settings()
 
     def open_wizard(self):
-        if self.wizard is None:
+        if self.wizard is None or not self.wizard.isVisible():
+            if self.wizard is not None: self.wizard.deleteLater()
             self.wizard=Onboarding(self)
         self.wizard.showNormal()
         self.wizard.raise_()

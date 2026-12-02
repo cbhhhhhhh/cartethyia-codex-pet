@@ -13,6 +13,7 @@ from qa_account import account_home
 parser = argparse.ArgumentParser()
 parser.add_argument("install", type=Path)
 parser.add_argument("output", type=Path)
+parser.add_argument("--model",default="gpt-6.2-sol")
 args = parser.parse_args()
 app = args.install.resolve()
 sys.path[:0] = [str(app / "windows"), str(app / "src")]
@@ -27,7 +28,7 @@ with account_home() as (home, _), tempfile.TemporaryDirectory(prefix="cart-accou
     owner = Companion("qa-account-chat", QLocalServer())
     owner.tick.stop()
     owner.config.update(persona="你是纸船，只说一句中文。", blockedWords="地名，天气",
-                        chatSource="codex", whisperSource="inherit", codexModel="gpt-6.2-sol",
+                        chatSource="codex", whisperSource="inherit", codexModel=args.model,
                         notifications=False, randomActions=False, voiceChat=False, voiceWhisper=False)
     errors = []
     owner.finished.connect(lambda ident, result, error: errors.append(bool(error)))
@@ -57,7 +58,7 @@ with account_home() as (home, _), tempfile.TemporaryDirectory(prefix="cart-accou
             args.output.write_text(json.dumps(result, indent=2), encoding="utf8")
         markers = list((Path(local) / "CartethyiaPet/pet-threads").glob("*"))
         assert len(markers) >= 2
-        result.update(marked_companion_threads=len(markers), work_roots=0, persisted_chat_rounds=1)
+        result.update(model=args.model,marked_companion_threads=len(markers), work_roots=0, persisted_chat_rounds=1)
         args.output.write_text(json.dumps(result, indent=2), encoding="utf8")
         print(json.dumps(result))
     finally:

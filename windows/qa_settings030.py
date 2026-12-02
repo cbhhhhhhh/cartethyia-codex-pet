@@ -21,7 +21,7 @@ sys.path[:0] = [str(root/"windows"), str(root/"src")]
 scratch = tempfile.TemporaryDirectory(prefix="petplus-settings-")
 os.environ.update(LOCALAPPDATA=scratch.name,CODEX_HOME=str(Path(scratch.name)/"codex"))
 from PySide6.QtCore import Qt, QTimer
-from PySide6.QtGui import QFontDatabase
+from PySide6.QtGui import QFontDatabase, QFontInfo, QIcon
 from PySide6.QtWidgets import QApplication, QMenu
 from app import Companion, QLocalServer
 from common import read
@@ -30,6 +30,9 @@ import roles
 
 app = QApplication([])
 app.setQuitOnLastWindowClosed(False)
+app.setApplicationName("Codex Pet Plus")
+app.setApplicationVersion("0.3.0")
+app.setWindowIcon(QIcon(str(root/"art/cartethyia.ico")))
 font = QFontDatabase.addApplicationFont(str(root/"art/fonts/LXGWWenKai-Regular.ttf"))
 assert "LXGW WenKai" in QFontDatabase.applicationFontFamilies(font)
 owner = Companion("settings-check",QLocalServer())
@@ -55,6 +58,41 @@ def choose(key,value):
     combo.setCurrentIndex(combo.findData(value))
     pump(.03)
 
+def native_frame(widget, dest):
+    import ctypes as C
+    from ctypes import wintypes as W
+    from PySide6.QtGui import QImage
+    user, gdi = C.windll.user32,C.windll.gdi32
+    hwnd=W.HWND(int(widget.winId()))
+    r=W.RECT()
+    assert user.GetWindowRect(hwnd,C.byref(r))
+    width,height=r.right-r.left,r.bottom-r.top
+    class Header(C.Structure):
+        _fields_ = [("size",W.DWORD),("width",W.LONG),("height",W.LONG),("planes",W.WORD),
+                    ("bits",W.WORD),("compression",W.DWORD),("image_size",W.DWORD),("xppm",W.LONG),
+                    ("yppm",W.LONG),("used",W.DWORD),("important",W.DWORD)]
+    user.GetWindowDC.restype=W.HDC
+    gdi.CreateCompatibleDC.restype=W.HDC
+    gdi.CreateDIBSection.restype=W.HBITMAP
+    gdi.SelectObject.restype=W.HANDLE
+    target=W.HDC(user.GetWindowDC(hwnd))
+    mem=W.HDC(gdi.CreateCompatibleDC(target))
+    info=Header(C.sizeof(Header),width,-height,1,32)
+    data=C.c_void_p()
+    bitmap=W.HBITMAP(gdi.CreateDIBSection(mem,C.byref(info),0,C.byref(data),None,0))
+    previous=W.HANDLE(gdi.SelectObject(mem,bitmap))
+    try:
+        assert user.PrintWindow(hwnd,mem,2)
+        blob=C.string_at(data,width*height*4)
+        image=QImage(blob,width,height,width*4,QImage.Format_RGB32)
+        frame=W.RECT()
+        if C.windll.dwmapi.DwmGetWindowAttribute(hwnd,9,C.byref(frame),C.sizeof(frame))==0 and frame.right>frame.left:
+            image=image.copy(frame.left-r.left,frame.top-r.top,frame.right-frame.left,frame.bottom-frame.top)
+        assert len(set(blob[::127]))>8 and image.save(str(dest))
+    finally:
+        gdi.SelectObject(mem,previous);gdi.DeleteObject(bitmap);gdi.DeleteDC(mem);user.ReleaseDC(hwnd,target)
+
+
 def capture(label):
     pump(.14)
     if args.screens:
@@ -63,7 +101,8 @@ def capture(label):
         assert dpi==round(args.screens*.96), (dpi,args.screens)
         assert not os.getenv("QT_SCALE_FACTOR")
         img=win.grab()
-        assert img.save(str(out/(label+".png"))) and img.devicePixelRatio()==args.screens/100
+        assert img.devicePixelRatio()==args.screens/100
+        native_frame(win,out/(label+".png"))
 
 class Fixture(BaseHTTPRequestHandler):
     def log_message(self,*args): pass
@@ -152,6 +191,7 @@ try:
     labels=[action.text() for action in menu.actions()]
     assert labels[:3]==["对话","碎碎念","角色库…"]
     menu.actions()[0].trigger();assert owner.card.mode=="input"
+    assert QFontInfo(owner.card.input.font()).family()=="LXGW WenKai" and QFontInfo(owner.card.body.font()).family()=="LXGW WenKai"
     owner.card.close_card()
     menu.actions()[1].trigger();until(lambda:owner.cancel is None)
     assert owner.card.mode=="reply" and not owner.history
@@ -186,8 +226,15 @@ try:
     roles.select(profile,"cartethyia")
     assert profile["persona"]==persona and profile["mapping"]["working"]=="clip:"+key
     assert read(owner.folder/"characters/lily/history.json",[])[0]["user"]=="乙的合成问题"
-    owner.setting("chatSource","off");owner.compose()
+    owner.setting("chatSource","off")
+    owner.fill_menu(menu)
+    next(a for a in menu.actions() if a.text()=="选择聊天方式…").trigger()
     assert win.tabs.currentIndex()==3 and win.isVisible()
+    win.tabs.setCurrentIndex(1)
+    next(a for a in menu.actions() if a.text()=="设置").trigger()
+    assert win.tabs.currentIndex()==1
+    owner.compose()
+    assert win.tabs.currentIndex()==3
     report=dict(pages=7,illustrated_states=9,voice_choices=win.fields["voiceName"].count(),
                 font="LXGW WenKai",height_144_width_133=True,preview_independent=True,
                 settings_singleton=True,multiline_paste_undo=True,conditional_limits=True,

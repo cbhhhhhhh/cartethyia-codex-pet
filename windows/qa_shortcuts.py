@@ -34,21 +34,33 @@ with tempfile.TemporaryDirectory(prefix="cartethyia-keys-") as tmp:
     assert not free(first)
     o.setting("shortcut", second)
     assert free(first) and not free(second)
+    physical = "--physical" in sys.argv
+    if physical:
+        sys.path.append(str(Path(__file__).resolve().parent))
+        from qa_session import desktop_status
+        assert not desktop_status()["locked"]
     for hidden in (True, False):
-        api.PostMessageW(int(o.pet.winId()), 0x312, 1, (ord(second) << 16) | 3)
+        if physical:
+            chord=(0x11,0x12,ord(second))
+            try:
+                for vk in chord:api.keybd_event(vk,0,0,0)
+            finally:
+                for vk in reversed(chord):api.keybd_event(vk,0,2,0)
+        else:
+            api.PostMessageW(int(o.pet.winId()), 0x312, 1, (ord(second) << 16) | 3)
         end = time.monotonic() + 1
         while time.monotonic() < end and o.pet.isVisible() == hidden:
             app.processEvents()
             time.sleep(0.01)
         assert o.pet.isVisible() != hidden
     o.setting("persona", "临时测试人设")
-    o.setting("model", "alternate.gguf")
+    o.setting("apiModel", "paper-model")
     o.mapping("working", "waving")
     saved = read(o.cfgfile, {})
     assert (
         saved["shortcut"] == second
         and saved["persona"] == "临时测试人设"
-        and saved["model"] == "alternate.gguf"
+        and saved["apiModel"] == "paper-model"
         and saved["mapping"]["working"] == "waving"
     )
     o.shutdown()
@@ -57,7 +69,7 @@ with tempfile.TemporaryDirectory(prefix="cartethyia-keys-") as tmp:
     o.work.timer.stop()
     assert free(second)
     out = dict(
-        shortcut_rebind=True, old_chord_released=True, hide_wake_via_WM_HOTKEY=True, settings_saved=True
+        shortcut_rebind=True, old_chord_released=True, hide_wake_via_WM_HOTKEY=True, physical_input=physical, settings_saved=True
     )
     output.write_text(json.dumps(out, indent=2))
     print(out)
