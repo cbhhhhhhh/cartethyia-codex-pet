@@ -1,0 +1,9 @@
+{
+  "id": "phoebe",
+  "displayName": "Phoebe",
+  "description": "戴蓝羽宽帽的金发少女，喜欢金铃、沿途的小发现和刚出炉的点心。",
+  "spritesheetPath": "spritesheet.webp",
+  "spriteVersionNumber": 2,
+  "displayTiles": "display",
+  "displayBaseSHA256": "af35a1cc44cf2dd661c1b088aedd8bf8195c88593f4000042a2e5561a951f137"
+}

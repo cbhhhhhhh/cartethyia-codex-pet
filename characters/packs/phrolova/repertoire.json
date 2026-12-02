@@ -1,0 +1,482 @@
+[
+  {
+    "title": "轻拂红花的花蕊",
+    "group": "待机",
+    "id": "phrolova-001"
+  },
+  {
+    "title": "闭眼听一段远音",
+    "group": "待机",
+    "id": "phrolova-002"
+  },
+  {
+    "title": "半转身让红绸掠过肩",
+    "group": "转向",
+    "id": "phrolova-003"
+  },
+  {
+    "title": "回眸收拢银色发辫",
+    "group": "转向",
+    "id": "phrolova-004"
+  },
+  {
+    "title": "沿拍点轻移两步",
+    "group": "移动",
+    "id": "phrolova-005"
+  },
+  {
+    "title": "垂着手杖缓缓踱步",
+    "group": "移动",
+    "id": "phrolova-006"
+  },
+  {
+    "title": "踩着休止符轻轻跃起",
+    "group": "移动",
+    "id": "phrolova-007"
+  },
+  {
+    "title": "抬起指尖向你致意",
+    "group": "触碰",
+    "id": "phrolova-008"
+  },
+  {
+    "title": "按住胸口微微颔首",
+    "group": "触碰",
+    "id": "phrolova-009"
+  },
+  {
+    "title": "从红花背后悄悄探看",
+    "group": "触碰",
+    "id": "phrolova-010"
+  },
+  {
+    "title": "眨眼拨过一缕银发",
+    "group": "触碰",
+    "id": "phrolova-011"
+  },
+  {
+    "title": "合掌为你轻轻打拍",
+    "group": "触碰",
+    "id": "phrolova-012"
+  },
+  {
+    "title": "扶稳歪掉的花饰",
+    "group": "拖动",
+    "id": "phrolova-013"
+  },
+  {
+    "title": "撞到软垫后捂住额头",
+    "group": "碰壁",
+    "id": "phrolova-014"
+  },
+  {
+    "title": "倒退一步托住指挥棒",
+    "group": "碰壁",
+    "id": "phrolova-015"
+  },
+  {
+    "title": "把红绸披在膝头",
+    "group": "睡觉",
+    "id": "phrolova-016"
+  },
+  {
+    "title": "靠着软垫抱花小睡",
+    "group": "睡觉",
+    "id": "phrolova-017"
+  },
+  {
+    "title": "醒来揉眼舒展指尖",
+    "group": "睡觉",
+    "id": "phrolova-018"
+  },
+  {
+    "title": "把一个音符悄悄递来",
+    "group": "说话",
+    "id": "phrolova-019"
+  },
+  {
+    "title": "掩着嘴低声哼唱",
+    "group": "说话",
+    "id": "phrolova-020"
+  },
+  {
+    "title": "凑近听你接下一句",
+    "group": "说话",
+    "id": "phrolova-021"
+  },
+  {
+    "title": "抵着下巴默数节拍",
+    "group": "工作",
+    "id": "phrolova-022"
+  },
+  {
+    "title": "展开乐谱逐行指读",
+    "group": "工作",
+    "id": "phrolova-023"
+  },
+  {
+    "title": "举起小镜核对谱号",
+    "group": "工作",
+    "id": "phrolova-024"
+  },
+  {
+    "title": "托着沙漏等你点头",
+    "group": "工作",
+    "id": "phrolova-025"
+  },
+  {
+    "title": "轻敲谱架后停下来",
+    "group": "工作",
+    "id": "phrolova-026"
+  },
+  {
+    "title": "执棒悬腕等候开拍",
+    "group": "工作",
+    "id": "phrolova-027"
+  },
+  {
+    "title": "举起红花谢幕致意",
+    "group": "工作",
+    "id": "phrolova-028"
+  },
+  {
+    "title": "放下指挥棒抚平折页",
+    "group": "工作",
+    "id": "phrolova-029"
+  },
+  {
+    "title": "托花起拍",
+    "group": "招牌",
+    "id": "phrolova-030"
+  },
+  {
+    "title": "回腕带出一串弱拍",
+    "group": "招牌",
+    "id": "phrolova-031"
+  },
+  {
+    "title": "提起裙侧低首行礼",
+    "group": "招牌",
+    "id": "phrolova-032"
+  },
+  {
+    "title": "双手举棒准备开场",
+    "group": "指挥",
+    "id": "phrolova-033"
+  },
+  {
+    "title": "左掌引出缓慢前奏",
+    "group": "指挥",
+    "id": "phrolova-034"
+  },
+  {
+    "title": "画一个柔和的三拍圆",
+    "group": "指挥",
+    "id": "phrolova-035"
+  },
+  {
+    "title": "用棒尖标出四拍节奏",
+    "group": "指挥",
+    "id": "phrolova-036"
+  },
+  {
+    "title": "手腕向下点出重音",
+    "group": "指挥",
+    "id": "phrolova-037"
+  },
+  {
+    "title": "张开左臂让旋律渐强",
+    "group": "指挥",
+    "id": "phrolova-038"
+  },
+  {
+    "title": "压低双掌让音量渐弱",
+    "group": "指挥",
+    "id": "phrolova-039"
+  },
+  {
+    "title": "突然合指示意休止",
+    "group": "指挥",
+    "id": "phrolova-040"
+  },
+  {
+    "title": "用掌侧切出切分音",
+    "group": "指挥",
+    "id": "phrolova-041"
+  },
+  {
+    "title": "抬起食指给出弱起",
+    "group": "指挥",
+    "id": "phrolova-042"
+  },
+  {
+    "title": "双手交错接过旋律",
+    "group": "指挥",
+    "id": "phrolova-043"
+  },
+  {
+    "title": "棒尖沿弧线引出长音",
+    "group": "指挥",
+    "id": "phrolova-044"
+  },
+  {
+    "title": "把拍子从左手递给右手",
+    "group": "指挥",
+    "id": "phrolova-045"
+  },
+  {
+    "title": "用小臂带出宽阔下拍",
+    "group": "指挥",
+    "id": "phrolova-046"
+  },
+  {
+    "title": "垂腕停住最后一音",
+    "group": "指挥",
+    "id": "phrolova-047"
+  },
+  {
+    "title": "合起谱页鞠躬谢幕",
+    "group": "指挥",
+    "id": "phrolova-048"
+  },
+  {
+    "title": "解开红花上的细丝带",
+    "group": "花房",
+    "id": "phrolova-049"
+  },
+  {
+    "title": "拿银剪修齐一支花梗",
+    "group": "花房",
+    "id": "phrolova-050"
+  },
+  {
+    "title": "用小壶沿盆边浇水",
+    "group": "花房",
+    "id": "phrolova-051"
+  },
+  {
+    "title": "把一朵彼岸花放进细瓶",
+    "group": "花房",
+    "id": "phrolova-052"
+  },
+  {
+    "title": "指腹轻轻托开卷曲花瓣",
+    "group": "花房",
+    "id": "phrolova-053"
+  },
+  {
+    "title": "弯腰捡起飘落的花瓣",
+    "group": "花房",
+    "id": "phrolova-054"
+  },
+  {
+    "title": "把干花夹进旧谱本",
+    "group": "花房",
+    "id": "phrolova-055"
+  },
+  {
+    "title": "捻起缎带打成双环",
+    "group": "花房",
+    "id": "phrolova-056"
+  },
+  {
+    "title": "用镊子夹走细小枯叶",
+    "group": "花房",
+    "id": "phrolova-057"
+  },
+  {
+    "title": "旋转花瓶端详正面",
+    "group": "花房",
+    "id": "phrolova-058"
+  },
+  {
+    "title": "把花枝摆成一弯月牙",
+    "group": "花房",
+    "id": "phrolova-059"
+  },
+  {
+    "title": "用白纸包起迷你花束",
+    "group": "花房",
+    "id": "phrolova-060"
+  },
+  {
+    "title": "往刚种下的种子盖土",
+    "group": "花房",
+    "id": "phrolova-061"
+  },
+  {
+    "title": "指尖掸去围裙上的土",
+    "group": "花房",
+    "id": "phrolova-062"
+  },
+  {
+    "title": "把小花别在胸口",
+    "group": "花房",
+    "id": "phrolova-063"
+  },
+  {
+    "title": "双手捧花送到你面前",
+    "group": "花房",
+    "id": "phrolova-064"
+  },
+  {
+    "title": "旋紧小提琴的弦轴",
+    "group": "音室",
+    "id": "phrolova-065"
+  },
+  {
+    "title": "提弓拉过一段短旋律",
+    "group": "音室",
+    "id": "phrolova-066"
+  },
+  {
+    "title": "用拨片弹两下琴弦",
+    "group": "音室",
+    "id": "phrolova-067"
+  },
+  {
+    "title": "轻轻敲响一只三角铁",
+    "group": "音室",
+    "id": "phrolova-068"
+  },
+  {
+    "title": "转动小八音盒的发条",
+    "group": "音室",
+    "id": "phrolova-069"
+  },
+  {
+    "title": "侧耳贴近唱片的喇叭",
+    "group": "音室",
+    "id": "phrolova-070"
+  },
+  {
+    "title": "把唱针放上转盘",
+    "group": "音室",
+    "id": "phrolova-071"
+  },
+  {
+    "title": "依次敲过三个小音叉",
+    "group": "音室",
+    "id": "phrolova-072"
+  },
+  {
+    "title": "缓缓展开折叠谱架",
+    "group": "音室",
+    "id": "phrolova-073"
+  },
+  {
+    "title": "把圆木节拍器拨起来",
+    "group": "音室",
+    "id": "phrolova-074"
+  },
+  {
+    "title": "在五线谱上添一个音符",
+    "group": "音室",
+    "id": "phrolova-075"
+  },
+  {
+    "title": "用橡皮擦去错写的音符",
+    "group": "音室",
+    "id": "phrolova-076"
+  },
+  {
+    "title": "用绒布擦亮指挥棒",
+    "group": "音室",
+    "id": "phrolova-077"
+  },
+  {
+    "title": "把铅笔夹回谱本",
+    "group": "音室",
+    "id": "phrolova-078"
+  },
+  {
+    "title": "抬起短笛吹一个颤音",
+    "group": "音室",
+    "id": "phrolova-079"
+  },
+  {
+    "title": "合上琴盒扣好搭扣",
+    "group": "音室",
+    "id": "phrolova-080"
+  },
+  {
+    "title": "伸手接住一只红纸蝶",
+    "group": "日常",
+    "id": "phrolova-081"
+  },
+  {
+    "title": "捧着热红茶吹凉一口",
+    "group": "日常",
+    "id": "phrolova-082"
+  },
+  {
+    "title": "用小银勺搅动方糖",
+    "group": "日常",
+    "id": "phrolova-083"
+  },
+  {
+    "title": "把软毯披到肩上",
+    "group": "日常",
+    "id": "phrolova-084"
+  },
+  {
+    "title": "拉开一卷深红色丝绒",
+    "group": "日常",
+    "id": "phrolova-085"
+  },
+  {
+    "title": "在信封上按下火漆印",
+    "group": "日常",
+    "id": "phrolova-086"
+  },
+  {
+    "title": "把一枚书签轻推入页间",
+    "group": "日常",
+    "id": "phrolova-087"
+  },
+  {
+    "title": "举起小灯照清乐谱",
+    "group": "日常",
+    "id": "phrolova-088"
+  },
+  {
+    "title": "沿杯口绕一圈手指",
+    "group": "日常",
+    "id": "phrolova-089"
+  },
+  {
+    "title": "用软刷扫去桌边落花",
+    "group": "日常",
+    "id": "phrolova-090"
+  },
+  {
+    "title": "双手折好一只纸船",
+    "group": "日常",
+    "id": "phrolova-091"
+  },
+  {
+    "title": "翻动袖口整理花边",
+    "group": "日常",
+    "id": "phrolova-092"
+  },
+  {
+    "title": "让红色陀螺在掌心旋转",
+    "group": "日常",
+    "id": "phrolova-093"
+  },
+  {
+    "title": "别好松开的发绳",
+    "group": "日常",
+    "id": "phrolova-094"
+  },
+  {
+    "title": "站在原地踏两步圆舞曲",
+    "group": "日常",
+    "id": "phrolova-095"
+  },
+  {
+    "title": "把写好的便笺推给你",
+    "group": "日常",
+    "id": "phrolova-096"
+  }
+]

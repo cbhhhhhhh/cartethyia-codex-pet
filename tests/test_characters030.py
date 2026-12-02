@@ -35,7 +35,7 @@ class Packs(unittest.TestCase):
             clips=chars.read(root/"pet-plus.json")["clips"]
             images=gallery(root,role)
             cues=chars.read(root/"behavior.json")["cues"]
-            self.assertEqual(manifest["version"],"1.0.0")
+            self.assertEqual(manifest["version"],"1.1.0")
             self.assertEqual((len(clips),len(images)),(109,10))
             self.assertEqual(len({chars.digest(root/v["file"]) for v in clips.values()}),109)
             self.assertEqual(len({chars.digest(Path(v["file"])) for v in images.values()}),10)
@@ -61,13 +61,23 @@ class Packs(unittest.TestCase):
                 if f.name!=Path(clip["file"]).name:f.unlink()
             chars.put(src/"repertoire.json",chosen);chars.put(src/"pet-plus.json",dict(clips={name:clip}))
             chars.put(src/"behavior.json",dict(cues={},work={}))
-            arc=base/"v1.petpack";chars.export(src,arc);self.assertEqual(chars.install(arc)["id"],"tester")
+            arc=base/"v1.petpack";chars.export(src,arc)
+            import io
+            first=dict(id="tester",version="1.0.0",sha256=chars.digest(arc),url=f"https://github.com/{chars.REPO}/releases/download/pack-tester-v1.0.0/tester-1.0.0.petpack")
+            with patch("characters.remote_index",return_value=[first]),patch("characters.urlopen",side_effect=lambda *a,**k:io.BytesIO(arc.read_bytes())) as fetch:
+                self.assertEqual(chars.update("tester",False)["current"],"")
+                fetch.assert_not_called()
+                with patch("characters.remote_index",return_value=[dict(first,sha256="0"*64)]),self.assertRaisesRegex(ValueError,"校验失败"):
+                    chars.update("tester",True)
+                self.assertFalse((chars.root("tester")/chars.META).is_file())
+                self.assertTrue(chars.update("tester",True)["updated"])
+                self.assertEqual(chars.metadata(chars.root("tester"))["id"],"tester")
+            self.assertEqual(chars.install(arc)["id"],"tester")
             self.assertEqual(chars.install(arc)["version"],"1.0.0")
             role=chars.profile_folder(base/"profile","tester");chars.put(role/"memory.json",[{"user":"seed"}])
             manifest.update(version="1.0.1",description="updated");chars.put(src/"character.json",manifest)
             arc2=base/"v2.petpack";chars.export(src,arc2)
             expected=dict(id="tester",version="1.0.1",sha256=chars.digest(arc2),url=f"https://github.com/{chars.REPO}/releases/download/pack-tester-v1.0.1/tester-1.0.1.petpack")
-            import io
             with patch("characters.remote_index",return_value=[expected]),patch("characters.urlopen",side_effect=lambda *a,**k:io.BytesIO(arc2.read_bytes())) as download:
                 self.assertEqual(chars.update("tester",False),dict(current="1.0.0",available="1.0.1",updated=False))
                 download.assert_not_called()

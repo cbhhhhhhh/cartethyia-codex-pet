@@ -1,0 +1,9 @@
+{
+  "id": "sigrika",
+  "displayName": "Sigrika",
+  "description": "系紫缎的橙发手作爱好者，爱画金色符印，也爱把小收获递给你。",
+  "spritesheetPath": "spritesheet.webp",
+  "spriteVersionNumber": 2,
+  "displayTiles": "display",
+  "displayBaseSHA256": "4bfc11b4dd75e72b16d725631f8fa25bb179297199d02ea2688f5898037c9f3e"
+}

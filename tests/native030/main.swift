@@ -19,8 +19,9 @@ func spin(_ seconds:Double) {
     RunLoop.main.run(until:Date().addingTimeInterval(0.025))
   }
 }
-func wait(_ message:String,_ predicate:()->Bool){
-  for _ in 0..<360 {if predicate(){check(true,message);return};spin(0.05)}
+func wait(_ message:String,seconds:Double = 18,_ predicate:()->Bool){
+  let deadline = Date().addingTimeInterval(seconds)
+  while Date() < deadline {if predicate(){check(true,message);return};spin(0.05)}
   check(false,message)
 }
 func capture(_ window:NSWindow?,_ name:String) {
@@ -48,13 +49,19 @@ wait("first intentional chat opens provider choice without sending"){host.settin
 host.settingsWindow?.orderOut(nil)
 host.openLibrary()
 wait("character library visible"){host.libraryWindow?.isVisible==true}
+let catalogIDs=Set(CharacterInfo.catalog.map{$0.id})
+check(catalogIDs==Set(["phrolova","phoebe","denia","shorekeeper","sigrika"]),"five offline catalog entries")
+check(host.s.packList.filter{catalogIDs.contains($0)}.isEmpty,"fresh DMG contains only the two bundled characters")
+host.libraryControls.selected="phrolova"
+spin(0.35)
+capture(host.libraryWindow,"download-library.png")
 host.libraryControls.selected="lily"
 spin(0.45)
 capture(host.libraryWindow,"library.png")
 let before=host.s.config.pack, token=host.roleToken, prev=host.sprite.activeClip?.key
 let preview=Sprite(frame:NSRect(x:0,y:0,width:156,height:169))
 check(preview.load("lily") && preview.playClip("轻闻指间的百合",loop:true),"Lily preview decodes real action")
-check(preview.activeClip?.frames.count==24 && before==host.s.config.pack && token==host.roleToken && host.sprite.activeClip?.key==prev,"preview leaves displayed character alone")
+check((preview.activeClip?.drawnCels.count ?? 0)>=8 && before==host.s.config.pack && token==host.roleToken && host.sprite.activeClip?.key==prev,"preview leaves displayed character alone")
 host.chooseCharacter("lily")
 wait("library switch selects Lily and loads ten pictures"){host.currentPack=="lily" && host.s.pictures.count==10}
 check(host.s.pairs.isEmpty && host.s.config.persona.contains("调香师"),"Lily begins with her own persona and empty memory")
@@ -76,10 +83,61 @@ for id in ["cartethyia","lily"] {
   let files=host.sprite.clipLibrary?.clips.keys.sorted() ?? []
   check(files.count==109 && host.sprite.gazeImages.count==16 && host.sprite.frames.count==9,id+" base, gaze, and action counts")
   var decoded=0
-  for name in files {autoreleasepool{if preview.loadOnceAndPlay(id,name){decoded+=1}}}
+  var recoverable=0
+  for name in files {
+    autoreleasepool {
+      if preview.loadOnceAndPlay(id,name),let clip=preview.activeClip {
+        decoded+=1
+        if clip.passesInterruptionSamples() {recoverable+=1}
+      }
+    }
+  }
   check(decoded==109,id+" all native animation strips decode")
+  check(recoverable==files.count,id+" every action recovers on the same texture at three interruption times")
   let menu=host.petMenu()
   check(menu.items.contains{$0.title.contains("角色库")} && menu.items.contains{$0.title=="配图"},id+" native menus")
+}
+let publicDownloads = env["PET_PLUS_QA_PUBLIC_DOWNLOADS"] == "1"
+if publicDownloads || env["PET_PLUS_STAGED_PACKS"] != nil {
+  let library=CharacterLibrary(state:host.s,host:host,controls:host.libraryControls)
+  for info in CharacterInfo.catalog {
+    if publicDownloads {
+      library.manage("download",info.id)
+      wait(info.id+" downloaded through the native library",seconds:120){!host.libraryControls.busy && host.s.packList.contains(info.id)}
+    } else if let folder=env["PET_PLUS_STAGED_PACKS"] {
+      let pack=URL(fileURLWithPath:folder).appendingPathComponent(info.id+"-"+info.version+".petpack")
+      library.manage("import",pack.path)
+      wait(info.id+" imported through the native library"){!host.libraryControls.busy && host.s.packList.contains(info.id)}
+    }
+    let previous=host.s.config.pack
+    check(previous != info.id,info.id+" installed without replacing active character")
+    host.chooseCharacter(info.id)
+    wait(info.id+" selected with twelve local illustrations"){host.currentPack==info.id && host.s.pictures.count==12}
+    check(host.s.config.persona==info.persona && host.s.pairs.isEmpty && host.s.roleFolder.lastPathComponent==info.id,info.id+" isolated persona and history")
+    let actions=host.sprite.clipLibrary?.clips.keys.sorted() ?? []
+    check(actions.count==96 && host.sprite.frames.count==9 && host.sprite.gazeImages.count==16,info.id+" native inventory")
+    var rendered=0
+    var recoverable=0
+    for action in actions {
+      autoreleasepool {
+        if preview.loadOnceAndPlay(info.id,action),let clip=preview.activeClip,
+           clip.drawnCels.count>=7 && clip.frame(atElapsed:clip.duration+1)==clip.frames.count-1 {
+          rendered+=1
+          if clip.passesInterruptionSamples() {recoverable+=1}
+        }
+      }
+    }
+    check(rendered==actions.count,info.id+" every point-play action decodes and comes to rest")
+    check(recoverable==actions.count,info.id+" every action recovers on the same texture at three interruption times")
+    if publicDownloads {
+      library.manage("check",info.id)
+      wait(info.id+" public update check finished",seconds:45){!host.libraryControls.busy}
+      check(host.libraryControls.available.isEmpty && host.libraryControls.feedback.contains("已是最新角色版本"),
+            info.id+" repeat update check reports the installed version")
+    }
+  }
+  host.chooseCharacter("lily")
+  wait("all five switches left Lily's own settings intact"){host.currentPack=="lily" && host.s.config.persona=="莉莉使用的独立人设" && host.s.config.rounds==4}
 }
 host.libraryWindow?.orderOut(nil)
 host.overlay.orderOut(nil);host.applicationWillTerminate(Notification(name:NSApplication.willTerminateNotification))
@@ -91,5 +149,25 @@ extension Sprite {
   func loadOnceAndPlay(_ id:String,_ title:String)->Bool {
     if clipRoot != petDirectory(id) { guard load(id) else{return false} }
     return playClip(title,loop:false)
+  }
+}
+
+
+extension ClipPlayer {
+  func passesInterruptionSamples() -> Bool {
+    for fraction in [0.15, 0.50, 0.82] {
+      let moment = (floor(Double(timeline.count) * fraction) + 0.25) / fps
+      let visible = frame(atElapsed: moment)
+      let route = recovery(at: start + moment)
+      if visible == 0 || visible == frames.count - 1 {
+        if route != nil {return false}
+      } else {
+        guard let route, route.atlas === atlas, route.timeline.first == visible,
+              route.timeline.last == 0 || route.timeline.last == frames.count - 1,
+              route.duration <= 5.0 / 15.0 + 0.0001,
+              route.timeline.dropFirst().allSatisfy(drawnCels.contains) else {return false}
+      }
+    }
+    return true
   }
 }

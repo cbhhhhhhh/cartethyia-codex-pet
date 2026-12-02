@@ -4,25 +4,16 @@ import AppKit
 final class WindowPet: NSImageView {
   weak var host: Host?
   private let framesLayer = CALayer()
-  private var lastStart = -1.0, lastPose = ""
+  private var lastStart = -1.0
   func display(_ sprite: Sprite) {
-    let key = sprite.activeClip?.key ?? names[sprite.row]
-    if key != lastPose, !lastPose.isEmpty, window?.isVisible == true,
-       !NSWorkspace.shared.accessibilityDisplayShouldReduceMotion {
-      wantsLayer = true
-      let fade = CATransition()
-      fade.type = .fade; fade.duration = 0.18
-      layer?.add(fade, forKey:"pose")
-    }
-    lastPose = key
-    if let clip = sprite.activeClip {
+    if let clip = sprite.displayedClip {
       CATransaction.begin(); CATransaction.setDisableActions(true)
       defer { CATransaction.commit() }
       wantsLayer = true
       if framesLayer.superlayer == nil { layer?.addSublayer(framesLayer) }
       framesLayer.bounds = CGRect(origin:.zero,size:bounds.size)
       framesLayer.position = CGPoint(x:bounds.midX,y:bounds.midY)
-      framesLayer.setAffineTransform(CGAffineTransform(scaleX:sprite.mirrored ? -1 : 1,y:1))
+      framesLayer.setAffineTransform(CGAffineTransform(scaleX:clip.facingRight ? -1 : 1,y:1))
       if lastStart != clip.start {
         lastStart = clip.start; image = nil
         clip.install(on:framesLayer,scale:window?.backingScaleFactor ?? 2)
@@ -73,31 +64,12 @@ final class WindowPet: NSImageView {
 
 extension Sprite {
   var currentImage: NSImage? {
-    if let clip = activeClip { return clip.frames[clip.frame] }
+    if let clip = displayedClip { return clip.frames[clip.frame] }
     if let gaze, gazeImages.indices.contains(gaze) { return gazeImages[gaze] }
     guard frames.indices.contains(row), frames[row].indices.contains(index) else { return nil }
     return frames[row][index]
   }
 
-  func blendFrom(_ old: NSImage?) {
-    guard window?.isVisible == true, let image = old,
-          !NSWorkspace.shared.accessibilityDisplayShouldReduceMotion else { return }
-    wantsLayer = true
-    guard let layer else { return }
-    let fading = CALayer()
-    fading.frame = bounds
-    fading.contents = image.cgImage(forProposedRect: nil, context: nil, hints: nil)
-    fading.zPosition = 10
-    CATransaction.begin()
-    CATransaction.setDisableActions(true)
-    layer.addSublayer(fading)
-    let fade = CABasicAnimation(keyPath: "opacity")
-    fade.fromValue = 1.0; fade.toValue = 0.0; fade.duration = 0.18
-    fading.opacity = 0
-    fading.add(fade, forKey: "blend")
-    CATransaction.commit()
-    DispatchQueue.main.asyncAfter(deadline: .now() + 0.19) { fading.removeFromSuperlayer() }
-  }
 }
 
 func confinedOrigin(_ p: CGPoint, size: CGSize, area: CGRect) -> CGPoint {

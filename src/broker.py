@@ -361,6 +361,8 @@ def run():
                                         "mood",
                                         "variant",
                                         "action",
+                                        "clipStart",
+                                        "clipLoop",
                                         "asleep",
                                         "clientVisible",
                                     )

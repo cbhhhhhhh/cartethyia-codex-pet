@@ -155,6 +155,10 @@ def validate(path):
         line = clip.get("timeline", list(range(n)))
         if not line or len(line) > 1800 or any(type(i) != int or not 0 <= i < n for i in line):
             raise ValueError("动作时间轴无效")
+        anchors = clip.get("drawnCels", [])
+        if anchors and (not isinstance(anchors,list) or any(type(i) != int or not 0 <= i < n for i in anchors)
+                        or anchors != sorted(set(anchors)) or anchors[0] != 0 or anchors[-1] != n-1):
+            raise ValueError("收势画帧索引无效")
         required.add(name)
     ids = {role_id(p["id"]) for p in pictures}
     if len(ids) != len(pictures):
@@ -303,7 +307,7 @@ def profile_folder(profile, role, legacy_role="cartethyia"):
 
 
 def remote_index():
-    with urlopen(Request(INDEX,headers={"User-Agent":"CodexPetPlus/0.3.0"}),timeout=20) as response:
+    with urlopen(Request(INDEX,headers={"User-Agent":"CodexPetPlus/0.3.1"}),timeout=20) as response:
         data = json.loads(response.read(256*1024))
     return data["characters"]
 
@@ -318,12 +322,13 @@ def update(role, apply):
     expected = f"https://github.com/{REPO}/releases/download/pack-{role}-v{v}/{role}-{v}.petpack"
     if entry.get("url")!=expected or not re.fullmatch("[0-9a-f]{64}",entry["sha256"]):
         raise ValueError("更新来源无效")
-    current = metadata(root(role))["version"]
-    if version(current)>=version(v) or not apply:
+    installed = root(role)
+    current = metadata(installed)["version"] if (installed/META).is_file() else ""
+    if not apply or (current and version(current)>=version(v)):
         return dict(current=current,available=v,updated=False)
     with tempfile.TemporaryDirectory() as td:
         p = Path(td)/"update.petpack"
-        with urlopen(Request(expected,headers={"User-Agent":"CodexPetPlus/0.3.0"}),timeout=45) as src,p.open("wb") as dst:
+        with urlopen(Request(expected,headers={"User-Agent":"CodexPetPlus/0.3.1"}),timeout=60) as src,p.open("wb") as dst:
             while chunk := src.read(1024*1024):
                 if dst.tell()+len(chunk)>MAX_BYTES:
                     raise ValueError("下载超过角色包大小限制")

@@ -8,8 +8,9 @@ from characters import REPO, export, metadata
 out=ROOT/"dist/characters"
 out.mkdir(parents=True,exist_ok=True)
 records=[]
-for role in ("cartethyia","lily"):
-    source=ROOT/"art/pets"/role
+catalog = json.loads((ROOT/"characters/catalog/roles.json").read_text())
+for role in ["cartethyia","lily"] + [item["id"] for item in catalog]:
+    source=(ROOT/"art/pets" if role in ("cartethyia","lily") else ROOT/"characters/packs")/role
     info=metadata(source)
     name=f"{role}-{info['version']}.petpack"
     archive=out/name

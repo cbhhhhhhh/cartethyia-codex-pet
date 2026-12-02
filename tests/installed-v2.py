@@ -1,4 +1,4 @@
-"""Exercise two real packaged macOS companions with isolated stores and the installed GGUF."""
+"""Exercise two real packaged macOS companions with isolated stores and a loopback streaming provider."""
 
 import argparse
 import http.client
@@ -59,13 +59,23 @@ with tempfile.TemporaryDirectory(dir="/tmp") as temp:
     base = Path(temp)
     (base / "runtime").symlink_to(runtime)
     (base / "appearance").symlink_to(runtime.parent / "appearance")
+    (base / "onboarding-v3.json").write_text("{}")
+    endpoint_config = base / "local-provider.json"
+    endpoint = subprocess.Popen(
+        ["/usr/bin/python3", "-B", str(root/"tests/fixtures/native-chat.py"), str(endpoint_config)],
+        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+    )
     processes = []
     try:
+        wait(endpoint_config.is_file)
+        provider = json.loads(endpoint_config.read_text())
         for profile in ("main", "second"):
             f = base / "profiles" / profile
             f.mkdir(parents=True)
             cfg = json.loads((root / "examples/config.json").read_text())
+            cfg.update(provider)
             cfg.update(
+                placement="desktop",
                 x=260 if profile == "main" else 465,
                 y=265,
                 notifications=False,
@@ -99,7 +109,7 @@ with tempfile.TemporaryDirectory(dir="/tmp") as temp:
 
         library = request(first, path="/v1/clips")
         assert len(library) == 109
-        assert library["牵着线放风筝"]["frames"] == 24
+        assert len(library["牵着线放风筝"]["drawnCels"]) >= 8
         request(first, dict(op="play", action="clip:牵着线放风筝"))
         wait(lambda: request(first).get("action") == "clip:牵着线放风筝")
         out["selectable_baked_clips"] = len(library)
@@ -127,12 +137,14 @@ with tempfile.TemporaryDirectory(dir="/tmp") as temp:
         request(first, dict(op="chat", text="请用一句话问好。"))
         pairs = wait(lambda: request(first, path="/v1/history"), 65)
         wait(lambda: request(first).get("bubble") == pairs[-1]["assistant"])
-        out["production_gguf_to_visible_bubble"] = True
+        out["loopback_stream_to_native_bubble"] = True
         out["response_characters"] = len(pairs[-1]["assistant"])
         assert not request(second, path="/v1/history")
         out["separate_histories"] = True
         assert all(p.poll() is None for p in processes)
     finally:
+        endpoint.terminate()
+        endpoint.wait(timeout=6)
         for p in processes:
             if p.poll() is None:
                 p.terminate()

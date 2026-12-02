@@ -1,0 +1,482 @@
+[
+  {
+    "title": "静看掌心的蓝蝶",
+    "group": "待机",
+    "id": "shorekeeper-001"
+  },
+  {
+    "title": "侧耳听蝶翼轻响",
+    "group": "待机",
+    "id": "shorekeeper-002"
+  },
+  {
+    "title": "回身让蓝色披纱落下",
+    "group": "转向",
+    "id": "shorekeeper-003"
+  },
+  {
+    "title": "循着一只蓝蝶回望",
+    "group": "转向",
+    "id": "shorekeeper-004"
+  },
+  {
+    "title": "提起轻纱侧移两步",
+    "group": "移动",
+    "id": "shorekeeper-005"
+  },
+  {
+    "title": "双手拢纱安静踱步",
+    "group": "移动",
+    "id": "shorekeeper-006"
+  },
+  {
+    "title": "追着蓝蝶轻盈跃起",
+    "group": "移动",
+    "id": "shorekeeper-007"
+  },
+  {
+    "title": "托起掌心向你致意",
+    "group": "触碰",
+    "id": "shorekeeper-008"
+  },
+  {
+    "title": "闭眼轻点头回应",
+    "group": "触碰",
+    "id": "shorekeeper-009"
+  },
+  {
+    "title": "从蓝蝶翼后注视你",
+    "group": "触碰",
+    "id": "shorekeeper-010"
+  },
+  {
+    "title": "指尖捧蝶微微一笑",
+    "group": "触碰",
+    "id": "shorekeeper-011"
+  },
+  {
+    "title": "轻轻合掌护住一点光",
+    "group": "触碰",
+    "id": "shorekeeper-012"
+  },
+  {
+    "title": "风起时按稳披纱",
+    "group": "拖动",
+    "id": "shorekeeper-013"
+  },
+  {
+    "title": "轻碰额头后整理头纱",
+    "group": "碰壁",
+    "id": "shorekeeper-014"
+  },
+  {
+    "title": "后退一步重新接住蓝蝶",
+    "group": "碰壁",
+    "id": "shorekeeper-015"
+  },
+  {
+    "title": "把披纱铺在膝上准备休息",
+    "group": "睡觉",
+    "id": "shorekeeper-016"
+  },
+  {
+    "title": "合着双手安静入眠",
+    "group": "睡觉",
+    "id": "shorekeeper-017"
+  },
+  {
+    "title": "蓝蝶落肩后缓缓睁眼",
+    "group": "睡觉",
+    "id": "shorekeeper-018"
+  },
+  {
+    "title": "托起一点蓝光悄声低语",
+    "group": "说话",
+    "id": "shorekeeper-019"
+  },
+  {
+    "title": "低头对掌中的蝶轻语",
+    "group": "说话",
+    "id": "shorekeeper-020"
+  },
+  {
+    "title": "倾身听你慢慢说",
+    "group": "说话",
+    "id": "shorekeeper-021"
+  },
+  {
+    "title": "抬手梳理一串星点",
+    "group": "工作",
+    "id": "shorekeeper-022"
+  },
+  {
+    "title": "展开小册记录光点",
+    "group": "工作",
+    "id": "shorekeeper-023"
+  },
+  {
+    "title": "沿着星图逐点复核",
+    "group": "工作",
+    "id": "shorekeeper-024"
+  },
+  {
+    "title": "保持掌心朝上等你决定",
+    "group": "工作",
+    "id": "shorekeeper-025"
+  },
+  {
+    "title": "将沙漏轻放在你手边",
+    "group": "工作",
+    "id": "shorekeeper-026"
+  },
+  {
+    "title": "把两张星签摊开让你选",
+    "group": "工作",
+    "id": "shorekeeper-027"
+  },
+  {
+    "title": "放飞蓝蝶为你庆祝",
+    "group": "工作",
+    "id": "shorekeeper-028"
+  },
+  {
+    "title": "收拢微光安静陪伴",
+    "group": "工作",
+    "id": "shorekeeper-029"
+  },
+  {
+    "title": "让蓝蝶从指尖起飞",
+    "group": "招牌",
+    "id": "shorekeeper-030"
+  },
+  {
+    "title": "目送蓝蝶落回掌心",
+    "group": "招牌",
+    "id": "shorekeeper-031"
+  },
+  {
+    "title": "以双手护心轻轻欠身",
+    "group": "招牌",
+    "id": "shorekeeper-032"
+  },
+  {
+    "title": "给停在指尖的蝶让出位置",
+    "group": "蝶语",
+    "id": "shorekeeper-033"
+  },
+  {
+    "title": "在掌上为蝶搭一个小拱",
+    "group": "蝶语",
+    "id": "shorekeeper-034"
+  },
+  {
+    "title": "用一朵小花引蝶转圈",
+    "group": "蝶语",
+    "id": "shorekeeper-035"
+  },
+  {
+    "title": "将蓝蝶轻轻送上肩头",
+    "group": "蝶语",
+    "id": "shorekeeper-036"
+  },
+  {
+    "title": "侧脸观察蝶翼张合",
+    "group": "蝶语",
+    "id": "shorekeeper-037"
+  },
+  {
+    "title": "双手交替让蝶逐指停落",
+    "group": "蝶语",
+    "id": "shorekeeper-038"
+  },
+  {
+    "title": "张开披纱为蝶挡风",
+    "group": "蝶语",
+    "id": "shorekeeper-039"
+  },
+  {
+    "title": "抬起手臂指引蝶的方向",
+    "group": "蝶语",
+    "id": "shorekeeper-040"
+  },
+  {
+    "title": "顺着蝶影在纸上描线",
+    "group": "蝶语",
+    "id": "shorekeeper-041"
+  },
+  {
+    "title": "把蝶形书签放入薄册",
+    "group": "蝶语",
+    "id": "shorekeeper-042"
+  },
+  {
+    "title": "将小蝶灯挂到丝带上",
+    "group": "蝶语",
+    "id": "shorekeeper-043"
+  },
+  {
+    "title": "对着手心轻吹送蝶起飞",
+    "group": "蝶语",
+    "id": "shorekeeper-044"
+  },
+  {
+    "title": "用一根细枝接起蝶翼",
+    "group": "蝶语",
+    "id": "shorekeeper-045"
+  },
+  {
+    "title": "掌中两道蝶影相遇",
+    "group": "蝶语",
+    "id": "shorekeeper-046"
+  },
+  {
+    "title": "沿着盘旋的蝶缓慢转身",
+    "group": "蝶语",
+    "id": "shorekeeper-047"
+  },
+  {
+    "title": "回到原处接住归来的蝶",
+    "group": "蝶语",
+    "id": "shorekeeper-048"
+  },
+  {
+    "title": "用细笔连接三个星点",
+    "group": "星图",
+    "id": "shorekeeper-049"
+  },
+  {
+    "title": "展开一张圆形星盘",
+    "group": "星图",
+    "id": "shorekeeper-050"
+  },
+  {
+    "title": "轻推星盘让刻度转动",
+    "group": "星图",
+    "id": "shorekeeper-051"
+  },
+  {
+    "title": "把一枚星图压纸石放好",
+    "group": "星图",
+    "id": "shorekeeper-052"
+  },
+  {
+    "title": "扶住小望远镜细细观察",
+    "group": "星图",
+    "id": "shorekeeper-053"
+  },
+  {
+    "title": "沿着透明星尺画直线",
+    "group": "星图",
+    "id": "shorekeeper-054"
+  },
+  {
+    "title": "将星形刻片叠在掌心",
+    "group": "星图",
+    "id": "shorekeeper-055"
+  },
+  {
+    "title": "在纸上圈出一颗小星",
+    "group": "星图",
+    "id": "shorekeeper-056"
+  },
+  {
+    "title": "手指沿着纸面螺旋描过",
+    "group": "星图",
+    "id": "shorekeeper-057"
+  },
+  {
+    "title": "翻开星图里卷起的页角",
+    "group": "星图",
+    "id": "shorekeeper-058"
+  },
+  {
+    "title": "用软布擦净一颗玻璃星",
+    "group": "星图",
+    "id": "shorekeeper-059"
+  },
+  {
+    "title": "将散落的星签按序摆好",
+    "group": "星图",
+    "id": "shorekeeper-060"
+  },
+  {
+    "title": "捻开细绳挂上一枚星坠",
+    "group": "星图",
+    "id": "shorekeeper-061"
+  },
+  {
+    "title": "抬手调整一圈星环的位置",
+    "group": "星图",
+    "id": "shorekeeper-062"
+  },
+  {
+    "title": "托起小棱镜看光折出颜色",
+    "group": "星图",
+    "id": "shorekeeper-063"
+  },
+  {
+    "title": "合上星图将扣带系起",
+    "group": "星图",
+    "id": "shorekeeper-064"
+  },
+  {
+    "title": "将贝壳轻轻贴近耳边",
+    "group": "潮声",
+    "id": "shorekeeper-065"
+  },
+  {
+    "title": "用指尖点开一圈水纹",
+    "group": "潮声",
+    "id": "shorekeeper-066"
+  },
+  {
+    "title": "端平浅盘观察微小波纹",
+    "group": "潮声",
+    "id": "shorekeeper-067"
+  },
+  {
+    "title": "把小纸船放到水面",
+    "group": "潮声",
+    "id": "shorekeeper-068"
+  },
+  {
+    "title": "从细沙里拾起一枚海蓝石",
+    "group": "潮声",
+    "id": "shorekeeper-069"
+  },
+  {
+    "title": "用毛刷清理贝壳的纹路",
+    "group": "潮声",
+    "id": "shorekeeper-070"
+  },
+  {
+    "title": "让透明水滴从指尖滑落",
+    "group": "潮声",
+    "id": "shorekeeper-071"
+  },
+  {
+    "title": "握住细柄搅起小漩涡",
+    "group": "潮声",
+    "id": "shorekeeper-072"
+  },
+  {
+    "title": "把蓝色玻璃珠排成潮线",
+    "group": "潮声",
+    "id": "shorekeeper-073"
+  },
+  {
+    "title": "举起浪纹纱巾迎风",
+    "group": "潮声",
+    "id": "shorekeeper-074"
+  },
+  {
+    "title": "在细沙上画一圈弧线",
+    "group": "潮声",
+    "id": "shorekeeper-075"
+  },
+  {
+    "title": "将贝壳放进透明小盒",
+    "group": "潮声",
+    "id": "shorekeeper-076"
+  },
+  {
+    "title": "把瓶口细绳打成绳结",
+    "group": "潮声",
+    "id": "shorekeeper-077"
+  },
+  {
+    "title": "托起蓝碗倒出清水",
+    "group": "潮声",
+    "id": "shorekeeper-078"
+  },
+  {
+    "title": "用小勺轻敲水杯听音",
+    "group": "潮声",
+    "id": "shorekeeper-079"
+  },
+  {
+    "title": "伸手接起漂来的纸船",
+    "group": "潮声",
+    "id": "shorekeeper-080"
+  },
+  {
+    "title": "双手铺开一方白手帕",
+    "group": "静室",
+    "id": "shorekeeper-081"
+  },
+  {
+    "title": "将柔软披纱围向肩头",
+    "group": "静室",
+    "id": "shorekeeper-082"
+  },
+  {
+    "title": "为一杯清茶轻掀杯盖",
+    "group": "静室",
+    "id": "shorekeeper-083"
+  },
+  {
+    "title": "翻过书中一页薄纸",
+    "group": "静室",
+    "id": "shorekeeper-084"
+  },
+  {
+    "title": "把一封短信折成三折",
+    "group": "静室",
+    "id": "shorekeeper-085"
+  },
+  {
+    "title": "给蓝色信封系一道丝带",
+    "group": "静室",
+    "id": "shorekeeper-086"
+  },
+  {
+    "title": "提起玻璃小灯照亮页角",
+    "group": "静室",
+    "id": "shorekeeper-087"
+  },
+  {
+    "title": "打开一把淡蓝折扇",
+    "group": "静室",
+    "id": "shorekeeper-088"
+  },
+  {
+    "title": "轻拨小竖琴的一根弦",
+    "group": "静室",
+    "id": "shorekeeper-089"
+  },
+  {
+    "title": "按下琴键听最后的余音",
+    "group": "静室",
+    "id": "shorekeeper-090"
+  },
+  {
+    "title": "将矮瓶中的花扶正",
+    "group": "静室",
+    "id": "shorekeeper-091"
+  },
+  {
+    "title": "把一颗玻璃珠递给你",
+    "group": "静室",
+    "id": "shorekeeper-092"
+  },
+  {
+    "title": "用小刷掸去书边浮尘",
+    "group": "静室",
+    "id": "shorekeeper-093"
+  },
+  {
+    "title": "抱起一只蓝色软枕",
+    "group": "静室",
+    "id": "shorekeeper-094"
+  },
+  {
+    "title": "在掌间护住朦胧灯光",
+    "group": "静室",
+    "id": "shorekeeper-095"
+  },
+  {
+    "title": "拉好窗纱后轻轻颔首",
+    "group": "静室",
+    "id": "shorekeeper-096"
+  }
+]

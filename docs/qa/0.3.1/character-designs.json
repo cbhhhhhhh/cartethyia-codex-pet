@@ -1,0 +1,22 @@
+{
+  "denia": {
+    "reviewed_master_byte_identical": false,
+    "release_master_sha256": "e6db0723dde86210a3ed7b5725d0fb7975ac85d3e5239b52cd66b30aec55e9df"
+  },
+  "phoebe": {
+    "reviewed_master_byte_identical": true,
+    "release_master_sha256": "68d907d5d69175dbc208fbdc10200490d45ad5cbc76e4b4733d5f0b0c5976fbe"
+  },
+  "phrolova": {
+    "reviewed_master_byte_identical": false,
+    "release_master_sha256": "f3e06bd4f814a4174a25329fb0d5cca4db1c28b4092431ccd23e5d50f7a1806f"
+  },
+  "shorekeeper": {
+    "reviewed_master_byte_identical": true,
+    "release_master_sha256": "4575b66b64b3c63b6467f994cf7540bfc59703178eddc3c6ef847c64ca4b7a26"
+  },
+  "sigrika": {
+    "reviewed_master_byte_identical": true,
+    "release_master_sha256": "623610adb8851c416a3682448efb619265946fc132a53038feadb6a5da6bc393"
+  }
+}

@@ -1,0 +1,482 @@
+[
+  {
+    "title": "让双辫在肩头轻轻安定",
+    "group": "待机",
+    "id": "sigrika-001"
+  },
+  {
+    "title": "停下听发绳上的金铃",
+    "group": "待机",
+    "id": "sigrika-002"
+  },
+  {
+    "title": "提起一侧辫子向左转身",
+    "group": "转向",
+    "id": "sigrika-003"
+  },
+  {
+    "title": "回头接住晃来的长辫",
+    "group": "转向",
+    "id": "sigrika-004"
+  },
+  {
+    "title": "踏着小方格侧移两步",
+    "group": "移动",
+    "id": "sigrika-005"
+  },
+  {
+    "title": "抱着符册向前踱步",
+    "group": "移动",
+    "id": "sigrika-006"
+  },
+  {
+    "title": "踮脚跳过一个菱形记号",
+    "group": "移动",
+    "id": "sigrika-007"
+  },
+  {
+    "title": "举起手腕开心挥手",
+    "group": "触碰",
+    "id": "sigrika-008"
+  },
+  {
+    "title": "合上符册认真点头",
+    "group": "触碰",
+    "id": "sigrika-009"
+  },
+  {
+    "title": "从橙色发辫旁探出脸",
+    "group": "触碰",
+    "id": "sigrika-010"
+  },
+  {
+    "title": "俏皮眨眼抬起食指",
+    "group": "触碰",
+    "id": "sigrika-011"
+  },
+  {
+    "title": "双手捧起一颗小小的心",
+    "group": "触碰",
+    "id": "sigrika-012"
+  },
+  {
+    "title": "扶稳帽饰抱住晃动的辫子",
+    "group": "拖动",
+    "id": "sigrika-013"
+  },
+  {
+    "title": "轻碰额角后拍拍帽沿",
+    "group": "碰壁",
+    "id": "sigrika-014"
+  },
+  {
+    "title": "踉跄一步接稳符册",
+    "group": "碰壁",
+    "id": "sigrika-015"
+  },
+  {
+    "title": "摆好符册铺开小毯",
+    "group": "睡觉",
+    "id": "sigrika-016"
+  },
+  {
+    "title": "枕着软枕安心打盹",
+    "group": "睡觉",
+    "id": "sigrika-017"
+  },
+  {
+    "title": "醒来拉直胳膊松松双辫",
+    "group": "睡觉",
+    "id": "sigrika-018"
+  },
+  {
+    "title": "藏在符册后悄声低语",
+    "group": "说话",
+    "id": "sigrika-019"
+  },
+  {
+    "title": "指着掌心绽出小小笑意",
+    "group": "说话",
+    "id": "sigrika-020"
+  },
+  {
+    "title": "伸出空手请你继续讲",
+    "group": "说话",
+    "id": "sigrika-021"
+  },
+  {
+    "title": "指尖抵住下巴推敲符号",
+    "group": "工作",
+    "id": "sigrika-022"
+  },
+  {
+    "title": "翻开符册逐笔临摹",
+    "group": "工作",
+    "id": "sigrika-023"
+  },
+  {
+    "title": "拿对照卡核对最后一笔",
+    "group": "工作",
+    "id": "sigrika-024"
+  },
+  {
+    "title": "举起两枚符片等你选择",
+    "group": "工作",
+    "id": "sigrika-025"
+  },
+  {
+    "title": "轻敲小铃等你回应",
+    "group": "工作",
+    "id": "sigrika-026"
+  },
+  {
+    "title": "把写好的便签递到面前",
+    "group": "工作",
+    "id": "sigrika-027"
+  },
+  {
+    "title": "捧起亮金符印开心庆祝",
+    "group": "工作",
+    "id": "sigrika-028"
+  },
+  {
+    "title": "轻轻抚平画错的符纸",
+    "group": "工作",
+    "id": "sigrika-029"
+  },
+  {
+    "title": "指尖描出一枚金色菱符",
+    "group": "招牌",
+    "id": "sigrika-030"
+  },
+  {
+    "title": "把完成的符印捧在心口",
+    "group": "招牌",
+    "id": "sigrika-031"
+  },
+  {
+    "title": "按着帽子大方行礼",
+    "group": "招牌",
+    "id": "sigrika-032"
+  },
+  {
+    "title": "用食指描出一个小三角",
+    "group": "符印",
+    "id": "sigrika-033"
+  },
+  {
+    "title": "从左到右画两道平行金线",
+    "group": "符印",
+    "id": "sigrika-034"
+  },
+  {
+    "title": "在空中补完菱形最后一笔",
+    "group": "符印",
+    "id": "sigrika-035"
+  },
+  {
+    "title": "双手拼出一枚六角符",
+    "group": "符印",
+    "id": "sigrika-036"
+  },
+  {
+    "title": "将两枚符片对齐叠合",
+    "group": "符印",
+    "id": "sigrika-037"
+  },
+  {
+    "title": "看着掌心符印缓慢旋转",
+    "group": "符印",
+    "id": "sigrika-038"
+  },
+  {
+    "title": "用笔尖圈起缺失的符点",
+    "group": "符印",
+    "id": "sigrika-039"
+  },
+  {
+    "title": "拿橡皮轻擦歪掉的一划",
+    "group": "符印",
+    "id": "sigrika-040"
+  },
+  {
+    "title": "在符纸上按一枚小圆印",
+    "group": "符印",
+    "id": "sigrika-041"
+  },
+  {
+    "title": "托起透明符板对着光",
+    "group": "符印",
+    "id": "sigrika-042"
+  },
+  {
+    "title": "把符线轻轻引到另一只手",
+    "group": "符印",
+    "id": "sigrika-043"
+  },
+  {
+    "title": "将发亮的符印放进小盒",
+    "group": "符印",
+    "id": "sigrika-044"
+  },
+  {
+    "title": "用金色细线连接两枚符片",
+    "group": "符印",
+    "id": "sigrika-045"
+  },
+  {
+    "title": "伸掌让符光沿着指尖散开",
+    "group": "符印",
+    "id": "sigrika-046"
+  },
+  {
+    "title": "把符纸卷好系上紫绳",
+    "group": "符印",
+    "id": "sigrika-047"
+  },
+  {
+    "title": "双手举起刚画完的符卡",
+    "group": "符印",
+    "id": "sigrika-048"
+  },
+  {
+    "title": "给双辫各系一只紫蝴蝶",
+    "group": "手工",
+    "id": "sigrika-049"
+  },
+  {
+    "title": "沿模板剪出纸星星",
+    "group": "手工",
+    "id": "sigrika-050"
+  },
+  {
+    "title": "捏平折纸上的一道折线",
+    "group": "手工",
+    "id": "sigrika-051"
+  },
+  {
+    "title": "拿金色线穿过一颗木珠",
+    "group": "手工",
+    "id": "sigrika-052"
+  },
+  {
+    "title": "把细链挂上小铜铃",
+    "group": "手工",
+    "id": "sigrika-053"
+  },
+  {
+    "title": "拧开一罐紫色颜料",
+    "group": "手工",
+    "id": "sigrika-054"
+  },
+  {
+    "title": "用细画笔蘸一点金粉",
+    "group": "手工",
+    "id": "sigrika-055"
+  },
+  {
+    "title": "将两截彩带编在一起",
+    "group": "手工",
+    "id": "sigrika-056"
+  },
+  {
+    "title": "转小螺丝装好木风车",
+    "group": "手工",
+    "id": "sigrika-057"
+  },
+  {
+    "title": "翻动一册迷你翻页画",
+    "group": "手工",
+    "id": "sigrika-058"
+  },
+  {
+    "title": "把纸花瓣一层层打开",
+    "group": "手工",
+    "id": "sigrika-059"
+  },
+  {
+    "title": "给自制书签打上小孔",
+    "group": "手工",
+    "id": "sigrika-060"
+  },
+  {
+    "title": "转动缠线板收好余线",
+    "group": "手工",
+    "id": "sigrika-061"
+  },
+  {
+    "title": "扶住夹子晾好画纸",
+    "group": "手工",
+    "id": "sigrika-062"
+  },
+  {
+    "title": "用软布擦亮新做的挂件",
+    "group": "手工",
+    "id": "sigrika-063"
+  },
+  {
+    "title": "把完成的小礼物放进掌心",
+    "group": "手工",
+    "id": "sigrika-064"
+  },
+  {
+    "title": "展开小地图沿路线比划",
+    "group": "探险",
+    "id": "sigrika-065"
+  },
+  {
+    "title": "用小罗盘辨认方向",
+    "group": "探险",
+    "id": "sigrika-066"
+  },
+  {
+    "title": "伸长手臂够高处的路标",
+    "group": "探险",
+    "id": "sigrika-067"
+  },
+  {
+    "title": "把小旗插进木质底座",
+    "group": "探险",
+    "id": "sigrika-068"
+  },
+  {
+    "title": "弯腰捡起一枚彩色石子",
+    "group": "探险",
+    "id": "sigrika-069"
+  },
+  {
+    "title": "双手握望远镜向远处看",
+    "group": "探险",
+    "id": "sigrika-070"
+  },
+  {
+    "title": "侧身跨过一块小垫石",
+    "group": "探险",
+    "id": "sigrika-071"
+  },
+  {
+    "title": "拿短绳打出牢靠的绳结",
+    "group": "探险",
+    "id": "sigrika-072"
+  },
+  {
+    "title": "握住纸风标看它转动",
+    "group": "探险",
+    "id": "sigrika-073"
+  },
+  {
+    "title": "将发现记进方格小册",
+    "group": "探险",
+    "id": "sigrika-074"
+  },
+  {
+    "title": "拍拍小背包确认拉链",
+    "group": "探险",
+    "id": "sigrika-075"
+  },
+  {
+    "title": "翻开装着标本的小盒",
+    "group": "探险",
+    "id": "sigrika-076"
+  },
+  {
+    "title": "用软刷扫清石上的细纹",
+    "group": "探险",
+    "id": "sigrika-077"
+  },
+  {
+    "title": "把两块图板拼成完整路线",
+    "group": "探险",
+    "id": "sigrika-078"
+  },
+  {
+    "title": "蹲下端详地上的小芽",
+    "group": "探险",
+    "id": "sigrika-079"
+  },
+  {
+    "title": "收起纸地图招手回家",
+    "group": "探险",
+    "id": "sigrika-080"
+  },
+  {
+    "title": "往透明杯里放两片柑橘",
+    "group": "茶歇",
+    "id": "sigrika-081"
+  },
+  {
+    "title": "端起温茶轻轻吹凉",
+    "group": "茶歇",
+    "id": "sigrika-082"
+  },
+  {
+    "title": "把蜂蜜慢慢淋在松饼上",
+    "group": "茶歇",
+    "id": "sigrika-083"
+  },
+  {
+    "title": "轻转小勺拌匀莓果酱",
+    "group": "茶歇",
+    "id": "sigrika-084"
+  },
+  {
+    "title": "把紫色糖纸折成小花",
+    "group": "茶歇",
+    "id": "sigrika-085"
+  },
+  {
+    "title": "拿模具压出菱形饼干",
+    "group": "茶歇",
+    "id": "sigrika-086"
+  },
+  {
+    "title": "捧着小点心闻一闻",
+    "group": "茶歇",
+    "id": "sigrika-087"
+  },
+  {
+    "title": "用果叉分出一小块蛋糕",
+    "group": "茶歇",
+    "id": "sigrika-088"
+  },
+  {
+    "title": "把两块小饼干整齐叠起",
+    "group": "茶歇",
+    "id": "sigrika-089"
+  },
+  {
+    "title": "在杯边挂上一片金橘",
+    "group": "茶歇",
+    "id": "sigrika-090"
+  },
+  {
+    "title": "端稳小盘邀请你尝尝",
+    "group": "茶歇",
+    "id": "sigrika-091"
+  },
+  {
+    "title": "用纸巾擦掉鼻尖的糖粉",
+    "group": "茶歇",
+    "id": "sigrika-092"
+  },
+  {
+    "title": "轻敲装糖果的金属罐",
+    "group": "茶歇",
+    "id": "sigrika-093"
+  },
+  {
+    "title": "把茶壶盖上的丝带系好",
+    "group": "茶歇",
+    "id": "sigrika-094"
+  },
+  {
+    "title": "将一枚硬糖藏进掌心",
+    "group": "茶歇",
+    "id": "sigrika-095"
+  },
+  {
+    "title": "把最漂亮的那块留给你",
+    "group": "茶歇",
+    "id": "sigrika-096"
+  }
+]

@@ -641,7 +641,7 @@ _ = Timer.scheduledTimer(withTimeInterval: 0.5, repeats: false) { _ in
     if let library = host.sprite.clipLibrary, library.clips["牵着线放风筝"] != nil {
       check(
         library.clips.count == 109 && host.sprite.playClip("牵着线放风筝")
-          && host.sprite.activeClip?.frames.count == 24, "full_109_action_library_plays_native_clip"
+          && (host.sprite.activeClip?.drawnCels.count ?? 0) >= 8, "full_109_action_library_plays_native_clip"
       )
       check(host.sprite.clipLayer.animation(forKey: "frames") != nil, "custom_clip_uses_its_frame_rate")
       let firstRect = host.sprite.clipLayer.presentation()?.contentsRect

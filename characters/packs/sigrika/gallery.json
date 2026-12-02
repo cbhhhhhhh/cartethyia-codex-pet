@@ -1,0 +1,74 @@
+[
+  {
+    "id": "calm-0",
+    "title": "抱着符册",
+    "description": "抱着符册",
+    "mood": "calm"
+  },
+  {
+    "id": "calm-1",
+    "title": "整理双辫",
+    "description": "整理双辫",
+    "mood": "calm"
+  },
+  {
+    "id": "curious-0",
+    "title": "符片的缺口",
+    "description": "符片的缺口",
+    "mood": "curious"
+  },
+  {
+    "id": "curious-1",
+    "title": "这是什么纹路",
+    "description": "这是什么纹路",
+    "mood": "curious"
+  },
+  {
+    "id": "happy-0",
+    "title": "捧起金色菱符",
+    "description": "捧起金色菱符",
+    "mood": "happy"
+  },
+  {
+    "id": "happy-1",
+    "title": "两手比心",
+    "description": "两手比心",
+    "mood": "happy"
+  },
+  {
+    "id": "focused-0",
+    "title": "认真临摹",
+    "description": "认真临摹",
+    "mood": "focused"
+  },
+  {
+    "id": "focused-1",
+    "title": "复核符线",
+    "description": "复核符线",
+    "mood": "focused"
+  },
+  {
+    "id": "sad-0",
+    "title": "擦去一笔",
+    "description": "擦去一笔",
+    "mood": "sad"
+  },
+  {
+    "id": "sad-1",
+    "title": "我陪你重画",
+    "description": "我陪你重画",
+    "mood": "sad"
+  },
+  {
+    "id": "calm-2",
+    "title": "帽饰轻轻响",
+    "description": "帽饰轻轻响",
+    "mood": "calm"
+  },
+  {
+    "id": "happy-2",
+    "title": "把金光送给你",
+    "description": "把金光送给你",
+    "mood": "happy"
+  }
+]

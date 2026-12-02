@@ -101,3 +101,9 @@ AppKit 的 LSUIElement 应用包含透明无边框 NSPanel、菜单栏入口和 
 - `scripts/plugin.py` 根据每台 Mac 的安装位置生成本地 marketplace、hooks、MCP 清单和 skill。GitHub Release 分发 arm64 应用和安装器。角色基础图集和预渲染动作随应用提供，同名用户角色包可覆盖默认资源。
 
 本机通过 Apple SDK 确认存在 Focus Status API，自动读取需要应用能力和用户授权，当前独立本地签名版提供手动专注开关并在真实工作期间抑制碎碎念。[Apple 对 Focus 授权和应用能力的说明](https://developer.apple.com/documentation/UserNotifications/handling-communication-notifications-and-focus-status-updates)
+
+## macOS 0.3.1 角色库与动作播放
+
+随包卡提和莉莉位于 `art/pets/`。五位可下载角色的离线卡片位于 `characters/catalog/`，完整角色源位于 `characters/packs/`。首次下载与更新经相同的公开索引、SHA-256 与角色包导入流程，选中卡片、安装和切换角色分别处理。
+
+动作的 20 Hz 时间表决定绘制帧的曝光和停顿。点播完整播放到同一张常态画帧。被其他动作打断时，播放器从当前已经显示的位置挑选真实收势画帧接入下一段；它保留工作状态的即时性。桌面双窗口和网页舞台按共同的开始时间、循环标志与逐帧时间表驱动。[角色包格式](docs/CHARACTER-PACKS.md)

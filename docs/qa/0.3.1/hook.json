@@ -1,0 +1,8 @@
+{
+  "executable": "installed",
+  "first_ms": 6.333,
+  "samples": 62,
+  "median_ms": 4.377,
+  "p95_ms": 5.426,
+  "max_ms": 6.004
+}

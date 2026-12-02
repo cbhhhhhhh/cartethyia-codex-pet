@@ -31,10 +31,10 @@ extension Host {
     let direction: CGFloat = right < 70 ? -1 : left < 70 ? 1 : (automatic ? facingRight : Bool.random()) ? 1 : -1
     let distance = min(motion == "float" ? 70.0 : 126.0, max(0, direction > 0 ? right : left))
     let rise = min(44.0, max(0, region.maxY - size.height - start.y))
-    let begin = uptime
+    let begin = max(uptime,sprite.activeClip?.start ?? uptime)
     flight = Timer.scheduledTimer(withTimeInterval: 1 / 30, repeats: true) { [weak self] _ in
       guard let self = self else { return }
-      let t = min(1, (self.uptime - begin) / duration)
+      let t = max(0,min(1, (self.uptime - begin) / duration))
       guard self.sprite.activeClip?.key == name, !self.sprite.held, !self.sleeping,
         self.overlay.isVisible, self.s.status == "idle" else { self.settle(); return }
       let offset = motion == "return" ? sin(.pi * t) : t*t*(3-2*t)

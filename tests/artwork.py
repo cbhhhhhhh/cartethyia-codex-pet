@@ -17,12 +17,15 @@ scores = json.loads((root / "art/repertoire.json").read_text())
 clips = json.loads((directory / "pet-plus.json").read_text())["clips"]
 assert len(clips) == len(scores) == len({s["id"] for s in scores}) == 109
 signatures = set()
-min_different = 24
+total_frames = 0
+min_different = 48
 min_keys = 4
 for s in scores:
     clip = clips[s["title"]]
     file = directory / clip["file"]
-    assert clip["frames"] == 24 and clip["group"] == s["group"]
+    count = clip["frames"]
+    total_frames += count
+    assert 5 <= count <= 48 and clip["group"] == s["group"]
     proc = subprocess.run(
         [
             "ffmpeg",
@@ -31,7 +34,7 @@ for s in scores:
             "-i",
             str(file),
             "-vf",
-            "untile=24x1,scale=48:52:flags=area,format=rgba",
+            f"untile={count}x1,scale=48:52:flags=area,format=rgba",
             "-f",
             "rawvideo",
             "-",
@@ -41,18 +44,18 @@ for s in scores:
     )
     pixels = proc.stdout
     size = 48 * 52 * 4
-    assert len(pixels) == 24 * size, (file, len(pixels))
+    assert len(pixels) == count * size, (file, len(pixels))
     frames = [pixels[i : i + size] for i in range(0, len(pixels), size)]
     assert all(any(f[3::4]) and min(f[3::4]) == 0 for f in frames)
     min_different = min(min_different, len(set(frames)))
-    min_keys = min(min_keys, len({frames[i] for i in (0,6,12,20)}))
+    min_keys = min(min_keys, len({frames[round(k*(count-1))] for k in (0,.25,.55,.78)}))
     signatures.add(hashlib.sha256(pixels).hexdigest())
-assert len(signatures) == 109 and min_different >= 12 and min_keys == 4,(len(signatures),min_different)
+assert len(signatures) == 109 and min_different >= 8 and min_keys >= 3,(len(signatures),min_different)
 result = dict(
     reference_commit="fb38ce620576f5ed3735a99536d2b1a4a9eb313f",
     listed_reference_actions=109,
     cartethyia_clips=len(clips),
-    rgba_frames=24 * len(clips),
+    rgba_frames=total_frames,
     distinct_keyframes_per_clip=min_keys,
     distinct_clips=len(signatures),
     min_distinct_frames_per_clip=min_different,

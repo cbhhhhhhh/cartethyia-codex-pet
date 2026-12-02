@@ -94,11 +94,42 @@ func exercise022() {
   check(!right.isEmpty && right != plan.categories.last!.actions,"direction_skips_text_category")
   _=host.sprite.playClip("拉一段小提琴")
   let clip=host.sprite.activeClip!
+  _ = wait { host.sprite.displayedClip === clip }
   host.windowImage.display(host.sprite)
   let secondaryLayer=host.windowImage.layer?.sublayers?.first(where:{$0.animation(forKey:"frames") != nil})
   let primary=host.sprite.clipLayer.animation(forKey:"frames") as? CAKeyframeAnimation
   let secondary=secondaryLayer?.animation(forKey:"frames") as? CAKeyframeAnimation
-  check(clip.duration==15.5 && primary?.values?.count==clip.timeline.count && secondary?.values?.count==primary?.values?.count,"two_windows_share_long_timeline")
+  check(clip.duration >= 5.5 && clip.duration <= 8.5 && primary?.values?.count==clip.timeline.count+1 && secondary?.values?.count==primary?.values?.count && primary?.keyTimes?.last==1,"two_windows_share_long_timeline")
+  check(primary?.repeatCount==1 && secondary?.repeatCount==1,"one_shot_runs_once_in_both_windows")
+  let last = clip.frames.count-1
+  let middle = last/2
+  func probeClip(loops: Bool) -> ClipPlayer {
+    ClipPlayer(key:"phase-test",frames:clip.frames,atlas:clip.atlas,fps:4,
+               start:ProcessInfo.processInfo.systemUptime-1.3,timeline:[0,1,middle,last],loops:loops,drawnCels:[0,1,middle,last])
+  }
+  let once = probeClip(loops:false), repeating = probeClip(loops:true)
+  check(once.frame(atElapsed:-0.5)==0 && once.frame(atElapsed:0.5)==middle &&
+        once.frame(atElapsed:1)==last && once.frame(atElapsed:5.3)==last,"single_action_holds_final_cel")
+  check(repeating.frame(atElapsed:1)==0 && repeating.frame(atElapsed:1.3)==1,"continuous_action_wraps")
+  let exiting = once.recovery(at:once.start+0.5)
+  check(exiting != nil && exiting?.timeline.first==middle &&
+        [0,last].contains(exiting!.timeline.last!) && exiting!.duration <= 1.0/3 &&
+        exiting!.atlas === once.atlas,"interrupt_uses_only_original_cels_to_reach_rest")
+  let restored = CALayer()
+  repeating.install(on:restored,scale:2)
+  check(restored.animation(forKey:"frames")?.repeatCount == .infinity,"cyclic_layer_repeats")
+  once.install(on:restored,scale:2)
+  check(restored.animation(forKey:"frames")==nil && abs(restored.contentsRect.minX-Double(last)/Double(clip.frames.count))<0.0001,
+        "reopened_layer_holds_expired_action")
+  for (pack, first, second) in [("cartethyia","提裙行骑士礼","侧耳听风"),("lily","轻闻指间的百合","害羞藏进花束")] {
+    let sample = Sprite(frame: NSRect(x:0,y:0,width:192,height:208))
+    check(sample.load(pack) && sample.playClip(first), "\(pack)_loads_sample_one_shot")
+    let performance = sample.activeClip!
+    check(!performance.loops && performance.frame(atElapsed: performance.duration + 0.3)==performance.timeline.last &&
+          sample.playClip(second) && sample.activeClip?.key==second, "\(pack)_finishes_and_joins_following_action")
+    sample.pose("idle")
+    check(sample.activeClip == nil && sample.row==0 && sample.currentImage != nil, "\(pack)_returns_to_visible_idle")
+  }
   let petDir=Bundle.main.resourceURL!.appendingPathComponent("pets/cartethyia")
   let frame=NSBitmapImageRep(data:try! Data(contentsOf:petDir.appendingPathComponent("display/0-0.webp")))!
   check(frame.pixelsWide==384 && frame.pixelsHigh==416 && clip.atlas.height==312,"retina_and_action_dimensions")
@@ -123,8 +154,13 @@ func exercise022() {
   check(host.presentedWork=="review","result_delivered_after_five_seconds")
   status("waiting-for-approval","等你点头")
   let pending=host.sprite.activeClip!.key
+  spin(0.24)
   host.workPose()
   check(host.sprite.activeClip?.key != pending,"waiting_rotates_within_slot")
+  if !NSWorkspace.shared.accessibilityDisplayShouldReduceMotion && host.overlay.isVisible {
+    let blends = host.sprite.layer?.sublayers?.filter { $0.animation(forKey:"blend") != nil } ?? []
+    check(blends.isEmpty && host.sprite.displayedClip != nil,"work_clips_join_without_alpha_blending_or_intermediate_base_pose")
+  }
   status("working","继续做事")
   host.handle(["roleToken":host.roleToken,"type":"whisper","text":"陪你一会儿","emotion":"happy","action":"idle","picture":"happy-1"])
   check(host.card.picture=="happy-1" && plan.whisper.contains(host.sprite.activeClip!.key),"work_whisper_has_selected_art_and_speech_motion")

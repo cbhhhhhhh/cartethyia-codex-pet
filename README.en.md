@@ -4,9 +4,9 @@
 
 <p align="center"><img src="docs/v21-icon.png" width="112" height="112" alt="Cartethyia app icon"></p>
 
-<h1 align="center">Codex Pet Plus · Cartethyia &amp; Lily</h1>
+<h1 align="center">Codex Pet Plus · Wuthering Waves companions</h1>
 
-<p align="center">Bring Cartethyia or Lily from <em>Wuthering Waves</em> to your desktop while Codex works.</p>
+<p align="center">Chat with your <em>Wuthering Waves</em> companion and watch her react as Codex works.</p>
 
 <p align="center">
   <img src="https://img.shields.io/github/v/release/cbhhhhhhh/cartethyia-codex-pet?style=flat-square&amp;label=release&amp;color=476b5e" alt="Latest release">
@@ -15,7 +15,7 @@
 
 ## 📸 Interface preview
 
-<p align="center"><img src="docs/qa/0.3.0/library.png" width="580" alt="Character Library previewing Lily while Cartethyia remains active"><br><sub>The macOS character library. Select a character and an action to preview before switching.</sub></p>
+<p align="center"><img src="docs/qa/0.3.1/library.png" width="590" alt="Character Library showing installed and downloadable characters"><br><sub>Open Character Library, select a companion and choose Download character pack. Switch whenever you are ready.</sub></p>
 
 <table width="100%">
   <tr>
@@ -42,21 +42,22 @@
 
 ## ✨ Features in action
 
-<p align="center"><img src="docs/qa/0.3.0/characters.webp" width="328" alt="Cartethyia and Lily"><br><sub>A greeting, an instrument and a work animation from each shipped pack.</sub></p>
+<p align="center"><img src="docs/qa/0.3.1/lineup.webp" width="890" alt="Phrolova, Phoebe, Denia, Shorekeeper and Sigrika"><br><sub>Five optional companions in macOS 0.3.1. Each has her own actions, illustrations and dialogue persona.</sub></p>
 
-<p align="center">
-  <img src="docs/qa/0.2.0/actions.gif" width="546" alt="Cartethyia curtsies, writes in a notebook and unties the ribbon on a gift"><br>
-  <sub>A curtsy, a handwritten note and an unwrapped gift from the macOS 0.2.0 animation library</sub>
-</p>
+[Cartethyia and Lily at 1×](docs/qa/0.3.1/motion-sample.mp4) · [Watch the five downloadable companions](docs/qa/0.3.1/new-companions.mp4) · [Dialogue illustration gallery](docs/qa/0.3.1/gallery.webp)
+
+<p align="center"><img src="docs/qa/0.3.1/current-actions.webp" width="600" alt="Cartethyia curtsies then listens while Lily smells and hides behind her flowers"><br><sub>Original playback speed, including the return to idle. Drawn directly from the macOS 0.3.1 release atlases.</sub></p>
 
 | Feature | What you can do |
 | --- | --- |
 | Desktop gestures | Drag slowly to leave Cartethyia in the middle of the screen. Draw a quick circle and release to send her bouncing off an edge. Click through the transparent space around her. |
 | Work updates | Her pose changes as Codex thinks, uses tools, waits for approval and finishes a task. Click a completion bubble to return to its chat. In 0.2.0, a subagent can finish while the main task keeps running. Cartethyia celebrates when the main turn ends. |
-| Character library | Cartethyia and Lily each have 109 action clips, ten dialogue illustrations and a unique persona. Preview actions, switch companions, import a local pack or check a single character for updates. |
+| Character library | Cartethyia and Lily are bundled with 109 actions and 10 dialogue illustrations each. On Mac, five optional companions each add 96 actions and 12 illustrations. Preview, download, switch or update a single character. |
 | Chat and idle chatter | Mac starts in reminder-only mode. Enable your Codex account or a compatible API in Settings. Streaming replies, editable personas, interruption and multi-turn memory are scoped to the selected character. |
 | Quiet hours and profiles | Idle chatter is off by default. Set an interval and quiet hours when you enable it. Focus and mute pause it. Each pet profile keeps its own persona and conversation memory. |
 | Quotas and usage | In 0.2.0, **Account quota** shows the remaining allowance and reset time. **Current task usage** breaks out tokens for the main task, its subagents and the companion. Credit and cost figures appear when the official service supplies them. |
+
+**macOS 0.3.1**　Cartethyia and Lily take a moment to settle after a bow, a wave or a quiet gesture. The Mac player uses sharp, individually drawn poses and the same timing in the library, desktop and browser stage. [Release notes](docs/RELEASE-0.3.1.md) · [Mac acceptance](docs/QA-0.3.1.md)
 
 **macOS / Windows 0.3.0**　Both installers include Cartethyia and Lily. In the library, preview Lily turning a glass dropper before you switch. When you return to Cartethyia, you can pick up your earlier conversation. [Release notes](docs/RELEASE-0.3.0.md) · [Mac acceptance report](docs/QA-0.3.0.md) · [Windows acceptance](docs/QA-WINDOWS-0.3.0.md)
 
@@ -83,7 +84,7 @@ The local **pet-plus** plugin listens for turn, tool and approval events through
 
 | Platform | Current release | OS and architecture | Tested configuration |
 | --- | --- | --- | --- |
-| macOS | **0.3.0** | macOS 27.2 or later on Apple Silicon (M-series) | Apple M4 running macOS 27.2.1 |
+| macOS | **0.3.1** | macOS 27.2 or later on Apple Silicon (M-series) | Apple M4 running macOS 27.2.1 |
 | Windows | **0.3.0** | Windows 10 version 1809 (build 17763) or later, or Windows 11, on x64 | Windows 11 Pro, build 22631, x64 |
 
 Work updates and plugin tools require local Codex with plugin support. Reminder-only mode uses no language model. Chat sends the active character’s persona, recent messages and chosen attachment to the provider you enable.
@@ -93,21 +94,21 @@ Work updates and plugin tools require local Codex with plugin support. Reminder-
 | Platform | Current installer | Checksums |
 | --- | --- | --- |
 | Windows x64 | [Download Windows 0.3.0](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.3.0/Codex-Pet-Plus-0.3.0-Windows-x64-Setup.exe) | [Windows SHA-256](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.3.0/SHA256SUMS-Windows.txt) |
-| Mac · Apple Silicon | [Download Mac 0.3.0 DMG](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.3.0/Codex-Pet-Plus-0.3.0-macOS-arm64.dmg) | [Mac SHA-256](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.3.0/Codex-Pet-Plus-0.3.0-macOS-arm64.dmg.sha256) |
+| Mac · Apple Silicon | [Download Mac 0.3.1 DMG](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.3.1/Codex-Pet-Plus-0.3.1-macOS-arm64.dmg) | [Mac SHA-256](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.3.1/Codex-Pet-Plus-0.3.1-macOS-arm64.dmg.sha256) |
 
-**macOS**　Open the DMG, drag **Codex Pet Plus** to Applications and launch the installed app. For an upgrade, quit the old app and replace the copy in its original location. The welcome window registers the local Codex plugin and lets you choose a character, placement and chat mode. This build is locally signed. [Mac installation and removal](docs/INSTALL-macOS.md) · [0.3.0 acceptance](docs/QA-0.3.0.md)
+**macOS**　Open the DMG, drag **Codex Pet Plus** to Applications and launch the installed app. For an upgrade, quit the old app and replace the copy in its original location. The welcome window registers the local Codex plugin and lets you choose a character, placement and chat mode. This build is locally signed. [Mac installation and removal](docs/INSTALL-macOS.md) · [0.3.1 acceptance](docs/QA-0.3.1.md)
 
 **Windows**　Double-click the EXE to install for your account. Run it over 0.2.2 to keep personas, model choices, chats, memories, shortcuts and to-dos. Choose a character and placement in the welcome window. Open Codex Pet Plus again from Start for settings, or uninstall from **Settings → Apps → Installed apps**. [Windows guide](docs/WINDOWS.md) · [On-device acceptance](docs/QA-WINDOWS-0.3.0.md) · [Settings screenshots](docs/qa/windows-0.3.0/settings/README.md)
 
 **[Go to GitHub Releases](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases)**
 
-**Character downloads**　[Cartethyia 1.0.0](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/tag/pack-cartethyia-v1.0.0) · [Lily 1.0.0](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/tag/pack-lily-v1.0.0) · [Pack format / 角色包格式](docs/CHARACTER-PACKS.md)
+**Character downloads**　[Cartethyia 1.1.0](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/tag/pack-cartethyia-v1.1.0) · [Lily 1.1.0](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/tag/pack-lily-v1.1.0) · [Phrolova 1.0.0](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/tag/pack-phrolova-v1.0.0) · [Phoebe 1.0.0](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/tag/pack-phoebe-v1.0.0) · [Denia 1.0.0](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/tag/pack-denia-v1.0.0) · [Shorekeeper 1.0.0](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/tag/pack-shorekeeper-v1.0.0) · [Sigrika 1.0.0](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/tag/pack-sigrika-v1.0.0) · [Pack format / 角色包格式](docs/CHARACTER-PACKS.md)
 
 ## 🗂️ Project structure
 
 ```text
 art/         Character sprite sheets, app icons and animation clips
-characters/  Public per-character update catalog and SHA-256 hashes
+characters/  Offline library cards, optional pack sources, public update catalog and hashes
 src/         Native macOS UI and services for events, chat and reminders
   mcp.py     The three pet-plus MCP tools
   web/       Optional local browser stage and bubble illustrations
@@ -122,4 +123,4 @@ Further reading in Chinese · [macOS user guide](docs/GUIDE-macOS.md) · [Window
 
 ## 📄 License
 
-The project's original software is licensed under the **MIT License**. Cartethyia and Lily are characters from Kuro Games’ *Wuthering Waves*. The character illustrations, icons and derived animations remain subject to their respective rights. Bundled runtimes, models and third-party components carry their own licenses. [MIT License](LICENSE) · [Artwork and dependency notices](NOTICE) · [Windows third-party licenses](windows/THIRD-PARTY.txt)
+The project's original software is licensed under the **MIT License**. The seven companions are characters from Kuro Games’ *Wuthering Waves*. The character illustrations, icons and derived animations remain subject to their respective rights. Bundled runtimes, models and third-party components carry their own licenses. [MIT License](LICENSE) · [Artwork and dependency notices](NOTICE) · [Windows third-party licenses](windows/THIRD-PARTY.txt)

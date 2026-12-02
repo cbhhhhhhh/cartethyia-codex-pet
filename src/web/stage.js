@@ -242,7 +242,7 @@ async function listCard(kind) {
 let clips = {},
   clipName = "",
   clipURL = "",
-  clipStarted = 0;
+  clipStarted = 0, clipStamp = null;
 function showPortrait(target, id, size) {
   const requestedRole=state.roleToken;
   api("picture/"+encodeURIComponent(id)).then(r=>r.ok?r.blob():Promise.reject()).then(blob=>{
@@ -308,25 +308,60 @@ function libraryCard() {
   );
   position();
 }
+function frameAt(spec, started, loop, clock=performance.now()) {
+  const ticks=Math.max(0,Math.floor((clock-started)*Math.max(1,spec.fps||8)/1000));
+  const line=spec.timeline, n=line?.length||spec.frames;
+  const i=loop ? ticks%n : Math.min(ticks,n-1);
+  return line?.length ? line[i] : i;
+}
+function paintCel(spec, cell) {
+  pet.style.backgroundPosition=(spec.frames>1 ? 100*cell/(spec.frames-1) : 0)+"% 0%";
+}
+let clipLoop=false, returning=false;
+async function finishVisibleCel() {
+  const spec=clips[clipName], anchors=spec?.drawnCels;
+  if(!anchors?.length || document.hidden || matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  const cell=frameAt(spec,clipStarted,clipLoop);
+  if(cell===0 || cell===spec.frames-1)return;
+  const left=anchors.filter(v=>v<cell).reverse(),right=anchors.filter(v=>v>cell);
+  const route=[cell,...(left.length<right.length?left:right)], count=Math.min(5,route.length);
+  returning=true;
+  try {
+    for(let i=0;i<count;i++) {
+      paintCel(spec,route[Math.round(i*(route.length-1)/Math.max(1,count-1))]);
+      await new Promise(resolve=>setTimeout(resolve,1000/15));
+    }
+  } finally {returning=false;}
+}
 async function selectArt(action) {
-  const name = action?.startsWith("clip:") ? action.slice(5) : "";
-  if (name === clipName) return;
-  if (clipURL) {
-    URL.revokeObjectURL(clipURL);
-    clipURL = "";
+  const name=action?.startsWith("clip:") ? action.slice(5) : "";
+  const stamp=Number(state.clipStart)||0;
+  if(name===clipName && stamp===clipStamp)return;
+  let incoming="";
+  if(name && clips[name]) {
+    if(name===clipName && clipURL)incoming=clipURL;
+    else {
+      const response=await api("clip/"+encodeURIComponent(name));
+      if(!response.ok)throw Error("无法读取动作");
+      incoming=URL.createObjectURL(await response.blob());
+      const img=new Image();img.src=incoming;
+      try {await img.decode();} catch(error) {URL.revokeObjectURL(incoming);throw error;}
+    }
   }
-  clipName = "";
-  if (name && clips[name]) {
-    const response = await api("clip/" + encodeURIComponent(name));
-    clipURL = URL.createObjectURL(await response.blob());
-    clipName = name;
-    clipStarted = performance.now();
-    pet.style.backgroundImage = "url(" + clipURL + ")";
-    pet.style.backgroundSize = clips[name].frames * 100 + "% 100%";
-  } else if (atlas) {
-    pet.style.backgroundImage = "url(" + atlas + ")";
-    pet.style.backgroundSize = "800% " + heightRows * 100 + "%";
+  await finishVisibleCel();
+  const old=clipURL;
+  clipURL=incoming;clipName=incoming ? name : "";clipStamp=stamp;
+  clipLoop=state.clipLoop===true;
+  if(incoming) {
+    clipStarted=performance.now()-(stamp>0?Date.now()-stamp:0);
+    pet.style.backgroundImage="url("+incoming+")";
+    pet.style.backgroundSize=clips[name].frames*100+"% 100%";
+    paintCel(clips[name],frameAt(clips[name],clipStarted,clipLoop));
+  } else if(atlas) {
+    pet.style.backgroundImage="url("+atlas+")";
+    pet.style.backgroundSize="800% "+heightRows*100+"%";
   }
+  if(old && old!==incoming)URL.revokeObjectURL(old);
 }
 function act(op) {
   if (op === "library") {
@@ -529,11 +564,9 @@ function paint() {
   if (document.hidden) return;
   let delay = 170;
   if (atlas && clipName && clips[clipName]) {
-    const {frames, fps = 8, timeline} = clips[clipName];
-    delay = 1000 / Math.max(1, Math.min(30, fps));
-    const tick = Math.floor((performance.now() - clipStarted) / delay);
-    const cell = timeline?.length ? timeline[tick % timeline.length] : tick % frames;
-    pet.style.backgroundPosition = (frames > 1 ? 100 * cell / (frames - 1) : 0) + "% 0%";
+    const spec=clips[clipName];
+    delay=1000/Math.max(1,Math.min(30,spec.fps||8));
+    if(!returning)paintCel(spec,frameAt(spec,clipStarted,clipLoop));
   } else if (atlas) {
     frame=(frame+1)%counts[row];
     pet.style.backgroundPosition = (frame/7)*100 + "% " + (row/(heightRows-1))*100 + "%";

@@ -2,6 +2,7 @@
 
 | 版本 | 平台 | 发行内容 |
 | --- | --- | --- |
+| [0.3.1](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/tag/v0.3.1) | macOS · Apple Silicon | 卡提、莉莉各 109 个动作重新定时及补帧；五位新角色按需下载，每位 96 个点播动作、12 张插画。支持从角色库下载后独立切换。[发行说明](docs/RELEASE-0.3.1.md) · [Mac 验收](docs/QA-0.3.1.md) |
 | [0.3.0](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/tag/v0.3.0) | macOS · Apple Silicon、Windows x64 | 卡提与莉莉角色包 1.0.0，各 109 个动作与 10 张配图。独立人设与记忆、动作预览、本地导入、单角色更新，本地签名 DMG 与首次引导。聊天支持 Codex 账户和兼容 API。[发行说明](docs/RELEASE-0.3.0.md) · [Mac 验收](docs/QA-0.3.0.md) · [Windows 真机验收](docs/QA-WINDOWS-0.3.0.md) · [Windows 构建源码](https://github.com/cbhhhhhhh/cartethyia-codex-pet/tree/18c344c870fbea4c2737e34ebd7356976ef349e4) |
 | [0.2.2](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/tag/v0.2.2) | macOS · Apple Silicon、Windows x64 | 窗内拖放和反弹、高清角色与六种动作时长、工作与聊天分档选图、人设粘贴和保持上次显示位置的关闭选项。[本版说明](docs/RELEASE-0.2.2.md) · [Mac 验收](docs/QA-0.2.2.md) · [Windows 真机验收](docs/QA-WINDOWS-0.2.2.md) |
 | [0.2.1](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/tag/v0.2.1) | macOS · Apple Silicon、Windows x64 | 动作过渡、悬停配图预览、三种显示位置、按 token 定价的本日费用提醒、数字设置与禁用词迁移。[本版说明](docs/RELEASE-0.2.1.md) · [Windows 实测](docs/QA-WINDOWS-0.2.1.md) · [Windows 构建源码](https://github.com/cbhhhhhhh/cartethyia-codex-pet/tree/8518b126443796a63a9fe8b9f00c380bd5f98e8b) |
@@ -15,5 +16,5 @@
 ## 后续版本如何发布
 
 1. 在 `scripts/build.sh` 更新 macOS 的版本号与构建号，按本次改动补充测试，并写一份对应版本的发行说明。
-2. 运行 `./scripts/package-macos.sh`，从生成的 ZIP 测试安装、升级、回退及卸载。将经过验收的提交打上 `v主版本.次版本.修订号` 标签。
+2. 运行 `./scripts/package-macos.sh`，从生成的 DMG 测试安装、升级、回退及卸载。将经过验收的提交打上 `v主版本.次版本.修订号` 标签。
 3. 在该标签的 GitHub Release 上传安装包和本次生成的校验文件，写明支持的平台和安装步骤。README 的安装栏链接到已验收的平台资产与校验文件，本表使用每个版本的固定链接。某个平台验收通过后再提供该平台的下载地址。

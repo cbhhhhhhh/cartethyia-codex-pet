@@ -1,0 +1,9 @@
+{
+  "id": "phrolova",
+  "displayName": "Phrolova",
+  "description": "执红花与指挥棒的银发乐手，轻轻落下手腕，把陪伴藏进节拍。",
+  "spritesheetPath": "spritesheet.webp",
+  "spriteVersionNumber": 2,
+  "displayTiles": "display",
+  "displayBaseSHA256": "c941cea09e55329691a2cc43ceadd536b25fe56821b192a76de2614b7a4e963f"
+}

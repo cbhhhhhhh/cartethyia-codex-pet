@@ -1,0 +1,9 @@
+{
+  "id": "denia",
+  "displayName": "Denia",
+  "description": "粉蓝卷发的小小解谜搭档，怀里总藏着绒偶和一点俏皮心思。",
+  "spritesheetPath": "spritesheet.webp",
+  "spriteVersionNumber": 2,
+  "displayTiles": "display",
+  "displayBaseSHA256": "27ff359be4ca141e9bbf19545596796cd744532c0387c4f0ae5ebb7dc10dced5"
+}

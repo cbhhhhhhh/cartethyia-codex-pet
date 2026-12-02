@@ -1,17 +1,35 @@
 # Character packs · 角色包
 
-Codex Pet Plus 0.3.0 uses schema version 1. The app, its local Codex plugin, and each character have separate versions. Cartethyia and Lily both start at 1.0.0. Open **角色库** in the menu bar or the pet menu. Select a card and an action to preview it. **切换到** changes your displayed character. **导入本地角色包** accepts a data-only `.petpack` file. **检查角色更新** reads the public GitHub catalog only when pressed. If a newer version exists, a second click downloads it.
+Codex Pet Plus 0.3.1 uses character manifest schema version 1. The app, its local Codex plugin, and each character have separate versions. Mac bundles Cartethyia and Lily 1.1.0. Five additional companions are offered at 1.0.0. Choose **下载角色包** on a catalog card to install one. Open **角色库** in the menu bar or the pet menu. Select a card and an action to preview it. **切换到** changes your displayed character. **导入本地角色包** accepts a data-only `.petpack` file. **检查角色更新** reads the public GitHub catalog only when pressed. If a newer version exists, a second click downloads it.
 
 Each pack contains `character.json` (stable ID, localized names, version, default persona, cover and action aliases), `pet.json`, `spritesheet.webp`, `display/`, `pet-plus.json`, `clips/`, `repertoire.json`, `behavior.json`, `gallery.json`, and `portraits/`. The ZIP-format distribution also includes SHA-256 hashes for individual files. The public index pins the download hash. Imported packs contain JSON, PNG and WebP only. They cannot register hooks, run commands or set API credentials.
 
 The 192 × 208 cells in the base atlas use the Codex state order. Two additional rows hold 16 clockwise gaze directions starting at north. A clip defines a file, frame count, FPS and a timeline of zero-based frame indices. The public samples are buildable examples.
 
 ```sh
-python3 -B src/characters.py export art/pets/lily Lily-1.0.0.petpack
+python3 -B src/characters.py export art/pets/lily Lily-1.1.0.petpack
 python3 -B scripts/package-characters.py
 ```
 
 A new version of an existing ID installs to a separate immutable directory and atomically selects it. Identical re-imports are idempotent. Older versions and conflicting content under an existing version number are rejected. A pack update preserves persona overrides, animation preferences, archived chats and memories. User data stays in the selected local profile. Loose standard Codex sprites in `~/.codex/pets` remain selectable.
+
+## 可下载角色 · Optional characters
+
+| 角色 | 角色包版本 | 角色库中的两个动作 | Signature gestures |
+| --- | --- | --- | --- |
+| 弗洛洛 · Phrolova | 1.0.0 | 托花起拍、回腕带出一串弱拍 | Cue the first beat with a flower, then conduct a quieter phrase. |
+| 菲比 · Phoebe | 1.0.0 | 把帽檐向上轻轻一挑、手杖尖描出一弯光 | Tip her hat and draw an arc of light with her staff. |
+| 达妮娅 · Denia | 1.0.0 | 红手套掩口打个哈欠、顺着脸颊滑下指尖 | Hide a yawn behind her glove and brush her cheek. |
+| 守岸人 · The Shorekeeper | 1.0.0 | 让蓝蝶从指尖起飞、目送蓝蝶落回掌心 | Release a blue butterfly and watch it return to her palm. |
+| 西格莉卡 · Sigrika | 1.0.0 | 指尖描出一枚金色菱符、把完成的符印捧在心口 | Trace a golden diamond and hold the finished symbol to her heart. |
+
+[五人原速动作 / Five companions in motion](qa/0.3.1/new-companions.mp4) · [配图选录 / Dialogue illustration gallery](qa/0.3.1/gallery.webp)
+
+## Motion and optional downloads
+
+A version 4 motion manifest supplies each clip’s lossless horizontal atlas, a 20 Hz exposure timeline and the sorted `drawnCels` indices. An exposure may hold a drawing for several ticks. Registration frames keep an entire drawing on integer pixels. One-shot actions begin and end on the character’s neutral drawing. Use the manifest’s sequence and holds when porting a player. [Release motion sample](qa/0.3.1/motion-sample.mp4) · [Raw sheets and rebuilding a pack](../art/choreography031/README.md).
+
+Mac ships the two built-in packs and five preview cards in `characters/catalog/`. Full sources for optional packs live in `characters/packs/`. The first download and later updates use the same public index, archive hashes and importer. Selecting or downloading a card keeps the current desktop character active until the user switches.
 
 ## 本地目录
 

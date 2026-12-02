@@ -1,0 +1,11 @@
+{
+  "start_thinking_ms": 7.5,
+  "tool_working_ms": 7.6,
+  "switch_and_child_stop_preserved_root_work": true,
+  "approval_ms": 10.6,
+  "interrupt_idle_ms": 9.0,
+  "error_notice_ms": 304.2,
+  "error_idle_ms": 915.2,
+  "success_notice_ms": 204.5,
+  "success_idle_ms": 815.6
+}

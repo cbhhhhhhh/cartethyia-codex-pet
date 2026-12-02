@@ -177,6 +177,7 @@ class Sprite: NSView {
   var mirrored = false
   var behavior: PetBehavior?
   var activeClip: ClipPlayer? { didSet { refreshClipLayer(visible: window?.isVisible == true) } }
+  var departingClip: ClipPlayer?, finishDeparture: DispatchWorkItem?
   var lastPoseTransform = CGAffineTransform.identity
   var lastPoseRect: NSRect?
   var activeScene: PetScene?
@@ -268,15 +269,16 @@ class Sprite: NSView {
     return nil
   }
   func pose(_ name: String) {
-    if !name.hasPrefix("clip:"), activeClip != nil || names[row] != name { blendFrom(currentImage) }
-
     mirrored = false
     if name != "idle" { gaze = nil }
     if name.hasPrefix("clip:") {
       let key = String(name.dropFirst(5))
       if activeClip?.key == key || playClip(key, loop: true) { return }
     }
-    if activeClip != nil { activeClip = nil }
+    if activeClip != nil {
+      _ = closeCurrentPose(at:ProcessInfo.processInfo.systemUptime)
+      activeClip = nil
+    }
     let next = names.firstIndex(of: name) ?? 0
     if next != row {
       row = next
@@ -301,7 +303,7 @@ class Sprite: NSView {
     }
   }
   override func draw(_ dirtyRect: NSRect) {
-    if activeClip == nil || clipLayer.superlayer == nil { renderFrame() }
+    if displayedClip == nil || clipLayer.superlayer == nil { renderFrame() }
   }
   func hit(_ screen: CGPoint) -> Bool {
     guard let w = window, w.frame.contains(screen), let baseMask else { return false }
@@ -309,14 +311,14 @@ class Sprite: NSView {
     let rect = lastPoseRect ?? bounds
     guard rect.contains(p) else { return false }
 
-    let clip = activeClip
+    let clip = displayedClip
     guard let mask = clip == nil ? baseMask : clip?.mask else { return false }
     let width = clip.map { $0.atlas.width/$0.frames.count } ?? 192
     let height = clip?.atlas.height ?? 208
     let pixel = min(width-1,max(0,Int((p.x-rect.minX)/rect.width*Double(width))))
     let col = clip?.frame ?? gaze.map { $0%8 } ?? index
     let line = clip != nil ? 0 : gaze.map { 9+$0/8 } ?? row
-    let x = col*width + (clip != nil && mirrored ? width-1-pixel : pixel)
+    let x = col*width + (clip?.facingRight == true ? width-1-pixel : pixel)
     let y = line*height + min(height-1,max(0,height-1-Int((p.y-rect.minY)/rect.height*Double(height))))
     return mask.contains(x:x,y:y)
   }

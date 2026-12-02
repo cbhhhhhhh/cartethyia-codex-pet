@@ -3,6 +3,11 @@ import SwiftUI
 
 struct CharacterInfo: Decodable, Identifiable {
   let id, name, nameEN, shortName, version, description, persona, cover: String
+  static let catalogDirectory = Bundle.main.bundleURL.appendingPathComponent("Contents/Resources/character-catalog")
+  static let catalog: [Self] = {
+    guard let data = try? Data(contentsOf:catalogDirectory.appendingPathComponent("roles.json")) else {return []}
+    return (try? JSONDecoder().decode([Self].self,from:data)) ?? []
+  }()
   static func read(_ id:String) -> CharacterInfo {
     let root = petDirectory(id)
     if let bytes=try? Data(contentsOf:root.appendingPathComponent("character.json")),
@@ -140,49 +145,75 @@ struct CharacterLibrary:View {
   @ObservedObject var controls:LibraryControls
   var chosen:String {controls.selected.isEmpty ? state.config.pack : controls.selected}
   var body:some View {
-    let info=CharacterInfo.read(chosen)
-    let root=petDirectory(chosen)
-    let entries=(try? Data(contentsOf:root.appendingPathComponent("repertoire.json"))).flatMap{try? JSONSerialization.jsonObject(with:$0) as? [[String:Any]]} ?? []
+    let local = state.packList
+    let installed = local.contains(chosen)
+    let remote = CharacterInfo.catalog.filter { !local.contains($0.id) }
+    let info = remote.first(where:{ $0.id==chosen }) ?? CharacterInfo.read(chosen)
+    let root = installed ? petDirectory(chosen) : CharacterInfo.catalogDirectory
+    let entries = installed ? (try? Data(contentsOf:root.appendingPathComponent("repertoire.json"))).flatMap{try? JSONSerialization.jsonObject(with:$0) as? [[String:Any]]} ?? [] : []
     let titles=entries.compactMap{$0["title"] as? String}
     return HStack(spacing:0) {
       VStack(alignment:.leading,spacing:10) {
-        ForEach(state.packList,id:\.self) { id in
-          let meta=CharacterInfo.read(id)
-          Button {
-            controls.selected=id;controls.action="";controls.feedback="";controls.available=""
-          } label:{
-            HStack {
-              if let image=NSImage(contentsOf:petDirectory(id).appendingPathComponent(meta.cover)) {
-                Image(nsImage:image).resizable().scaledToFit().frame(width:42,height:46)
-              }
-              VStack(alignment:.leading){Text(meta.name);Text(meta.version.isEmpty ? "自定义宠物" : "v"+meta.version).font(.caption).foregroundStyle(.secondary)}
-              Spacer()
-              if state.config.pack==id { Image(systemName:"checkmark.circle.fill").accessibilityLabel("使用中") }
-            }.padding(7).background(chosen==id ? Color.accentColor.opacity(0.15) : .clear,in:RoundedRectangle(cornerRadius:9))
-          }.buttonStyle(.plain).disabled(controls.busy)
+        ScrollView {
+          VStack(alignment:.leading,spacing:4) {
+            Text("已安装").font(.caption).foregroundStyle(.secondary)
+            ForEach(local,id:\.self) { id in
+              roleButton(CharacterInfo.read(id),root:petDirectory(id),installed:true)
+            }
+            if !remote.isEmpty {
+              Text("可下载").font(.caption).foregroundStyle(.secondary).padding(.top,8)
+              ForEach(remote) { meta in roleButton(meta,root:CharacterInfo.catalogDirectory,installed:false) }
+            }
+          }
         }
-        Spacer()
         Button("导入本地角色包…"){importPack()}.disabled(controls.busy)
       }.frame(width:173).padding(14)
       Divider()
       VStack(alignment:.leading,spacing:12) {
         HStack{Text(info.name).font(.title.bold());Text(info.nameEN).foregroundStyle(.secondary);Spacer()}
         Text(info.description).font(.callout)
-        ActionPreview(role:chosen,clip:controls.action.isEmpty ? titles.first ?? "" : controls.action,revision:controls.revision)
-          .frame(width:220,height:225).frame(maxWidth:.infinity)
-        Picker("动作预览",selection:Binding(get:{controls.action.isEmpty ? titles.first ?? "" : controls.action},set:{controls.action=$0})) {
-          ForEach(titles,id:\.self){Text($0).tag($0)}
-        }.disabled(titles.isEmpty)
+        if installed {
+          ActionPreview(role:chosen,clip:controls.action.isEmpty ? titles.first ?? "" : controls.action,revision:controls.revision)
+            .frame(width:220,height:225).frame(maxWidth:.infinity)
+          Picker("动作预览",selection:Binding(get:{controls.action.isEmpty ? titles.first ?? "" : controls.action},set:{controls.action=$0})) {
+            ForEach(titles,id:\.self){Text($0).tag($0)}
+          }.disabled(titles.isEmpty)
+        } else if let cover=NSImage(contentsOf:root.appendingPathComponent(info.cover)) {
+          Image(nsImage:cover).resizable().scaledToFit().frame(height:225).frame(maxWidth:.infinity)
+        }
         HStack {
+          if installed {
           Button(state.config.pack==chosen ? "使用中" : "切换到"+info.shortName){host.chooseCharacter(chosen)}.disabled(state.config.pack==chosen || controls.busy)
           if !info.version.isEmpty {
             Button(controls.available.isEmpty ? "检查角色更新" : "更新至 "+controls.available){manage(controls.available.isEmpty ? "check" : "update",chosen)}.disabled(controls.busy)
+          }
+          } else {
+            Button("下载角色包"){manage("download",chosen)}.disabled(controls.busy)
+              .keyboardShortcut(.defaultAction)
           }
         }
         if controls.busy {ProgressView().controlSize(.small)}
         if !controls.feedback.isEmpty { Text(controls.feedback).font(.caption).textSelection(.enabled) }
       }.padding(18).frame(maxWidth:.infinity,alignment:.leading)
     }.frame(minWidth:580,minHeight:422)
+  }
+  func roleButton(_ meta:CharacterInfo,root:URL,installed:Bool) -> some View {
+    Button {
+      controls.selected=meta.id;controls.action="";controls.feedback="";controls.available=""
+    } label: {
+      HStack {
+        if let image=NSImage(contentsOf:root.appendingPathComponent(meta.cover)) {
+          Image(nsImage:image).resizable().scaledToFit().frame(width:38,height:42)
+        }
+        VStack(alignment:.leading) {
+          Text(meta.name)
+          Text(meta.version.isEmpty ? "自定义宠物" : "v"+meta.version).font(.caption).foregroundStyle(.secondary)
+        }
+        Spacer()
+        if state.config.pack==meta.id {Image(systemName:"checkmark.circle.fill").accessibilityLabel("使用中")}
+        else if !installed {Image(systemName:"arrow.down.circle").accessibilityLabel("可下载")}
+      }.padding(6).background(chosen==meta.id ? Color.accentColor.opacity(0.15) : .clear,in:RoundedRectangle(cornerRadius:9))
+    }.buttonStyle(.plain).disabled(controls.busy)
   }
   func importPack() {
     let panel=NSOpenPanel();panel.allowsMultipleSelection=false
@@ -191,11 +222,11 @@ struct CharacterLibrary:View {
   }
   func manage(_ op:String,_ value:String) {
     controls.busy=true;controls.feedback=""
-    host.runResource("characters.py",[op,value]) { ok,text in
+    host.runResource("characters.py",[op=="download" ? "update" : op,value]) { ok,text in
       controls.busy=false
       guard ok,let data=text.data(using:.utf8),let obj=try? JSONSerialization.jsonObject(with:data) as? [String:Any] else {controls.feedback=text;return}
       if op=="check" {
-        let remote=obj["controls.available"] as? String ?? "", current=obj["current"] as? String ?? ""
+        let remote=obj["available"] as? String ?? "", current=obj["current"] as? String ?? ""
         controls.available=(characterVersion(current) ?? []).lexicographicallyPrecedes(characterVersion(remote) ?? []) ? remote : ""
         controls.feedback=controls.available.isEmpty ? "已是最新角色版本（\(current)）。" : "可单独更新到 \(remote)。"
       } else {
@@ -203,7 +234,7 @@ struct CharacterLibrary:View {
         let updated=obj["id"] as? String ?? value
         if updated==state.config.pack {host.resetCharacterSurface();host.currentPack="";host.apply()}
         controls.revision+=1;state.libraryRevision+=1;controls.available="";controls.action=""
-        controls.feedback=op=="import" ? "角色包已导入。" : "角色包已更新。"
+        controls.feedback=op=="import" ? "角色包已导入。" : op=="download" ? "角色包已下载，可以切换角色。" : "角色包已更新。"
       }
     }
   }

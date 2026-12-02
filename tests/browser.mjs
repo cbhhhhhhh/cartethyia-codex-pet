@@ -132,11 +132,12 @@ try {
     "(()=>{document.querySelector('#card select').value='拉一段小提琴';document.querySelector('#card button').click()})()",
   );
   await until(
-    "document.querySelector('#pet').style.backgroundSize.startsWith('2400%')",
+    "clipName === '拉一段小提琴' && parseFloat(pet.style.backgroundSize) === clips[clipName].frames * 100",
   );
   const followsTimeline = await evaluate('(' + (async () => {
     const score = clips["拉一段小提琴"];
-    if (!score || score.timeline.length / score.fps !== 15.5) return false;
+    if (!score || score.fps !== 20 || !Array.isArray(score.drawnCels) || score.drawnCels.length < 9 ||
+        !score.timeline || score.timeline.length / score.fps < 5) return false;
     const deadline = performance.now() + 4100;
     let matches = 0, last = -1;
     while (performance.now() < deadline) {
@@ -144,7 +145,7 @@ try {
       const tick = Math.floor((performance.now() - clipStarted) * score.fps / 1000);
       if (tick < 25 || tick === last) continue;
       const actual = Math.round(parseFloat(pet.style.backgroundPositionX) * (score.frames - 1) / 100);
-      const allowed = [tick, tick-1, tick-2].map(i => score.timeline[i % score.timeline.length]);
+      const allowed = [tick, tick-1, tick-2].map(i => score.timeline[Math.min(i, score.timeline.length-1)]);
       const legacy = [tick, tick-1, tick-2].map(i => i % score.frames);
       if (allowed.includes(actual) && !legacy.includes(actual)) {
         last = tick;

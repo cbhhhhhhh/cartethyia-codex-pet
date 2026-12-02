@@ -99,7 +99,7 @@ extension Sprite {
   func renderFrame() {
     guard frames.indices.contains(row) else { return }
     NSGraphicsContext.current?.imageInterpolation = .high
-    if let clip = activeClip {
+    if let clip = displayedClip {
       lastPoseRect = bounds
       lastPoseTransform = .identity
       clip.frames[clip.frame].draw(in: bounds)
@@ -112,8 +112,7 @@ extension Sprite {
     let wave = sin(t * 5)
     var angle = gestureLean
     if gestureStretch > 0 {
-      rect = rect.insetBy(dx: rect.width * gestureStretch / 2, dy: 0)
-      rect.size.height *= 1 + gestureStretch * 0.4
+      rect.origin.y += rect.height * gestureStretch * 0.15
     }
     if let trick = trick {
       switch trick {
@@ -126,15 +125,14 @@ extension Sprite {
         angle = wave * 5
       case .nap:
         angle = -8 + sin(t * 1.2)
-        rect.size.height *= 0.91
+        rect.origin.y -= bounds.height * 0.035
       case .tea, .read: angle = wave * 2
       default: break
       }
     }
     if now < impactEnd {
-      let squash = (impactEnd - now) / 0.23 * 0.13
-      rect = rect.insetBy(dx: -rect.width * squash / 2, dy: 0)
-      rect.size.height *= 1 - squash
+      let remaining = min(1, (impactEnd-now)/0.23)
+      rect.origin.y += sin(remaining * .pi) * bounds.height * 0.035
     }
     NSGraphicsContext.saveGraphicsState()
     let tr = NSAffineTransform()

@@ -1,0 +1,9 @@
+{
+  "id": "shorekeeper",
+  "displayName": "The Shorekeeper",
+  "description": "托着蓝蝶的安静同伴，喜欢潮声、星图和指尖停留的微光。",
+  "spritesheetPath": "spritesheet.webp",
+  "spriteVersionNumber": 2,
+  "displayTiles": "display",
+  "displayBaseSHA256": "94e033396699a1b411eb37c18c1c9f9c8e411e4b713b80402546fc400639576e"
+}

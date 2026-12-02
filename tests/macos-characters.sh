@@ -2,7 +2,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 production=${1:-".build/Codex Pet Plus.app"}
-export PET_PLUS_QA="$PWD/.build/030/native"
+export PET_PLUS_QA="${PET_PLUS_QA:-$PWD/.build/030/native}"
 mkdir -p "$PET_PLUS_QA"
 scratch=$(mktemp -d /tmp/cp3.XXXXXXXX)
 trap 'rm -rf "$scratch"' EXIT

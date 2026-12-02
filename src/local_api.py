@@ -164,7 +164,7 @@ class LocalStage:
                                 {
                                     k: {
                                         v: spec[v]
-                                        for v in ("frames","fps","group","timeline")
+                                        for v in ("frames", "fps", "group", "timeline", "drawnCels")
                                         if v in spec
                                     }
                                     for k, spec in clips.items()

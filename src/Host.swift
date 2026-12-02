@@ -19,6 +19,7 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
   var quotaTier: Int?
   var stageReady = false, leased = false, extraMenu = [[String: String]](), lastStagePose = "",
     lastStageAction = ""
+  var lastStageClipStart: Int64 = -1
   var peersPresent = false, nextPose = 0.0, peers = [String: (NSRect, Double)](),
     lastCollision = [String: Double]()
   let historyEdits = HistoryEdits()
@@ -183,10 +184,13 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
         let f = self.overlay.frame
         let pose = "\(Int(f.minX)),\(Int(f.minY))"
         let action = self.sprite.activeClip.map { "clip:" + $0.key } ?? names[self.sprite.row]
-        if pose != self.lastStagePose || action != self.lastStageAction {
+        let stamp = self.sprite.activeClip?.wallStartMilliseconds ?? 0
+        if pose != self.lastStagePose || action != self.lastStageAction || stamp != self.lastStageClipStart {
           self.lastStagePose = pose
           self.lastStageAction = action
-          self.send(["op": "display", "pose": pose, "action": action])
+          self.lastStageClipStart = stamp
+          self.send(["op": "display", "pose": pose, "action": action, "clipStart":stamp,
+                     "clipLoop":self.sprite.activeClip?.loops ?? false])
         }
       }
       if self.sleeping {
@@ -566,12 +570,18 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
     if mapped == standardMap[state], let pool=sprite.behavior?.work[state]?.clips,
        let key = sprite.pickClip(pool,excluding:sprite.activeClip?.key) {
       if pool.count == 1 && sprite.activeClip?.key == key {
-        overrideUntil = .greatestFiniteMagnitude
+        if sprite.activeClip?.loops == true { overrideUntil = .greatestFiniteMagnitude }
         return
       }
-      sprite.pose(mapped)
-      _ = sprite.playClip(key,loop:pool.count==1 && state != "success" && state != "error")
-    } else { sprite.pose(mapped) }
+      if sprite.playClip(key, loop: pool.count == 1 && state != "success" && state != "error") {
+        // Report the mapped work state while transitioning directly from the previous visible clip.
+        sprite.gaze = nil
+        let row = names.firstIndex(of: mapped) ?? 0
+        if sprite.row != row { sprite.row = row; sprite.index = 0 }
+        return
+      }
+    }
+    sprite.pose(mapped)
   }
   func act(_ name: String) {
     guard names.contains(name) else { return }

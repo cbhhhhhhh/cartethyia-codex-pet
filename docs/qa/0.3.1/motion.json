@@ -1,0 +1,114 @@
+{
+  "cartethyia": {
+    "actions": 109,
+    "portraits": 10,
+    "baseAnimations": 9,
+    "gazeDirections": 16,
+    "atlasFrames": 2911,
+    "paintedCels": 1205,
+    "registeredFramesVerified": 1706,
+    "minDistinctPaintedCels": 10,
+    "secondsRange": [
+      2.9,
+      7.05
+    ],
+    "commonNeutralExact": true,
+    "clipsAtMargin": 0
+  },
+  "lily": {
+    "actions": 109,
+    "portraits": 10,
+    "baseAnimations": 9,
+    "gazeDirections": 16,
+    "atlasFrames": 3081,
+    "paintedCels": 1205,
+    "registeredFramesVerified": 1876,
+    "minDistinctPaintedCels": 10,
+    "secondsRange": [
+      3.05,
+      7.05
+    ],
+    "commonNeutralExact": true,
+    "clipsAtMargin": 0
+  },
+  "phrolova": {
+    "actions": 96,
+    "portraits": 12,
+    "baseAnimations": 9,
+    "gazeDirections": 16,
+    "atlasFrames": 1560,
+    "paintedCels": 960,
+    "registeredFramesVerified": 600,
+    "minDistinctPaintedCels": 9,
+    "secondsRange": [
+      2.75,
+      5.8
+    ],
+    "commonNeutralExact": true,
+    "clipsAtMargin": 0
+  },
+  "phoebe": {
+    "actions": 96,
+    "portraits": 12,
+    "baseAnimations": 9,
+    "gazeDirections": 16,
+    "atlasFrames": 1758,
+    "paintedCels": 960,
+    "registeredFramesVerified": 798,
+    "minDistinctPaintedCels": 9,
+    "secondsRange": [
+      2.75,
+      5.8
+    ],
+    "commonNeutralExact": true,
+    "clipsAtMargin": 0
+  },
+  "denia": {
+    "actions": 96,
+    "portraits": 12,
+    "baseAnimations": 9,
+    "gazeDirections": 16,
+    "atlasFrames": 1761,
+    "paintedCels": 953,
+    "registeredFramesVerified": 808,
+    "minDistinctPaintedCels": 8,
+    "secondsRange": [
+      2.75,
+      5.8
+    ],
+    "commonNeutralExact": true,
+    "clipsAtMargin": 0
+  },
+  "shorekeeper": {
+    "actions": 96,
+    "portraits": 12,
+    "baseAnimations": 9,
+    "gazeDirections": 16,
+    "atlasFrames": 1678,
+    "paintedCels": 960,
+    "registeredFramesVerified": 718,
+    "minDistinctPaintedCels": 9,
+    "secondsRange": [
+      2.75,
+      5.8
+    ],
+    "commonNeutralExact": true,
+    "clipsAtMargin": 0
+  },
+  "sigrika": {
+    "actions": 96,
+    "portraits": 12,
+    "baseAnimations": 9,
+    "gazeDirections": 16,
+    "atlasFrames": 1742,
+    "paintedCels": 960,
+    "registeredFramesVerified": 782,
+    "minDistinctPaintedCels": 9,
+    "secondsRange": [
+      2.75,
+      5.8
+    ],
+    "commonNeutralExact": true,
+    "clipsAtMargin": 0
+  }
+}

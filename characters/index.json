@@ -3,17 +3,52 @@
   "characters": [
     {
       "id": "cartethyia",
-      "version": "1.0.0",
-      "sha256": "ae5a0a9dfcceac6748d1b3946b63f295e1b0442bf5bec5744d2e717859bd1743",
+      "version": "1.1.0",
+      "sha256": "90005fb3f7be802142ba6e8e54e137edc226c9b3def83da6ed129738bbc7b6e7",
       "name": "卡提希娅",
-      "url": "https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-cartethyia-v1.0.0/cartethyia-1.0.0.petpack"
+      "url": "https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-cartethyia-v1.1.0/cartethyia-1.1.0.petpack"
     },
     {
       "id": "lily",
-      "version": "1.0.0",
-      "sha256": "93b5f7451bc57acfa84a9c3f679ab9365bcddcf4c0cd727efedb94999f4d55e7",
+      "version": "1.1.0",
+      "sha256": "6c1cd1727a65d02bdb0889d128130a2dad8649188718e8251aa6a5c2c9f965a3",
       "name": "莉莉",
-      "url": "https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-lily-v1.0.0/lily-1.0.0.petpack"
+      "url": "https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-lily-v1.1.0/lily-1.1.0.petpack"
+    },
+    {
+      "id": "phrolova",
+      "version": "1.0.0",
+      "sha256": "9f36ecd379c3584f39a0cd8eed9ec65abafde5b2fe21de7a430bc0fb445911fd",
+      "name": "弗洛洛",
+      "url": "https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-phrolova-v1.0.0/phrolova-1.0.0.petpack"
+    },
+    {
+      "id": "phoebe",
+      "version": "1.0.0",
+      "sha256": "75ee3ff6083033dce5868d40bf0420cd277b83d186abdfbe8ca5f3976dc2f5fc",
+      "name": "菲比",
+      "url": "https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-phoebe-v1.0.0/phoebe-1.0.0.petpack"
+    },
+    {
+      "id": "denia",
+      "version": "1.0.0",
+      "sha256": "b758bca2de0d072be4dc2328509e75b7737c051e7e554ddd1e4c863f1742a2f1",
+      "name": "达妮娅",
+      "url": "https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-denia-v1.0.0/denia-1.0.0.petpack"
+    },
+    {
+      "id": "shorekeeper",
+      "version": "1.0.0",
+      "sha256": "d6a30229e75f09d36a55322ea23dfc72f8dbcd9c999a090f19aae21434cb410c",
+      "name": "守岸人",
+      "url": "https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-shorekeeper-v1.0.0/shorekeeper-1.0.0.petpack"
+    },
+    {
+      "id": "sigrika",
+      "version": "1.0.0",
+      "sha256": "9d1da1c0355425b65ea7a7f6b2bb6532e7892747fee7a6a3514cfa8a91bd4d94",
+      "name": "西格莉卡",
+      "url": "https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-sigrika-v1.0.0/sigrika-1.0.0.petpack"
     }
   ]
 }
