@@ -58,7 +58,7 @@
 | 安静陪伴 | 碎碎念默认关闭。开启后可以设定间隔和安静时段，专注或静音时会暂停。不同宠物档案各自保存人设和记忆。 |
 | 额度与用量 | 0.2.0 的「账户额度」显示剩余比例和重置时间。「当前任务用量」可分别查看主任务、子会话及桌宠自己的 token，积分与金额以官方接口实际返回的数据为准。 |
 
-**macOS 0.3.0**　DMG 内置两位角色。角色库里可以让莉莉先演示「轻转玻璃滴管」，再决定是否切换。切回卡提时，她仍记得你们之前聊过的事。[版本说明](docs/RELEASE-0.3.0.md) · [Mac 验收记录](docs/QA-0.3.0.md)
+**macOS / Windows 0.3.0**　两种安装包都内置两位角色。角色库里可以让莉莉先演示「轻转玻璃滴管」，再决定是否切换。切回卡提时，她仍记得你们之前聊过的事。[版本说明](docs/RELEASE-0.3.0.md) · [Mac 验收记录](docs/QA-0.3.0.md) · [Windows 验收记录](docs/QA-WINDOWS-0.3.0.md)
 
 **macOS / Windows 0.2.2**　在 Codex 窗内可以慢拖停住、画圈甩出和撞壁。109 段动作现在有六种时长，最长的小提琴演奏为 15.5 秒。聊天按语境选图，碎碎念先抽图再说话，工作气泡显示当前步骤。设置支持粘贴多行人设和关闭显示。Windows x64 安装包已通过真机验收。[本版说明](docs/RELEASE-0.2.2.md) · [Mac 验收记录](docs/QA-0.2.2.md)
 
@@ -84,7 +84,7 @@
 | 平台 | 当前发行版 | 系统与架构 | 已验证环境 |
 | --- | --- | --- | --- |
 | macOS | **0.3.0** | macOS 27.2 或更新版本，Apple Silicon（M 系列芯片） | Apple M4，macOS 27.2.1 |
-| Windows | **0.2.2** | Windows 10 1809（17763）及以上、Windows 11，x64 | Windows 11 专业版，版本 22631，x64 |
+| Windows | **0.3.0** | Windows 10 1809（17763）及以上、Windows 11，x64 | Windows 11 专业版，版本 22631，x64 |
 
 工作提醒与插件工具需要本机 Codex 支持本地插件。仅工作提醒无需语言模型。开启聊天后，所选通道会收到当前角色的人设、近期消息与主动添加的附件。
 
@@ -92,12 +92,12 @@
 
 | 系统 | 当前安装包 | 校验文件 |
 | --- | --- | --- |
-| Windows x64 | [下载 Windows 0.2.2 安装包](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.2.2/Cartethyia-0.2.2-Windows-x64-Setup.exe) | [Windows SHA-256](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.2.2/SHA256SUMS-Windows.txt) |
+| Windows x64 | [下载 Windows 0.3.0 安装包](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.3.0/Codex-Pet-Plus-0.3.0-Windows-x64-Setup.exe) | [Windows SHA-256](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.3.0/SHA256SUMS-Windows.txt) |
 | Mac · Apple Silicon | [下载 Mac 0.3.0 DMG](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.3.0/Codex-Pet-Plus-0.3.0-macOS-arm64.dmg) | [Mac SHA-256](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.3.0/Codex-Pet-Plus-0.3.0-macOS-arm64.dmg.sha256) |
 
 **macOS**　打开 DMG，把 **Codex Pet Plus** 拖入「应用程序」，从那里启动。升级时先退出桌宠，替换原位置的 App。首次向导负责连接本机 Codex，并让你选择角色、摆放位置和聊天方式。本版采用本地签名。[Mac 安装与卸载](docs/INSTALL-macOS.md) · [0.3.0 验收](docs/QA-0.3.0.md)
 
-**Windows**　双击 EXE 安装到当前账户。从 0.2.1 升级可直接覆盖安装，角色、人设、快捷键、聊天、记忆和待办会保留。再次从开始菜单打开「卡提希娅」可进入设置。卸载请打开 Windows「设置 → 应用 → 安装的应用」。[Windows 使用手册](docs/WINDOWS.md) · [Windows 真机验收](docs/QA-WINDOWS-0.2.2.md)
+**Windows**　双击 EXE 安装到当前账户。从 0.2.2 直接覆盖升级会保留人设、模型设置、聊天、记忆、快捷键和待办。首次设置中可选择角色和显示位置。从开始菜单再次打开 Codex Pet Plus 可进入七页设置。卸载入口在 Windows「设置 → 应用 → 安装的应用」。[Windows 使用手册](docs/WINDOWS.md) · [Windows 真机验收](docs/QA-WINDOWS-0.3.0.md) · [Windows 设置截图](docs/qa/windows-0.3.0/settings/README.md)
 
 **[前往 GitHub Releases](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases)**
 

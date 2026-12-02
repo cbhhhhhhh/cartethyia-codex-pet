@@ -58,7 +58,7 @@
 | Quiet hours and profiles | Idle chatter is off by default. Set an interval and quiet hours when you enable it. Focus and mute pause it. Each pet profile keeps its own persona and conversation memory. |
 | Quotas and usage | In 0.2.0, **Account quota** shows the remaining allowance and reset time. **Current task usage** breaks out tokens for the main task, its subagents and the companion. Credit and cost figures appear when the official service supplies them. |
 
-**macOS 0.3.0** includes both characters in the DMG. In the library, preview Lily turning a glass dropper before you switch. When you return to Cartethyia, you can pick up your earlier conversation. [Release notes](docs/RELEASE-0.3.0.md) · [Mac acceptance report](docs/QA-0.3.0.md)
+**macOS / Windows 0.3.0**　Both installers include Cartethyia and Lily. In the library, preview Lily turning a glass dropper before you switch. When you return to Cartethyia, you can pick up your earlier conversation. [Release notes](docs/RELEASE-0.3.0.md) · [Mac acceptance report](docs/QA-0.3.0.md) · [Windows acceptance](docs/QA-WINDOWS-0.3.0.md)
 
 **macOS / Windows 0.2.2** adds drag, park and throw inside the Codex window. The 109 animations now have six different lengths, up to 15.5 seconds for a violin performance. Chat can choose art for a reply. Chatter picks its illustration before generating the line. Work bubbles show the current step. Settings now support pasting a multiline persona and turning the pet off. The Windows x64 installer has passed on-device acceptance. [Release notes](docs/RELEASE-0.2.2.md) · [Mac acceptance report](docs/QA-0.2.2.md)
 
@@ -84,7 +84,7 @@ The local **pet-plus** plugin listens for turn, tool and approval events through
 | Platform | Current release | OS and architecture | Tested configuration |
 | --- | --- | --- | --- |
 | macOS | **0.3.0** | macOS 27.2 or later on Apple Silicon (M-series) | Apple M4 running macOS 27.2.1 |
-| Windows | **0.2.2** | Windows 10 version 1809 (build 17763) or later, or Windows 11, on x64 | Windows 11 Pro, build 22631, x64 |
+| Windows | **0.3.0** | Windows 10 version 1809 (build 17763) or later, or Windows 11, on x64 | Windows 11 Pro, build 22631, x64 |
 
 Work updates and plugin tools require local Codex with plugin support. Reminder-only mode uses no language model. Chat sends the active character’s persona, recent messages and chosen attachment to the provider you enable.
 
@@ -92,12 +92,12 @@ Work updates and plugin tools require local Codex with plugin support. Reminder-
 
 | Platform | Current installer | Checksums |
 | --- | --- | --- |
-| Windows x64 | [Download Windows 0.2.2](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.2.2/Cartethyia-0.2.2-Windows-x64-Setup.exe) | [Windows SHA-256](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.2.2/SHA256SUMS-Windows.txt) |
+| Windows x64 | [Download Windows 0.3.0](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.3.0/Codex-Pet-Plus-0.3.0-Windows-x64-Setup.exe) | [Windows SHA-256](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.3.0/SHA256SUMS-Windows.txt) |
 | Mac · Apple Silicon | [Download Mac 0.3.0 DMG](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.3.0/Codex-Pet-Plus-0.3.0-macOS-arm64.dmg) | [Mac SHA-256](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.3.0/Codex-Pet-Plus-0.3.0-macOS-arm64.dmg.sha256) |
 
 **macOS**　Open the DMG, drag **Codex Pet Plus** to Applications and launch the installed app. For an upgrade, quit the old app and replace the copy in its original location. The welcome window registers the local Codex plugin and lets you choose a character, placement and chat mode. This build is locally signed. [Mac installation and removal](docs/INSTALL-macOS.md) · [0.3.0 acceptance](docs/QA-0.3.0.md)
 
-**Windows**　Double-click the EXE to install for your account. Run it over 0.2.1 to keep your character, persona, shortcuts, chats, memory and to-dos. Open Cartethyia again from Start to see settings. To uninstall, open **Settings → Apps → Installed apps**. [Windows guide](docs/WINDOWS.md) · [Windows acceptance report](docs/QA-WINDOWS-0.2.2.md)
+**Windows**　Double-click the EXE to install for your account. Run it over 0.2.2 to keep personas, model choices, chats, memories, shortcuts and to-dos. Choose a character and placement in the welcome window. Open Codex Pet Plus again from Start for settings, or uninstall from **Settings → Apps → Installed apps**. [Windows guide](docs/WINDOWS.md) · [On-device acceptance](docs/QA-WINDOWS-0.3.0.md) · [Settings screenshots](docs/qa/windows-0.3.0/settings/README.md)
 
 **[Go to GitHub Releases](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases)**
 
