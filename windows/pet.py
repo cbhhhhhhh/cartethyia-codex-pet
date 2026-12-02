@@ -128,10 +128,12 @@ class MotionSurface(QWidget):
         self.last = now
         self.physics.start()
 
-    def flight_area(self):
-        if self.config.get("lockScreen"):
-            return self.arena
+    def travel_bounds(self, launch_screen=None):
+        if self.host_rect is not None:
+            return self.host_rect
         current = self.bounds()
+        if self.config.get("lockScreen"):
+            return launch_screen if launch_screen is not None else current
         body = self.frameGeometry()
         result = current.adjusted(0,0,0,0)
         displays = [s.availableGeometry() for s in QGuiApplication.screens()]
@@ -154,7 +156,7 @@ class MotionSurface(QWidget):
         vy += self.config.get("gravity",1400)*dt
         self.fx += vx*dt
         self.fy += vy*dt
-        area = self.host_rect if self.host_rect is not None else self.flight_area()
+        area = self.travel_bounds(self.arena)
         left,right = area.left(),area.right()+1-self.width()
         top,bottom = area.top(),area.bottom()+1-self.height()
         if self.fx<left or self.fx>right:
@@ -314,7 +316,7 @@ class Pet(MotionSurface):
         if not self.config.get("randomActions") or self.held_surface is not None or self.drag is not None or self.physics.isActive():
             return
         kind,pool=self.next_pool(random.random(),random.random(),not self.config.get("roaming"))
-        if kind=="move" and self.bounds().width()-self.width()<=12:
+        if kind=="move" and self.travel_bounds().width()-self.width()<=12:
             kind,pool=self.next_pool(.99,random.random(),True)
         key=self.pick(pool,self.last_random)
         if key:
@@ -396,7 +398,7 @@ class Pet(MotionSurface):
         self.until = self.started + steps/max(1,spec.get("fps",8))
         self.travel = None
         if spec.get("travel") and (purpose=="manual" or self.config.get("roaming")) and self.state == "idle" and self.drag is None and self.isVisible():
-            area = self.bounds()
+            area = self.travel_bounds()
             left, right = self.x()-area.left(), area.right()+1-self.width()-self.x()
             direction = -1 if right < 70 else 1 if left < 70 else (1 if self.facing_right else -1) if purpose!="manual" else random.choice((-1,1))
             distance = min(70 if spec["travel"] == "float" else 126, right if direction > 0 else left)

@@ -1,6 +1,6 @@
 # Windows 构建与接口
 
-Windows 0.2.0 沿用 0.1.0 移植，使用 v0.2.0 标签所在合并提交的动作与插画。macOS 应用继续使用原有 AppKit、Swift 构建脚本和发行流程。Windows 版本使用 PySide6、Win32 分层窗口、当前用户命名管道与 Inno Setup。
+Windows 0.3.0 使用 PySide6、Win32 分层窗口、当前用户命名管道与 Inno Setup。角色素材来自卡提和莉莉各自的 1.0.0 Release。macOS 使用原有 AppKit 和 Swift 构建脚本。
 
 ## 在开发机生成安装包
 
@@ -8,10 +8,10 @@ Windows 0.2.0 沿用 0.1.0 移植，使用 v0.2.0 标签所在合并提交的动
 
 ```powershell
 python windows/build.py
-Get-FileHash .\dist\Cartethyia-0.2.2-Windows-x64-Setup.exe -Algorithm SHA256
+Get-FileHash .\dist\Codex-Pet-Plus-0.3.0-Windows-x64-Setup.exe -Algorithm SHA256
 ```
 
-构建脚本固定 CPython 3.13.9 x64 embeddable、PySide6 Essentials 6.9.3、shiboken6 6.9.3 的归档摘要。构建脚本从仓库的 art/performances/pet-plus.json 与 art/repertoire.json 核对动作标题、109 条 WebP 路径和每条 24 帧的声明，复制当前插画及说明。中文地名表取自固定 SHA-256 的 jieba 词典，附带 MIT 许可。构建目录按应用版本隔离。生成的安装包附带图集、插画、动作、图标及运行环境。可选模型和 llama.cpp 引擎通过 Windows 设置页按需获取，版本和哈希在 model_store.py 中。源码署名见 NOTICE 和 windows/THIRD-PARTY.txt。
+构建脚本校验 CPython 3.13.9 x64 embeddable、PySide6 Essentials 6.9.3 和 shiboken6 6.9.3 的归档摘要。两个角色包的固定下载地址和 SHA-256 位于 `characters/index.json`。构建时验证整包、内部清单及角色元数据，再将原始文件放入安装目录的 `src/pets/<id>`。霞鹜文楷 v1.530 与 OFL 许可随安装包分发。地名词典来自固定版本的 jieba。源码和素材署名见 NOTICE 与 windows/THIRD-PARTY.txt。
 
 ## 工作与聊天
 
@@ -19,8 +19,9 @@ Get-FileHash .\dist\Cartethyia-0.2.2-Windows-x64-Setup.exe -Algorithm SHA256
 
 - Windows 角色窗口和独立气泡运行于登录用户的图形会话。鼠标在分层 HWND 上按 alpha 命中。Qt 提供逻辑坐标和每显示器缩放，Win32 注册全局快捷键。重复启动通过用户管道请求已有进程将设置置前。每个档案使用独立的进程锁。
 - 安装器通过 Codex CLI 增删 pet-plus@cartethyia-windows-local。服务在更改前备份当前配置并核对来源。Windows hook 调用使用当前环境的 PowerShell 命令形式，发送器仅投递规范化事件。接收端和本地档案目录的 DACL 限定为当前用户。审批决定留给 Codex 的会话客户端。
-- core.py 将官方 hook、rollout 增量记录和本机分页历史的活动条目交给 src/state.py。observe.py 解析 rollout。events.py 使用 Windows 目录变化通知，并以只读 SQLite 连接投影回合状态及工具标识。SQLite 表结构和 JSONL 字段属于本机兼容路径。优先从 thread 的来源、父 ID、回合归属与 subagent_history_start_ordinal 识别继承记录，后续时间戳不改变其归属。Stop 和 SubagentStop 只作辅助信息。Windows 额外检查 task_complete 携带的 error。启动从现有尾部起读。无信号、回合超时、审批超时均会收敛到待机。
-- 桌面协调逻辑在 windows/app.py。Mac broker.py 的 Unix 数据报、Objective-C hook、launchd 和应用内 Unix 执行路径由 Windows 管道、独立窗口应用、嵌入式 Python 和 Inno Setup 替代。待办和对话沿用 src/reminders.py、archive.py、chat.py、weather.py。聊天进程按请求启动，监听临时回环端口，用私有临时文件传递随机密钥。
+- GUI 启动同一安装位置的 event_broker.py。它只读跟踪 SQLite 与 JSONL，接收 hook，核实角色与继承边界后通过当前用户命名管道传给 GUI 的 Work reducer。换桌宠角色时保留原 ledger 和回合身份。GUI 与服务分别采样。
+- 角色库复用 src/characters.py 的清单校验、不可变版本目录和原子指针。在 Windows 上用文件字节范围锁协调并发导入。按档案与角色分开存储历史和附件，切换角色取消旧请求并丢弃迟到的分片。设置位于 windows/settings.py，预览与首次向导位于 windows/library.py。
+- 聊天调用官方 Codex app-server 或兼容 Chat Completions 的 API。凭据来源为 Windows 凭据管理器或环境变量。桌宠 Codex 会话采用独立工作目录并从工作统计中排除。旧本地聊天默认等待用户重新选择来源。
 - 已提交的 Windows 安装脚本按内容哈希检查运行库，升级时可跳过相同文件。升级与卸载识别本项目安装路径和 MCP 服务命令，关闭关联的 stdio 助手。升级失败回滚时，安装器会尝试重新启动已有桌宠。
 
 ## 复验入口
@@ -59,7 +60,7 @@ python -X utf8 -B windows/qa_transitions_isolated.py $appDir "$outDir/turns"
 ```powershell
 $lock = Join-Path $env:LOCALAPPDATA 'CartethyiaPet/instance-main.lock'
 $guiProcessId = [int](Get-Content $lock -TotalCount 1)
-python -X utf8 -B windows/qa_soak.py $guiProcessId "$outDir/soak" --installer '.\dist\Cartethyia-0.2.2-Windows-x64-Setup.exe' --probes
+python -X utf8 -B windows/qa_soak.py $guiProcessId "$outDir/soak" --installer '.\dist\Codex-Pet-Plus-0.3.0-Windows-x64-Setup.exe' --probes
 ```
 
 多显示器复测使用 `windows/qa_monitors.json` 描述的 100% 主屏与左侧 150% 副屏。开发环境使用同版 PySide6 Essentials 的 platforms 插件目录设置 `QT_QPA_PLATFORM_PLUGIN_PATH`，再以 `QT_QPA_PLATFORM=offscreen:configfile=windows/qa_monitors.json` 运行 `qa_geometry.py`。单屏实测使用 Windows 原生 qwindows 后端，用 `QT_SCALE_FACTOR` 组合四种有效缩放。最终用户安装仅需原生 Windows 插件。

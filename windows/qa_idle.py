@@ -57,21 +57,24 @@ with tempfile.TemporaryDirectory(prefix="cart-idle-") as d:
         cold_peak_mib = p.memory_info().peak_wset / 1048576
         for _ in range(3):
             subprocess.run([app / "Cartethyia.exe", "--profile", profile], env=env, check=True)
-        h = wait(lambda: next((h for h, t in windows(pid) if t == "卡提希娅 · 设置"), None))
+        h = wait(lambda: next((h for h, t in windows(pid) if t == "Codex Pet Plus · 设置"), None))
         user32.PostMessageW(h, 0x10, 0, 0)
         assert int(lock.read_bytes().splitlines()[0]) == pid
         time.sleep(4)
+        broker=wait(lambda:next((child for child in p.children() if any(Path(a).name=="event_broker.py" for a in child.cmdline())),None))
         samples = []
         start = time.monotonic()
         for n in range(31):
             time.sleep(max(0, start + 5 * n - time.monotonic()))
             cpu = p.cpu_times()
+            bc=broker.cpu_times()
             v = json.loads(status.read_bytes())
             samples.append(
                 dict(
                     elapsed=round(time.monotonic() - start, 3),
                     cpu=cpu.user + cpu.system,
                     rss_mib=round(p.memory_info().rss / 1048576, 2),
+                    broker_cpu=bc.user+bc.system,broker_rss_mib=round(broker.memory_info().rss/1048576,2),
                     state=v["state"],
                 )
             )
@@ -82,6 +85,8 @@ with tempfile.TemporaryDirectory(prefix="cart-idle-") as d:
             startup_to_visible_and_ready_s=round(first_window_s, 3),
             startup_peak_working_set_mib=round(cold_peak_mib, 2),
             same_pid_after_three_launches=True,
+            pid=pid,broker_pid=broker.pid,broker_cpu_percent=round(100*(samples[-1]["broker_cpu"]-samples[0]["broker_cpu"])/duration,3),
+            broker_rss_peak_mib=max(s["broker_rss_mib"] for s in samples),
             settings_window_opened=True,
             elapsed_s=duration,
             cpu_percent_one_core=round(measured, 3),
