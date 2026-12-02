@@ -1,5 +1,5 @@
 {
-  "accepted": false,
+  "accepted": true,
   "version": "0.3.0",
   "build_commit": "18c344c870fbea4c2737e34ebd7356976ef349e4",
   "installer_sha256": "ddd1844d3bd990f1ac3044b7057b701a903eddff6efe4e8769de877f44aa1727",
@@ -237,8 +237,11 @@
     "hooks_list_available": true
   },
   "desktop": {
-    "physical_complete": false,
-    "native_scales": [],
+    "physical_complete": true,
+    "native_scales": [
+      100,
+      150
+    ],
     "physical_monitors": 1,
     "model": "G52E",
     "dwm_window_bounds": {
@@ -267,6 +270,212 @@
       "shake": {
         "physical_pixel_span": 2394,
         "rebound": true
+      }
+    },
+    "dpi": {
+      "original_percent": 125,
+      "restored_percent": 125,
+      "physical_display": true,
+      "unlocked": true,
+      "measurements": {
+        "100": {
+          "qt_device_ratio": 1.0,
+          "os_hwnd_dpi": 96,
+          "monitor": "G52E",
+          "logical_size": [
+            133,
+            144
+          ],
+          "physical_window": [
+            133,
+            144
+          ],
+          "hit_body": true,
+          "transparent_underlay": true,
+          "hd_tile_width": 384,
+          "clip_cell_width": 288,
+          "owner_edges": true,
+          "scale_origin": "Windows Settings display scale on the attached physical monitor"
+        },
+        "150": {
+          "qt_device_ratio": 1.5,
+          "os_hwnd_dpi": 144,
+          "monitor": "G52E",
+          "logical_size": [
+            133,
+            144
+          ],
+          "physical_window": [
+            200,
+            216
+          ],
+          "hit_body": true,
+          "transparent_underlay": true,
+          "hd_tile_width": 384,
+          "clip_cell_width": 288,
+          "owner_edges": true,
+          "scale_origin": "Windows Settings display scale on the attached physical monitor"
+        }
+      }
+    },
+    "foreground": {
+      "session": {
+        "session": 1,
+        "locked": false,
+        "active": true,
+        "foreground_available": true
+      },
+      "native_codex_windows": 1,
+      "monitor": "G52E",
+      "device_pixel_ratio": 1.25,
+      "real_window_visible_counts": [
+        1,
+        1,
+        2
+      ],
+      "codex_window_logical_size": [
+        1492,
+        912
+      ],
+      "cursor_drag": {
+        "real_attached_slow_park": true,
+        "independent_desktop_position": true,
+        "real_circle_rebounded": true,
+        "span": 1355
+      },
+      "shared_draft_history_and_work": true,
+      "ordinary_maximize_visible": true,
+      "foreground_switch": true,
+      "codex_minimize_restore": true,
+      "external_native_fullscreen_enter_exit": true,
+      "fullscreen_preference_live": true,
+      "real_right_click": true,
+      "real_cursor_hover_leave_cycles": 2,
+      "hover_chat_starts": 0
+    },
+    "physical_drag": {
+      "slow_drop_middle": [
+        1196,
+        600,
+        1362,
+        780
+      ],
+      "delivery": "physical desktop cursor and Windows mouse input",
+      "circle": {
+        "physical_pixel_span": 2386,
+        "rebound": true
+      },
+      "shake": {
+        "physical_pixel_span": 2389,
+        "rebound": true
+      }
+    },
+    "hotkeys": {
+      "shortcut_rebind": true,
+      "old_chord_released": true,
+      "hide_wake_via_WM_HOTKEY": true,
+      "physical_input": true,
+      "settings_saved": true
+    },
+    "unlocked_reverification": {
+      "checked": "2026-12-02T13:49:40+08:00",
+      "installer_sha256": "ddd1844d3bd990f1ac3044b7057b701a903eddff6efe4e8769de877f44aa1727",
+      "source": "18c344c870fbea4c2737e34ebd7356976ef349e4",
+      "gui_pid": 1868,
+      "broker_pid": 45640,
+      "creation_times_match_hour": true,
+      "installed_files_matched": 563,
+      "initial_slow_park_assertions_failed": [
+        "attached",
+        "desktop"
+      ],
+      "application_and_installer_unchanged": true,
+      "foreground_repeat": {
+        "session": {
+          "session": 1,
+          "locked": false,
+          "active": true,
+          "foreground_available": true
+        },
+        "native_codex_windows": 1,
+        "monitor": "G52E",
+        "device_pixel_ratio": 1.25,
+        "real_window_visible_counts": [
+          1,
+          1,
+          2
+        ],
+        "codex_window_logical_size": [
+          1492,
+          912
+        ],
+        "cursor_drag": {
+          "real_attached_slow_park": true,
+          "independent_desktop_position": true,
+          "real_circle_rebounded": true,
+          "span": 1359
+        },
+        "shared_draft_history_and_work": true,
+        "ordinary_maximize_visible": true,
+        "foreground_switch": true,
+        "codex_minimize_restore": true,
+        "external_native_fullscreen_enter_exit": true,
+        "fullscreen_preference_live": true,
+        "real_right_click": true,
+        "real_cursor_hover_leave_cycles": 2,
+        "hover_chat_starts": 0
+      },
+      "desktop_repeat": {
+        "slow_drop_middle": [
+          1196,
+          600,
+          1362,
+          780
+        ],
+        "delivery": "physical desktop cursor and Windows mouse input",
+        "circle": {
+          "physical_pixel_span": 2386,
+          "rebound": true
+        },
+        "shake": {
+          "physical_pixel_span": 2390,
+          "rebound": true
+        }
+      },
+      "smaller_codex": {
+        "session": {
+          "session": 1,
+          "locked": false,
+          "active": true,
+          "foreground_available": true
+        },
+        "native_codex_windows": 1,
+        "monitor": "G52E",
+        "device_pixel_ratio": 1.25,
+        "real_window_visible_counts": [
+          1,
+          1,
+          2
+        ],
+        "codex_window_logical_size": [
+          1194,
+          768
+        ],
+        "cursor_drag": {
+          "real_attached_slow_park": true,
+          "independent_desktop_position": true,
+          "real_circle_rebounded": true,
+          "span": 1061
+        },
+        "shared_draft_history_and_work": true,
+        "ordinary_maximize_visible": true,
+        "foreground_switch": true,
+        "codex_minimize_restore": true,
+        "external_native_fullscreen_enter_exit": true,
+        "fullscreen_preference_live": true,
+        "real_right_click": true,
+        "real_cursor_hover_leave_cycles": 2,
+        "hover_chat_starts": 0
       }
     }
   },
