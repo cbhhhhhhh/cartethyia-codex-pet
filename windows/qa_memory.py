@@ -76,9 +76,9 @@ def profile(label):
     return owner
 
 
-def say(owner, text, surface=None):
+def say(owner, text, surface=None, image=None):
     if surface is None:
-        owner.chat(text, None)
+        owner.chat(text, image)
     else:
         if surface is owner.pet:
             owner.pet_click()
@@ -113,13 +113,18 @@ try:
             say(a, "合成标记00", a.pet)
             say(a, "合成标记01", a.copy)
             assert http.contexts[-1] == ["合成标记00", "合成标记01"]
-            assert [r["user"] for r in read(a.folder / "history.json", [])] == http.contexts[-1]
+            assert [r["user"] for r in read(a.role_folder / "history.json", [])] == http.contexts[-1]
             a.setting("placement", "desktop")
         for i in range(2, 12):
             say(a, f"合成标记{i:02d}")
         a.perform("提裙行骑士礼", False)
+        a.select_role("lily")
+        lily_picture = next(iter(gallery(a.role_folder, "lily").values()))["file"]
+        say(a, "莉莉保留的合成记录", image=lily_picture)
+        assert Path(a.history[-1]["image"]).is_file()
+        a.select_role("cartethyia")
         say(b, "另一本合成记录")
-        assert len(read(a.folder / "memory.json", [])) == 10
+        assert len(read(a.role_folder / "memory.json", [])) == 10
     else:
         assert (
             a.config["size"],
@@ -131,20 +136,32 @@ try:
         say(a, "复述上下文")
         assert http.contexts[-1][:-1] == [f"合成标记{i:02d}" for i in range(2, 12)], http.contexts[-1]
         assert b.history[0]["user"] == "另一本合成记录"
+        cart_picture = next(iter(gallery(a.role_folder, "cartethyia").values()))["file"]
+        say(a, "合成附件待清除", image=cart_picture)
+        attachment = Path(a.history[-1]["image"])
+        assert attachment.is_file()
         a.history_window()
         clear = next(w for w in a.logwindow.findChildren(QPushButton) if w.text() == "清空聊天与记忆")
 
-        def confirm():
+        def confirm(choice):
             dialog = q.activeModalWidget()
             assert isinstance(dialog, QMessageBox)
-            dialog.button(QMessageBox.Yes).click()
+            dialog.button(choice).click()
 
-        QTimer.singleShot(50, confirm)
+        QTimer.singleShot(50, lambda: confirm(QMessageBox.No))
+        clear.click()
+        assert a.history and attachment.is_file()
+        QTimer.singleShot(50, lambda: confirm(QMessageBox.Yes))
         clear.click()
         for key, empty in (("history", []), ("memory", []), ("interaction", {})):
-            assert read(a.folder / (key + ".json"), None) == empty
-        assert read(b.folder / "memory.json", [])[0]["user"] == "另一本合成记录"
-        b.setting("replyArt", True)
+            assert read(a.role_folder / (key + ".json"), None) == empty
+        assert not attachment.exists()
+        a.select_role("lily")
+        assert a.history[0]["user"] == "莉莉保留的合成记录"
+        assert read(a.role_folder / "memory.json", [])[0]["user"] == "莉莉保留的合成记录"
+        assert Path(a.history[0]["image"]).is_file()
+        assert read(b.role_folder / "memory.json", [])[0]["user"] == "另一本合成记录"
+        b.setting("chatImages", True)
         say(b, "太好了，真开心")
         first = b.history[-1]["picture"]
         assert not first
@@ -159,7 +176,7 @@ try:
         b.fill_menu(menu)
         actions = menu.actions()
         submenu = next(a.menu() for a in actions if a.text() == "配图")
-        portraits = {v["title"]: v for v in gallery(b.folder).values()}
+        portraits = {v["title"]: v for v in gallery(b.role_folder, b.config["pack"]).values()}
         selected = set()
         for action in submenu.actions():
             before = len(http.contexts)
@@ -187,6 +204,9 @@ try:
             history_dialog_confirmed=True,
             cleared_history_memory_and_replay=True,
             other_profile_preserved=True,
+            other_character_attachment_and_memory_preserved=True,
+            cancel_clear_preserved_history=True,
+            confirmed_clear_removed_owned_attachment=True,
         )
         output.write_text(json.dumps(result, indent=2), encoding="utf8")
         print(json.dumps(result))
