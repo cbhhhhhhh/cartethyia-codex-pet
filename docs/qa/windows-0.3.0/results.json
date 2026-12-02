@@ -1,0 +1,926 @@
+{
+  "accepted": false,
+  "version": "0.3.0",
+  "build_commit": "18c344c870fbea4c2737e34ebd7356976ef349e4",
+  "installer_sha256": "ddd1844d3bd990f1ac3044b7057b701a903eddff6efe4e8769de877f44aa1727",
+  "windows": "Windows 11 Pro x64 23H2 (22631)",
+  "cpu": "Intel Core i5-14600KF",
+  "gpu": "NVIDIA GeForce RTX 5060 Ti",
+  "monitor": "G52E, 2560 by 1440",
+  "codex_desktop": "26.1120.6357.0",
+  "codex_cli": "0.171.0-alpha.13.2",
+  "mac_tag_commit": "ad32de8f05e79c6b7fd22a4302ceab172be83f7d",
+  "daily_upgrade": {
+    "version": "0.3.0",
+    "build_commit": "18c344c870fbea4c2737e34ebd7356976ef349e4",
+    "installer_sha256": "ddd1844d3bd990f1ac3044b7057b701a903eddff6efe4e8769de877f44aa1727",
+    "installed_files": 563,
+    "gui_pid": 1868,
+    "broker_pid": 45640,
+    "data_preserved": true,
+    "plugin_hooks": 7,
+    "plugin": "0.3.0-win.1",
+    "codex_configuration_preserved": true,
+    "active_profile": "main"
+  },
+  "installer_bytes": 245467861,
+  "installer_lifecycle": {
+    "fresh_0_3_0": {
+      "wizard": true,
+      "offline_default": true,
+      "explicit_registration": true,
+      "single_instance": true
+    },
+    "04-upgrade": {
+      "version": "0.3.0",
+      "settings": true,
+      "history": true,
+      "memory": true,
+      "todos": true,
+      "custom_pack": true,
+      "api_model": true
+    },
+    "05-rollback": {
+      "version": "0.2.2",
+      "settings": true,
+      "history": true,
+      "memory": true,
+      "todos": true,
+      "custom_pack": true,
+      "api_model": true
+    },
+    "06-upgrade": {
+      "version": "0.3.0",
+      "settings": true,
+      "history": true,
+      "memory": true,
+      "todos": true,
+      "custom_pack": true,
+      "api_model": true
+    },
+    "uninstall_preserved_later_config": true,
+    "daily_start_links_preserved": true,
+    "shortcut_repairs_after_fixture": 0,
+    "desktop_locked_before": true,
+    "desktop_locked_after": true,
+    "daily_registration_restored": true,
+    "daily_instance_continuous": true,
+    "installer_sha256": "ddd1844d3bd990f1ac3044b7057b701a903eddff6efe4e8769de877f44aa1727"
+  },
+  "art": {
+    "cartethyia": {
+      "version": "1.0.0",
+      "pack_sha256": "ae5a0a9dfcceac6748d1b3946b63f295e1b0442bf5bec5744d2e717859bd1743",
+      "verified_files": 201,
+      "independent_clips": 109,
+      "animated_frames": 2616,
+      "distinct_frames_min": 24,
+      "distinct_keyposes_min": 4,
+      "blank_frames": 0,
+      "duration_seconds": [
+        2.0,
+        3.25,
+        5.4167,
+        6.4167,
+        10.8333,
+        15.5
+      ],
+      "action_cues": 32,
+      "pictured_cues": 14,
+      "actual_timeline_durations": 109,
+      "base_states": 9,
+      "distinct_gaze_cells": 16,
+      "illustrations": 10
+    },
+    "lily": {
+      "version": "1.0.0",
+      "pack_sha256": "93b5f7451bc57acfa84a9c3f679ab9365bcddcf4c0cd727efedb94999f4d55e7",
+      "verified_files": 200,
+      "independent_clips": 109,
+      "animated_frames": 2616,
+      "distinct_frames_min": 24,
+      "distinct_keyposes_min": 4,
+      "blank_frames": 0,
+      "duration_seconds": [
+        2.0,
+        3.25,
+        5.4167,
+        6.4167,
+        10.8333,
+        15.5
+      ],
+      "action_cues": 45,
+      "pictured_cues": 26,
+      "actual_timeline_durations": 109,
+      "base_states": 9,
+      "distinct_gaze_cells": 16,
+      "illustrations": 10
+    }
+  },
+  "family": {
+    "model": "gpt-6.2-sol",
+    "reasoning": "ultra",
+    "service_tier": "priority",
+    "roots_completed": 2,
+    "switched_during_main": true,
+    "active_character": "lily",
+    "children_completed": 2,
+    "inherited_records_skipped": 39,
+    "root_shell_after_children": true,
+    "child_notices": 0,
+    "root_notices": 1,
+    "independent_notices": 1,
+    "child_bubbles": 0,
+    "root_bubbles": 1,
+    "independent_bubbles": 1,
+    "root_tokens": 80066,
+    "root_source": 80066,
+    "child_tokens": [
+      13909,
+      13975
+    ],
+    "child_source": [
+      13909,
+      13975
+    ],
+    "family_tokens": 107950,
+    "family_source": 107950,
+    "priced_samples": 8,
+    "family_observed_samples": 8,
+    "api_equivalent_usd": 0.028826,
+    "independent_api_equivalent_usd": 0.004405,
+    "independent_tokens": 13005,
+    "independent_source": 13005,
+    "official_root_token_match": true,
+    "active_root_painted_during_overlap": true,
+    "displayed_roots": 2,
+    "event_sources": [
+      "history",
+      "jsonl"
+    ]
+  },
+  "real_turns": {
+    "success": {
+      "status": "completed",
+      "onset_ms": 83,
+      "terminal_ms": 107,
+      "idle_ms": 680,
+      "painted": [
+        "thinking",
+        "working",
+        "thinking",
+        "review",
+        "success",
+        "idle"
+      ],
+      "hook_events": [
+        "start",
+        "tool",
+        "result"
+      ],
+      "end_reference": "rollout"
+    },
+    "interrupt": {
+      "status": "interrupted",
+      "onset_ms": 99,
+      "terminal_ms": 66,
+      "idle_ms": 66,
+      "painted": [
+        "thinking",
+        "idle"
+      ],
+      "hook_events": [],
+      "end_reference": "rollout"
+    },
+    "failure": {
+      "status": "failed",
+      "onset_ms": 81,
+      "terminal_ms": 83,
+      "idle_ms": 659,
+      "painted": [
+        "thinking",
+        "error",
+        "idle"
+      ],
+      "hook_events": [
+        "start"
+      ],
+      "end_reference": "rollout"
+    },
+    "approval": {
+      "status": "completed",
+      "onset_ms": 84,
+      "terminal_ms": 126,
+      "idle_ms": 671,
+      "painted": [
+        "thinking",
+        "working",
+        "waiting-for-approval",
+        "success",
+        "idle"
+      ],
+      "hook_events": [
+        "start",
+        "tool",
+        "approval"
+      ],
+      "end_reference": "rollout",
+      "approval_ms": 308
+    }
+  },
+  "account": {
+    "account_type": "chatgpt",
+    "model_count": 10,
+    "ultra_available": true,
+    "quota_7days": true,
+    "quota_fields": true,
+    "hooks_list_available": true
+  },
+  "desktop": {
+    "physical_complete": false,
+    "native_scales": [],
+    "physical_monitors": 1,
+    "model": "G52E",
+    "dwm_window_bounds": {
+      "desktop_locked": true,
+      "external_window": true,
+      "normal_fullscreen_restored": [
+        false,
+        false,
+        true,
+        false
+      ],
+      "foreground_target_required": false
+    },
+    "directed_win32_drag": {
+      "slow_drop_middle": [
+        1196,
+        630,
+        1362,
+        810
+      ],
+      "delivery": "SendMessageTimeoutW to installed layered HWND",
+      "circle": {
+        "physical_pixel_span": 2394,
+        "rebound": true
+      },
+      "shake": {
+        "physical_pixel_span": 2394,
+        "rebound": true
+      }
+    }
+  },
+  "hour": {
+    "start": "2026-12-02T11:01:13+08:00",
+    "end": "2026-12-02T12:01:13+08:00",
+    "pid": 1868,
+    "created": "2026-12-02T11:01:10.176198+08:00",
+    "gui_image": "runtime/pythonw.exe",
+    "gui_sha256": "960d4e036ac0d01a5a092ad0f7ac192b821e4e70ccecfe0cb443967bf8e22897",
+    "installer_sha256": "ddd1844d3bd990f1ac3044b7057b701a903eddff6efe4e8769de877f44aa1727",
+    "build": {
+      "version": "0.3.0",
+      "commit": "18c344c870fbea4c2737e34ebd7356976ef349e4",
+      "modified": false
+    },
+    "largest_sample_gap_s": 30.001,
+    "monitored_seconds": 3600.0,
+    "samples": 121,
+    "exceptions": [],
+    "gui_cpu_percent_one_core": 0.238,
+    "gui_cpu_interval_peak_percent": 0.729,
+    "idle_intervals": 1,
+    "idle_cpu_percent": 0.26,
+    "gui_rss_peak_mib": 149.55,
+    "gui_rss_median_mib": 134.04,
+    "gui_rss_initial_mib": 143.93,
+    "gui_rss_final_mib": 145.1,
+    "gui_rss_change_mib": 1.17,
+    "process_tree_rss_sampled_peak_mib": 341.93,
+    "locked_samples": 121,
+    "probes": [
+      {
+        "minute": 0,
+        "elapsed_s": 0.01,
+        "latency_s": 9.2,
+        "ok": true,
+        "attempts": [
+          {
+            "duration_s": 9.2,
+            "ok": true
+          }
+        ]
+      },
+      {
+        "minute": 15,
+        "elapsed_s": 900.01,
+        "latency_s": 7.59,
+        "ok": true,
+        "attempts": [
+          {
+            "duration_s": 7.59,
+            "ok": true
+          }
+        ]
+      },
+      {
+        "minute": 30,
+        "elapsed_s": 1800.02,
+        "latency_s": 8.41,
+        "ok": true,
+        "attempts": [
+          {
+            "duration_s": 8.41,
+            "ok": true
+          }
+        ]
+      },
+      {
+        "minute": 45,
+        "elapsed_s": 2700.02,
+        "latency_s": 6.43,
+        "ok": true,
+        "attempts": [
+          {
+            "duration_s": 6.43,
+            "ok": true
+          }
+        ]
+      },
+      {
+        "minute": 60,
+        "elapsed_s": 3600.01,
+        "latency_s": 4.61,
+        "ok": true,
+        "attempts": [
+          {
+            "duration_s": 4.61,
+            "ok": true
+          }
+        ]
+      }
+    ],
+    "broker_pid": 45640,
+    "broker_created": "2026-12-02T11:01:10.600934+08:00",
+    "broker_cpu_percent_one_core": 0.029,
+    "broker_rss_initial_mib": 32.8,
+    "broker_rss_final_mib": 33.12,
+    "broker_rss_peak_mib": 33.88,
+    "resident_combined_peak_mib": 182.73,
+    "resident_combined_cpu_percent_one_core": 0.267,
+    "tree_peak_elapsed_s": 2700.0,
+    "temporary_children_at_peak": [
+      {
+        "image": "codex.exe",
+        "rss_mib": 152.9
+      },
+      {
+        "image": "conhost.exe",
+        "rss_mib": 11.35
+      }
+    ],
+    "working_set_samples": [
+      {
+        "minute": 0,
+        "elapsed": 0.0,
+        "gui_mib": 143.93,
+        "broker_mib": 32.8
+      },
+      {
+        "minute": 15,
+        "elapsed": 900.0,
+        "gui_mib": 133.26,
+        "broker_mib": 33.16
+      },
+      {
+        "minute": 30,
+        "elapsed": 1800.0,
+        "gui_mib": 133.99,
+        "broker_mib": 33.16
+      },
+      {
+        "minute": 45,
+        "elapsed": 2700.0,
+        "gui_mib": 144.52,
+        "broker_mib": 33.16
+      },
+      {
+        "minute": 60,
+        "elapsed": 3600.0,
+        "gui_mib": 145.1,
+        "broker_mib": 33.12
+      }
+    ]
+  },
+  "windows_application_events": {
+    "application_event_ids": [
+      1000,
+      1001,
+      1026
+    ],
+    "broker_fault_events": 0,
+    "gui_fault_events": 0,
+    "unattributed_installed_runtime_faults": 0
+  },
+  "api_and_settings": {
+    "pages": 7,
+    "illustrated_states": 9,
+    "voice_choices": 3,
+    "font": "LXGW WenKai",
+    "height_144_width_133": true,
+    "preview_independent": true,
+    "settings_singleton": true,
+    "multiline_paste_undo": true,
+    "conditional_limits": true,
+    "model_routes_both_mixes": true,
+    "credential_manager_origin_and_clear": true,
+    "explicit_model_list": true,
+    "menu_chat_whisper": true,
+    "role_roundtrip": true,
+    "late_stream_dropped": true,
+    "isolated_images_history_persona_mapping": true,
+    "blocked_words_clear": true,
+    "loopback_stream_image": true,
+    "screen_percent": 125
+  },
+  "media": {
+    "both_marker_orders": true,
+    "stream_partial_markers": 0,
+    "default_offered_titles": 20,
+    "unlimited_offered_titles": 25,
+    "action_only_without_card": true,
+    "unknown_action_ignored": true,
+    "independent_controls": true,
+    "working_whisper_preselected": true,
+    "work_pose_resumed": true,
+    "right_click_forced_bypasses_automatic_switch": true,
+    "dream_kept_sleep_pose_and_silence": true
+  },
+  "controlled": {
+    "real_named_pipe": true,
+    "rewritten_fork_timestamps": true,
+    "sqlite_inherited_rows_ignored": true,
+    "child_stop_ignored": true,
+    "completed_plan_no_notice": true,
+    "late_tool_and_duplicate_end_ignored": true,
+    "active_root_preferred": true,
+    "notifications_queued_and_drained": true,
+    "obsolete_notice_cancelled": true,
+    "selected_notice_routes_to_its_thread_uri": true,
+    "timeout_to_idle": true,
+    "quiet_mute_focus": true,
+    "quota_window_format": true,
+    "switchable_task_usage": true,
+    "official_shape_fixture_microcredit_delta": 0.3,
+    "true_zero_preserved": true,
+    "unknown_fields_marked": true
+  },
+  "goals": {
+    "real": {
+      "codex_model_provider": "local Responses fixture",
+      "tools_concurrently_pending": 2,
+      "working_after_first_result": true,
+      "official_goal": "active",
+      "observed_ending": "interim",
+      "intermediate_success_notices": 0
+    },
+    "controlled_notices": {
+      "active": [],
+      "complete": [
+        "success"
+      ],
+      "blocked": [
+        "error"
+      ],
+      "paused": [],
+      "unavailable": []
+    }
+  },
+  "model": {
+    "chat": {
+      "attempts": [
+        {
+          "elapsed_s": 12.35,
+          "ok": true
+        }
+      ],
+      "guarded_reply": true,
+      "independent_meter": true
+    },
+    "whisper": {
+      "attempts": [
+        {
+          "elapsed_s": 5.49,
+          "ok": true
+        }
+      ],
+      "guarded_reply": true,
+      "independent_meter": true
+    },
+    "model": "gpt-6-luna",
+    "marked_companion_threads": 2,
+    "work_roots": 0,
+    "persisted_chat_rounds": 1
+  },
+  "cleanup": {
+    "locked_working_directories": 4,
+    "replies_retained": 4,
+    "directories_removed": 4,
+    "previous_windows_build": "d64f21747e0189b8fa5a14c98f9e6015cab601f4",
+    "previous_successful_turn_lost": true,
+    "previous_winerror": 32
+  },
+  "imports": {
+    "concurrent_import_processes": 2,
+    "duplicate_import": true,
+    "public_roles_checked": 2,
+    "preview_kept_active_role": true,
+    "explicit_update_checks_downloads": 0,
+    "explicit_update_downloads": 1,
+    "test_update_provider": "in-memory public-index fixture",
+    "active_role_after_update": "paper-test",
+    "memory_and_persona_retained": true,
+    "bundled_roles_unmodified": true,
+    "downgrade_conflict_tamper_rejected": true
+  },
+  "settings_restart": [
+    {
+      "pid": 54552,
+      "live_numeric_controls": 12,
+      "immediate_height": true,
+      "weather_only_on_explicit_permitted_request": true,
+      "cached_weather": true,
+      "system_notification_toggle": true,
+      "simulated_notice_delivery": true,
+      "voice_channels": true,
+      "mute_bidirectional": true
+    },
+    {
+      "pid": 54768,
+      "cold_restart": true,
+      "role_preferences_restored": true,
+      "profile_preferences_restored": true
+    }
+  ],
+  "legacy_cleanup": {
+    "confirmation_cancel_preserved": true,
+    "confirmed_recycle": true,
+    "restored_exact_fixture": true,
+    "unrelated_gguf_retained": true
+  },
+  "idle": {
+    "default_visible": true,
+    "startup_to_visible_and_ready_s": 1.042,
+    "startup_peak_working_set_mib": 153.61,
+    "same_pid_after_three_launches": true,
+    "pid": 54652,
+    "broker_pid": 54304,
+    "broker_cpu_percent": 0.021,
+    "broker_rss_peak_mib": 31.87,
+    "settings_window_opened": true,
+    "elapsed_s": 150.001,
+    "cpu_percent_one_core": 0.219,
+    "rss_peak_mib": 155.28,
+    "all_idle": true,
+    "samples": [
+      {
+        "elapsed": 0.0,
+        "cpu": 0.328125,
+        "rss_mib": 155.25,
+        "broker_cpu": 0.078125,
+        "broker_rss_mib": 31.87,
+        "state": "idle"
+      },
+      {
+        "elapsed": 5.0,
+        "cpu": 0.328125,
+        "rss_mib": 155.26,
+        "broker_cpu": 0.078125,
+        "broker_rss_mib": 31.87,
+        "state": "idle"
+      },
+      {
+        "elapsed": 10.001,
+        "cpu": 0.328125,
+        "rss_mib": 155.26,
+        "broker_cpu": 0.078125,
+        "broker_rss_mib": 31.87,
+        "state": "idle"
+      },
+      {
+        "elapsed": 15.0,
+        "cpu": 0.34375,
+        "rss_mib": 155.26,
+        "broker_cpu": 0.078125,
+        "broker_rss_mib": 31.87,
+        "state": "idle"
+      },
+      {
+        "elapsed": 20.001,
+        "cpu": 0.34375,
+        "rss_mib": 155.26,
+        "broker_cpu": 0.078125,
+        "broker_rss_mib": 31.87,
+        "state": "idle"
+      },
+      {
+        "elapsed": 25.0,
+        "cpu": 0.34375,
+        "rss_mib": 155.26,
+        "broker_cpu": 0.078125,
+        "broker_rss_mib": 31.87,
+        "state": "idle"
+      },
+      {
+        "elapsed": 30.0,
+        "cpu": 0.34375,
+        "rss_mib": 155.27,
+        "broker_cpu": 0.078125,
+        "broker_rss_mib": 31.87,
+        "state": "idle"
+      },
+      {
+        "elapsed": 35.001,
+        "cpu": 0.359375,
+        "rss_mib": 155.27,
+        "broker_cpu": 0.078125,
+        "broker_rss_mib": 31.87,
+        "state": "idle"
+      },
+      {
+        "elapsed": 40.001,
+        "cpu": 0.375,
+        "rss_mib": 155.27,
+        "broker_cpu": 0.078125,
+        "broker_rss_mib": 31.87,
+        "state": "idle"
+      },
+      {
+        "elapsed": 45.001,
+        "cpu": 0.375,
+        "rss_mib": 155.27,
+        "broker_cpu": 0.078125,
+        "broker_rss_mib": 31.87,
+        "state": "idle"
+      },
+      {
+        "elapsed": 50.001,
+        "cpu": 0.421875,
+        "rss_mib": 155.27,
+        "broker_cpu": 0.09375,
+        "broker_rss_mib": 31.87,
+        "state": "idle"
+      },
+      {
+        "elapsed": 55.001,
+        "cpu": 0.4375,
+        "rss_mib": 155.21,
+        "broker_cpu": 0.09375,
+        "broker_rss_mib": 31.87,
+        "state": "idle"
+      },
+      {
+        "elapsed": 60.001,
+        "cpu": 0.46875,
+        "rss_mib": 155.28,
+        "broker_cpu": 0.09375,
+        "broker_rss_mib": 31.81,
+        "state": "idle"
+      },
+      {
+        "elapsed": 65.002,
+        "cpu": 0.46875,
+        "rss_mib": 155.28,
+        "broker_cpu": 0.09375,
+        "broker_rss_mib": 31.81,
+        "state": "idle"
+      },
+      {
+        "elapsed": 70.001,
+        "cpu": 0.46875,
+        "rss_mib": 155.28,
+        "broker_cpu": 0.09375,
+        "broker_rss_mib": 31.81,
+        "state": "idle"
+      },
+      {
+        "elapsed": 75.0,
+        "cpu": 0.484375,
+        "rss_mib": 155.28,
+        "broker_cpu": 0.09375,
+        "broker_rss_mib": 31.81,
+        "state": "idle"
+      },
+      {
+        "elapsed": 80.0,
+        "cpu": 0.5,
+        "rss_mib": 155.28,
+        "broker_cpu": 0.09375,
+        "broker_rss_mib": 31.81,
+        "state": "idle"
+      },
+      {
+        "elapsed": 85.002,
+        "cpu": 0.515625,
+        "rss_mib": 155.28,
+        "broker_cpu": 0.09375,
+        "broker_rss_mib": 31.81,
+        "state": "idle"
+      },
+      {
+        "elapsed": 90.002,
+        "cpu": 0.5625,
+        "rss_mib": 155.28,
+        "broker_cpu": 0.09375,
+        "broker_rss_mib": 31.81,
+        "state": "idle"
+      },
+      {
+        "elapsed": 95.001,
+        "cpu": 0.5625,
+        "rss_mib": 155.28,
+        "broker_cpu": 0.09375,
+        "broker_rss_mib": 31.81,
+        "state": "idle"
+      },
+      {
+        "elapsed": 100.002,
+        "cpu": 0.578125,
+        "rss_mib": 155.28,
+        "broker_cpu": 0.09375,
+        "broker_rss_mib": 31.81,
+        "state": "idle"
+      },
+      {
+        "elapsed": 105.002,
+        "cpu": 0.609375,
+        "rss_mib": 155.28,
+        "broker_cpu": 0.09375,
+        "broker_rss_mib": 31.81,
+        "state": "idle"
+      },
+      {
+        "elapsed": 110.001,
+        "cpu": 0.609375,
+        "rss_mib": 155.28,
+        "broker_cpu": 0.09375,
+        "broker_rss_mib": 31.81,
+        "state": "idle"
+      },
+      {
+        "elapsed": 115.001,
+        "cpu": 0.625,
+        "rss_mib": 155.28,
+        "broker_cpu": 0.109375,
+        "broker_rss_mib": 31.81,
+        "state": "idle"
+      },
+      {
+        "elapsed": 120.001,
+        "cpu": 0.625,
+        "rss_mib": 155.27,
+        "broker_cpu": 0.109375,
+        "broker_rss_mib": 31.81,
+        "state": "idle"
+      },
+      {
+        "elapsed": 125.0,
+        "cpu": 0.625,
+        "rss_mib": 155.27,
+        "broker_cpu": 0.109375,
+        "broker_rss_mib": 31.81,
+        "state": "idle"
+      },
+      {
+        "elapsed": 130.001,
+        "cpu": 0.625,
+        "rss_mib": 155.25,
+        "broker_cpu": 0.109375,
+        "broker_rss_mib": 31.82,
+        "state": "idle"
+      },
+      {
+        "elapsed": 135.001,
+        "cpu": 0.625,
+        "rss_mib": 155.25,
+        "broker_cpu": 0.109375,
+        "broker_rss_mib": 31.82,
+        "state": "idle"
+      },
+      {
+        "elapsed": 140.001,
+        "cpu": 0.640625,
+        "rss_mib": 155.25,
+        "broker_cpu": 0.109375,
+        "broker_rss_mib": 31.82,
+        "state": "idle"
+      },
+      {
+        "elapsed": 145.001,
+        "cpu": 0.640625,
+        "rss_mib": 155.25,
+        "broker_cpu": 0.109375,
+        "broker_rss_mib": 31.82,
+        "state": "idle"
+      },
+      {
+        "elapsed": 150.001,
+        "cpu": 0.65625,
+        "rss_mib": 155.25,
+        "broker_cpu": 0.109375,
+        "broker_rss_mib": 31.82,
+        "state": "idle"
+      }
+    ]
+  },
+  "mac_payload": {
+    "cartethyia": {
+      "identical_files": 200,
+      "different": [],
+      "missing": []
+    },
+    "lily": {
+      "identical_files": 199,
+      "different": [],
+      "missing": []
+    }
+  },
+  "memory_dialog": {
+    "unmarked_chat_remains_text_only": true,
+    "clicked_gallery_items_with_matching_description_and_whisper_model": 10,
+    "tray_icon_visible": true,
+    "process_restart": true,
+    "dual_surfaces_shared_http_context_and_history": true,
+    "placement_source_for_chat_test": "fixture",
+    "settings_and_last_action_reloaded": true,
+    "default_context_rounds": 10,
+    "exact_context_after_restart": true,
+    "history_dialog_confirmed": true,
+    "cleared_history_memory_and_replay": true,
+    "other_profile_preserved": true,
+    "other_character_attachment_and_memory_preserved": true,
+    "cancel_clear_preserved_history": true,
+    "confirmed_clear_removed_owned_attachment": true
+  },
+  "multiple_screen_geometry": {
+    "source": "installed Pet with controlled logical display rectangles",
+    "physical_displays_emulated": true,
+    "cross_adjacent_when_unlocked": true,
+    "locked_roaming_turns_before_edge": true,
+    "locked_throw_stays_on_launch_display": true,
+    "attached_always_uses_host": true,
+    "vertical_monitor": true,
+    "physical_gap_and_offset_respected": true
+  },
+  "native_shortcuts": {
+    "shortcut_rebind": true,
+    "old_chord_released": true,
+    "hide_wake_via_WM_HOTKEY": true,
+    "physical_input": false,
+    "settings_saved": true
+  },
+  "explicit_model_channels": {
+    "chat": {
+      "attempts": [
+        {
+          "elapsed_s": 6.52,
+          "ok": true
+        }
+      ],
+      "guarded_reply": true,
+      "independent_meter": true
+    },
+    "whisper": {
+      "attempts": [
+        {
+          "elapsed_s": 6.94,
+          "ok": true
+        }
+      ],
+      "guarded_reply": true,
+      "independent_meter": true
+    },
+    "model": "gpt-6-luna",
+    "whisper_model": "gpt-6-luna",
+    "whisper_source": "codex",
+    "marked_companion_threads": 2,
+    "work_roots": 0,
+    "persisted_chat_rounds": 1
+  },
+  "windows_shell": {
+    "start_menu_target": true,
+    "start_menu_icon": true,
+    "windows_codex_uri_registered": true,
+    "sapi_voice": "Microsoft Huihui Desktop - Chinese (Simplified)",
+    "sapi_wav_bytes": 115968,
+    "stdio_tools_tested": [
+      "pet_complete",
+      "pet_remind",
+      "pet_status"
+    ],
+    "initial_settings_visible": false,
+    "same_settings_window": true,
+    "opened_installed_settings_from_shortcut": true,
+    "same_gui_pid": 1868
+  }
+}
