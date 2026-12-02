@@ -30,6 +30,32 @@ Get-FileHash .\dist\Codex-Pet-Plus-0.3.0-Windows-x64-Setup.exe -Algorithm SHA256
 
 `qa_widgets.py` 使用已安装的 Qt 组件，测试轨迹、菜单、设置、文字与图片回复及中断。`qa_hit.py` 检查实际窗口命中、底层按钮和 DACL。`qa_desktop.py` 需要已解锁桌面，在专用测试档案上投递系统鼠标输入。`qa_geometry.py` 可配合 QT_SCALE_FACTOR 复验缩放。`qa_soak.py PID 输出目录` 按墙钟每 30 秒采样，默认持续 3,600 秒；它记录常驻进程的 CPU 时间、工作集及采样时存在的子进程。验收工具依各自用途使用 psutil、pywin32、pywinauto，桌宠安装包本身附带其所需依赖。
 
+## 0.3.0 安装版复测
+
+在仓库根目录运行。设置与对话用独立档案。真实账户测试只发送合成问题。系统缩放检查会将物理显示器临时改为 100% 和 150%，依次截取九种设置状态，结束后恢复原值。[Windows 验收记录](QA-WINDOWS-0.3.0.md)
+
+```powershell
+$appDir = Join-Path $env:LOCALAPPDATA 'Programs/CartethyiaPet'
+$qtPython = Join-Path $appDir 'runtime/python.exe'
+$reportDir = Join-Path $env:TEMP 'petplus-030-acceptance'
+New-Item -ItemType Directory -Path $reportDir -Force | Out-Null
+& $qtPython -X utf8 -B windows/qa_settings030.py $appDir "$reportDir/settings"
+python -X utf8 -B windows/qa_memory.py $appDir "$reportDir/memory.json"
+& $qtPython -X utf8 -B windows/qa_provider_cleanup.py $appDir "$reportDir/cleanup.json" --compare-v022
+& $qtPython -X utf8 -B windows/qa_account_chat.py $appDir "$reportDir/account-chat.json" --model gpt-6-luna --whisper-model gpt-6-luna
+& $qtPython -X utf8 -B windows/qa_family.py $appDir "$reportDir/real-family.json"
+python -X utf8 -B windows/qa_display_scale.py $appDir "$reportDir/dpi" --settings
+```
+
+一小时复测从实际安装目录找到当前 GUI 的实例锁和事件服务子进程。传入原安装程序，采样文件会记录其 SHA-256、两个进程的创建时间、工作集和本机账户的五次响应。
+
+```powershell
+$guiProcessId = [int](Get-Content (Join-Path $env:LOCALAPPDATA 'CartethyiaPet/instance-main.lock') -TotalCount 1)
+$brokerProcess = @(Get-CimInstance Win32_Process -Filter "ParentProcessId = $guiProcessId" | Where-Object { $_.CommandLine -like '*event_broker.py*' })
+if ($brokerProcess.Count -ne 1) { throw '未找到唯一的安装版事件服务' }
+python -X utf8 -B windows/qa_soak.py $guiProcessId "$reportDir/hour" --broker-pid $brokerProcess[0].ProcessId --installer '.\dist\Codex-Pet-Plus-0.3.0-Windows-x64-Setup.exe' --probes --probe-timeout 150
+```
+
 ## 0.2.0 验收入口
 
 安装版测试与采样结果列在版本化报告中。所有账户探测只提交合成题，兼容 API 回归使用本机回环服务。[Windows 0.2.0 实测](QA-WINDOWS-0.2.0.md)

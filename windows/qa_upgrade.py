@@ -85,14 +85,21 @@ def version():
         return winreg.QueryValueEx(key, "DisplayVersion")[0]
 
 
+test_group = "Cartethyia QA " + area.name
+
+
 def installer(exe, path, env, step):
-    args = [exe, "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/LOG=" + str(out / (step + ".log"))]
+    command = [exe, "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/LOG=" + str(out / (step + ".log"))]
     if exe in (previous_setup, current_setup):
-        args += [
+        if path != userapp and args.isolated_only:
+            # Silent Inno installs can prefer the registered group even when /GROUP is set.
+            with winreg.CreateKeyEx(winreg.HKEY_CURRENT_USER, reg, access=winreg.KEY_SET_VALUE) as prior:
+                winreg.SetValueEx(prior, "Inno Setup: Icon Group", 0, winreg.REG_SZ, test_group)
+        command += [
             "/DIR=" + str(path),
-            "/GROUP=" + ("卡提希娅" if path == userapp else "Cartethyia QA " + area.name),
+            "/GROUP=" + ("卡提希娅" if path == userapp else test_group),
         ]
-    subprocess.run(args, env=env, check=True, timeout=180)
+    subprocess.run(command, env=env, check=True, timeout=180)
     time.sleep(0.8)
 
 
@@ -156,6 +163,20 @@ if args.isolated_only:
     subprocess.run(["reg.exe", "export", "HKCU\\" + reg, str(registry_backup), "/y"], check=True,
                    stdout=subprocess.DEVNULL)
     original_registry = registration()
+    from win32com.client import Dispatch
+    from win32com.shell import shell, shellcon
+    programs = Path(shell.SHGetFolderPath(0, shellcon.CSIDL_PROGRAMS, 0, 0)).resolve()
+    registered_group = original_registry["Inno Setup: Icon Group"][0]
+    daily_groups = {registered_group, "Codex Pet Plus", "卡提希娅"}
+    assert all(Path(group).name == group and group not in (".", "..") for group in daily_groups)
+    daily_links = [programs / group / name for group in sorted(daily_groups)
+                   for name in ("Codex Pet Plus.lnk", "卡提希娅.lnk", "安装与使用说明.lnk", "卸载卡提希娅.lnk")]
+    link_backup = area / "daily-start-menu"
+    for link in daily_links:
+        if link.is_file():
+            copy = link_backup / link.relative_to(programs)
+            copy.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(link, copy)
     initial_instances = [(proc.pid, proc.create_time()) for proc in main_instances(userapp)]
 
 result = {}
@@ -266,6 +287,25 @@ finally:
     if args.isolated_only:
         subprocess.run(["reg.exe", "import", str(registry_backup)], check=True, stdout=subprocess.DEVNULL)
         assert original_registry == registration()
+        link_shell = Dispatch("WScript.Shell")
+        restored_links = 0
+        for link in daily_links:
+            copy = link_backup / link.relative_to(programs)
+            if copy.is_file() and (not link.is_file() or link.read_bytes() != copy.read_bytes()):
+                if link.is_file():
+                    fixture_target = Path(link_shell.CreateShortcut(str(link)).TargetPath).resolve()
+                    assert fixture_target.is_relative_to(app.resolve()), "Shortcut changed outside this fixture"
+                link.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(copy, link)
+                restored_links += 1
+            elif link.is_file() and not copy.is_file():
+                target = Path(link_shell.CreateShortcut(str(link)).TargetPath).resolve()
+                if target.is_relative_to(app.resolve()):
+                    link.unlink()
+                    restored_links += 1
+        assert all(not (link_backup / link.relative_to(programs)).is_file() or
+                   link.read_bytes() == (link_backup / link.relative_to(programs)).read_bytes() for link in daily_links)
+        result.update(daily_start_links_preserved=True, shortcut_repairs_after_fixture=restored_links)
     else:
         installer(current_setup, userapp, real_env, "08-real-upgrade")
 if args.isolated_only:

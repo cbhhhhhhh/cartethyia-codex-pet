@@ -7,11 +7,16 @@ from pathlib import Path
 import subprocess
 import sys
 import tempfile
+import time
 import winreg
 
 app = Path(sys.argv[1]).resolve()
 out = Path(sys.argv[2])
-start = Path(os.environ["APPDATA"]) / "Microsoft/Windows/Start Menu/Programs/卡提希娅/卡提希娅.lnk"
+reg = r"Software\Microsoft\Windows\CurrentVersion\Uninstall\{4B5A08E3-1FB6-40AC-B847-3F96BDBA4CF2}_is1"
+with winreg.OpenKey(winreg.HKEY_CURRENT_USER, reg) as entry:
+    group = winreg.QueryValueEx(entry, "Inno Setup: Icon Group")[0]
+assert Path(group).name == group
+start = Path(os.environ["APPDATA"]) / "Microsoft/Windows/Start Menu/Programs" / group / "Codex Pet Plus.lnk"
 assert start.is_file()
 shell = "powershell.exe"
 ps = (
@@ -107,5 +112,61 @@ with tempfile.TemporaryDirectory(prefix="cart-shell-") as tmp:
         sapi_wav_bytes=wav.stat().st_size,
         stdio_tools_tested=names,
     )
+    if "--launch" in sys.argv[3:]:
+        import win32con
+        import win32gui
+        import win32process
+
+        lock = Path(os.environ["LOCALAPPDATA"]) / "CartethyiaPet/instance-main.lock"
+        gui_pid = int(lock.read_text().splitlines()[0])
+
+        def visible_settings():
+            handles = []
+            def visit(hwnd, unused):
+                if (win32process.GetWindowThreadProcessId(hwnd)[1] == gui_pid
+                        and win32gui.IsWindowVisible(hwnd)
+                        and win32gui.GetWindowText(hwnd) == "Codex Pet Plus · 设置"):
+                    handles.append(hwnd)
+            win32gui.EnumWindows(visit, None)
+            return handles
+
+        def close_test_window():
+            for handle in visible_settings():
+                win32gui.PostMessage(handle, win32con.WM_CLOSE, 0, 0)
+            end = time.monotonic() + 4
+            while visible_settings() and time.monotonic() < end:
+                time.sleep(.03)
+            assert not visible_settings()
+
+        initial = visible_settings()
+        already_open = bool(initial)
+        initially_minimized = already_open and win32gui.IsIconic(initial[0])
+        opened = []
+        try:
+            for attempt in range(2):
+                os.startfile(start)
+                end = time.monotonic() + 8
+                while time.monotonic() < end:
+                    handles = visible_settings()
+                    if len(handles) == 1 and not win32gui.IsIconic(handles[0]):
+                        break
+                    time.sleep(.05)
+                assert len(handles) == 1 and not win32gui.IsIconic(handles[0])
+                assert int(lock.read_text().splitlines()[0]) == gui_pid
+                opened.append(handles[0])
+                if attempt == 0:
+                    win32gui.ShowWindow(handles[0], win32con.SW_MINIMIZE)
+                    assert win32gui.IsIconic(handles[0])
+            assert opened[0] == opened[1]
+            result["initial_settings_visible"] = already_open
+            result["same_settings_window"] = True
+            result["opened_installed_settings_from_shortcut"] = True
+            result["same_gui_pid"] = gui_pid
+        finally:
+            if not already_open:
+                close_test_window()
+            elif initially_minimized:
+                for handle in visible_settings():
+                    win32gui.ShowWindow(handle, win32con.SW_MINIMIZE)
     out.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf8")
     print(json.dumps(result))
