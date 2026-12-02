@@ -34,9 +34,9 @@ owner.pet.move(640,420)
 owner.tick.stop()
 note=out/"active-thread.txt"
 original=owner.work.accept
-def only_test(e,*args):
+def only_test(e,*args,**kwargs):
     if note.is_file() and e.get("thread")==note.read_text(encoding="ascii"):
-        original(e,*args)
+        original(e,*args,**kwargs)
 owner.work.accept=only_test
 def pump(seconds):
     end=time.monotonic()+seconds

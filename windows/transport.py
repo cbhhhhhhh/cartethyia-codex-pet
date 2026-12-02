@@ -10,9 +10,9 @@ def name(profile):
     return "Cartethyia-"+tag+"-"+profile
 
 
-def send(profile, payload):
+def send(profile, payload, events=False):
     import ctypes
-    path = "\\\\.\\pipe\\"+name(profile)
+    path = "\\\\.\\pipe\\"+name(profile)+("-events" if events else "")
     if not ctypes.windll.kernel32.WaitNamedPipeW(path,350):
         return False
     try:
@@ -48,5 +48,5 @@ def hook():
         return
     for profile in (DATA/"profiles").glob("*"):
         if re.fullmatch(r"[\w-]{1,32}",profile.name):
-            send(profile.name,dict(e,v=1,source="hook",kind=kinds[event]))
+            send(profile.name,dict(e,v=1,source="hook",kind=kinds[event]),events=True)
 

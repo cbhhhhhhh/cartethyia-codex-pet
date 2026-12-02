@@ -343,7 +343,7 @@ def exercise(area):
         owner = Companion("qa-foreground", server)
         owner.tick.stop()
         owner.work.timer.stop()
-        owner.config.update(muted=True, whispers=False, randomActions=False)
+        owner.config.update(muted=True, whispers=False, randomActions=False, chat=True,chatSource="api")
         desktop_position = owner.pet.pos()
         foreground_window(codex)
         rect, full, ident = window_placement(codex)
@@ -425,10 +425,6 @@ def exercise(area):
             owner.shutdown()
             for widget in app.topLevelWidgets():
                 widget.hide()
-            for db in (owner.work.history.db, owner.work.history.meta_db):
-                if db:
-                    db.close()
-            owner.work.rollouts.close()
         if not desktop_status()["locked"]:
             if was_minimized:
                 show(codex, 6)

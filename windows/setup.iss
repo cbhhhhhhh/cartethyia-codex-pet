@@ -1,18 +1,18 @@
 [Setup]
 AppId={{4B5A08E3-1FB6-40AC-B847-3F96BDBA4CF2}
-AppName=卡提希娅 Codex 桌宠
-AppVersion=0.2.2
+AppName=Codex Pet Plus
+AppVersion=0.3.0
 AppPublisher=Cartethyia Codex Pet
 DefaultDirName={localappdata}\Programs\CartethyiaPet
-DefaultGroupName=卡提希娅
+DefaultGroupName=Codex Pet Plus
 PrivilegesRequired=lowest
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 MinVersion=10.0.17763
-VersionInfoVersion=0.2.2.0
-VersionInfoProductVersion=0.2.2.0
+VersionInfoVersion=0.3.0.0
+VersionInfoProductVersion=0.3.0.0
 OutputDir=..\dist
-OutputBaseFilename=Cartethyia-0.2.2-Windows-x64-Setup
+OutputBaseFilename=Codex-Pet-Plus-0.3.0-Windows-x64-Setup
 SetupIconFile=..\art\cartethyia.ico
 UninstallDisplayIcon={app}\Cartethyia.exe
 Compression=lzma2/fast
@@ -22,19 +22,22 @@ DisableProgramGroupPage=yes
 CloseApplications=no
 UninstallLogMode=append
 [Files]
-Source: "..\.build\windows-app-0.2.2\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs; Excludes: "runtime\*,__pycache__\*,*.pyc"
+Source: "..\.build\windows-app-0.3.0\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs; Excludes: "runtime\*,__pycache__\*,*.pyc"
 #include "..\.build\runtime-files.iss"
+[InstallDelete]
+Type: files; Name: "{app}\windows\model_store.py"
+Type: files; Name: "{app}\src\chat.py"
 [Icons]
-Name: "{group}\卡提希娅"; Filename: "{app}\Cartethyia.exe"; IconFilename: "{app}\art\cartethyia.ico"
+Name: "{group}\Codex Pet Plus"; Filename: "{app}\Cartethyia.exe"; IconFilename: "{app}\art\cartethyia.ico"
 Name: "{group}\安装与使用说明"; Filename: "{app}\docs\WINDOWS.md"
 Name: "{group}\卸载卡提希娅"; Filename: "{uninstallexe}"
 [Run]
-Filename: "{app}\runtime\python.exe"; Parameters: "-B ""{app}\windows\service.py"" register"; Flags: runhidden waituntilterminated
+Filename: "{app}\runtime\python.exe"; Parameters: "-B ""{app}\windows\service.py"" refresh"; Flags: runhidden waituntilterminated
 Filename: "{app}\Cartethyia.exe"; Parameters: "--background"; Flags: nowait
 [Messages]
 SetupWindowTitle=安装卡提希娅
 WelcomeLabel1=欢迎安装卡提希娅 Codex 桌宠
-WelcomeLabel2=将在当前用户的桌面安装卡提希娅。安装完成后，她会出现在桌面；聊天模型可以在设置中下载。
+WelcomeLabel2=将在当前用户的桌面安装卡提希娅。安装完成后，她会出现在桌面；可以在设置中选择聊天服务。
 ButtonNext=下一步(&N) >
 ButtonBack=< 上一步(&B)
 ButtonInstall=安装(&I)

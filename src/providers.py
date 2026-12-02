@@ -203,8 +203,37 @@ def api_chat(cfg, model, messages, cancel, publish, image=None):
         conn.close()
 
 
+@contextlib.contextmanager
+def request_directory():
+    # A Windows app-server descendant can briefly retain its working directory.
+    if os.name != "nt":
+        with tempfile.TemporaryDirectory(prefix="cartethyia-") as folder:
+            yield folder
+        return
+    folder = tempfile.mkdtemp(prefix="cartethyia-")
+    try:
+        yield folder
+    finally:
+        import shutil
+        def cleanup(delays):
+            for delay in delays:
+                if delay:
+                    time.sleep(delay)
+                try:
+                    shutil.rmtree(folder)
+                    return True
+                except FileNotFoundError:
+                    return True
+                except OSError as exc:
+                    if os.name != "nt" or exc.winerror not in (5, 32, 33, 145):
+                        raise
+            return False
+        if not cleanup((0, .05, .1, .2, .4)):
+            threading.Thread(target=cleanup, args=((1, 2, 4, 8, 16),), daemon=True).start()
+
+
 def codex_chat(base, model, messages, cancel, publish, image=None):
-    with tempfile.TemporaryDirectory(prefix="cartethyia-") as cwd, server(cwd, isolate=True) as rpc:
+    with request_directory() as cwd, server(cwd, isolate=True) as rpc:
         params = dict(cwd=cwd, ephemeral=True, sandbox="read-only", approvalPolicy="never",
                       threadSource="cartethyia_companion", baseInstructions=messages[0]["content"] +
                       "\n你是桌宠，只回复 JSON。禁止调用工具、读取文件或运行命令。")

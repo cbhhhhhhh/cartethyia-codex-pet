@@ -25,7 +25,8 @@ SUMS = "checksums.json"
 
 
 def support():
-    return Path(os.getenv("PET_PLUS_HOME", Path.home() / "Library/Application Support/CodexPetPlus"))
+    default = Path(os.environ["LOCALAPPDATA"]) / "CartethyiaPet" if os.name == "nt" else Path.home() / "Library/Application Support/CodexPetPlus"
+    return Path(os.getenv("PET_PLUS_HOME", default))
 
 
 def bundled():
@@ -108,6 +109,7 @@ def safe_name(value):
     p = PurePosixPath(value)
     if (not value or not value.isascii() or not re.fullmatch(r"[A-Za-z0-9_./-]+", value)
             or p.is_absolute() or str(p) != value or any(v.startswith(".") for v in p.parts)
+            or any(v.endswith(".") or re.fullmatch(r"(?i:CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])(?:\..*)?", v) for v in p.parts)
             or p.suffix not in (".json", ".webp", ".png")):
         raise ValueError("角色包文件路径无效")
     return value
@@ -231,6 +233,10 @@ def install(archive, expected=None):
             if os.name == "posix":
                 import fcntl
                 fcntl.flock(lock, fcntl.LOCK_EX)
+            elif os.name == "nt":
+                import msvcrt
+                lock.seek(0)
+                msvcrt.locking(lock.fileno(), msvcrt.LK_LOCK, 1)
             previous = root(m["id"])
             if (previous/META).is_file():
                 installed = metadata(previous)["version"]
@@ -250,7 +256,7 @@ def install(archive, expected=None):
         return m
 
 
-def profile_folder(profile, role):
+def profile_folder(profile, role, legacy_role="cartethyia"):
     parent = profile/"characters"
     parent.mkdir(exist_ok=True, parents=True)
     target = parent/local_role(role)
@@ -259,7 +265,7 @@ def profile_folder(profile, role):
     with tempfile.TemporaryDirectory(dir=parent) as tmp:
         staging = Path(tmp)/"content"
         staging.mkdir()
-        if role == "cartethyia":
+        if role == legacy_role:
             for name in ("history.json","memory.json","interaction.json","images","stickers"):
                 source = profile/name
                 if source.is_file():

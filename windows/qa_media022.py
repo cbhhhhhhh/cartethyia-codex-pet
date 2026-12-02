@@ -49,12 +49,12 @@ def say(phrase,prompt="请说句话。",**opts):
 def eligible_key(name,original):
     return next(p for p in original.values() if p["title"]==name)
 try:
-    images=gallery(owner.folder)
+    images=gallery(owner.role_folder)
     chosen=eligible_key("送你一颗心",images)
-    stickers=owner.folder/"stickers";stickers.mkdir()
+    stickers=owner.role_folder/"stickers";stickers.mkdir()
     for n in range(15):
         os.link(chosen["file"],stickers/f"绘本{n:02}.png")
-    titles=[p["title"] for p in gallery(owner.folder).values()]
+    titles=[p["title"] for p in gallery(owner.role_folder).values()]
     clip="提裙行骑士礼"
     for suffix in (f"[图:送你一颗心][动作:{clip}]",f"[动作:{clip}][图:送你一颗心]"):
         say("一起出发！"+suffix)
@@ -81,7 +81,7 @@ try:
     server.phrase="陪你一会儿。"
     owner.periodic();finish()
     identifier=owner.interaction["picture"]
-    got=gallery(owner.folder)[identifier]
+    got=gallery(owner.role_folder)[identifier]
     instruction=server.inputs[-1][-1]["content"]
     assert got["title"] in instruction and got["description"] in instruction and "不要猜测任务内容" in instruction
     assert owner.card.portrait.isVisible() and owner.pet.action in owner.pet.behavior["whisper"]

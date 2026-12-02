@@ -87,6 +87,7 @@ with (
             "Windows integration test in an empty directory. Spawn exactly TWO parallel subagents, using the available collaboration tools. Ask one to return 2+3, the other 3+4. Have them finish. Wait for BOTH to finish. Only AFTER both have finished, use the real PowerShell shell tool to run Write-Output READY. Then reply with their summed answers. Do not read files or use network tools. All data are synthetic."
         )
         other, second = start("Return the number 3+6 only. No tools.")
+        switched = False
         ended = set()
         latest = {}
         status = {}
@@ -99,6 +100,11 @@ with (
                 continue
             if e is None:
                 break
+            if not switched and owner.work.active.get(root)==turn and (root,turn) in owner.work.reducer.turns:
+                ledger_identity=id(owner.work.ledger)
+                owner.select_role("lily")
+                assert id(owner.work.ledger)==ledger_identity and (root,turn) in owner.work.reducer.turns
+                switched = True
             method = e.get("method")
             p = e.get("params", {})
             tid = p.get("threadId")
@@ -187,6 +193,8 @@ with (
             reasoning="ultra",
             service_tier="priority",
             roots_completed=sum(v == "completed" for v in status.values()),
+            switched_during_main=switched,
+            active_character=owner.config["pack"],
             children_completed=len(child_end),
             inherited_records_skipped=sum(v["inherited"] for v in children.values()),
             root_shell_after_children=bool(child_end)
@@ -221,7 +229,7 @@ with (
         print(json.dumps(result), flush=True)
         assert (
             result["roots_completed"] == len(child_end) == len(children) == 2
-            and result["root_shell_after_children"]
+            and switched and result["root_shell_after_children"]
         )
         assert (
             shown.count(root) == shown.count(other) == drawn.count(root) == drawn.count(other) == 1
@@ -241,9 +249,5 @@ with (
     finally:
         rpc.close()
         owner.shutdown()
-        for connection in (owner.work.history.db, owner.work.history.meta_db):
-            if connection is not None:
-                connection.close()
-        owner.work.rollouts.close()
         for widget in app.topLevelWidgets():
             widget.hide()

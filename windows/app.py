@@ -14,7 +14,7 @@ import threading
 import time
 from common import DATA, ROOT, read, write
 from PySide6.QtCore import QAbstractNativeEventFilter, QLockFile, QObject, QPoint, QRect, QSize, Qt, QTimer, QUrl, Signal
-from PySide6.QtGui import QAction, QCursor, QDesktopServices, QIcon
+from PySide6.QtGui import QFontDatabase, QPixmap, QAction, QCursor, QDesktopServices, QIcon
 from PySide6.QtNetwork import QLocalServer, QLocalSocket
 from shiboken6 import isValid
 from PySide6.QtWidgets import (QApplication,QDialog,QInputDialog,QLabel,QMenu,QMessageBox,QSystemTrayIcon,
@@ -24,9 +24,14 @@ from dialogue import migrate_words, Rules, gallery, cue_line, scene_picture, eli
 from pet_response import answer as generate_answer
 from providers import list_models, route
 import reminders
-from cards import Card, LABELS, PictureMenu, Settings, STYLE, Tasks, button
+from cards import Card, LABELS, PictureMenu, STYLE, Tasks, button
 from core import Work
-from model_store import install, PROJECTOR, RUNTIME, VISION
+from broker_client import BrokerClient
+import characters
+import roles
+import speech
+from settings import Settings
+from library import CharacterLibrary, Onboarding
 from placement import CompanionCopy, foreground
 from pet import FLAGS, Pet, ROWS
 from state import VALID_ID, allow_whisper
@@ -72,30 +77,21 @@ class Hotkeys(QAbstractNativeEventFilter):
 class Companion(QObject):
     stream=Signal(int,str)
     finished=Signal(int,object,str)
-    progress=Signal(str)
-    modelDone=Signal()
-    registered=Signal()
-    modelList=Signal(str,object,str)
+    registrationDone=Signal(bool)
     def __init__(self,profile,server):
         super().__init__()
         self.profile=profile
         self.folder=DATA/"profiles"/profile
         self.folder.mkdir(parents=True,exist_ok=True)
         self.cfgfile=self.folder/"config.json"
-        defaults=read(ROOT/"examples/config.json",{})
-        saved = read(self.cfgfile, {})
-        migrated = migrate_words(dict(saved))
-        if "replyArt" in migrated:
-            for key in ("chatImages","whisperImages"):
-                migrated.setdefault(key,migrated["replyArt"])
-        if saved.get("asleep") and "lastPlacement" not in saved:
-            migrated.update(lastPlacement=saved.get("placement","desktop"),placement="off",asleep=False)
-        migrated.setdefault("lastPlacement",migrated.get("placement","desktop") if migrated.get("placement")!="off" else "desktop")
-        if self.cfgfile.exists() and migrated != saved:
-            write(self.cfgfile, migrated)
-        self.config={**defaults,"vision":VISION,"projector":PROJECTOR,"backend":"auto",**migrated}
-        self.config["mapping"]={**defaults["mapping"],**self.config["mapping"]}
-        self.history=archive.normalize(read(self.folder/"history.json",[]))
+        self.existing_profile = self.cfgfile.exists()
+        self.config = roles.load_profile(self.cfgfile)
+        key = self.config["pack"]
+        self.character = roles.info(key)
+        self.role_folder = characters.profile_folder(self.folder, key, self.config["legacyHistoryRole"])
+        self.history = archive.normalize(read(self.role_folder/"history.json", []))
+        self.library = self.wizard = None
+        self.speech_cancel = threading.Event()
         self.pet=Pet(self.config)
         self.copy=CompanionCopy(self)
         self.card_pet=self.pet
@@ -125,17 +121,15 @@ class Companion(QObject):
         self.settings=None
         self.tasks=None
         self.logwindow=None
-        self.downloading=False
         self.weather=Weather()
         self.last_whisper=time.monotonic()
         self.card=Card(self)
-        self.interaction=read(self.folder/"interaction.json",{})
+        self.interaction=read(self.role_folder/"interaction.json",{})
         self.last_cue=0
         self.next_action=time.monotonic()+random.uniform(25,55)
         self.notices=[]
         self.notice_key=None
         self.usage_key=""
-        self.modelList.connect(self.models_loaded)
         for surface in (self.pet,self.copy):
             surface.positioned.connect(self.position_cards)
             surface.settled.connect(lambda s=surface:self.save_position(s))
@@ -145,28 +139,28 @@ class Companion(QObject):
             surface.released.connect(self.release)
             surface.impacted.connect(lambda speed:self.pet.gesture("impacts") if speed>=1200 else None)
         self.tray=QSystemTrayIcon(QApplication.windowIcon(),self)
-        self.tray.setToolTip("卡提希娅 · "+profile)
+        self.tray.setToolTip(self.character["name"]+" · "+profile)
         self.tray.activated.connect(lambda reason:self.open_settings() if reason==QSystemTrayIcon.DoubleClick else None)
         self.traymenu=QMenu()
         self.traymenu.aboutToShow.connect(lambda:self.fill_menu(self.traymenu))
         self.tray.setContextMenu(self.traymenu)
         self.tray.show()
-        self.work=Work(self.folder)
+        self.work=Work(self.folder, broker=True)
+        self.broker=BrokerClient(profile,self.work)
         if self.work.audit:
             self.pet.painted.connect(lambda state:self.work.record(dict(painted=state,thread=self.work.last.get("thread",""))))
         self.work.track_cost=bool(self.config["trackCost"])
         self.work.started.connect(self.turn_started)
         self.work.usageChanged.connect(self.refresh_usage)
-        self.work.quotaChanged.connect(lambda text:self.card.display("quota",text) if self.card.mode=="quota" else None)
+        self.work.quotaChanged.connect(self.quota_changed)
+        self.quota_band=None
         self.work.changed.connect(self.state)
         self.work.notice.connect(self.notice)
         self.keys=Hotkeys(self)
         QApplication.instance().installNativeEventFilter(self.keys)
         self.stream.connect(self.delta)
         self.finished.connect(self.answer)
-        self.progress.connect(lambda text:self.settings.download.setText(text) if self.settings else None)
-        self.modelDone.connect(lambda:setattr(self,"downloading",False))
-        self.registered.connect(self.open_settings)
+        self.registrationDone.connect(self.registration_finished)
         self.tick=QTimer(self,interval=2000)
         self.tick.timeout.connect(self.periodic)
         self.tick.start()
@@ -194,7 +188,8 @@ class Companion(QObject):
             self.sleep_toggle()
             return
         self.pet.gesture("click")
-        self.compose()
+        if self.config.get("chat") or self.config.get("pendingProviderChoice"):
+            self.compose()
 
     def surface_menu(self,surface,pos):
         self.card_pet=surface
@@ -214,8 +209,8 @@ class Companion(QObject):
         rect,full,self.last_front=foreground(self.last_front) if watch else (None,False,None)
         show=mode!="off" and (rect is not None if mode=="codex" else not (full and self.config.get("hideFullscreen")))
         target=self.pet if mode=="codex" else self.copy
-        width=self.config["size"]
-        full_size=QSize(width,round(width*208/192))
+        height=self.config["size"]
+        full_size=QSize(round(height*192/208),height)
         fitted=full_size
         if rect is not None and mode in ("both","codex"):
             fitted=full_size.scaled(rect.size(),Qt.KeepAspectRatio) if not (rect.width()>=full_size.width() and rect.height()>=full_size.height()) else full_size
@@ -278,7 +273,7 @@ class Companion(QObject):
                 elif cmd=="quit":
                     QApplication.quit()
                 elif msg.get("source")=="hook":
-                    self.work.accept(msg)
+                    send(self.profile,msg,events=True)
             except (ValueError,TypeError,AttributeError):
                 pass
 
@@ -416,20 +411,24 @@ class Companion(QObject):
         if self.config["muted"] or self.config.get("asleep"): return
         priority=priority or (5 if voice=="voiceTodo" else 2)
         shown=self.offer("todo" if priority==5 else "notice",text,priority,10,thread=thread or "")
-        if not shown and not self.pet.isVisible():
-            self.tray.showMessage("卡提希娅",text)
+        if self.config.get("systemNotifications"):
+            self.tray.showMessage(self.character["name"],text)
+        if self.config.get("sound"):
+            QApplication.beep()
         if shown and self.config.get(voice): self.speak(text)
 
     def speak(self,text):
         if self.config["muted"] or not Rules(self.config).allows(text):
             return
-        script="[Console]::InputEncoding=[Text.Encoding]::UTF8; $v=New-Object -ComObject SAPI.SpVoice; [void]$v.Speak([Console]::In.ReadToEnd(),16)"
+        self.speech_cancel.set()
+        speech_cancel=self.speech_cancel=threading.Event()
+        voice,volume=self.config.get("voiceName",""),self.config.get("volume",.45)
         voice_id=self.voice_id=getattr(self,"voice_id",0)+1
         self.voice_active=True
         def run():
             try:
-                subprocess.run(["powershell.exe","-NoProfile","-Command",script],input=text.encode(),creationflags=subprocess.CREATE_NO_WINDOW,timeout=90)
-            except (OSError,subprocess.TimeoutExpired):
+                speech.speak(text,voice,volume,speech_cancel)
+            except (OSError,subprocess.SubprocessError):
                 logging.exception("Windows speech service")
             finally:
                 if self.voice_id==voice_id:
@@ -454,18 +453,23 @@ class Companion(QObject):
         if allow_whisper(time.monotonic(),self.last_whisper,cfg["minutes"],datetime.datetime.now().hour,cfg["quietStart"],cfg["quietEnd"],
                          cfg["whispers"],cfg["muted"],cfg["focus"] or not self.pet.isVisible() or self.card.mode not in ("","caption") or self.cancel is not None or (cfg.get("asleep") and not cfg["dreams"])):
             self.last_whisper=time.monotonic()
-            source,model=route(cfg,True)
-            if source!="local" or (RUNTIME/model).is_file():
-                self.chat("",None,True,mode="dream" if cfg.get("asleep") else "whisper")
-            else:
-                self.notify(Rules(cfg).safe_line(), None, "voiceWhisper")
+            self.chat("",None,True,mode="dream" if cfg.get("asleep") else "whisper")
         if not self.card.mode: self.restore_card()
 
     def compose(self):
-        if self.config.get("chat") and not self.config.get("asleep"):
+        if self.config["chatSource"]=="off":
+            self.open_settings(3)
+        elif not self.config.get("asleep"):
             self.card.compose()
 
     def chat(self,prompt,image,whisper=False,picture="",mode=""):
+        try:
+            route(self.config,whisper)
+        except ValueError:
+            if mode not in ("whisper","dream"):
+                self.open_settings(3)
+            return
+        folder=self.role_folder
         self.cancel_chat(visible=False)
         self.serial+=1
         ident=self.serial
@@ -482,8 +486,8 @@ class Companion(QObject):
         def run():
             try:
                 rules=Rules(cfg)
-                weather=self.weather.current(cfg["weatherCity"]) if cfg["weatherEnabled"] and not (rules.weather or rules.places) else ""
-                result=generate_answer(DATA,self.folder,cfg,history,prompt,whisper,mode,image,picture,
+                weather=self.weather.current(cfg["weatherCity"]) if cfg["weatherEnabled"] and not whisper and re.search(r"天气|气温|下雨|weather|forecast",prompt,re.I) and not (rules.weather or rules.places) else ""
+                result=generate_answer(DATA,folder,cfg,history,prompt,whisper,mode,image,picture,
                     previous.get("clip",""),previous.get("picture",""),cancel,lambda text:self.stream.emit(ident,text),
                     retrieved_weather=weather,last_kind=previous.get("kind",""),recent_picture=previous.get("recent",""),
                     audit=lambda phase,source,tokens:self.work.petMeter.emit(phase,("碎碎念" if whisper else "聊天")+" · "+source,tokens))
@@ -505,8 +509,14 @@ class Companion(QObject):
         self.cancel=None
         if not result:
             if error:
-                message=error+"。可在设置的模型线路中检查连接。"
-                self.card.display("reply",message if Rules(self.config).allows(message) else "模型连接暂时不可用。","sad")
+                if self.chat_mode not in ("whisper","dream"):
+                    from preference import codex_error
+                    message=codex_error({"message":error}) if not Rules(self.config).allows(error) else error
+                    if not Rules(self.config).allows(message):
+                        message="本次回复未能送达，请在模型页测试连接。"
+                    self.offer("reply",message,3,8,"sad")
+                elif self.card.mode=="stream":
+                    self.card.close_card()
             return
         prompt,image,whisper,forced=self.pending
         rules=Rules(self.config)
@@ -518,7 +528,7 @@ class Companion(QObject):
             record=dict(user=prompt,assistant=result["text"],emotion=result["emotion"],action=result["action"],
                         clip=clip,picture=picture,time=time.time())
             if image:
-                record["image"]=archive.keep_image(self.folder,image)
+                record["image"]=archive.keep_image(self.role_folder,image)
             self.history.extend(archive.normalize([record]))
             self.save_history()
         dream=self.chat_mode=="dream"
@@ -530,19 +540,19 @@ class Companion(QObject):
         if picture:
             self.interaction.update(picture=picture,kind="picture")
         self.interaction["recent"]=picture
-        write(self.folder/"interaction.json",self.interaction)
+        write(self.role_folder/"interaction.json",self.interaction)
         if not result["text"] and clip:
             if self.card.mode=="stream": self.card.close_card()
         elif self.card.mode=="stream" or whisper or self.card.isVisible():
             shown=self.offer("dream" if dream else "reply",result["text"],3,7 if whisper else 12,
                              result["emotion"],next(iter(result.get("art",[])),None))
-            if shown and not dream and self.config.get("voiceWhisper" if whisper else "voiceChat"):
+            if shown and not dream and self.config.get("voiceWhisper" if whisper and self.chat_mode in ("whisper","dream") else "voiceChat"):
                 self.speak(result["text"])
 
     def perform(self,title,with_cue=True):
         self.pet.play(title)
         self.interaction.update(clip=title,kind="action")
-        write(self.folder/"interaction.json",self.interaction)
+        write(self.role_folder/"interaction.json",self.interaction)
         started=self.pet.started
         def cue():
             if self.pet.started!=started or self.config["muted"] or self.card.mode not in ("","cue","caption") or self.pet.state!="idle" or self.config.get("asleep"):
@@ -552,8 +562,8 @@ class Companion(QObject):
             line=cue_line(title,rules,pack)
             if line and time.monotonic()-self.last_cue>=6:
                 self.last_cue=time.monotonic()
-                pics=gallery(self.folder,pack)
-                art=scene_picture(title,eligible_pictures(pics,rules),pack) if self.config.get("whisperImages") else ""
+                pics=gallery(self.role_folder,pack)
+                art=scene_picture(title,eligible_pictures(pics,rules),pack) if self.config.get("chatImages") else ""
                 self.offer("cue",line,3,3,art=pics.get(art,{}).get("file"))
                 if self.config.get("voiceWhisper"):
                     self.speak(line)
@@ -570,15 +580,15 @@ class Companion(QObject):
                 self.card.display("reply","已中断。")
 
     def save_history(self):
-        write(self.folder/"history.json",self.history)
-        write(self.folder/"memory.json",archive.context(self.history,self.config["rounds"]))
+        write(self.role_folder/"history.json",self.history)
+        write(self.role_folder/"memory.json",archive.context(self.history,self.config["rounds"]))
         if self.logwindow:
-            self.history_text.setPlainText("\n\n".join("我　"+r["user"]+"\n卡提　"+r["assistant"] for r in self.history))
+            self.history_text.setPlainText("\n\n".join("我　"+r["user"]+"\n"+self.character["shortName"]+"　"+r["assistant"] for r in self.history))
 
     def history_window(self):
         if not self.logwindow:
             self.logwindow=QDialog()
-            self.logwindow.setWindowTitle("卡提希娅 · 聊天记录")
+            self.logwindow.setWindowTitle(self.character["name"]+" · 聊天记录")
             self.logwindow.resize(460,440)
             box=QVBoxLayout(self.logwindow)
             self.history_text=QTextEdit(readOnly=True)
@@ -594,11 +604,11 @@ class Companion(QObject):
             self.card.close_card()
             for item in self.history:
                 p=Path(item.get("image","")).resolve()
-                if p.parent==(self.folder/"images").resolve():
+                if p.parent==(self.role_folder/"images").resolve():
                     p.unlink(missing_ok=True)
             self.history=[]
             self.interaction={}
-            write(self.folder/"interaction.json",{})
+            write(self.role_folder/"interaction.json",{})
             self.save_history()
 
     def menu(self,pos):
@@ -608,6 +618,11 @@ class Companion(QObject):
 
     def fill_menu(self,menu):
         menu.clear()
+        menu.addAction("对话",self.compose)
+        menu.addAction("碎碎念",lambda:self.chat("",None,True,mode="manual"))
+        menu.addAction("角色库…",self.open_library)
+        if not (DATA/"registration.json").exists() and self.profile=="main":
+            menu.addAction("首次设置…",self.open_wizard)
         actions=menu.addMenu("点播动作")
         for r in ROWS:
             actions.addAction(r,lambda checked=False,r=r:self.pet.play(r))
@@ -619,14 +634,14 @@ class Companion(QObject):
             groups[group].addAction(key,lambda checked=False,k=key:self.perform(k))
         pictures = PictureMenu(menu)
         menu.addMenu(pictures)
-        for pic in gallery(self.folder,self.config["pack"]).values():
+        for pic in gallery(self.role_folder,self.config["pack"]).values():
             action = pictures.addAction(QIcon(pic["file"]), pic["title"],
                 lambda checked=False,k=pic["id"]:self.chat("",None,True,picture=k))
             action.setData(pic["file"])
         for title,fn in [("工作详情",self.work_details),("当前任务用量",self.show_usage),("待办事项",self.todos),("聊天记录",self.history_window),("账户额度",self.show_quota),("设置",self.open_settings)]:
             menu.addAction(title,fn)
         menu.addSeparator()
-        for title,fn in [("叫醒卡提" if self.config.get("asleep") else "睡觉",self.sleep_toggle),("收起" if self.config.get("placement")!="off" else "唤醒",self.toggle),("取消静音" if self.config["muted"] else "静音",self.mute),("退出",QApplication.quit)]:
+        for title,fn in [("叫醒"+self.character["shortName"] if self.config.get("asleep") else "睡觉",self.sleep_toggle),("收起" if self.config.get("placement")!="off" else "唤醒",self.toggle),("取消静音" if self.config["muted"] else "静音",self.mute),("退出",QApplication.quit)]:
             menu.addAction(title,fn)
 
     def jump(self,thread):
@@ -662,53 +677,60 @@ class Companion(QObject):
         field.blockSignals(False)
         self.card.display("usage",view["text"])
 
-    def test_route(self,whisper):
-        cfg=dict(self.config)
-        source,model=route(cfg,whisper)
-        self.settings.model_status.setText("正在检查连接…")
-        def run():
-            try:
-                if source=="local":
-                    models=[p.name for p in RUNTIME.glob("*.gguf") if not p.name.startswith("mmproj")]
-                    if model not in models or not any(RUNTIME.glob("llama-*/llama-server.exe")):
-                        raise ValueError("请下载或选择已安装的本地模型")
-                else:
-                    models=list_models(source,cfg)
-                    if model and model not in models:
-                        raise ValueError("已连接，所选模型不在返回的列表中")
-                self.modelList.emit(source,models,"已连接。可用模型 "+str(len(models))+" 个。")
-            except Exception as exc:
-                self.modelList.emit(source,[],str(exc))
-        threading.Thread(target=run,daemon=True).start()
+    def quota_changed(self,text):
+        if self.card.mode=="quota":
+            self.card.display("quota",text)
+        used=self.work.ledger.quota.get("used")
+        if isinstance(used,(int,float)):
+            band=min(5,max(0,int(used/20)))
+            if self.quota_band is not None and band!=self.quota_band and self.config.get("automaticQuota"):
+                self.notify(text,"","voiceNotice")
+            self.quota_band=band
 
-    def models_loaded(self,source,models,message):
-        if not self.settings:
+    def open_library(self):
+        if self.library is None:
+            self.library=CharacterLibrary(self)
+        self.library.showNormal()
+        self.library.raise_()
+        self.library.activateWindow()
+
+    def select_role(self,key,reload=False):
+        if key==self.config["pack"] and not reload:
             return
-        self.settings.model_status.setText(message)
-        keys={"api":("apiModel","whisperApiModel"),"codex":("codexModel","whisperCodexModel"),"local":("whisperModel",)}
-        for key in keys[source]:
-            field=self.settings.model_fields[key]
-            field.blockSignals(True)
-            for model in models:
-                if field.findText(model)<0:
-                    field.addItem(model)
-            field.blockSignals(False)
-
-    def edit_credential(self):
-        from urllib.parse import urlsplit
-        from providers import endpoint
-        from win_credentials import save_key
-        try:
-            conn,_,_=endpoint(self.config)
-            conn.close()
-            u=urlsplit(self.config["apiURL"])
-            origin=u.scheme+"://"+u.netloc
-            secret,ok=QInputDialog.getText(self.settings,"Windows 凭据管理器",origin+" 的 API 密钥（留空移除）",QLineEdit.Password)
-            if ok:
-                save_key(origin,secret)
-                self.settings.model_status.setText("已更新此服务的 Windows 凭据。")
-        except (OSError,ValueError) as exc:
-            self.settings.model_status.setText(str(exc))
+        self.cancel_chat(False)
+        self.serial+=1
+        self.speech_cancel.set()
+        self.notice_timer.stop()
+        self.review_timer.stop()
+        self.held_cards.clear()
+        self.displayed=self.notice_key=None
+        self.partial=self.caption=self.last_thread=""
+        self.card.generation+=1
+        self.card.close_card()
+        self.card.input.clear()
+        self.card.body.clear()
+        self.card.portrait.picture=QPixmap()
+        self.pending=None
+        self.pet.physics.stop()
+        self.copy.physics.stop()
+        roles.select(self.config,key)
+        self.character=roles.info(key)
+        self.role_folder=characters.profile_folder(self.folder,key,self.config["legacyHistoryRole"])
+        self.history=archive.normalize(read(self.role_folder/"history.json",[]))
+        self.interaction=read(self.role_folder/"interaction.json",{})
+        self.pet.load_pack()
+        self.pet.last_image=self.pet.fading=self.pet.drawn_key=None
+        self.pet.last_random=""
+        self.pet.resume(False)
+        self.work_key=self.caption_key=None
+        self.present_stage(self.work.last)
+        self.tray.setToolTip(self.character["name"]+" · "+self.profile)
+        if self.logwindow:
+            self.logwindow.setWindowTitle(self.character["name"]+" · 聊天记录")
+            self.save_history()
+        write(self.cfgfile,self.config)
+        if self.settings:
+            self.settings.refresh(True)
 
     def todos(self):
         if not self.tasks:
@@ -717,37 +739,60 @@ class Companion(QObject):
         self.tasks.show()
         self.tasks.raise_()
 
-    def open_settings(self):
+    def open_settings(self,tab=None):
         if self.settings is None:
             self.settings=Settings(self)
-        self.settings.show_front()
+        self.settings.show_front(tab)
 
-    def register(self):
-        import service
-        def run():
+    def first_launch(self,background):
+        marker=DATA/"onboarding-v3.json"
+        if not marker.exists() and self.profile=="main" and not (DATA/"registration.json").exists():
+            self.open_wizard()
+        elif not background:
+            self.open_settings()
+
+    def open_wizard(self):
+        if self.wizard is None:
+            self.wizard=Onboarding(self)
+        self.wizard.showNormal()
+        self.wizard.raise_()
+        self.wizard.activateWindow()
+
+    def finish_onboarding(self):
+        api=self.config["chatSource"]=="api"
+        def register():
             try:
+                import service
                 service.lifecycle()
                 write(DATA/"connection.json",{"ok":True})
+                write(DATA/"onboarding-v3.json",{"version":"0.3.0"})
+                self.registrationDone.emit(api)
             except Exception as exc:
                 write(DATA/"connection.json",{"ok":False,"message":str(exc)})
-            self.registered.emit()
-        threading.Thread(target=run,daemon=True).start()
+                self.registrationDone.emit(False)
+        threading.Thread(target=register,daemon=True).start()
 
-    def download(self,vision):
-        if self.downloading:
-            return
-        self.downloading=True
-        def run():
-            try:
-                install(vision,self.config["backend"],self.progress.emit)
-            except Exception as exc:
-                self.progress.emit("下载失败，可重试。"+str(exc))
-            finally:
-                self.modelDone.emit()
-        threading.Thread(target=run,daemon=True).start()
+    def registration_finished(self,api):
+        if not read(DATA/"connection.json",{}).get("ok"):
+            QMessageBox.warning(None,"连接 Codex","插件注册失败。重新打开首次设置可以重试。")
+            self.wizard=Onboarding(self)
+            self.wizard.show()
+        elif api:
+            self.open_settings(3)
 
     def setting(self,key,value):
+        if key=="pack":
+            self.select_role(value)
+            return
         previous = self.config.get(key)
+        if key in ("chatSource","whisperSource","apiModel","apiURL","codexModel","whisperApiModel","whisperCodexModel") and previous!=value:
+            self.cancel_chat(False)
+            if self.card.mode=="stream": self.card.close_card()
+        if self.settings and key in ("chatSource","whisperSource","apiURL","apiKeyEnv"):
+            self.settings.model_sequence+=1
+            self.settings.status("")
+        if key=="chatSource":
+            self.config.update(chat=value!="off",pendingProviderChoice=False)
         if key=="placement" and previous!=value:
             if previous in ("desktop","both"):
                 self.config.update(x=self.pet.x(),y=self.pet.y())
@@ -779,13 +824,13 @@ class Companion(QObject):
             self.pet.host_rect=self.copy.host_rect=None
             self.apply_placement()
             self.pet.constrain()
-        elif key=="pack":
-            self.pet.load_pack()
-            self.pet.update()
         elif key=="shortcut":
             self.keys.bind()
         elif key=="rounds":
             self.save_history()
+
+        if self.settings:
+            self.settings.refresh()
 
     def mapping(self,key,value):
         self.config["mapping"][key]=value
@@ -796,6 +841,11 @@ class Companion(QObject):
 
     def save_position(self,surface=None):
         surface=surface or self.pet
+        if self.config.get("snap"):
+            area=surface.bounds()
+            right=area.right()+1-surface.width()
+            if abs(surface.x()-area.left())<24: surface.move(area.left(),surface.y())
+            elif abs(surface.x()-right)<24: surface.move(right,surface.y())
         if surface.host_rect is not None:
             r=surface.host_rect
             self.config.update(codexX=max(0,min(1,(surface.x()-r.x())/max(1,r.width()-surface.width()))),
@@ -831,6 +881,8 @@ class Companion(QObject):
             subprocess.Popen([sys.executable,str(Path(__file__)),"--profile",key],creationflags=subprocess.CREATE_NO_WINDOW)
 
     def shutdown(self):
+        if getattr(self,"closing",False): return
+        self.closing=True
         self.server.newConnection.disconnect(self.connections)
         for sock in list(self.sockets):
             if isValid(sock):
@@ -843,6 +895,8 @@ class Companion(QObject):
             self.worker.join(2)
         self.save_position()
         self.tray.hide()
+        self.speech_cancel.set()
+        self.broker.close()
         self.work.close()
         self.server.close()
         write(self.folder/"status.json",{"state":"idle","online":False})
@@ -860,11 +914,12 @@ def main():
     logging.basicConfig(handlers=[handler],level=logging.ERROR)
     sys.excepthook=lambda typ,value,tb:logging.error("GUI exception",exc_info=(typ,value,tb))
     app=QApplication(sys.argv)
-    app.setApplicationName("Cartethyia")
-    app.setApplicationVersion("0.2.2")
+    app.setApplicationName("Codex Pet Plus")
+    app.setApplicationVersion("0.3.0")
     app.setQuitOnLastWindowClosed(False)
     app.setWindowIcon(QIcon(str(ROOT/"art/cartethyia.ico")))
-    app.setStyleSheet(STYLE)
+    font=ROOT/"art/fonts/LXGWWenKai-Regular.ttf"
+    if font.exists(): QFontDatabase.addApplicationFont(str(font))
     lock=QLockFile(str(DATA/("instance-"+args.profile+".lock")))
     lock.setStaleLockTime(0)
     if not lock.tryLock(0):
@@ -879,8 +934,7 @@ def main():
         send(args.profile,{"command":"settings"})
         return
     owner=Companion(args.profile,server)
-    if not args.background:
-        owner.open_settings()
+    owner.first_launch(args.background)
     try:
         return app.exec()
     finally:

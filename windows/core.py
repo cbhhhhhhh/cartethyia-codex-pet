@@ -21,12 +21,12 @@ class Work(QObject):
     officialResult = Signal(object, object)
     petMeter = Signal(str, str, object)
 
-    def __init__(self, profile):
+    def __init__(self, profile, broker=False):
         super().__init__()
         self.profile = profile
         self.reducer = Reducer()
-        self.history = History()
-        self.rollouts = Rollouts(CODEX/"sessions")
+        self.history = None if broker else History()
+        self.rollouts = None if broker else Rollouts(CODEX/"sessions")
         self.ledger = Ledger(profile)
         self.last = {}
         self.quota = self.ledger.quota.get("text", "")
@@ -101,12 +101,15 @@ class Work(QObject):
                                    if k != "at" and type(v) is int and type(result.get(k)) is int and result[k]>=v}
         self.usageChanged.emit()
 
-    def accept(self, e, deadline=None):
+    def accept(self, e, deadline=None, origin=None):
         now = time.monotonic()
         thread, turn, kind = (e.get(k) or "" for k in ("thread", "turn", "kind"))
         if not isinstance(thread,str) or not VALID_ID.fullmatch(thread) or (DATA/"pet-threads"/thread).exists():
             return
-        origin = self.history.origin(thread, self.rollouts)
+        if origin is None:
+            if self.history is None:
+                return
+            origin = self.history.origin(thread, self.rollouts)
         role = origin.get("role")
         if role == "pet" or kind == "child-stop":
             return
@@ -124,6 +127,7 @@ class Work(QObject):
                 self.quota = e["text"]
                 self.ledger.quota = {"text":self.quota, "used":e.get("used")}
                 self.ledger.dirty = True
+                self.quotaChanged.emit(self.quota)
             return
         if not isinstance(turn,str) or not VALID_ID.fullmatch(turn):
             return
@@ -225,18 +229,19 @@ class Work(QObject):
 
     def close(self):
         self.timer.stop()
-        self.rollouts.close()
-        for connection in (self.history.db,self.history.meta_db):
+        if self.rollouts:
+            self.rollouts.close()
+        for connection in ((self.history.db,self.history.meta_db) if self.history else ()):
             if connection is not None:
                 connection.close()
         self.ledger.flush(force=True)
 
     def poll(self):
         try:
-            for e in self.rollouts.poll():
-                self.accept(e)
-            for e in self.history.poll():
-                self.accept(e)
+            if self.rollouts:
+                for source in (self.rollouts, self.history):
+                    for e in source.poll():
+                        self.accept(e)
             pending, self.pending = self.pending, deque(maxlen=2048)
             for deadline, e in pending:
                 self.accept(e, deadline)

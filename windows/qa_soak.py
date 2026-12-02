@@ -19,6 +19,7 @@ parser.add_argument("directory",type=Path)
 parser.add_argument("--seconds",type=int,default=3600)
 parser.add_argument("--installer",type=Path)
 parser.add_argument("--probes",action="store_true")
+parser.add_argument("--broker-pid",type=int,help="Require the same installed event broker throughout")
 parser.add_argument("--status-file",type=Path,help="Heartbeat belonging to the isolated installed profile under test")
 parser.add_argument("--probe-timeout", type=int, default=100,
                     help="Allow the official server time to finish a throttled turn")
@@ -32,6 +33,12 @@ binary=Path(target.exe())
 installed=binary.parent.parent
 assert binary.name.lower()=="pythonw.exe" and (installed/"Cartethyia.exe").is_file()
 assert any(Path(v).resolve()==(installed/"windows/app.py").resolve() for v in target.cmdline() if Path(v).name.lower()=="app.py")
+broker=None
+if args.broker_pid:
+    broker=psutil.Process(args.broker_pid)
+    broker_born=broker.create_time()
+    assert broker.ppid()==target.pid and Path(broker.exe())==binary
+    assert any(Path(v).resolve()==(installed/"windows/event_broker.py").resolve() for v in broker.cmdline() if Path(v).name=="event_broker.py")
 identity=json.loads((installed/"windows-build.json").read_bytes())
 def sha(path):
     with path.open("rb") as f:
@@ -85,6 +92,13 @@ try:
             row=dict(elapsed=round(elapsed,3),pid=target.pid,cpu_seconds=cpu,rss_mib=round(rss,2),children=children,
                      desktop_locked=desktop_status()["locked"],
                      state=status.get("state","unknown"),heartbeat_age_s=round(time.time()-status.get("updated",time.time()),2))
+            if broker:
+                if not broker.is_running() or broker.create_time()!=broker_born or broker.ppid()!=target.pid:
+                    raise RuntimeError("original event broker exited")
+                bc,bm=stats(broker)
+                row.update(broker_pid=broker.pid,broker_cpu_seconds=bc,broker_rss_mib=round(bm,2))
+                if not status.get("online") or row["heartbeat_age_s"]>15:
+                    issues.append(f"GUI heartbeat unavailable at {elapsed:.1f}s")
             samples.append(row)
             log.write(json.dumps(row)+"\n")
             log.flush()
@@ -99,6 +113,8 @@ except (OSError,psutil.Error,RuntimeError) as exc:
     issues.append(type(exc).__name__+": "+str(exc))
 end=datetime.datetime.now().astimezone().isoformat(timespec="seconds")
 for t in threads:t.join()
+if not samples:
+    raise RuntimeError("No continuous sample: "+str(issues))
 duration=samples[-1]["elapsed"]
 rates=[(b["cpu_seconds"]-a["cpu_seconds"])*100/(b["elapsed"]-a["elapsed"])
        for a,b in zip(samples,samples[1:]) if b["elapsed"]>a["elapsed"]]
@@ -116,6 +132,11 @@ summary=dict(start=stamp,end=end,pid=target.pid,created=datetime.datetime.fromti
              process_tree_rss_sampled_peak_mib=max(r["rss_mib"]+sum(c["rss_mib"] for c in r["children"]) for r in samples),
              locked_samples=sum(r["desktop_locked"] for r in samples),
              probes=sorted(probes,key=lambda x:x["minute"]))
+if broker:
+    summary.update(broker_pid=broker.pid,broker_created=datetime.datetime.fromtimestamp(broker_born).astimezone().isoformat(),
+        broker_cpu_percent_one_core=round(100*(samples[-1]["broker_cpu_seconds"]-samples[0]["broker_cpu_seconds"])/max(duration,.001),3),
+        broker_rss_initial_mib=samples[0]["broker_rss_mib"],broker_rss_final_mib=samples[-1]["broker_rss_mib"],
+        broker_rss_peak_mib=max(row["broker_rss_mib"] for row in samples))
 (args.directory/"soak-summary.json").write_text(json.dumps(summary,indent=2,ensure_ascii=False),encoding="utf8")
 print(json.dumps(summary))
 if issues or duration<args.seconds or (args.probes and not (len(probes)==5 and all(p["ok"] for p in probes))):

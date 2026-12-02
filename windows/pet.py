@@ -9,7 +9,8 @@ from pathlib import Path
 from PySide6.QtCore import QPoint, Qt, QTimer, Signal
 from PySide6.QtGui import QCursor, QGuiApplication, QPainter, QPixmap, QTransform
 from PySide6.QtWidgets import QWidget
-from common import ART, CLIPS, CODEX, read
+from common import CLIPS, read
+from characters import root as role_root
 
 ROWS = ["idle","running-right","running-left","waving","jumping","failed","waiting","running","review"]
 COUNTS = [6,8,8,4,5,8,6,6,6]
@@ -127,6 +128,25 @@ class MotionSurface(QWidget):
         self.last = now
         self.physics.start()
 
+    def flight_area(self):
+        if self.config.get("lockScreen"):
+            return self.arena
+        current = self.bounds()
+        body = self.frameGeometry()
+        result = current.adjusted(0,0,0,0)
+        displays = [s.availableGeometry() for s in QGuiApplication.screens()]
+        for _ in displays:
+            before = result.getRect()
+            for area in displays:
+                if area.top() <= body.top() and body.bottom() <= area.bottom():
+                    if result.right()+1 == area.left(): result.setRight(area.right())
+                    if result.left() == area.right()+1: result.setLeft(area.left())
+                if area.left() <= body.left() and body.right() <= area.right():
+                    if result.bottom()+1 == area.top(): result.setBottom(area.bottom())
+                    if result.top() == area.bottom()+1: result.setTop(area.top())
+            if before == result.getRect(): break
+        return result
+
     def fly(self):
         now = time.monotonic()
         dt,self.last = min(.04,now-self.last),now
@@ -134,7 +154,7 @@ class MotionSurface(QWidget):
         vy += self.config.get("gravity",1400)*dt
         self.fx += vx*dt
         self.fy += vy*dt
-        area = self.host_rect if self.host_rect is not None else self.arena
+        area = self.host_rect if self.host_rect is not None else self.flight_area()
         left,right = area.left(),area.right()+1-self.width()
         top,bottom = area.top(),area.bottom()+1-self.height()
         if self.fx<left or self.fx>right:
@@ -196,25 +216,25 @@ class Pet(MotionSurface):
 
     def load_pack(self):
         key = self.config["pack"]
-        user = CODEX/"pets"/key if key and Path(key).name == key else CLIPS
-        base = user if (user/"pet.json").is_file() else CLIPS
+        base = role_root(key)
         meta = read(base/"pet.json", {})
         sheet = base/Path(meta.get("spritesheetPath","spritesheet.webp")).name
         self.sheet = QPixmap(str(sheet))
         if self.sheet.width() != 1536 or self.sheet.height() not in (1872,2288):
-            base, sheet = CLIPS, CLIPS/"spritesheet.webp"
+            base = role_root("cartethyia")
+            sheet = base/"spritesheet.webp"
             self.sheet = QPixmap(str(sheet))
         self.tiles = None
         self.tiles_cache = {}
         digest = hashlib.sha256(sheet.read_bytes()).hexdigest()
-        for candidate in dict.fromkeys((base, CLIPS) if key=="cartethyia" else (base,)):
+        for candidate in (base,):
             spec = read(candidate/"pet.json",{})
             tiles = spec.get("displayTiles","")
             if tiles and Path(tiles).name == tiles and spec.get("displayBaseSHA256")==digest:
                 self.tiles = candidate/tiles
                 break
-        self.cliproot = base if (base/"pet-plus.json").exists() or key!="cartethyia" else CLIPS
-        self.library = read(self.cliproot/"pet-plus.json",{}) if base!=CLIPS or key=="cartethyia" else {}
+        self.cliproot = base
+        self.library = read(base/"pet-plus.json", {})
         self.clips = self.library.get("clips",{})
         self.idle_clips = self.library.get("idle",[])
         self.behavior = read(self.cliproot/"behavior.json",{}) if self.clips else {}
@@ -222,8 +242,8 @@ class Pet(MotionSurface):
         self.action = self.purpose = ""
         self.travel = None
 
-    def set_size(self, width):
-        self.setFixedSize(width,round(width*208/192))
+    def set_size(self, height):
+        self.setFixedSize(round(height*192/208), height)
         self.update()
 
     @staticmethod
@@ -233,6 +253,7 @@ class Pet(MotionSurface):
 
     def image(self):
         action = self.action or self.config["mapping"].get(self.stage,"idle")
+        action = action.removeprefix("clip:")
         if action in self.clips:
             spec = self.clips[action]
             if self.cached[0] != action:
@@ -246,6 +267,14 @@ class Pet(MotionSurface):
                 return frame.transformed(QTransform().scale(-1,1)) if self.mirrored else frame
         row = ROWS.index(action) if action in ROWS else 0
         index = int(time.monotonic()*8)%COUNTS[row]
+        if not self.action and row == 0 and self.sheet.height() == 2288 and not (
+            self.held_surface or self.physics.isActive() or self.config.get("asleep")
+        ):
+            diff = QCursor.pos() - self.frameGeometry().center()
+            distance = math.hypot(diff.x(), diff.y())
+            if self.width() * .52 < distance < self.height() * 2.6:
+                direction = round(math.atan2(diff.x(), -diff.y()) * 8 / math.pi) % 16
+                row, index = 9 + direction // 8, direction % 8
         if self.tiles:
             key=(row,index)
             if key not in self.tiles_cache:
@@ -358,6 +387,7 @@ class Pet(MotionSurface):
             self.painted.emit(self.state)
 
     def play(self, action, purpose="manual"):
+        action = action.removeprefix("clip:")
         self.action, self.purpose = action, purpose
         self.started = time.monotonic()
         self.mirrored = self.facing_right and purpose in ("idle","turn","move","action")

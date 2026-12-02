@@ -12,3 +12,6 @@ Inno Setup 版权归 Jordan Russell、Martijn Laan 及贡献者所有。https://
 
 jieba 0.42.1 (Chinese geographical names derived from jieba/dict.txt), MIT, Copyright (c) 2013 Sun Junyi. https://github.com/fxsjy/jieba
 See windows/licenses/jieba-MIT.txt.
+
+LXGW WenKai Regular v1.530 (霞鹜文楷), https://github.com/lxgw/LxgwWenKai
+SIL Open Font License 1.1, see licenses/LXGW-WenKai-OFL.txt.

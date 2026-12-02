@@ -13,7 +13,7 @@ import zipfile
 ROOT=Path(__file__).resolve().parents[1]
 CACHE=Path(tempfile.gettempdir())/"Cartethyia-build"
 BUILD=ROOT/".build"
-STAGE=BUILD/"windows-app-0.2.2"
+STAGE=BUILD/"windows-app-0.3.0"
 # Package only the manifest of this build; a removed source must never survive in staging.
 if STAGE.is_dir():
     assert STAGE.resolve().parent == BUILD.resolve() and not STAGE.is_symlink()
@@ -91,12 +91,24 @@ extract(py,lambda n:True,RUNTIME)
 wheel("PySide6-Essentials","21f98077c135864473089e59a6a0bd828e64c6644b3dd7267b102da4a2ee8f21",qt_member)
 wheel("shiboken6","f1498176d2d5bcade7d662e1fc5143980fb008b6c78b966289d29a4ae86cd0c6",
       lambda n:n.endswith((".py",".dll",".pyd","METADATA",".txt")))
-sys.path.insert(0, str(ROOT/"scripts"))
-from stage_pet import stage_pet
-stage_pet(ROOT, STAGE/"art/pets/cartethyia")
+sys.path.insert(0, str(ROOT/"src"))
+import characters
+index = json.loads((ROOT/"characters/index.json").read_text(encoding="utf8"))
+for entry in index["characters"]:
+    archive = checked(f"{entry['id']}-{entry['version']}.petpack",entry["url"],entry["sha256"])
+    target = STAGE/"src/pets"/entry["id"]
+    extract(archive,lambda name: bool(characters.safe_name(name)),target)
+    manifest = characters.read(target/characters.SUMS)
+    payload = {p.relative_to(target).as_posix():sha(p) for p in target.rglob("*")
+               if p.is_file() and p.name!=characters.SUMS}
+    if payload!=manifest or characters.validate(target)["version"]!=entry["version"]:
+        raise ValueError("Role payload differs: "+entry["id"])
+copy(ROOT/"characters/index.json",STAGE/"characters/index.json")
+font=checked("LXGWWenKai-Regular.ttf",
+    "https://github.com/lxgw/LxgwWenKai/releases/download/v1.530/LXGWWenKai-Regular.ttf",
+    "2d73eea94ad808999d90c0000c239a84a33b09d4bc6ab6c5b8bbf1eda8a7fc8b")
+copy(font,STAGE/"art/fonts"/font.name)
 copy(ROOT/"src/api-prices.json", STAGE/"src/api-prices.json")
-copy(ROOT/"art/repertoire.json", STAGE/"art/repertoire.json")
-copy(ROOT/"src/web/gallery.json", STAGE/"src/web/gallery.json")
 lexicon = checked("jieba-0.42.1.tar.gz",
                   "https://files.pythonhosted.org/packages/c6/cb/18eeb235f833b726522d7ebed54f2278ce28ba9438e3135ab0278d9792a2/jieba-0.42.1.tar.gz",
                   "055ca12f62674fafed09427f176506079bc135638a14e23e25be909131928db2")
@@ -108,28 +120,17 @@ with tarfile.open(lexicon, "r:gz") as archive:
             words.add(word)
 (STAGE/"src").mkdir(exist_ok=True)
 (STAGE/"src/place-names-zh.txt").write_text("\n".join(sorted(words)), encoding="utf8")
-for filename in ("pricing","chat","state","observe","watch","archive","reminders","weather","mcp","dialogue","pet_response","providers","preference","usage","win_credentials"):
+for filename in ("pricing","characters","reply_schema","state","observe","watch","archive","reminders","weather","mcp","dialogue","pet_response","providers","preference","usage","win_credentials"):
     copy(ROOT/f"src/{filename}.py", STAGE/f"src/{filename}.py")
-for filename in ("app","placement","cards","common","core","events","model_store","pet","service","transport"):
+for filename in ("app","placement","cards","common","core","events","event_broker","broker_client","library","roles","settings","speech","legacy","pet","service","transport"):
     copy(ROOT/f"windows/{filename}.py", STAGE/f"windows/{filename}.py")
-shutil.copytree(ROOT/"src/web/portraits",STAGE/"src/web/portraits",dirs_exist_ok=True)
 for f in ("LICENSE","NOTICE","windows/THIRD-PARTY.txt","examples/config.json","art/cartethyia.ico","docs/WINDOWS.md"):
     copy(ROOT/f,STAGE/f)
-for f in ("LGPL-3.0-only.txt","GPL-3.0-only.txt","jieba-MIT.txt"):
+for f in ("LGPL-3.0-only.txt","GPL-3.0-only.txt","jieba-MIT.txt","LXGW-WenKai-OFL.txt"):
     copy(ROOT/"windows/licenses"/f,STAGE/"windows/licenses"/f)
-# Keep the released Mac and Windows resource manifests byte-identical on CRLF checkouts.
-for directory in ("art", "src", "examples"):
-    for metadata in (STAGE / directory).rglob("*.json"):
-        metadata.write_bytes(metadata.read_bytes().replace(b"\r\n", b"\n"))
-for manifest,directory in (("character",STAGE/"art/pets/cartethyia"),("dialogue",STAGE/"src")):
-    rows=(ROOT/"docs/qa/0.2.2"/(manifest+"-sha256.txt")).read_text(encoding="utf8").splitlines()
-    for row in rows:
-        digest,relative=row.split("  ",1)
-        path=(STAGE/"art" if relative=="repertoire.json" else directory)/relative
-        if sha(path)!=digest: raise ValueError("Release resource differs: "+relative)
 commit=subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip()
 modified=subprocess.check_output(["git","status","--porcelain","--untracked-files=no","--","src","windows","scripts","art","examples","docs/WINDOWS.md"],cwd=ROOT,text=True)
-(STAGE/"windows-build.json").write_text(json.dumps(dict(version="0.2.2",commit=commit,modified=bool(modified.strip()))),encoding="utf8")
+(STAGE/"windows-build.json").write_text(json.dumps(dict(version="0.3.0",commit=commit,modified=bool(modified.strip()))),encoding="utf8")
 csc=Path(os.environ["WINDIR"])/"Microsoft.NET/Framework64/v4.0.30319/csc.exe"
 subprocess.run([str(csc),"/nologo","/target:winexe","/platform:x64","/r:System.Windows.Forms.dll",
                 "/win32icon:"+str(STAGE/"art/cartethyia.ico"),"/out:"+str(STAGE/"Cartethyia.exe"),str(ROOT/"windows/Launcher.cs")],check=True)
@@ -139,11 +140,11 @@ for file in sorted(RUNTIME.rglob("*")):
     if not file.is_file() or "__pycache__" in file.parts or file.suffix==".pyc":
         continue
     rel=file.relative_to(STAGE)
-    entries.append(f'Source: "..\\.build\\windows-app-0.2.2\\{rel}"; DestDir: "{{app}}\\{rel.parent}"; '
+    entries.append(f'Source: "..\\.build\\windows-app-0.3.0\\{rel}"; DestDir: "{{app}}\\{rel.parent}"; '
                    f'Flags: ignoreversion; Check: NeedsRuntimeFile(\'{rel}\', \'{sha(file)}\')')
 (BUILD/"runtime-files.iss").write_text("\n".join(entries),encoding="utf-8-sig")
 subprocess.run([iscc,"/Qp",str(ROOT/"windows/setup.iss")],check=True)
-out=ROOT/"dist/Cartethyia-0.2.2-Windows-x64-Setup.exe"
+out=ROOT/"dist/Codex-Pet-Plus-0.3.0-Windows-x64-Setup.exe"
 (out.parent/"SHA256SUMS-Windows.txt").write_text(sha(out)+"  "+out.name+"\n",encoding="ascii")
 print(out)
 

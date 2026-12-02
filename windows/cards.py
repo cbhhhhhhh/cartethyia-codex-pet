@@ -4,10 +4,10 @@ from PySide6.QtWidgets import (QApplication,QCheckBox,QComboBox,QDateTimeEdit,QD
     QFormLayout,QFrame,QHBoxLayout,QLayout,QInputDialog,QLabel,QLineEdit,QListWidget,QMenu,QMessageBox,QPushButton,
     QScrollArea,QDoubleSpinBox,QSpinBox,QTabWidget,QTextEdit,QVBoxLayout,QWidget)
 from common import ART, CODEX, DATA, ROOT
-from model_store import TEXT, VISION, PROJECTOR
 from pet import FLAGS, ROWS
 import ctypes
 import tempfile
+import uuid
 from pathlib import Path
 import datetime
 import random
@@ -103,6 +103,7 @@ class Card(QWidget):
         super().__init__(None, FLAGS)
         self.owner=owner
         self.mode=""
+        self.generation=0
         self.photo=None
         self.setWindowTitle("Cartethyia · 气泡")
         self.setAttribute(Qt.WA_TranslucentBackground)
@@ -140,7 +141,7 @@ class Card(QWidget):
         self.body.setTextFormat(Qt.PlainText)
         self.body.setTextInteractionFlags(Qt.TextSelectableByMouse)
         self.body.setWordWrap(True)
-        self.body.setStyleSheet("font-family:'YouYuan','KaiTi','Microsoft YaHei UI';font-weight:600;font-size:17px;background:transparent")
+        self.body.setStyleSheet("font-family:'LXGW WenKai','Microsoft YaHei UI';font-weight:normal;font-size:17px;background:transparent")
         self.scroll=QScrollArea()
         self.scroll.viewport().setAutoFillBackground(False)
         self.scroll.setWidgetResizable(True)
@@ -151,6 +152,7 @@ class Card(QWidget):
         self.turns.currentIndexChanged.connect(lambda i:owner.usage_selection(self.turns.itemData(i)))
         self.box.addWidget(self.turns)
         self.input=QLineEdit(placeholderText="和卡提聊聊…",maxLength=2000)
+        self.input.setStyleSheet("font-family:'LXGW WenKai','Microsoft YaHei UI';font-size:16px")
         self.input.returnPressed.connect(self.submit)
         self.inline=QHBoxLayout()
         self.face=Illustration()
@@ -199,7 +201,7 @@ class Card(QWidget):
     def paste_image(self):
         picture=QApplication.clipboard().image()
         if not picture.isNull():
-            path=Path(self.attachment.name)/"clipboard.png"
+            path=Path(self.attachment.name)/(uuid.uuid4().hex+".png")
             if picture.save(str(path)):
                 self.photo=str(path)
                 self.image.setToolTip("已附上剪贴板图片")
@@ -207,10 +209,11 @@ class Card(QWidget):
 
     def snip_image(self):
         clipboard=QApplication.clipboard()
+        generation=self.generation
         def changed():
             timer.stop()
             clipboard.dataChanged.disconnect(changed)
-            if self.mode=="input": self.paste_image()
+            if self.mode=="input" and self.generation==generation: self.paste_image()
         timer=QTimer(self,singleShot=True,interval=60000)
         timer.timeout.connect(lambda:clipboard.dataChanged.disconnect(changed))
         clipboard.dataChanged.connect(changed)
@@ -271,14 +274,15 @@ class Card(QWidget):
         self.face.setVisible(compose or detail)
         if compose or detail:
             self.face.setFixedSize(65,76) if detail else self.face.setFixedSize(48,46)
-            self.face.picture=(QPixmap(str(ROOT/"src/web/portraits"/("focused-0.png" if detail else "curious-0.png")))
-                               if self.owner.config["pack"]=="cartethyia" else self.owner.pet.image())
+            face_file = self.owner.pet.cliproot / "portraits" / ("focused-0.png" if detail else "curious-0.png")
+            self.face.picture = QPixmap(str(face_file)) if face_file.is_file() else self.owner.pet.image()
             self.face.update()
         self.history_button.setVisible(compose)
         self.send.setEnabled(bool(self.input.text().strip() or self.photo))
         for w in (self.paste,self.snip,self.mic): w.setVisible(compose)
         if new:
-            self.name.setText(self.owner.config["pack"].capitalize())
+            self.name.setText(self.owner.character["nameEN"])
+            self.input.setPlaceholderText("和"+self.owner.character["shortName"]+"聊聊…")
             self.portrait.picture = QPixmap(str(art)) if art else QPixmap()
             self.portrait.update()
         self.portrait.setVisible(not self.portrait.picture.isNull())
@@ -329,146 +333,6 @@ class Card(QWidget):
             self.image.setToolTip("选择本地图片")
             self.input.clear()
             self.owner.chat(value,photo)
-
-
-class Settings(QDialog):
-    def __init__(self,owner):
-        super().__init__()
-        self.owner=owner
-        cfg=owner.config
-        self.setWindowTitle("卡提希娅 · 设置")
-        self.resize(535,535)
-        box=QVBoxLayout(self)
-        tabs=QTabWidget()
-        box.addWidget(tabs)
-        def page(name):
-            w=QWidget()
-            form=QFormLayout(w)
-            form.setFieldGrowthPolicy(QFormLayout.AllNonFixedFieldsGrow)
-            scroll=QScrollArea(widgetResizable=True)
-            scroll.setFrameShape(QFrame.NoFrame)
-            scroll.setWidget(w)
-            tabs.addTab(scroll,name)
-            return form
-        def spin(key,label,low,high):
-            field=QSpinBox(minimum=low,maximum=high,value=cfg[key])
-            field.valueChanged.connect(lambda v:owner.setting(key,v))
-            form.addRow(label,field)
-        def decimal(key,label,low,high,step):
-            field=QDoubleSpinBox()
-            field.setRange(low,high)
-            field.setSingleStep(step)
-            field.setValue(cfg[key])
-            field.valueChanged.connect(lambda v:owner.setting(key,v))
-            form.addRow(label,field)
-        def check(key,label):
-            field=QCheckBox(label,checked=bool(cfg.get(key)))
-            field.toggled.connect(lambda v:owner.setting(key,v))
-            form.addRow(field)
-        def line(key,label):
-            field=QLineEdit(str(cfg.get(key,"")))
-            field.textEdited.connect(lambda v:owner.setting(key,v))
-            form.addRow(label,field)
-        def combo(key,label,values,editable=False):
-            field=QComboBox(editable=editable)
-            field.addItems(list(dict.fromkeys([str(cfg.get(key,""))]+values)))
-            field.currentTextChanged.connect(lambda v:owner.setting(key,v))
-            form.addRow(label,field)
-            return field
-        form=page("角色")
-        switch=QComboBox()
-        for name,key in (("仅桌面","desktop"),("仅 Codex 窗口","codex"),("两个位置","both"),("关闭","off")):
-            switch.addItem(name,key)
-        switch.setCurrentIndex(max(0,switch.findData(cfg.get("placement","desktop"))))
-        switch.currentIndexChanged.connect(lambda i:owner.setting("placement",switch.itemData(i)))
-        form.addRow("显示位置",switch)
-        check("hideFullscreen","其他应用全屏时隐藏桌面桌宠")
-        decimal("budgetUsd","每日估算警戒线（美元，0 为关闭）",0,100000,.1)
-        decimal("gravity","重力",100,3000,50)
-        decimal("rebound","弹性",.1,.94,.02)
-        decimal("friction","地面摩擦",.5,8,.25)
-        decimal("throwForce","甩出力度",.25,2,.05)
-        spin("size","角色宽度",64,350)
-        form.addRow(button("移到鼠标所在屏幕",owner.recover))
-        combo("pack","角色包",["cartethyia"]+[p.name for p in (CODEX/"pets").glob("*") if (p/"pet.json").exists()])
-        combo("shortcut","唤醒快捷键  Ctrl + Alt +",["P","K","J"])
-        form.addRow(button("打开独立伙伴档案",owner.new_profile))
-        self.connection=QLabel()
-        self.connection.setWordWrap(True)
-        form.addRow(self.connection)
-        form.addRow(button("连接本机 Codex",owner.register))
-        form=page("聊天")
-        persona=QTextEdit(cfg["persona"])
-        persona.setMaximumHeight(74)
-        persona.textChanged.connect(lambda:owner.setting("persona",persona.toPlainText()[:3000]))
-        form.addRow("人设",persona)
-        spin("rounds","保留上下文（轮）",1,50)
-        combo("model","文字模型",[TEXT]+[p.name for p in (DATA/"runtime").glob("*.gguf")],True)
-        combo("vision","视觉模型",[VISION],True)
-        combo("projector","视觉投影",[PROJECTOR],True)
-        combo("backend","推理后端",["auto","cpu"])
-        self.download=QLabel("模型保存在本机。仅使用工作提醒时无需下载。")
-        self.download.setWordWrap(True)
-        form.addRow(self.download)
-        form.addRow(button("下载并校验文字模型",lambda:owner.download(False)),button("下载并校验视觉模型",lambda:owner.download(True)))
-        check("chatImages","聊天可选配图")
-        check("whisperImages","碎碎念及点播台词配图")
-        check("chatActions","聊天可选动作")
-        spin("chatImageLimit","聊天配图目录上限（0 为全部）",0,500)
-        check("voiceChat","朗读聊天回复")
-        check("dreams","允许偶尔说梦话")
-        line("blockedWords","禁用词（逗号分隔，可清空）")
-        form=page("模型线路")
-        self.model_fields={}
-        sources={"local":"本地 GGUF","api":"兼容 Chat Completions API","codex":"当前 Codex 账户","inherit":"跟随聊天"}
-        for key,label,choices in (("chatSource","聊天线路",("local","api","codex")),
-                                  ("whisperSource","碎碎念线路",("inherit","local","api","codex"))):
-            pick=QComboBox()
-            for code in choices:
-                pick.addItem(sources[code],code)
-            pick.setCurrentIndex(max(0,pick.findData(cfg.get(key))))
-            pick.currentIndexChanged.connect(lambda i,p=pick,k=key:owner.setting(k,p.itemData(i)))
-            form.addRow(label,pick)
-        line("apiURL","兼容 API 基址（含 /v1）")
-        line("apiKeyEnv","API 密钥环境变量名")
-        form.addRow(button("管理此地址的 Windows 凭据",owner.edit_credential))
-        for key,label in (("apiModel","聊天 · API 模型"),("whisperApiModel","碎碎念 · API 模型"),
-                          ("codexModel","聊天 · Codex 模型"),("whisperCodexModel","碎碎念 · Codex 模型"),
-                          ("whisperModel","碎碎念 · 本地 GGUF")):
-            self.model_fields[key]=combo(key,label,[p.name for p in (DATA/"runtime").glob("*.gguf")] if key=="whisperModel" else [],True)
-        self.model_status=QLabel()
-        self.model_status.setWordWrap(True)
-        form.addRow(button("测试聊天连接并列出模型",lambda:owner.test_route(False)),
-                    button("测试碎碎念连接并列出模型",lambda:owner.test_route(True)))
-        form.addRow(self.model_status)
-        form=page("提醒")
-        check("trackCost","向 Codex 查询每轮会话的积分和金额基线")
-        for key,label in (("notifications","任务和审批气泡"),("focus","手动专注"),("whispers","定时碎碎念"),
-                          ("voiceNotice","朗读任务通知"),("voiceTodo","朗读待办"),("voiceWhisper","朗读碎碎念"),("localTime","聊天附上本地时间")):
-            check(key,label)
-        spin("minutes","碎碎念间隔（分钟）",5,360)
-        spin("quietStart","安静时段开始（小时）",0,23)
-        spin("quietEnd","安静时段结束（小时）",0,23)
-        check("weatherEnabled","查询 Open-Meteo 天气（发送城市及坐标）")
-        line("weatherCity","城市")
-        form=page("动作")
-        check("randomActions","随机动作")
-        check("roaming","允许角色漫游")
-        for key,label in LABELS.items():
-            field=QComboBox()
-            field.addItems(ROWS+list(owner.pet.clips))
-            field.setCurrentText(cfg["mapping"].get(key,"idle"))
-            field.currentTextChanged.connect(lambda v,k=key:owner.mapping(k,v))
-            form.addRow(label,field)
-        box.addWidget(button("完成",self.close))
-
-    def show_front(self):
-        from common import read
-        status=read(DATA/"connection.json",{})
-        self.connection.setText("已注册。可到 Codex 设置 → Hooks 审阅桌宠钩子。" if status.get("ok") else status.get("message","基础工作状态使用本地会话记录。"))
-        self.showNormal()
-        self.raise_()
-        self.activateWindow()
 
 
 class Tasks(QDialog):
