@@ -3,6 +3,7 @@
 import hmac
 import json
 import os
+import re
 import secrets
 import threading
 import time
@@ -19,7 +20,7 @@ def pet_roots(name):
     home = Path(os.environ.get("CODEX_HOME", Path.home() / ".codex"))
     return role_root(name), SHIPPED_PETS / name
 
-PUBLIC = {**{ "/"+name:name for name in ("phrases.js","motion.js","motion-stage.js") },"/": "index.html", "/stage.js": "stage.js", "/stage.css": "stage.css"}
+PUBLIC = {**{ "/"+name:name for name in ("phrases.js","motion.js","motion-stage.js","film-stage.js") },"/": "index.html", "/stage.js": "stage.js", "/stage.css": "stage.css"}
 CONTROL = {
     "say",
     "play",
@@ -79,7 +80,7 @@ class LocalStage:
                 self.send_header("Referrer-Policy", "no-referrer")
                 self.send_header(
                     "Content-Security-Policy",
-                    "default-src 'self'; img-src 'self' blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'",
+                    "default-src 'self'; img-src 'self' blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'",
                 )
                 self.end_headers()
                 try:
@@ -99,6 +100,59 @@ class LocalStage:
                     ("Bearer " + stage.token).encode(),
                 )
 
+            def movie(self, name):
+                # Resolve the selected manifest entry under the lock. Stream
+                # outside it so even a slow browser cannot block work events.
+                with stage.guard:
+                    pack = stage.read().get("pack", "cartethyia")
+                    try:
+                        pool = role_root(pack).resolve()
+                        spec = json.loads((pool/"pet-plus.json").read_text())["clips"][name]
+                        file = (pool/spec["file"]).resolve()
+                        size = file.stat().st_size
+                        if ("film" not in spec or pool not in file.parents or file.suffix != ".mp4"
+                                or not 0 < size <= 64*1024*1024):
+                            raise ValueError()
+                        stream = file.open("rb")
+                    except (OSError, TypeError, KeyError, ValueError):
+                        return self.answer(404, {})
+                with stream:
+                    start, end = 0, size-1
+                    requested = self.headers.get("Range")
+                    if requested is not None:
+                        match = re.fullmatch(r"bytes=([0-9]{0,12})-([0-9]{0,12})", requested)
+                        if not match or not any(match.groups()):
+                            return self.answer(416, {})
+                        left, right = match.groups()
+                        if left:
+                            start = int(left)
+                            if right:
+                                end = min(end, int(right))
+                        else:
+                            start = max(0, size-int(right))
+                        if start > end:
+                            return self.answer(416, {})
+                    self.send_response(206 if requested else 200)
+                    self.send_header("Content-Type", "video/mp4")
+                    self.send_header("Cache-Control", "no-store")
+                    self.send_header("Accept-Ranges", "bytes")
+                    self.send_header("X-Content-Type-Options", "nosniff")
+                    if requested:
+                        self.send_header("Content-Range", f"bytes {start}-{end}/{size}")
+                    remaining = end-start+1
+                    self.send_header("Content-Length", str(remaining))
+                    self.end_headers()
+                    stream.seek(start)
+                    try:
+                        while remaining:
+                            chunk = stream.read(min(remaining, 65536))
+                            if not chunk:
+                                break
+                            self.wfile.write(chunk)
+                            remaining -= len(chunk)
+                    except OSError:
+                        pass
+
             def do_GET(self):
                 path = urlsplit(self.path).path
                 if path in PUBLIC and self.local():
@@ -115,6 +169,8 @@ class LocalStage:
                     )
                 if not self.auth():
                     return self.answer(403, {})
+                if path.startswith("/v1/film/"):
+                    return self.movie(unquote(path.removeprefix("/v1/film/")))
                 with stage.guard:
                     snapshot = stage.read()
                     if path == "/v1/state":
@@ -176,7 +232,7 @@ class LocalStage:
                                 {
                                     k: {
                                         v: spec[v]
-                                        for v in ("frames", "fps", "group", "timeline", "drawnCels")
+                                        for v in ("frames", "fps", "group", "timeline", "drawnCels", "film", "system")
                                         if v in spec
                                     }
                                     for k, spec in clips.items()

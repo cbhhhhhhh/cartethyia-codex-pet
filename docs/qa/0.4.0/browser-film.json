@@ -1,0 +1,8 @@
+{
+  "neutral_hold": true,
+  "menu": true,
+  "transparent_moving_frames": true,
+  "gaze": true,
+  "mirror": true,
+  "no_token_in_url": true
+}

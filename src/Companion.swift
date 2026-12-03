@@ -22,6 +22,9 @@ func petDirectory(_ name: String) -> URL {
   guard name.range(of:#"^[\w-][\w -]{0,63}$"#,options:.regularExpression) != nil else { return shippedPacks.appendingPathComponent("invalid") }
   let shipped=shippedPacks.appendingPathComponent(name)
   let managed=support.appendingPathComponent("characters/"+name)
+  let classic=shippedPacks.deletingLastPathComponent().appendingPathComponent("legacy-pets/"+name)
+  if FileManager.default.fileExists(atPath:managed.appendingPathComponent("use-classic").path),
+     FileManager.default.fileExists(atPath:classic.appendingPathComponent("character.json").path) {return classic}
   if let d=try? Data(contentsOf:managed.appendingPathComponent("current.json")),
      let record=try? JSONDecoder().decode([String:String].self,from:d), let v=record["version"], let installed=characterVersion(v) {
     let root=managed.appendingPathComponent("versions/"+v)
@@ -93,6 +96,7 @@ struct Config: Codable {
   var voiceWhisper = false, voiceNotice = false, voiceTodo = false, volume = 0.45
   var rounds = 10, minutes = 45, quietStart = 22, quietEnd = 8
   var persona = "你是卡提希娅，一位温柔而坚定的流浪骑士。以第一人称说话，句子简短自然。"
+  var fullResolution:Bool?
   var pendingProviderChoice:Bool?
   var characterSchema:Int? = 1
   var rolePreferences:[String:RolePreferences]?
@@ -175,6 +179,21 @@ class Sprite: NSView {
   var clipRoot: URL?, clipLibrary: ClipLibrary?
   let clipLayer = CALayer()
   let motionSurface = MotionSurface()
+  var film:FilmPlayer?
+  private var previewVisibility:[NSObjectProtocol]=[]
+  override func viewDidMoveToWindow() {
+    super.viewDidMoveToWindow()
+    for token in previewVisibility { NotificationCenter.default.removeObserver(token) }
+    previewVisibility=[]
+    guard host==nil,let window else { if host==nil {film?.setVisible(false)};return }
+    for name in [NSWindow.didChangeOcclusionStateNotification,NSWindow.willCloseNotification] {
+      previewVisibility.append(NotificationCenter.default.addObserver(forName:name,object:window,queue:.main) { [weak self] note in
+        self?.film?.setVisible(note.name != NSWindow.willCloseNotification && self?.window?.occlusionState.contains(.visible)==true)
+      })
+    }
+    film?.setVisible(window.occlusionState.contains(.visible))
+  }
+  deinit {for token in previewVisibility {NotificationCenter.default.removeObserver(token)}}
   var motionBook:MotionBook?
   var motionGaze:Int?
   var lastMotionLook = -1.0
@@ -279,6 +298,12 @@ class Sprite: NSView {
       let key = String(name.dropFirst(5))
       if activeClip?.key == key || playClip(key, loop: true) { return }
     }
+    if let film {
+      row=names.firstIndex(of:name) ?? 0;index=0
+      let key=film.states[name] ?? film.time.idle.key
+      _=requestFilm(key,loop:true,base:true)
+      return
+    }
     if let book=motionBook, book.has("@"+name) {
       let wasClip = activeClip != nil
       if wasClip || book.plan?.key != "@"+name {
@@ -302,12 +327,13 @@ class Sprite: NSView {
     }
   }
   func advance() {
-    guard motionBook?.plan == nil, activeClip == nil, gaze == nil, frames.count > row else { return }
+    guard film==nil, motionBook?.plan == nil, activeClip == nil, gaze == nil, frames.count > row else { return }
     index = (index + 1) % frames[row].count
     needsDisplay = true
   }
   override func layout() {
     super.layout()
+    if film != nil {showFilm();return}
     if clipLayer.superlayer != nil {
       CATransaction.begin()
       CATransaction.setDisableActions(true)
@@ -319,11 +345,17 @@ class Sprite: NSView {
     }
   }
   override func draw(_ dirtyRect: NSRect) {
+    if let film {
+      NSGraphicsContext.current?.cgContext.clear(dirtyRect)
+      if !film.hasFrame {frames.first?.first?.draw(in:bounds)}
+      return
+    }
     if clipLayer.superlayer == nil || (motionBook?.plan == nil && displayedClip == nil) { renderFrame() }
     else {NSGraphicsContext.current?.cgContext.clear(dirtyRect)}
   }
   func hit(_ screen: CGPoint) -> Bool {
     guard let w = window, w.frame.contains(screen), let baseMask else { return false }
+    if let film,film.hasFrame {return film.hit(w.convertPoint(fromScreen:screen),in:bounds)}
     let p = w.convertPoint(fromScreen: screen).applying(lastPoseTransform.inverted())
     let rect = lastPoseRect ?? bounds
     guard rect.contains(p) else { return false }
@@ -388,7 +420,7 @@ class Sprite: NSView {
       } else if let v = trail.launch(at: p, time: e.timestamp, force: power) {
         host.fling(v)
       } else {
-        host.settle()
+        host.releaseFilm(landing:true);host.settle()
       }
     } else {
       bump()
@@ -443,7 +475,11 @@ struct Settings: View {
         }
         Toggle("其他应用全屏时隐藏桌面桌宠", isOn: option(\.hideFullscreen, false))
         number("每日任务估算警戒线（美元，0 为关闭）", option(\.budgetUsd, 0), 0...100000, 0.1)
-        Button("移到鼠标所在屏幕") { host.resetPosition() }
+        HStack {
+          Button("移到鼠标所在屏幕") { host.resetPosition() }
+          Button("回到屏幕中间") { host.runPetCommand("home") }
+          Button(state.config.placement=="off" || host.surfaceHidden ? "唤醒桌宠" : "收起桌宠") { host.toggle() }
+        }
         Picker("唤醒快捷键 ⌃⌥", selection: $state.config.shortcut) {
           ForEach(["P", "K", "J"], id: \.self) { Text($0).tag($0) }
         }
@@ -521,7 +557,7 @@ struct Settings: View {
           Picker(
             titles[key] ?? key,
             selection: Binding(
-              get: { state.config.mapping[key] ?? "idle" }, set: { state.config.mapping[key] = $0 })
+              get: { host.sprite.effectiveMapping(state.config.mapping[key],state:key) }, set: { state.config.mapping[key] = $0 })
           ) {
             ForEach(
               names + (host.sprite.clipLibrary?.clips.keys.sorted().map { "clip:" + $0 } ?? []),
@@ -529,7 +565,23 @@ struct Settings: View {
             ) { Text($0).tag($0) }
           }
         }
+        if host.sprite.film != nil {
+          Toggle("桌面始终播放 2K 原片",isOn:option(\.fullResolution,false))
+          Text("从下一段开始生效。默认使用同帧率的省电版本，角色库可随时查看和导出原片。").font(.caption).foregroundStyle(.secondary)
+          Text("旧版中已下架的动作暂用对应工作状态的默认动画。原设置仍保留，切回经典版即可恢复。").font(.caption).foregroundStyle(.secondary)
+        }
       }.tabItem { Text("动作") }.tag("动作")
+      Form {
+        Section("连接") {
+          Button("打开 Codex") { host.runPetCommand("codex") }
+          Button("浏览器舞台与本地接口") { host.runPetCommand("web") }
+          Text("在浏览器中预览桌宠，或管理本机应用的访问权限。").font(.caption).foregroundStyle(.secondary)
+        }
+        Section("配置") {
+          Button("重载配置") { host.runPetCommand("reload") }
+          Button("重新运行初次向导…") { host.showWizard() }
+        }
+      }.formStyle(.grouped).tabItem { Text("高级") }.tag("高级")
     }.padding().frame(width: 575, height: 565)
   }
 }

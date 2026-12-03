@@ -8,12 +8,14 @@
     <script defer src="/phrases.js"></script>
     <script defer src="/motion.js"></script>
     <script defer src="/motion-stage.js"></script>
+    <script defer src="/film-stage.js"></script>
     <script defer src="/stage.js"></script>
   </head>
   <body>
     <header>
       <h1>Codex Pet Plus</h1>
       <span id="status" role="status">连接中</span>
+      <button data-op="home">舞台居中</button>
       <details id="motion" hidden>
         <summary>触屏效果</summary>
         <label><input type="checkbox" id="tilt" />倾斜重力</label
@@ -29,19 +31,19 @@
       </div>
     </main>
     <menu id="menu" hidden>
-      <button data-op="compose">和桌宠说话</button
-      ><button data-op="history">聊天记录</button
-      ><button data-op="detail">工作详情</button
-      ><button data-op="whisper">碎碎念</button
-      ><button data-op="todos">待办事项</button
-      ><button data-op="quota">账户额度</button
-      ><button data-op="usage">当前任务用量</button
-      ><button data-op="gallery">配图</button
-      ><button data-op="weather">查询天气</button
-      ><button data-op="library">点播角色动作</button
-      ><button data-op="play">向你挥手</button
-      ><button data-op="sleep">睡觉</button><button data-op="wake">叫醒</button
-      ><button data-op="home">回到中间</button>
+      <button data-op="compose">和桌宠说话</button>
+      <button data-op="whisper">说句碎碎念</button>
+      <button data-op="history">聊天记录</button>
+      <button data-op="library">点播动作</button>
+      <button data-op="gallery">配图</button>
+      <button data-op="sleep">睡觉</button><button data-op="wake">叫醒</button>
+      <button data-op="todos">待办事项</button>
+      <details><summary>工作信息</summary>
+        <button data-op="detail">工作详情</button>
+        <button data-op="quota">账户额度</button>
+        <button data-op="usage">当前任务用量</button>
+      </details>
+      <button data-op="weather">查询天气</button>
     </menu>
     <template id="composer"
       ><form>

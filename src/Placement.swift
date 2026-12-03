@@ -7,6 +7,14 @@ final class WindowPet: NSImageView {
   private let motionSurface=MotionSurface()
   private var lastStart = -1.0
   func display(_ sprite: Sprite) {
+    if let film=sprite.film {
+      motionSurface.stop()
+      wantsLayer=true
+      if framesLayer.superlayer==nil {layer?.addSublayer(framesLayer)}
+      lastStart=0;image=nil
+      film.draw(framesLayer,bounds:bounds,copy:true)
+      return
+    }
     if let motion=sprite.motionBook?.plan {
       wantsLayer=true
       if let backing=layer {
@@ -67,7 +75,7 @@ final class WindowPet: NSImageView {
       let k = 1200*power/max(1,bounds.width*0.6)
       host.fling(CGVector(dx:(start.x-point.x)*k,dy:(start.y-point.y)*k),copy:true)
     } else if let v = trail.launch(at:point,time:event.timestamp,force:power) { host.fling(v,copy:true) }
-    else { host.settle(copy:true) }
+    else { host.releaseFilm(landing:true);host.settle(copy:true) }
   }
   override func menu(for event: NSEvent) -> NSMenu? { host?.useWindowPet = true; return host?.petMenu() }
 }
@@ -178,7 +186,7 @@ extension Host {
       previousPlacement = mode
     }
     let h = max(88,min(288,s.config.size))
-    let normal = NSSize(width:h*192/208,height:h)
+    let normal = FilmPlayer.windowSize(h,film:sprite.film != nil)
     let area = codex.flatMap { rect -> CGRect? in
       // Clip to the visible monitor if the owner window is partly off-screen.
       let intersections = NSScreen.screens.map { rect.intersection($0.frame) }.filter { !$0.isNull && $0.width>0 && $0.height>0 }
@@ -234,6 +242,32 @@ extension Host {
 }
 
 extension Host: NSMenuDelegate {
+  // Legacy packs have no posters. Decode only the submenu the user
+  // actually opens, and keep a tiny thumbnail rather than the wide atlas.
+  func menuWillOpen(_ menu:NSMenu) {
+    guard sprite.film==nil,let root=sprite.clipRoot else{return}
+    for item in menu.items where item.image==nil {
+      guard let cmd=item.representedObject as? String,cmd.hasPrefix("clip:"),
+            let spec=sprite.clipLibrary?.clips[String(cmd.dropFirst(5))],(1...48).contains(spec.frames),
+            let url=localArt(root,spec.file) else{continue}
+      if let image=menuPosters.object(forKey:url as NSURL) {item.image=image;continue}
+      autoreleasepool {
+        guard let src=CGImageSourceCreateWithURL(url as CFURL,nil),
+              let sheet=CGImageSourceCreateImageAtIndex(src,0,nil) else{return}
+        let width=sheet.width/spec.frames
+        let frame=spec.timeline.flatMap{$0.isEmpty ? nil : $0[$0.count/2]} ?? spec.frames/2
+        guard let cell=sheet.cropping(to:CGRect(x:width*frame,y:0,width:width,height:sheet.height)),
+              let ctx=CGContext(data:nil,width:72,height:78,bitsPerComponent:8,bytesPerRow:0,
+                space:CGColorSpaceCreateDeviceRGB(),bitmapInfo:CGImageAlphaInfo.premultipliedLast.rawValue) else{return}
+        ctx.interpolationQuality = .high
+        ctx.draw(cell,in:CGRect(x:0,y:0,width:72,height:78))
+        if let thumb=ctx.makeImage() {
+          let image=NSImage(cgImage:thumb,size:NSSize(width:32,height:35))
+          menuPosters.setObject(image,forKey:url as NSURL);item.image=image
+        }
+      }
+    }
+  }
   func menu(_ menu: NSMenu, willHighlight item: NSMenuItem?) {
     galleryPreview?.orderOut(nil)
     guard let cmd = item?.representedObject as? String, cmd.hasPrefix("picture:"),

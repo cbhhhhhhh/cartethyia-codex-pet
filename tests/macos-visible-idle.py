@@ -1,4 +1,4 @@
-"""Measure only a verified on-screen, idle 0.3.1 app and its broker in a disposable profile."""
+"""Measure only a verified on-screen, idle app and its broker in a disposable profile."""
 
 import argparse
 import json
@@ -51,7 +51,7 @@ def sample(gui, reader):
     )
 
 
-def main(app, output):
+def main(app, output, seconds=150):
     with tempfile.TemporaryDirectory(dir="/tmp", prefix="petvis-") as td:
         tmp = Path(td)
         source = tmp / "windows.swift"
@@ -64,6 +64,7 @@ def main(app, output):
         (store / "onboarding-v3.json").write_text("{}")
         cfg = json.loads((ROOT / "examples/config.json").read_text())
         cfg.update(
+            pack="cartethyia",
             placement="desktop",
             randomActions=False,
             whispers=False,
@@ -112,8 +113,10 @@ def main(app, output):
             start = time.monotonic()
             initial = observe()
             records = []
-            for i in range(5):
-                time.sleep(30)
+            deadline=start+seconds
+            output.parent.mkdir(parents=True, exist_ok=True)
+            while time.monotonic()<deadline:
+                time.sleep(max(0,min(30,deadline-time.monotonic())))
                 group = observe()
                 assert (
                     group and initial[0] == group[0]
@@ -126,6 +129,7 @@ def main(app, output):
                         "visible_pet_windows": group[3],
                     }
                 )
+                output.with_suffix(".partial").write_text(json.dumps(records,indent=2)+"\n")
             last = records[-1]
             average = round(100 * last["cpu_seconds"] / last["seconds"], 3)
             result = {
@@ -136,7 +140,8 @@ def main(app, output):
             }
             output.parent.mkdir(parents=True, exist_ok=True)
             output.write_text(json.dumps(result, indent=2) + "\n")
-            print(json.dumps(result))
+            output.with_suffix(".partial").unlink(missing_ok=True)
+            print(json.dumps({k:v for k,v in result.items() if k!="intervals"}))
             assert (
                 average < 2 and result["max_combined_rss_MiB"] < 200
             ), "visible idle performance budget"
@@ -149,5 +154,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("app", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--seconds",type=int,default=150)
     args = parser.parse_args()
-    main(args.app.resolve(), args.output)
+    if args.seconds<30:
+        parser.error("Measure for at least 30 seconds")
+    main(args.app.resolve(), args.output, args.seconds)

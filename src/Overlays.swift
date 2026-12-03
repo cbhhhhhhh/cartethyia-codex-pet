@@ -392,14 +392,47 @@ extension Host {
       return i
     }
     m.autoenablesItems = false
-    add("角色库…","library")
-    add(sleeping ? "叫醒"+s.character.shortName : "睡觉", "sleep")
     add(s.config.chat && chatModelReady ? "和"+s.character.shortName+"说话　T" : "选择聊天方式…", "chat", nil, !sleeping)
     add("说句碎碎念", "whisper", nil, !sleeping && whisperModelReady)
-    add("待办事项　D", "todos", nil, !sleeping)
-    add("工作详情", "details", nil, !sleeping)
-    add("账户额度", "quota", nil, !sleeping)
-    add("当前任务用量", "usage", nil, !sleeping)
+    add("聊天记录", "history")
+    m.addItem(.separator())
+    let actions = NSMenu()
+    let slot = m.addItem(withTitle: "点播动作", action: nil, keyEquivalent: "")
+    slot.submenu = actions
+    slot.isEnabled = !sleeping
+    if let clips = sprite.clipLibrary?.clips, !clips.isEmpty {
+      let playable = clips.keys.filter { clips[$0]?.system != true }.sorted()
+      func entry(_ key:String,_ menu:NSMenu) {
+        menu.delegate=self
+        let item=add(key, "clip:"+key, menu)
+        if let poster=clips[key]?.poster, let root=sprite.clipRoot,
+           let url=localArt(root,poster), let image=NSImage(contentsOf:url) {
+          image.size=NSSize(width:36,height:36); item.image=image
+        }
+      }
+      add("随机表演", "random", actions, !playable.isEmpty)
+      let recent=recentPerformances.filter { playable.contains($0) }
+      if !recent.isEmpty {
+        let sub=NSMenu()
+        actions.addItem(withTitle:"最近点播", action:nil,keyEquivalent:"").submenu=sub
+        for key in recent { entry(key,sub) }
+      }
+      actions.addItem(.separator())
+      for (group,keys) in Dictionary(grouping:playable,by:{clips[$0]?.group ?? ""}).sorted(by:{$0.key<$1.key}) {
+        let branch:NSMenu
+        if group.isEmpty || playable.count <= 16 { branch=actions }
+        else {
+          branch=NSMenu()
+          actions.addItem(withTitle:group, action:nil, keyEquivalent:"").submenu=branch
+        }
+        for key in keys.sorted() {entry(key,branch)}
+      }
+      actions.addItem(.separator())
+      add("预览全部动作…", "preview", actions)
+    } else {
+      for trick in PetTrick.allCases { add(trick.rawValue, "trick:" + trick.rawValue, actions) }
+      for scene in PetScene.allCases { add(scene.rawValue, "scene:" + scene.rawValue, actions) }
+    }
     let gallery = NSMenu()
     m.addItem(withTitle: "配图", action: nil, keyEquivalent: "").submenu = gallery
     let caption = add((s.config.chatImages == true || s.config.whisperImages == true) ? "可用于对话或碎碎念" : "手动点选配图", "", gallery, false)
@@ -411,36 +444,17 @@ extension Host {
       item.image = picture.thumbnail(size: 40)
       item.toolTip = picture.description
     }
-    add("查询天气", "weather", nil, !sleeping)
-    let actions = NSMenu()
-    let slot = m.addItem(withTitle: "点播动作", action: nil, keyEquivalent: "")
-    slot.submenu = actions
-    slot.isEnabled = !sleeping
-    if let clips = sprite.clipLibrary?.clips, !clips.isEmpty {
-      let sub = actions
-      for (group, keys) in Dictionary(grouping: clips.keys, by: { clips[$0]?.group ?? "" }).sorted(
-        by: { $0.key < $1.key })
-      {
-        let branch: NSMenu
-        if group.isEmpty {
-          branch = sub
-        } else {
-          branch = NSMenu()
-          sub.addItem(withTitle: group, action: nil, keyEquivalent: "").submenu = branch
-        }
-        for key in keys.sorted() { add(key, "clip:" + key, branch) }
-      }
-    }
-    if sprite.clipLibrary?.clips.isEmpty != false {
-      for trick in PetTrick.allCases { add(trick.rawValue, "trick:" + trick.rawValue, actions) }
-      for scene in PetScene.allCases { add(scene.rawValue, "scene:" + scene.rawValue, actions) }
-    }
+    add(sleeping ? "叫醒"+s.character.shortName : "睡觉", "sleep")
+    add("角色库…","library")
     m.addItem(.separator())
-    add(s.config.roaming == true ? "停止漫游" : "开始漫游", "roam")
-    add("回到屏幕中间", "home")
-    add("聊天记录", "history")
-    add("打开 Codex", "codex")
-    add("浏览器舞台与本地接口", "web")
+    add("待办事项　D", "todos", nil, !sleeping)
+    let work=NSMenu()
+    work.autoenablesItems=false
+    m.addItem(withTitle:"工作信息",action:nil,keyEquivalent:"").submenu=work
+    add("工作详情", "details", work, !sleeping)
+    add("账户额度", "quota", work, !sleeping)
+    add("当前任务用量", "usage", work, !sleeping)
+    add("查询天气", "weather", nil, !sleeping)
     if !extraMenu.isEmpty {
       let submenu = NSMenu()
       m.addItem(withTitle: "更多", action: nil, keyEquivalent: "").submenu = submenu
@@ -448,13 +462,15 @@ extension Host {
         if let title = e["label"], let id = e["id"] { add(title, "custom:" + id, submenu) }
       }
     }
+    m.addItem(.separator())
     add("设置…", "settings")
-    add("重载配置", "reload")
-    add("收起", "hide")
     return m
   }
   @objc func petCommand(_ sender: NSMenuItem) {
     guard let cmd = sender.representedObject as? String else { return }
+    runPetCommand(cmd)
+  }
+  func runPetCommand(_ cmd:String) {
     if cmd.hasPrefix("custom:") {
       send(["op": "web-event", "id": String(cmd.dropFirst(7))])
       return
@@ -482,6 +498,14 @@ extension Host {
       return
     }
     switch cmd {
+    case "preview":
+      libraryControls.selected=s.config.pack
+      libraryControls.action=recentPerformances.first ?? ""
+      libraryControls.feedback="";libraryControls.available=""
+      openLibrary()
+    case "random":
+      if !sleeping, let choices=sprite.clipLibrary?.clips.filter({$0.value.system != true}).keys,
+         let key=sprite.pickClip(Array(choices),excluding:recentPerformances.first) { _=performClip(key,speak:true) }
     case "web": send(["op": "web-open"])
     case "chat": showChat()
     case "details":
@@ -546,14 +570,18 @@ extension Host {
     s.config.asleep = !sleeping
     sendConfig()
     if sleeping {
-      if let clip = sprite.pickClip(sprite.clipLibrary?.bedtime) {
+      if let nap=sprite.film?.states["sleep"] {
+        _=sprite.playClip(nap,loop:true)
+      } else if let clip = sprite.pickClip(sprite.clipLibrary?.bedtime) {
         _ = sprite.playClip(clip)
       } else {
         sprite.play(.nap)
       }
       bubble?.orderOut(nil)
     } else {
-      if let clip = sprite.pickClip(sprite.clipLibrary?.waking) {
+      if sprite.film != nil {
+        overrideUntil=0;workPose()
+      } else if let clip = sprite.pickClip(sprite.clipLibrary?.waking) {
         _ = sprite.playClip(clip)
       } else {
         sprite.play(.greet)

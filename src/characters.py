@@ -16,10 +16,13 @@ import zipfile
 
 HERE = Path(__file__).resolve().parent
 REPO = "cbhhhhhhh/cartethyia-codex-pet"
-INDEX = f"https://raw.githubusercontent.com/{REPO}/main/characters/index.json"
+# Old applications keep using the v1 catalog. Windows remains on the
+# compatible track until its player understands the movie manifest.
+CATALOG = "index.json" if os.name == "nt" else "index-film.json"
+INDEX = f"https://raw.githubusercontent.com/{REPO}/main/characters/{CATALOG}"
 ID = re.compile(r"[a-z0-9][a-z0-9_-]{0,63}")
 VERSION = re.compile(r"(?:0|[1-9]\d{0,5})(?:\.(?:0|[1-9]\d{0,5})){2}")
-MAX_BYTES = 256 * 1024 * 1024
+MAX_BYTES = 1792 * 1024 * 1024
 META = "character.json"
 SUMS = "checksums.json"
 
@@ -72,10 +75,13 @@ def base_path(role):
     return support() / "characters" / role_id(role)
 
 
-def root(role):
+def root(role, *, honor_classic=True):
     local_role(role)
     shipped = bundled() / role
     slot = support() / "characters" / role
+    classic = bundled().parent / "legacy-pets" / role
+    if honor_classic and (slot/"use-classic").is_file() and (classic/META).is_file():
+        return classic
     try:
         active = read(slot / "current.json")["version"]
         newer = version(active)
@@ -87,6 +93,20 @@ def root(role):
     if (shipped / "pet.json").is_file():
         return shipped
     return Path(os.getenv("CODEX_HOME", Path.home()/".codex")) / "pets" / role
+
+
+def select_edition(role, classic):
+    slot = base_path(role)
+    legacy = bundled().parent/"legacy-pets"/role
+    if not (legacy/META).is_file() or not (bundled()/role/META).is_file():
+        raise ValueError("这个角色没有随应用提供的经典版")
+    marker = slot/"use-classic"
+    if classic:
+        slot.mkdir(parents=True, exist_ok=True, mode=0o700)
+        marker.touch()
+    else:
+        marker.unlink(missing_ok=True)
+    return metadata(root(role))
 
 
 def metadata(path):
@@ -114,7 +134,8 @@ def safe_name(value):
     if (not value or not value.isascii() or not re.fullmatch(r"[A-Za-z0-9_./-]+", value)
             or p.is_absolute() or str(p) != value or any(v.startswith(".") for v in p.parts)
             or any(v.endswith(".") or re.fullmatch(r"(?i:CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])(?:\..*)?", v) for v in p.parts)
-            or p.suffix not in (".json", ".webp", ".png")):
+            or p.suffix not in (".json", ".webp", ".png", ".mov", ".mp4", ".mask")
+            or (p.suffix in (".mov", ".mp4", ".mask") and not re.fullmatch(r"films/[a-z0-9_-]{1,48}\.(?:mov|mp4|mask)",value))):
         raise ValueError("角色包文件路径无效")
     return value
 
@@ -225,12 +246,31 @@ def validate(path):
     if pet["id"] != m["id"] or pet["spritesheetPath"] != "spritesheet.webp":
         raise ValueError("基础图集与角色不符")
     required = {"spritesheet.webp", safe_name(m["cover"])}
-    clips = read(path/"pet-plus.json")["clips"]
+    book = read(path/"pet-plus.json")
+    clips = book["clips"]
+    movie = m.get("motionFormat") == 2
+    if movie:
+        if os.name == "nt":
+            raise ValueError("此版本的 Windows 播放器不支持视频角色包")
+        import film_pack
+        required.update(film_pack.validate(path, book))
+    elif any(p.suffix in (".mp4", ".mov", ".mask") for p in path.rglob("*")):
+        raise ValueError("图集角色包含视频")
     entries = read(path/"repertoire.json")
     pictures = read(path/"gallery.json")
     if not clips or set(clips) != {x["title"] for x in entries} or len(entries) != len(clips):
         raise ValueError("动作目录与动画不一致")
-    for clip in clips.values():
+    if movie:
+        for entry in entries:
+            clip = clips[entry["title"]]
+            film = clip["film"]
+            if (entry.get("id") != film["id"] or entry.get("master") != film["master"]
+                    or entry.get("poster") != clip["poster"] or entry.get("group") != clip["group"]
+                    or entry.get("system") != clip.get("system", False)):
+                raise ValueError("预览与实际动作不一致")
+        if set(m.get("actionAliases",{}).values()) - clips.keys():
+            raise ValueError("动作别名指向缺失的影片")
+    for clip in (() if movie else clips.values()):
         name = safe_name(clip["file"])
         n = clip["frames"]
         if not name.startswith("clips/") or not 1 <= n <= 48 or not 1 <= clip.get("fps",8) <= 30:
@@ -264,7 +304,7 @@ def validate(path):
             raise ValueError("图片尺寸超限 "+name)
         if name=="spritesheet.webp" and (width!=1536 or height not in (1872,2288)):
             raise ValueError("基础图集尺寸无效")
-    for clip in clips.values():
+    for clip in (() if movie else clips.values()):
         width,height=image_size(path/clip["file"])
         if width%clip["frames"] or width//clip["frames"]>512 or height>512:
             raise ValueError("动画图集与帧数不匹配")
@@ -273,7 +313,8 @@ def validate(path):
             raise ValueError("缺少休息动作")
     if any(v not in clips for v in m.get("actionAliases",{}).values()):
         raise ValueError("动作别名错误")
-    validate_motion(path,m,clips)
+    if not movie:
+        validate_motion(path,m,clips)
     return m
 
 
@@ -305,7 +346,7 @@ def install(archive, expected=None):
             names = set()
             for i in files:
                 name = safe_name(i.filename)
-                if name.casefold() in names or stat.S_ISLNK(i.external_attr >> 16) or i.file_size > 32*1024*1024:
+                if name.casefold() in names or stat.S_ISLNK(i.external_attr >> 16) or i.file_size > (192 if name.endswith(".mov") else 64 if name.endswith(".mp4") else 32)*1024*1024:
                     raise ValueError("包内出现重复文件或无效文件")
                 names.add(name.casefold())
                 p = work/name
@@ -329,7 +370,8 @@ def install(archive, expected=None):
                 import msvcrt
                 lock.seek(0)
                 msvcrt.locking(lock.fileno(), msvcrt.LK_LOCK, 1)
-            previous = root(m["id"])
+            # A display preference must not lower the installed version floor.
+            previous = root(m["id"], honor_classic=False)
             if (previous/META).is_file():
                 installed = metadata(previous)["version"]
                 if version(installed)>version(m["version"]):
@@ -338,6 +380,7 @@ def install(archive, expected=None):
                     before = {name:digest(previous/name) for name in actual if (previous/name).is_file()}
                     if before != actual or set(actual) != {p.relative_to(previous).as_posix() for p in previous.rglob("*") if p.is_file() and p.name != SUMS and not p.name.startswith(".")}:
                         raise ValueError("同版本素材不一致，请提高角色包版本")
+                    (slot/"use-classic").unlink(missing_ok=True)
                     return m
             dest = slot/"versions"/m["version"]
             if not dest.exists():
@@ -345,6 +388,7 @@ def install(archive, expected=None):
             elif read(dest/SUMS) != sums:
                 raise ValueError("本机存在内容不同的同版本角色包")
             put(slot/"current.json", {"version":m["version"]})
+            (slot/"use-classic").unlink(missing_ok=True)
         return m
 
 
@@ -391,13 +435,16 @@ def profile_folder(profile, role, legacy_role="cartethyia"):
 
 
 def remote_index():
-    with urlopen(Request(INDEX,headers={"User-Agent":"CodexPetPlus/0.3.1"}),timeout=20) as response:
+    with urlopen(Request(INDEX,headers={"User-Agent":"CodexPetPlus/0.4.0"}),timeout=20) as response:
         data = json.loads(response.read(256*1024))
     return data["characters"]
 
 
 def update(role, apply):
     role_id(role)
+    marker = base_path(role)/"use-classic"
+    if marker.is_file() and (bundled().parent/"legacy-pets"/role/META).is_file():
+        raise ValueError("当前为经典版，请先在角色库切回新版，再检查更新")
     entry = next((m for m in remote_index() if m["id"] == role),None)
     if not entry:
         raise ValueError("公开目录中没有这个角色")
@@ -412,7 +459,7 @@ def update(role, apply):
         return dict(current=current,available=v,updated=False)
     with tempfile.TemporaryDirectory() as td:
         p = Path(td)/"update.petpack"
-        with urlopen(Request(expected,headers={"User-Agent":"CodexPetPlus/0.3.1"}),timeout=60) as src,p.open("wb") as dst:
+        with urlopen(Request(expected,headers={"User-Agent":"CodexPetPlus/0.4.0"}),timeout=60) as src,p.open("wb") as dst:
             while chunk := src.read(1024*1024):
                 if dst.tell()+len(chunk)>MAX_BYTES:
                     raise ValueError("下载超过角色包大小限制")
@@ -425,13 +472,15 @@ def update(role, apply):
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser()
-    parser.add_argument("operation",choices=["import","check","update","export"])
+    parser.add_argument("operation",choices=["import","check","update","export","classic","latest"])
     parser.add_argument("value")
     parser.add_argument("output",nargs="?")
     args=parser.parse_args()
     try:
         if args.operation=="import":
             result=install(Path(args.value))
+        elif args.operation in ("classic","latest"):
+            result=select_edition(args.value,args.operation=="classic")
         elif args.operation=="export":
             result=export(Path(args.value), Path(args.output))
         else:

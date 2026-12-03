@@ -1,6 +1,16 @@
 卡提希娅 Codex 桌宠的原创软件代码采用根目录 LICENSE 中的 MIT 许可证。下文列出角色美术、衍生动画和第三方组件各自的权利与许可。Windows 发行包的组件许可另见 windows/THIRD-PARTY.txt。
 The MIT License in LICENSE covers the original software in Cartethyia Codex Pet. Separate artwork rights, attributions and third-party licenses are described below and in windows/THIRD-PARTY.txt.
 
+Mac 0.4.0 · Cartethyia 2.0.0
+
+卡提的新动画使用本项目已有的卡提形象作为参考，由 MiniMax H3 生成完整动作，使用 SeedVR2 视频超分工作流处理，再完成选片、衔接、透明通道和色彩处理。鸣潮角色及其相关权利归原权利人。角色包、制作参考帧、视频与插画适用下方的美术权利说明。MIT 适用于本仓库原创软件。制作包不分发模型权重，也不包含 dsh-pet 的美术或音频。
+
+These fan-made performances use the project's Cartethyia artwork, MiniMax H3 video generation, SeedVR2 restoration and custom selection, timing, matting and grading. Wuthering Waves and its characters belong to their respective rights holders. The artwork notices below also apply to the footage and production references. Model weights are distributed separately by their authors. No dsh-pet images or audio are included.
+
+MiniMax H3  https://github.com/MiniMax-AI/MiniMax-H3
+SeedVR2  https://github.com/ByteDance-Seed/SeedVR
+ComfyUI  https://github.com/Comfy-Org/ComfyUI
+
 Mac 0.3.2 character animation / 角色动画
 
 The seven layered character rigs and hand-painted-style prop illustrations were created for this release using the project's character art. The optional source archive contains the new image masters. The characters are credited to Kuro Games.

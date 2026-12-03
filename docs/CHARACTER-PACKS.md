@@ -1,5 +1,25 @@
 # Character packs · 角色包
 
+## Cartethyia 2.0.0 · macOS 0.4.0
+
+Mac 安装包已内置这一版。打开角色库，选择卡提即可查看全部影片、导出透明原片或切换经典动画。切换版本沿用本机角色 ID，保留对话、人设和动作映射。较早客户端与尚未适配的 Windows 继续使用原目录。手动导入前请确认播放器支持该包。
+
+The new Mac app reads `characters/index-film.json`. Earlier clients continue to read `characters/index.json`. Keep the two catalogs separate when publishing. Match the version, release tag, archive filename, byte digest and embedded manifest. In a source checkout, place the verified archive under `dist/characters` to build offline with an already cached Python runtime. Otherwise the build fetches the pinned archive on demand.
+
+| 文件 | 用途 |
+| --- | --- |
+| `character.json` | 角色 ID 和独立版本保持原有语义。整段影片使用 `motionFormat: 2`。 |
+| `pet-plus.json` | 第 5 版动作清单。每条记录包含便携轨道、帧数、帧率、封面和 `film`。 |
+| `film.master / native / mask` | 透明原片、轻量透明轨道、逐帧点击区域，全部为包内路径。 |
+| `sustain / exits` | 持续区间左闭右开。提前收势帧对表示从已显示帧直接进入的下一帧。全部从零编号。 |
+| `travelFrames / stride / facesRight / opposite` | 行走区间、帧号与累计距离、朝向和相反方向的独立片段 ID。距离单位为设置中角色高度的千分之一。 |
+| `repertoire.json / behavior.json` | 预览目录、点播分组、工作状态、交互和台词。系统动作也可以在角色库预览。 |
+| `spritesheet.webp / display / portraits` | 原有基础兼容图、16 向注视静帧与对话插画。 |
+
+[制作包和复现步骤](../scripts/film/README.md) · [Mac 运行时](../ARCHITECTURE.md)
+
+以下说明记录旧格式及其他角色沿用的工作流。
+
 Codex Pet Plus 0.3.2 uses character manifest schema version 1. The app, its local Codex plugin, and each character have separate versions. Mac bundles Cartethyia and Lily 1.2.1. Five additional companions are offered at 1.1.1. Choose **下载角色包** on a catalog card to install one. Open **角色库** in the menu bar or the pet menu. Select a card and an action to preview it. **切换到** changes your displayed character. **导入本地角色包** accepts a data-only `.petpack` file. **检查角色更新** reads the public GitHub catalog only when pressed. If a newer version exists, a second click downloads it.
 
 Each pack contains `character.json` (stable ID, localized names, version, default persona, cover and action aliases), `pet.json`, `spritesheet.webp`, `display/`, `pet-plus.json`, `clips/`, `repertoire.json`, `behavior.json`, `gallery.json`, and `portraits/`. The ZIP-format distribution also includes SHA-256 hashes for individual files. The public index pins the download hash. Imported packs contain JSON, PNG and WebP only. They cannot register hooks, run commands or set API credentials.

@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "characters": [
+    {
+      "id": "cartethyia",
+      "version": "2.0.0",
+      "sha256": "bb2f8e96e5a769f0d0435c7762915d10b617564551cb84544a92f107bd68df88",
+      "name": "卡提希娅",
+      "url": "https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-cartethyia-v2.0.0/cartethyia-2.0.0.petpack"
+    },
+    {
+      "id": "lily",
+      "version": "1.2.1",
+      "sha256": "f9a24bba7a26f218e48a09fbf2c8defb00faa6ca6f41565391c857b9983c9fb8",
+      "name": "莉莉",
+      "url": "https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-lily-v1.2.1/lily-1.2.1.petpack"
+    },
+    {
+      "id": "phrolova",
+      "version": "1.1.1",
+      "sha256": "3d0e916676a389c267d15983fb35aaddda99a8167ad721a9b27ff88638cb79e0",
+      "name": "弗洛洛",
+      "url": "https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-phrolova-v1.1.1/phrolova-1.1.1.petpack"
+    },
+    {
+      "id": "phoebe",
+      "version": "1.1.1",
+      "sha256": "812a15aa4c25e646d5c2d806f420644cc8bc59be44b69f79925b4831712e97de",
+      "name": "菲比",
+      "url": "https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-phoebe-v1.1.1/phoebe-1.1.1.petpack"
+    },
+    {
+      "id": "denia",
+      "version": "1.1.1",
+      "sha256": "8b70d8217b8382b5de2c2e829f8e147facc760de2878960b8e4462823ac870fe",
+      "name": "达妮娅",
+      "url": "https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-denia-v1.1.1/denia-1.1.1.petpack"
+    },
+    {
+      "id": "shorekeeper",
+      "version": "1.1.1",
+      "sha256": "e2082afb06cbd691a88ad2b3b89642de9526b851656b68aa87061c7b6f867600",
+      "name": "守岸人",
+      "url": "https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-shorekeeper-v1.1.1/shorekeeper-1.1.1.petpack"
+    },
+    {
+      "id": "sigrika",
+      "version": "1.1.1",
+      "sha256": "560246f4bbe377a95aa31ac9242a23c4c0032c3b9454568899af3fa871d50e53",
+      "name": "西格莉卡",
+      "url": "https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-sigrika-v1.1.1/sigrika-1.1.1.petpack"
+    }
+  ]
+}

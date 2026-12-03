@@ -1,0 +1,13 @@
+{
+  "carleftDistancePt" : 183,
+  "carleftMaxStepPt" : 4,
+  "floorBounce" : 1,
+  "midairParking" : 1,
+  "runDistancePt" : 542,
+  "runMaxStepPt" : 6,
+  "walkDistancePt" : 197,
+  "walkleftDistancePt" : 360,
+  "walkleftMaxStepPt" : 3,
+  "walkMaxStepPt" : 2,
+  "wallReversal" : 1
+}

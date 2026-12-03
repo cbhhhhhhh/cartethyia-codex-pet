@@ -1,4 +1,5 @@
 import AppKit
+import ScreenCaptureKit
 import Foundation
 
 let app=NSApplication.shared
@@ -28,6 +29,24 @@ func capture(_ window:NSWindow?,_ name:String) {
   guard let view=window?.contentView,let rep=view.bitmapImageRepForCachingDisplay(in:view.bounds) else{return}
   view.cacheDisplay(in:view.bounds,to:rep)
   try? rep.representation(using:.png,properties:[:])?.write(to:evidence.appendingPathComponent(name))
+}
+// Capture only the isolated library. The movie is in an AVPlayerLayer,
+ // which NSView.cacheDisplay cannot include.
+func captureLibrary() {
+  guard let w=host.libraryWindow else{return}
+  var finished=false
+  Task { @MainActor in
+    defer {finished=true}
+    do {
+      guard let own=try await SCShareableContent.currentProcess.windows.first(where:{$0.windowID==UInt32(w.windowNumber)}) else{return}
+      let cfg=SCStreamConfiguration()
+      cfg.width=Int(w.frame.width)*2;cfg.height=Int(w.frame.height)*2
+      cfg.showsCursor=false;cfg.ignoreShadowsSingleWindow=true;cfg.includeChildWindows=false
+      let img=try await SCScreenshotManager.captureImage(contentFilter:SCContentFilter(desktopIndependentWindow:own),configuration:cfg)
+      try NSBitmapImageRep(cgImage:img).representation(using:.png,properties:[:])!.write(to:evidence.appendingPathComponent("movie-library.png"))
+    } catch {print(error)}
+  }
+  wait("capture movie library"){finished && FileManager.default.fileExists(atPath:evidence.appendingPathComponent("movie-library.png").path)}
 }
 host.applicationDidFinishLaunching(Notification(name:NSApplication.didFinishLaunchingNotification))
 wait("welcome visible"){host.wizardWindow?.isVisible==true}
@@ -80,6 +99,18 @@ check(persisted.persona=="旧档专属人设" && persisted.rounds==10,"independe
 for id in ["cartethyia","lily"] {
   host.chooseCharacter(id)
   wait(id+" chosen"){host.currentPack==id && host.s.pictures.count==10}
+  let movie=host.sprite.film != nil
+  let library=CharacterLibrary(state:host.s,host:host,controls:host.libraryControls)
+  if movie {
+    host.libraryControls.selected=id
+    host.libraryControls.action="拉一段小提琴"
+    check(host.sprite.clipLibrary?.clips.count==35 && host.sprite.gazeImages.count==16,"film inventory")
+    check(host.sprite.clipLibrary?.clips.values.filter{$0.system != true}.count==12,"curated on-demand repertoire")
+    spin(3.3);captureLibrary()
+    library.manage("classic",id)
+    wait("classic edition live switch"){!host.libraryControls.busy && host.sprite.motionBook != nil && host.sprite.film==nil}
+    wait("classic keeps chat and persona"){host.s.pairs.first?.user=="old-cart" && host.s.config.persona=="旧档专属人设"}
+  }
   let files=host.sprite.clipLibrary?.clips.keys.sorted() ?? []
   check(files.count==109 && host.sprite.gazeImages.count==16 && host.sprite.frames.count==9,id+" base, gaze, and action counts")
   var decoded=0
@@ -96,6 +127,11 @@ for id in ["cartethyia","lily"] {
   check(recoverable==files.count,id+" every action retains full-resolution painted layers across three sample times")
   let menu=host.petMenu()
   check(menu.items.contains{$0.title.contains("角色库")} && menu.items.contains{$0.title=="配图"},id+" native menus")
+  if movie {
+    library.manage("latest",id)
+    wait("return to movie edition"){!host.libraryControls.busy && host.sprite.film != nil}
+    wait("movie edition restores same history"){host.s.pairs.first?.user=="old-cart" && host.s.config.persona=="旧档专属人设" && host.s.pictures.count==10}
+  }
 }
 let publicDownloads = env["PET_PLUS_QA_PUBLIC_DOWNLOADS"] == "1"
 if publicDownloads || env["PET_PLUS_STAGED_PACKS"] != nil {

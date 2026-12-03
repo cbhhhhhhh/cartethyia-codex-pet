@@ -83,6 +83,10 @@ try {
     );
   };
   await rpc("Page.navigate", { url: secret.origin + "/#" + secret.token });
+  if(process.argv[3]==="film") {
+    const {checkFilm}=await import("./film/browser.mjs");
+    console.log(JSON.stringify(await checkFilm(evaluate,until)));
+  } else {
   await until(
     "Boolean(document.querySelector('#pet canvas') && motionStage?.key==='@idle')",
   );
@@ -205,6 +209,7 @@ try {
     fragment_removed: await evaluate("!location.hash"),
   };
   console.log(JSON.stringify(checks));
+  }
   ws.close();
 } finally {
   run.kill("SIGTERM");

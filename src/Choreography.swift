@@ -112,6 +112,7 @@ enum PetScene: String, CaseIterable {
 }
 extension Sprite {
   func playScene(_ scene: PetScene) {
+    if let key=film?.states[scene.pose] {_=playClip(key);return}
     if playMotion("@"+scene.rawValue){return}
     activeScene = scene
     effect = nil

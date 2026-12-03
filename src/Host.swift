@@ -40,6 +40,10 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
   var surfaceHidden = false, useWindowPet = false
   var previousFront: NSRunningApplication?, codexBounds: NSRect?, placementTimer: Timer?
   var attachedFraction: CGPoint?, flightIsCopy = false
+  let filmPreview=FilmPreview()
+  let menuPosters=NSCache<NSURL,NSImage>()
+  var recentPerformances=[String]()
+  var nextRandomShow=0.0, lastEveryday=""
   var lastWorkKey = "", workCaption = "", showingWork = false, lastRandomClip = "", facingRight = false
   var completedTurn = false, neutralAfterEvent = false, terminalUntil = 0.0
   var presentedWork = "idle", pendingReview: Timer?, lastWorkChange = 0.0
@@ -175,22 +179,29 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
       NSEvent.removeMonitor(m)
       localMouse = nil
     }
-    if !on { return }
+    if !on && !(browserActive && sprite.film != nil) { return }
     anim = Timer.scheduledTimer(withTimeInterval: 0.16, repeats: true) { [weak self] _ in
       guard let self = self else { return }
-      if self.windowPet.isVisible { self.windowImage.display(self.sprite) }
+      if self.windowPet.isVisible && self.sprite.film==nil { self.windowImage.display(self.sprite) }
       self.sharePose()
       if self.stageReady {
         let f = self.overlay.frame
         let pose = "\(Int(f.minX)),\(Int(f.minY))"
-        let action = self.sprite.activeClip.map { "clip:" + $0.key } ?? names[self.sprite.row]
-        let stamp = self.sprite.motionBook?.plan?.wallStartMilliseconds ?? self.sprite.activeClip?.wallStartMilliseconds ?? 0
-        if pose != self.lastStagePose || action != self.lastStageAction || stamp != self.lastStageClipStart {
+        let film=self.sprite.film
+        let current=film?.pose?.request
+        let action = current.map { "clip:" + $0.key } ?? self.sprite.activeClip.map { "clip:" + $0.key } ?? names[self.sprite.row]
+        let stamp = film?.stamp ?? self.sprite.motionBook?.plan?.wallStartMilliseconds ?? self.sprite.activeClip?.wallStartMilliseconds ?? 0
+        let gaze = film == nil ? self.sprite.motionGaze ?? -1 : film?.looking ?? -1
+        let pending=film?.time.wanted.key ?? ""
+        let identity=action+"|"+String(gaze)+"|"+pending+"|"+String(film?.resting ?? false)
+        if pose != self.lastStagePose || identity != self.lastStageAction || stamp != self.lastStageClipStart {
           self.lastStagePose = pose
-          self.lastStageAction = action
+          self.lastStageAction = identity
           self.lastStageClipStart = stamp
           self.send(["op": "display", "pose": pose, "action": action, "clipStart":stamp,
-                     "clipLoop":self.sprite.activeClip?.loops ?? false,"gazeIndex":self.sprite.motionGaze ?? -1])
+                     "clipLoop":self.sprite.activeClip?.loops ?? false,"gazeIndex":gaze,
+                     "filmAction":current?.key ?? "","filmNext":pending,"filmRate":film?.resting==true ? 0 : film?.speed ?? 1,
+                     "filmFlip":current?.flipped ?? false])
         }
       }
       if self.sleeping {
@@ -216,6 +227,7 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
         self.lastAdvance = self.uptime
       }
     }
+    guard on else {return}
     overlay.acceptsMouseMovedEvents = true
     let track = { [weak self] in
       guard let self = self, !self.sprite.held else { return }
@@ -253,12 +265,25 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
     if cfg.pack != currentPack {
       if sprite.load(cfg.pack) {
         if !currentPack.isEmpty {resetCharacterSurface()}
+        // A role or edition reload may not be followed by a fresh state event.
+        // Keep the current real task when its presentation was reset.
+        if presentedWork=="idle" && ["thinking","working","waiting-for-approval","review"].contains(s.status) {
+          presentedWork=s.status
+        }
+        if sprite.film != nil {
+          overrideUntil=0
+          if sleeping,let nap=sprite.film?.states["sleep"] {_=sprite.playClip(nap,loop:true)}
+          else {workPose()}
+        }
+        menuPosters.removeAllObjects();menuPosters.countLimit=48
+        lastStageAction="";lastStageClipStart=0
+        if browserActive {timers(overlay.isVisible)}
         currentPack = cfg.pack;overlay.title=s.character.nameEN+" Companion";chatWindow?.title=s.character.shortName+" · 聊天记录"
       } else { s.health = "宠物包无法读取：" + cfg.pack }
     }
     if cfg.shortcut != currentShortcut { bindHotkey(cfg.shortcut) }
     let h = max(88, min(288, cfg.size))
-    overlay.setContentSize(NSSize(width: h * 192 / 208, height: h))
+    overlay.setContentSize(FilmPlayer.windowSize(h,film:sprite.film != nil))
     if !sprite.held && flight == nil && (cfg.placement ?? "desktop") != "codex" {
       place(CGPoint(x: cfg.x, y: cfg.y))
     }
@@ -297,7 +322,6 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
     add(s.config.chat && chatModelReady ? "和"+s.character.shortName+"说话" : "选择聊天方式…", #selector(showChat))
     add("聊天记录", #selector(showHistory))
     add("角色库…", #selector(openLibrary))
-    add("初次设置…", #selector(showWizard))
     add("设置…", #selector(settings))
     add(s.config.muted ? "取消静音" : "静音", #selector(mute))
     add("新建独立伙伴窗口", #selector(extra))
@@ -414,8 +438,8 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
   }
   @discardableResult func warnBudget(_ text: String) -> Bool {
     guard overlay.isVisible, (bubble?.isVisible != true || showingWork), !s.config.muted else { return false }
-    overrideUntil = uptime + 1
-    sprite.pose("waving")
+    if let key=sprite.film?.states["waving"] {_=sprite.requestFilm(key,loop:false)}
+    else {overrideUntil = uptime + 1;sprite.pose("waving")}
     showSpoken(text, title:"今日花费提醒", duration:10, mood:.curious, priority:2)
     return bubble?.isVisible == true
   }
@@ -494,6 +518,8 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
   }
   func fling(_ initial: CGVector, copy: Bool = false) {
     stopFlight()
+    // Keep the suspended pose through free flight. A wall impact or the
+    // ground will request the next performance.
     flightIsCopy = copy
     var v = initial
     var last = uptime
@@ -530,7 +556,7 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
       self.anchorCard()
       if self.windowPet.isVisible { self.windowImage.display(self.sprite) }
       self.sharePose()
-      if p.y <= f.minY + 0.5 && abs(v.dx) < 8 && v.dy == 0 { self.settle(copy: copy) }
+      if p.y <= f.minY + 0.5 && abs(v.dx) < 8 && v.dy == 0 { self.releaseFilm(landing:true);self.settle(copy: copy) }
     }
   }
   func impact(_ speed:Double) {
@@ -543,7 +569,17 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
   func dragPose() {
     guard !leased, !sleeping, let key=sprite.pickClip(sprite.behavior?.drag) else { return }
     completedTurn=false; neutralAfterEvent=true; sprite.mirrored=false
-    _=sprite.playClip(key)
+    _=sprite.playClip(key,loop:sprite.film != nil)
+  }
+  func releaseFilm(landing:Bool) {
+    guard let film=sprite.film,!leased,!sleeping else {return}
+    if sprite.activeClip?.key==film.states["bump"] {return}
+    if let pose=film.pose,pose.request.key==film.states["held"],pose.frame>=16 {
+      // The suspended take already includes lowering the feet and settling.
+      // Playing a second landing here would make her bounce twice.
+      workPose()
+    } else if landing,let key=film.states["land"] { _=sprite.playClip(key) }
+    else if sprite.activeClip?.key==film.states["held"] {workPose()}
   }
   func tap() {
     if bubble?.isVisible == true && card.mode == .todos { return }
@@ -562,7 +598,7 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
   }
   func workPose() {
     let state = presentedWork
-    let mapped = s.config.mapping[state] ?? standardMap[state] ?? "idle"
+    let mapped = sprite.effectiveMapping(s.config.mapping[state],state:state)
     completedTurn = false
     sprite.mirrored = false
     neutralAfterEvent = false
@@ -581,10 +617,19 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
         return
       }
     }
+    if let film=sprite.film, state=="success" || state=="error" {
+      // User-selected completion clips are also one-shots. A hold here would
+      // outlive the short terminal event and swallow the next idle transition.
+      let key=mapped.hasPrefix("clip:") ? String(mapped.dropFirst(5)) : film.states[mapped]
+      if let key,sprite.requestFilm(key,loop:false) {return}
+    }
     sprite.pose(mapped)
   }
   func act(_ name: String) {
     guard names.contains(name) else { return }
+    if let key=sprite.film?.states[name],name != "idle" {
+      _=sprite.requestFilm(key,loop:false);return
+    }
     sprite.pose(name)
     overrideUntil = uptime + 0.8
   }
@@ -640,6 +685,9 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
     guard !s.talking, s.config.chat, chatModelReady else { return }
     s.partial = "…"
     s.talking = true
+    if !leased, !sleeping, presentedWork=="idle",let key=sprite.film?.states["listen"] {
+      _=sprite.playClip(key)
+    }
     dictation.cancel()
     bubble?.orderOut(nil)
     card.variant = (card.variant + Int.random(in: 1...5)) % 24
@@ -744,7 +792,11 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
        m["roleToken"] as? String != roleToken { return }
     switch m["type"] as? String {
     case "web-presence":
-      browserActive = m["active"] as? Bool == true
+      let active=m["active"] as? Bool == true
+      if active != browserActive {
+        browserActive=active
+        if sprite.film != nil {timers(overlay.isVisible)}
+      }
       sendConfig()
     case "web-url":
       if let u = (m["url"] as? String).flatMap(URL.init(string:)), u.scheme == "http",
@@ -831,7 +883,7 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
       if !leased && (!whisper || !s.config.muted || m["manual"] as? Bool == true) && uptime >= terminalUntil {
         completedTurn = false; neutralAfterEvent = true; sprite.mirrored=false
         if let key = m["clip"] as? String, !key.isEmpty, performClip(key,speak:false) { lastChatGesture=key }
-        else if let key=sprite.pickClip(sprite.behavior?.whisper,excluding:lastChatGesture) {
+        else if let key=sprite.film?.states["talk"] ?? sprite.pickClip(sprite.behavior?.whisper,excluding:lastChatGesture) {
           _ = sprite.playClip(key); lastChatGesture=key
         }
       }

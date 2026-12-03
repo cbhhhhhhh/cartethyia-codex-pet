@@ -1,0 +1,1354 @@
+{
+  "canvas": [
+    2048,
+    2048
+  ],
+  "fps": 24,
+  "uniqueMovies": 35,
+  "frames": 5924,
+  "directedJoins": 1225,
+  "worstJoin": [
+    1.7252,
+    "walkleft",
+    "violin"
+  ],
+  "clips": {
+    "violin": {
+      "frames": 243,
+      "duplicateFrames": [],
+      "bodyBox": [
+        128,
+        40,
+        528,
+        572
+      ],
+      "footRange": [
+        572,
+        572
+      ],
+      "sourceEdgeContact": [],
+      "title": "拉一段小提琴",
+      "seconds": 10.125,
+      "median": 1.7995,
+      "p95": 3.3414,
+      "maximum": 4.5486,
+      "largestStep": 42,
+      "firstLast": 1.0477,
+      "exits": [
+        [
+          0,
+          242,
+          1.0477
+        ],
+        [
+          2,
+          241,
+          1.0499
+        ],
+        [
+          27,
+          214,
+          0.8627
+        ],
+        [
+          104,
+          141,
+          1.8247
+        ]
+      ]
+    },
+    "idle": {
+      "frames": 141,
+      "duplicateFrames": [],
+      "bodyBox": [
+        171,
+        69,
+        464,
+        572
+      ],
+      "footRange": [
+        572,
+        572
+      ],
+      "sourceEdgeContact": [],
+      "title": "发梢随呼吸",
+      "seconds": 5.875,
+      "median": 0.7665500000000001,
+      "p95": 1.1122,
+      "maximum": 1.1991,
+      "largestStep": 119,
+      "firstLast": 0.897,
+      "exits": [
+        [
+          0,
+          139,
+          0.9116
+        ],
+        [
+          6,
+          139,
+          1.1604
+        ],
+        [
+          60,
+          131,
+          2.369
+        ],
+        [
+          69,
+          139,
+          2.8789
+        ],
+        [
+          76,
+          138,
+          2.6255
+        ]
+      ]
+    },
+    "nap": {
+      "frames": 243,
+      "duplicateFrames": [],
+      "bodyBox": [
+        158,
+        67,
+        486,
+        573
+      ],
+      "footRange": [
+        572,
+        573
+      ],
+      "sourceEdgeContact": [],
+      "title": "抱着围巾合上眼",
+      "seconds": 10.125,
+      "median": 0.78605,
+      "p95": 2.8543,
+      "maximum": 3.189,
+      "largestStep": 51,
+      "firstLast": 0.8974,
+      "loop": {
+        "first": 113,
+        "endExclusive": 173,
+        "join": 1.2279
+      },
+      "exits": [
+        [
+          0,
+          242,
+          0.8974
+        ],
+        [
+          2,
+          241,
+          0.9857
+        ],
+        [
+          90,
+          105,
+          1.3868
+        ],
+        [
+          112,
+          172,
+          1.2645
+        ]
+      ]
+    },
+    "work": {
+      "frames": 298,
+      "duplicateFrames": [],
+      "bodyBox": [
+        104,
+        68,
+        541,
+        623
+      ],
+      "footRange": [
+        572,
+        623
+      ],
+      "sourceEdgeContact": [],
+      "title": "认真敲动按键",
+      "seconds": 12.417,
+      "median": 0.9849,
+      "p95": 3.3952,
+      "maximum": 7.3347,
+      "largestStep": 267,
+      "firstLast": 0.7668,
+      "loop": {
+        "first": 144,
+        "endExclusive": 233,
+        "join": 0.916
+      },
+      "exits": [
+        [
+          0,
+          297,
+          0.7668
+        ],
+        [
+          6,
+          290,
+          0.7149
+        ],
+        [
+          9,
+          284,
+          1.1287
+        ],
+        [
+          143,
+          233,
+          0.8503
+        ],
+        [
+          149,
+          230,
+          1.2559
+        ]
+      ]
+    },
+    "think": {
+      "frames": 230,
+      "duplicateFrames": [],
+      "bodyBox": [
+        135,
+        69,
+        492,
+        573
+      ],
+      "footRange": [
+        572,
+        573
+      ],
+      "sourceEdgeContact": [],
+      "title": "让我再想一想",
+      "seconds": 9.583,
+      "median": 1.0305,
+      "p95": 3.0001,
+      "maximum": 3.7676,
+      "largestStep": 207,
+      "firstLast": 0.9496,
+      "loop": {
+        "first": 98,
+        "endExclusive": 187,
+        "join": 1.0018
+      },
+      "exits": [
+        [
+          0,
+          229,
+          0.9496
+        ],
+        [
+          1,
+          228,
+          0.9518
+        ],
+        [
+          97,
+          187,
+          0.7192
+        ],
+        [
+          101,
+          176,
+          1.3374
+        ],
+        [
+          126,
+          162,
+          1.3478
+        ]
+      ]
+    },
+    "wait": {
+      "frames": 247,
+      "duplicateFrames": [],
+      "bodyBox": [
+        160,
+        69,
+        493,
+        573
+      ],
+      "footRange": [
+        572,
+        573
+      ],
+      "sourceEdgeContact": [],
+      "title": "等你点头",
+      "seconds": 10.292,
+      "median": 0.8193,
+      "p95": 2.2262,
+      "maximum": 2.8019,
+      "largestStep": 204,
+      "firstLast": 0.8923,
+      "loop": {
+        "first": 89,
+        "endExclusive": 178,
+        "join": 1.121
+      },
+      "exits": [
+        [
+          0,
+          246,
+          0.8923
+        ],
+        [
+          1,
+          245,
+          0.8985
+        ],
+        [
+          57,
+          83,
+          1.5749
+        ],
+        [
+          88,
+          178,
+          0.8478
+        ],
+        [
+          110,
+          138,
+          1.2351
+        ]
+      ]
+    },
+    "review": {
+      "frames": 298,
+      "duplicateFrames": [],
+      "bodyBox": [
+        150,
+        69,
+        503,
+        573
+      ],
+      "footRange": [
+        572,
+        573
+      ],
+      "sourceEdgeContact": [],
+      "title": "拿起放大镜细看",
+      "seconds": 12.417,
+      "median": 1.4272,
+      "p95": 3.3819,
+      "maximum": 5.9588,
+      "largestStep": 264,
+      "firstLast": 0.81,
+      "loop": {
+        "first": 144,
+        "endExclusive": 233,
+        "join": 1.2549
+      },
+      "exits": [
+        [
+          0,
+          297,
+          0.81
+        ],
+        [
+          4,
+          289,
+          1.0138
+        ],
+        [
+          87,
+          115,
+          1.2167
+        ],
+        [
+          121,
+          236,
+          1.1277
+        ],
+        [
+          143,
+          233,
+          1.8126
+        ]
+      ]
+    },
+    "success": {
+      "frames": 124,
+      "duplicateFrames": [],
+      "bodyBox": [
+        134,
+        24,
+        494,
+        573
+      ],
+      "footRange": [
+        537,
+        573
+      ],
+      "sourceEdgeContact": [],
+      "title": "见到你开心一跳",
+      "seconds": 5.167,
+      "median": 1.4442,
+      "p95": 9.7339,
+      "maximum": 13.8286,
+      "largestStep": 46,
+      "firstLast": 0.7157,
+      "exits": [
+        [
+          0,
+          123,
+          0.7157
+        ],
+        [
+          8,
+          117,
+          0.8711
+        ]
+      ]
+    },
+    "error": {
+      "frames": 124,
+      "duplicateFrames": [],
+      "bodyBox": [
+        156,
+        66,
+        483,
+        572
+      ],
+      "footRange": [
+        572,
+        572
+      ],
+      "sourceEdgeContact": [],
+      "title": "垂下眼睛轻轻叹气",
+      "seconds": 5.167,
+      "median": 0.6218,
+      "p95": 2.7891,
+      "maximum": 3.5111,
+      "largestStep": 35,
+      "firstLast": 0.7953,
+      "exits": [
+        [
+          0,
+          123,
+          0.7953
+        ],
+        [
+          5,
+          107,
+          1.1242
+        ],
+        [
+          64,
+          79,
+          1.1673
+        ]
+      ]
+    },
+    "write": {
+      "frames": 209,
+      "duplicateFrames": [],
+      "bodyBox": [
+        151,
+        69,
+        471,
+        572
+      ],
+      "footRange": [
+        572,
+        572
+      ],
+      "sourceEdgeContact": [],
+      "title": "写下旅途一笔",
+      "seconds": 8.708,
+      "median": 0.28915,
+      "p95": 2.3472,
+      "maximum": 4.1057,
+      "largestStep": 18,
+      "firstLast": 0.842,
+      "exits": [
+        [
+          0,
+          208,
+          0.842
+        ]
+      ]
+    },
+    "spin": {
+      "frames": 141,
+      "duplicateFrames": [],
+      "bodyBox": [
+        129,
+        69,
+        521,
+        573
+      ],
+      "footRange": [
+        569,
+        573
+      ],
+      "sourceEdgeContact": [],
+      "title": "转一圈给你看",
+      "seconds": 5.875,
+      "median": 3.1010999999999997,
+      "p95": 5.1098,
+      "maximum": 6.1248,
+      "largestStep": 66,
+      "firstLast": 0.9936,
+      "exits": [
+        [
+          0,
+          140,
+          0.9936
+        ],
+        [
+          4,
+          137,
+          2.1803
+        ]
+      ]
+    },
+    "bow": {
+      "frames": 141,
+      "duplicateFrames": [],
+      "bodyBox": [
+        147,
+        69,
+        486,
+        573
+      ],
+      "footRange": [
+        572,
+        573
+      ],
+      "sourceEdgeContact": [],
+      "title": "提裙行骑士礼",
+      "seconds": 5.875,
+      "median": 0.7041999999999999,
+      "p95": 5.9136,
+      "maximum": 8.5643,
+      "largestStep": 38,
+      "firstLast": 0.7627,
+      "exits": [
+        [
+          0,
+          140,
+          0.7627
+        ],
+        [
+          15,
+          139,
+          0.7066
+        ],
+        [
+          57,
+          92,
+          1.4675
+        ]
+      ]
+    },
+    "tea": {
+      "frames": 209,
+      "duplicateFrames": [],
+      "bodyBox": [
+        159,
+        69,
+        485,
+        580
+      ],
+      "footRange": [
+        572,
+        580
+      ],
+      "sourceEdgeContact": [],
+      "title": "捧一杯热茶",
+      "seconds": 8.708,
+      "median": 1.0925,
+      "p95": 2.6929,
+      "maximum": 4.1971,
+      "largestStep": 154,
+      "firstLast": 0.7702,
+      "exits": [
+        [
+          0,
+          208,
+          0.7702
+        ],
+        [
+          6,
+          201,
+          1.051
+        ]
+      ]
+    },
+    "flower": {
+      "frames": 175,
+      "duplicateFrames": [],
+      "bodyBox": [
+        130,
+        69,
+        487,
+        573
+      ],
+      "footRange": [
+        572,
+        573
+      ],
+      "sourceEdgeContact": [],
+      "title": "掌心绽开一朵花",
+      "seconds": 7.292,
+      "median": 1.2334,
+      "p95": 2.047,
+      "maximum": 2.2715,
+      "largestStep": 119,
+      "firstLast": 0.942,
+      "exits": [
+        [
+          0,
+          174,
+          0.942
+        ],
+        [
+          2,
+          173,
+          0.952
+        ]
+      ]
+    },
+    "heart": {
+      "frames": 141,
+      "duplicateFrames": [],
+      "bodyBox": [
+        153,
+        69,
+        483,
+        572
+      ],
+      "footRange": [
+        572,
+        572
+      ],
+      "sourceEdgeContact": [],
+      "title": "送你一颗心",
+      "seconds": 5.875,
+      "median": 0.96695,
+      "p95": 2.7285,
+      "maximum": 4.4795,
+      "largestStep": 18,
+      "firstLast": 0.8687,
+      "exits": [
+        [
+          0,
+          140,
+          0.8687
+        ],
+        [
+          4,
+          132,
+          1.2809
+        ],
+        [
+          36,
+          66,
+          1.8152
+        ]
+      ]
+    },
+    "read": {
+      "frames": 192,
+      "duplicateFrames": [],
+      "bodyBox": [
+        155,
+        69,
+        481,
+        572
+      ],
+      "footRange": [
+        572,
+        572
+      ],
+      "sourceEdgeContact": [],
+      "title": "读一本喜欢的书",
+      "seconds": 8.0,
+      "median": 0.9179,
+      "p95": 2.6787,
+      "maximum": 4.0147,
+      "largestStep": 150,
+      "firstLast": 0.8487,
+      "exits": [
+        [
+          0,
+          191,
+          0.8487
+        ],
+        [
+          3,
+          190,
+          0.8157
+        ]
+      ]
+    },
+    "butterfly": {
+      "frames": 175,
+      "duplicateFrames": [],
+      "bodyBox": [
+        109,
+        68,
+        500,
+        572
+      ],
+      "footRange": [
+        572,
+        572
+      ],
+      "sourceEdgeContact": [],
+      "title": "让蝴蝶落在指尖",
+      "seconds": 7.292,
+      "median": 1.37605,
+      "p95": 2.989,
+      "maximum": 3.5007,
+      "largestStep": 115,
+      "firstLast": 1.011,
+      "exits": [
+        [
+          0,
+          174,
+          1.011
+        ],
+        [
+          2,
+          173,
+          1.1226
+        ]
+      ]
+    },
+    "dance": {
+      "frames": 209,
+      "duplicateFrames": [],
+      "bodyBox": [
+        126,
+        66,
+        510,
+        573
+      ],
+      "footRange": [
+        572,
+        573
+      ],
+      "sourceEdgeContact": [],
+      "title": "跟着拍子跳支舞",
+      "seconds": 8.708,
+      "median": 3.69635,
+      "p95": 7.6483,
+      "maximum": 9.7636,
+      "largestStep": 50,
+      "firstLast": 0.9401,
+      "exits": [
+        [
+          0,
+          208,
+          0.9401
+        ],
+        [
+          1,
+          194,
+          1.183
+        ]
+      ]
+    },
+    "hug": {
+      "frames": 175,
+      "duplicateFrames": [],
+      "bodyBox": [
+        144,
+        69,
+        495,
+        602
+      ],
+      "footRange": [
+        572,
+        602
+      ],
+      "sourceEdgeContact": [],
+      "title": "紧紧抱住小熊",
+      "seconds": 7.292,
+      "median": 1.7875,
+      "p95": 2.7893,
+      "maximum": 4.2429,
+      "largestStep": 148,
+      "firstLast": 0.796,
+      "exits": [
+        [
+          0,
+          174,
+          0.796
+        ],
+        [
+          6,
+          163,
+          0.8883
+        ]
+      ]
+    },
+    "car": {
+      "frames": 192,
+      "duplicateFrames": [],
+      "bodyBox": [
+        105,
+        66,
+        555,
+        579
+      ],
+      "footRange": [
+        561,
+        579
+      ],
+      "sourceEdgeContact": [],
+      "title": "陪小车跑一段",
+      "seconds": 8.0,
+      "median": 0.9711,
+      "p95": 9.0269,
+      "maximum": 10.1292,
+      "largestStep": 64,
+      "firstLast": 0.7072,
+      "exits": [
+        [
+          0,
+          191,
+          0.7072
+        ],
+        [
+          1,
+          180,
+          0.7423
+        ]
+      ]
+    },
+    "scarf": {
+      "frames": 141,
+      "duplicateFrames": [],
+      "bodyBox": [
+        157,
+        69,
+        493,
+        572
+      ],
+      "footRange": [
+        572,
+        572
+      ],
+      "sourceEdgeContact": [],
+      "title": "把脸埋进围巾",
+      "seconds": 5.875,
+      "median": 0.75685,
+      "p95": 2.3453,
+      "maximum": 3.8396,
+      "largestStep": 34,
+      "firstLast": 0.7534,
+      "exits": [
+        [
+          0,
+          140,
+          0.7534
+        ],
+        [
+          19,
+          139,
+          0.6768
+        ]
+      ]
+    },
+    "look": {
+      "frames": 141,
+      "duplicateFrames": [],
+      "bodyBox": [
+        140,
+        69,
+        489,
+        573
+      ],
+      "footRange": [
+        572,
+        573
+      ],
+      "sourceEdgeContact": [],
+      "title": "侧耳听风",
+      "seconds": 5.875,
+      "median": 0.9495,
+      "p95": 3.4519,
+      "maximum": 4.2457,
+      "largestStep": 75,
+      "firstLast": 0.8559,
+      "exits": [
+        [
+          0,
+          140,
+          0.8559
+        ],
+        [
+          2,
+          139,
+          0.8525
+        ]
+      ]
+    },
+    "stretch": {
+      "frames": 141,
+      "duplicateFrames": [],
+      "bodyBox": [
+        152,
+        68,
+        489,
+        572
+      ],
+      "footRange": [
+        572,
+        572
+      ],
+      "sourceEdgeContact": [],
+      "title": "清晨舒展双臂",
+      "seconds": 5.875,
+      "median": 1.19815,
+      "p95": 2.3455,
+      "maximum": 3.0125,
+      "largestStep": 90,
+      "firstLast": 0.9212,
+      "exits": [
+        [
+          0,
+          140,
+          0.9212
+        ],
+        [
+          1,
+          129,
+          1.2952
+        ]
+      ]
+    },
+    "listen": {
+      "frames": 124,
+      "duplicateFrames": [],
+      "bodyBox": [
+        145,
+        69,
+        488,
+        572
+      ],
+      "footRange": [
+        572,
+        572
+      ],
+      "sourceEdgeContact": [],
+      "title": "认真听你说话",
+      "seconds": 5.167,
+      "median": 1.233,
+      "p95": 2.9902,
+      "maximum": 3.5604,
+      "largestStep": 60,
+      "firstLast": 0.78,
+      "exits": [
+        [
+          0,
+          123,
+          0.78
+        ],
+        [
+          6,
+          117,
+          0.9867
+        ]
+      ]
+    },
+    "talk": {
+      "frames": 141,
+      "duplicateFrames": [],
+      "bodyBox": [
+        161,
+        69,
+        486,
+        573
+      ],
+      "footRange": [
+        572,
+        573
+      ],
+      "sourceEdgeContact": [],
+      "title": "和你说句悄悄话",
+      "seconds": 5.875,
+      "median": 1.15165,
+      "p95": 2.4194,
+      "maximum": 3.3314,
+      "largestStep": 114,
+      "firstLast": 0.8434,
+      "exits": [
+        [
+          0,
+          140,
+          0.8434
+        ],
+        [
+          4,
+          139,
+          0.7903
+        ]
+      ]
+    },
+    "tap": {
+      "frames": 124,
+      "duplicateFrames": [],
+      "bodyBox": [
+        168,
+        69,
+        483,
+        572
+      ],
+      "footRange": [
+        572,
+        572
+      ],
+      "sourceEdgeContact": [],
+      "title": "挥挥手打招呼",
+      "seconds": 5.167,
+      "median": 0.6788,
+      "p95": 2.2102,
+      "maximum": 2.4123,
+      "largestStep": 15,
+      "firstLast": 0.8265,
+      "exits": [
+        [
+          0,
+          123,
+          0.8265
+        ],
+        [
+          2,
+          117,
+          0.8311
+        ],
+        [
+          102,
+          117,
+          0.8406
+        ]
+      ]
+    },
+    "held": {
+      "frames": 162,
+      "duplicateFrames": [],
+      "bodyBox": [
+        118,
+        16,
+        526,
+        581
+      ],
+      "footRange": [
+        549,
+        581
+      ],
+      "sourceEdgeContact": [],
+      "title": "被提起时护住贝雷帽",
+      "seconds": 6.75,
+      "median": 3.0739,
+      "p95": 8.8621,
+      "maximum": 12.2339,
+      "largestStep": 134,
+      "firstLast": 1.0325,
+      "loop": {
+        "first": 75,
+        "endExclusive": 113,
+        "join": 1.0337
+      },
+      "exits": [
+        [
+          0,
+          161,
+          1.0325
+        ],
+        [
+          74,
+          113,
+          2.5859
+        ]
+      ]
+    },
+    "land": {
+      "frames": 56,
+      "duplicateFrames": [],
+      "bodyBox": [
+        168,
+        68,
+        471,
+        573
+      ],
+      "footRange": [
+        572,
+        573
+      ],
+      "sourceEdgeContact": [],
+      "title": "稳稳落地",
+      "seconds": 2.333,
+      "median": 3.0859,
+      "p95": 9.5203,
+      "maximum": 10.8627,
+      "largestStep": 30,
+      "firstLast": 0.9611,
+      "exits": [
+        [
+          0,
+          55,
+          0.9611
+        ],
+        [
+          3,
+          54,
+          0.9456
+        ]
+      ]
+    },
+    "bump": {
+      "frames": 73,
+      "duplicateFrames": [],
+      "bodyBox": [
+        158,
+        68,
+        485,
+        573
+      ],
+      "footRange": [
+        572,
+        573
+      ],
+      "sourceEdgeContact": [],
+      "title": "哎呀，撞了一下",
+      "seconds": 3.042,
+      "median": 1.0078500000000001,
+      "p95": 5.3562,
+      "maximum": 5.6137,
+      "largestStep": 11,
+      "firstLast": 0.9168,
+      "exits": [
+        [
+          0,
+          72,
+          0.9168
+        ],
+        [
+          2,
+          70,
+          0.8921
+        ]
+      ]
+    },
+    "turn": {
+      "frames": 124,
+      "duplicateFrames": [],
+      "bodyBox": [
+        149,
+        68,
+        493,
+        573
+      ],
+      "footRange": [
+        571,
+        573
+      ],
+      "sourceEdgeContact": [],
+      "title": "转身看看四周",
+      "seconds": 5.167,
+      "median": 3.2877,
+      "p95": 4.3552,
+      "maximum": 4.6285,
+      "largestStep": 50,
+      "firstLast": 0.8668,
+      "exits": [
+        [
+          0,
+          123,
+          0.8668
+        ],
+        [
+          3,
+          122,
+          0.8471
+        ]
+      ]
+    },
+    "walk": {
+      "frames": 158,
+      "duplicateFrames": [],
+      "bodyBox": [
+        131,
+        66,
+        461,
+        578
+      ],
+      "footRange": [
+        569,
+        578
+      ],
+      "sourceEdgeContact": [],
+      "title": "轻轻散步",
+      "seconds": 6.583,
+      "median": 2.6654,
+      "p95": 4.6554,
+      "maximum": 6.3764,
+      "largestStep": 18,
+      "firstLast": 1.0414,
+      "exits": [
+        [
+          0,
+          157,
+          1.0414
+        ],
+        [
+          1,
+          156,
+          1.0506
+        ]
+      ]
+    },
+    "run": {
+      "frames": 141,
+      "duplicateFrames": [],
+      "bodyBox": [
+        115,
+        64,
+        497,
+        576
+      ],
+      "footRange": [
+        550,
+        576
+      ],
+      "sourceEdgeContact": [],
+      "title": "轻快小跑",
+      "seconds": 5.875,
+      "median": 6.8367,
+      "p95": 10.1001,
+      "maximum": 10.5946,
+      "largestStep": 118,
+      "firstLast": 0.9325,
+      "exits": [
+        [
+          0,
+          140,
+          0.9325
+        ],
+        [
+          4,
+          139,
+          0.975
+        ]
+      ]
+    },
+    "walkleft": {
+      "frames": 158,
+      "duplicateFrames": [],
+      "bodyBox": [
+        178,
+        68,
+        499,
+        577
+      ],
+      "footRange": [
+        571,
+        577
+      ],
+      "sourceEdgeContact": [],
+      "title": "向左散步",
+      "seconds": 6.583,
+      "median": 4.6497,
+      "p95": 6.3022,
+      "maximum": 7.8929,
+      "largestStep": 150,
+      "firstLast": 1.3035,
+      "exits": [
+        [
+          0,
+          157,
+          1.3035
+        ],
+        [
+          1,
+          156,
+          1.4483
+        ]
+      ]
+    },
+    "runleft": {
+      "frames": 141,
+      "duplicateFrames": [],
+      "bodyBox": [
+        157,
+        59,
+        528,
+        573
+      ],
+      "footRange": [
+        551,
+        573
+      ],
+      "sourceEdgeContact": [],
+      "title": "向左小跑",
+      "seconds": 5.875,
+      "median": 5.8859,
+      "p95": 9.6227,
+      "maximum": 10.8814,
+      "largestStep": 46,
+      "firstLast": 0.8368,
+      "exits": [
+        [
+          0,
+          140,
+          0.8368
+        ],
+        [
+          4,
+          139,
+          0.7969
+        ]
+      ]
+    },
+    "carleft": {
+      "frames": 192,
+      "duplicateFrames": [],
+      "bodyBox": [
+        0,
+        66,
+        572,
+        640
+      ],
+      "footRange": [
+        559,
+        640
+      ],
+      "sourceEdgeContact": [
+        135,
+        136,
+        137,
+        138,
+        139,
+        140
+      ],
+      "title": "向左陪小车跑",
+      "seconds": 8.0,
+      "median": 5.2741,
+      "p95": 9.4797,
+      "maximum": 16.9387,
+      "largestStep": 143,
+      "firstLast": 0.9853,
+      "exits": [
+        [
+          0,
+          191,
+          0.9853
+        ],
+        [
+          1,
+          190,
+          1.0943
+        ]
+      ]
+    }
+  }
+}

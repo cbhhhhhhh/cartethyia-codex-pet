@@ -10,7 +10,7 @@ from providers import route, api_chat, codex_chat
 
 def actions(pack="cartethyia"):
     resource = role_root(pack) / "repertoire.json"
-    return [x["title"] for x in json.loads(resource.read_text(encoding="utf8"))] if resource.exists() else []
+    return [x["title"] for x in json.loads(resource.read_text(encoding="utf8")) if not x.get("system")] if resource.exists() else []
 
 
 def answer(base, folder, cfg, history, user, whisper, mode, image, forced, last_action,

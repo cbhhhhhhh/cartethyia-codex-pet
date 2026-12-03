@@ -363,7 +363,7 @@ def run():
                                         "action",
                                         "clipStart",
                                         "clipLoop",
-                                        "gazeIndex",
+                                        "gazeIndex", "filmAction", "filmRate", "filmFlip", "filmNext",
                                         "asleep",
                                         "clientVisible",
                                     )
@@ -438,7 +438,7 @@ def run():
                                 history = normalize(load(archive_file,load(history_file,[])))
                                 persist()
                                 emit("history",pairs=history)
-                                stage_view.update(text="",bubble="",picture="",clip="",mood="",chat=[],gallery=[],bubbleId=stage_view.get("bubbleId",0)+1)
+                                stage_view.update(text="",bubble="",picture="",clip="",mood="",filmAction="",filmNext="",chat=[],gallery=[],bubbleId=stage_view.get("bubbleId",0)+1)
                                 try:
                                     stage_view["roleToken"] = role_token
                                     stage_view["characterName"] = metadata(character_root(selected))["shortName"]

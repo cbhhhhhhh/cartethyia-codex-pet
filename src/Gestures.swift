@@ -79,6 +79,7 @@ extension Sprite {
     guard let host = host, !held, gazeImages.count == 16, row == 0, activeClip == nil,
       !host.sleeping, host.overrideUntil <= host.uptime, host.flight == nil, let f = window?.frame
     else {
+      if film != nil {film?.look(nil);motionGaze=nil}
       if gaze != nil {
         gaze = nil
         needsDisplay = true
@@ -91,6 +92,10 @@ extension Sprite {
     let next: Int? =
       dist > f.width * 0.52 && dist < f.height * 2.6
       ? (Int((atan2(dx, dy) * 8 / Double.pi).rounded()) + 16) % 16 : nil
+    if let film {
+      if next != motionGaze {film.look(next);motionGaze=next}
+      return
+    }
     if let book=motionBook,next != motionGaze,host.uptime-lastMotionLook>0.14 {
       motionGaze=next;lastMotionLook=host.uptime
       book.cue("@idle",loop:true,at:host.uptime,gaze:next)
@@ -171,6 +176,7 @@ extension Sprite {
     }
   }
   func play(_ trick: PetTrick) {
+    if let key=film?.states[trick.row] {_=playClip(key);return}
     if playMotion("@"+trick.rawValue){return}
     activeScene = nil
     effect = trick

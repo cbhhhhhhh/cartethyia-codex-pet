@@ -99,6 +99,12 @@ extension Host {
 
 extension Host {
   func performNamed(_ key: String) -> Bool {
+    if let film=sprite.film {
+      let requested=key.hasPrefix("clip:") ? String(key.dropFirst(5)) : key
+      if requested=="idle" {sprite.pose("idle");return true}
+      let name=film.states[requested] ?? sprite.clipLibrary?.replacements?[requested] ?? requested
+      return performClip(name,speak:false)
+    }
     if let scene = PetScene(rawValue: key) {
       sprite.playScene(scene)
     } else if let trick = PetTrick(rawValue: key) {
@@ -109,7 +115,7 @@ extension Host {
       let clip = String(key.hasPrefix("clip:") ? key.dropFirst(5) : key[...])
       guard performClip(clip, speak: false) else { return false }
     }
-    if stageReady {
+    if stageReady && sprite.film==nil {
       let action = sprite.activeClip.map { "clip:" + $0.key } ?? names[sprite.row]
       send(["op": "display", "action": action])
       if !overlay.isVisible {
@@ -142,6 +148,22 @@ extension Host {
       return
     }
     let duration = max(0.1,min(30,steps[i]["seconds"] as? Double ?? sprite.activeClip?.duration ?? 2.4))
+    if let film=sprite.film,key != "idle",film.visibleOrStaged {
+      let previous=film.onEntry
+      film.onEntry={ [weak self] actual in
+        previous?(actual)
+        guard let self,self.sequenceID==id else{return}
+        self.sequenceTimer?.invalidate()
+        self.timeSequence(steps,i,id,duration)
+      }
+      sequenceTimer=Timer.scheduledTimer(withTimeInterval:45,repeats:false) { [weak self] _ in
+        if self?.sequenceID==id {self?.endSequence("interrupted")}
+      }
+      return
+    }
+    timeSequence(steps,i,id,duration)
+  }
+  private func timeSequence(_ steps:[[String:Any]],_ i:Int,_ id:String,_ duration:Double) {
     overrideUntil = uptime + duration
     send(["op": "playback", "id": id, "status": "playing", "index": i])
     sequenceTimer = Timer.scheduledTimer(withTimeInterval: duration, repeats: false) {

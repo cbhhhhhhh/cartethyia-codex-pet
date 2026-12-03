@@ -15,7 +15,7 @@
 
 ## 📸 界面预览
 
-<p align="center"><img src="docs/qa/0.3.1/library.png" width="590" alt="原生角色库里已安装的伙伴与可下载的角色"><br><sub>在角色库选中喜欢的角色，点「下载角色包」，安装后即可切换。</sub></p>
+<p align="center"><img src="docs/qa/0.4.0/movie-library.png" width="660" alt="卡提希娅的动作预览与角色版本切换"><br><sub>在角色库里试播动作、查看 2K 原片，或切回经典版。</sub></p>
 
 <table width="100%">
   <tr>
@@ -42,18 +42,22 @@
 
 ## ✨ 功能预览
 
-<p align="center"><img src="docs/qa/0.3.2/seven-poses.webp" width="900" alt="Mac 0.3.2 七位角色演奏、闻花、摇铃和放蝶的动作实演"><br><sub>Mac 0.3.2 七位角色演奏、闻花、摇铃和放蝶的动作实演</sub></p>
+<p align="center"><img src="docs/qa/0.4.0/cartethyia.png" width="900" alt="卡提新版动作实帧"></p>
 
-[卡提完整收弓与中途改写手记](docs/qa/0.3.2/window-violin.mp4) · [七位角色连续点播的原速演示](docs/qa/0.3.2/window-seven.mp4) · [角色对话配图选录](docs/qa/0.3.1/gallery.webp)
+[看卡提从拉琴换到写手记的 Mac 实录](docs/qa/0.4.0/handoff.mp4) · [工作与审批](docs/qa/0.4.0/work.mp4) · [入睡和醒来](docs/qa/0.4.0/sleep.mp4) · [全部 35 段 2K 演示](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.4.0/Cartethyia-0.4.0-preview.mp4) · [上一版七人点播实录](docs/qa/0.3.2/window-seven.mp4)
 
 | 功能 | 在桌面上怎么玩 |
 | --- | --- |
 | 桌面互动 | 慢拖，把卡提放在屏幕中间；按住她快速画圈再松手，看她飞向屏幕边缘并反弹。角色周围的透明区域可以点穿。 |
 | 工作播报 | 思考、使用工具、等待审批和任务结束各有对应动作。点完成气泡可以回到关联的 Codex 会话。0.2.0 会等主回合结束再庆祝，子智能体完成时主任务仍可继续。 |
-| 角色库、动作与配图 | 内置卡提与莉莉，各有 109 段动作、10 张插画。Mac 角色库还提供五位可下载角色，每位各有 96 段动作、12 张配图。可以预览、切换、离线导入或单独更新。 |
+| 角色库、动作与配图 | 内置卡提与莉莉。Mac 还可独立下载五位角色。每位角色各有配图、动作、人设和聊天记录。 |
 | 聊天与碎碎念 | Mac 新装默认仅工作提醒。在设置中选择 Codex 账户或兼容 API 后可以流式聊天、打断回复。人设与记忆按角色保存。 |
 | 安静陪伴 | 碎碎念默认关闭。开启后可以设定间隔和安静时段，专注或静音时会暂停。不同宠物档案各自保存人设和记忆。 |
 | 额度与用量 | 0.2.0 的「账户额度」显示剩余比例和重置时间。「当前任务用量」可分别查看主任务、子会话及桌宠自己的 token，积分与金额以官方接口实际返回的数据为准。 |
+
+**Mac 0.4.0 · 卡提动画重制**　试着在卡提拉琴时点播写手记。她会先收琴，再拿起纸笔。工作和睡觉可以持续，不必反复起身。角色库可以查看、保存 2048 × 2048、24 帧/秒的透明原片。桌面默认播放同源 512 版本，可在「设置 → 动作」启用 2K。想用原来的动作，可在角色库切回经典版。七人共用精简菜单，另外六位角色沿用各自的动画。
+
+[本版说明](docs/RELEASE-0.4.0.md) · [Mac 验收](docs/QA-0.4.0.md) · [动画制作](scripts/film/README.md)
 
 **macOS 0.3.2**　七位角色的 698 段点播可以从空手起势、收好道具回到待机，或在半途接另一段。每只手臂从肩口到指尖使用连续原画，衣领自然盖住肩口，站姿双脚朝前，抬脚时由另一条腿支撑。卡提拉琴保留 7.05 秒的节奏。[版本说明](docs/RELEASE-0.3.2.md) · [Mac 验收与动作演示](docs/QA-0.3.2.md)
 
@@ -84,7 +88,7 @@
 
 | 平台 | 当前发行版 | 系统与架构 | 已验证环境 |
 | --- | --- | --- | --- |
-| macOS | **0.3.2** | macOS 27.2 或更新版本，Apple Silicon（M 系列芯片） | Apple M4，macOS 27.2.1 |
+| macOS | **0.4.0** | macOS 27.2 或更新版本，Apple Silicon（M 系列芯片） | Apple M4，macOS 27.2.1 |
 | Windows | **0.3.0** | Windows 10 1809（17763）及以上、Windows 11，x64 | Windows 11 专业版，版本 22631，x64 |
 
 工作提醒与插件工具需要本机 Codex 支持本地插件。仅工作提醒无需语言模型。开启聊天后，所选通道会收到当前角色的人设、近期消息与主动添加的附件。
@@ -94,21 +98,24 @@
 | 系统 | 当前安装包 | 校验文件 |
 | --- | --- | --- |
 | Windows x64 | [下载 Windows 0.3.0 安装包](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.3.0/Codex-Pet-Plus-0.3.0-Windows-x64-Setup.exe) | [Windows SHA-256](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.3.0/SHA256SUMS-Windows.txt) |
-| Mac · Apple Silicon | [下载 Mac 0.3.2 DMG](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.3.2/Codex-Pet-Plus-0.3.2-macOS-arm64.dmg) | [Mac SHA-256](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.3.2/Codex-Pet-Plus-0.3.2-macOS-arm64.dmg.sha256) |
+| Mac · Apple Silicon | [下载 Mac 0.4.0 DMG](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.4.0/Codex-Pet-Plus-0.4.0-macOS-arm64.dmg) | [Mac SHA-256](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.4.0/Codex-Pet-Plus-0.4.0-macOS-arm64.dmg.sha256) |
 
-**macOS**　打开 DMG，把 **Codex Pet Plus** 拖入「应用程序」，从那里启动。升级时先退出桌宠，替换原位置的 App。首次向导负责连接本机 Codex，并让你选择角色、摆放位置和聊天方式。本版采用本地签名。[Mac 安装与卸载](docs/INSTALL-macOS.md) · [0.3.2 验收](docs/QA-0.3.2.md)
+**macOS**　打开 DMG，把 **Codex Pet Plus** 拖入「应用程序」，从那里启动。升级时先退出桌宠，替换原位置的 App。首次向导负责连接本机 Codex，并让你选择角色、摆放位置和聊天方式。本版采用本地签名。[Mac 安装与卸载](docs/INSTALL-macOS.md) · [0.4.0 验收](docs/QA-0.4.0.md)
 
 **Windows**　双击 EXE 安装到当前账户。从 0.2.2 直接覆盖升级会保留人设、模型设置、聊天、记忆、快捷键和待办。首次设置中可选择角色和显示位置。从开始菜单再次打开 Codex Pet Plus 可进入七页设置。卸载入口在 Windows「设置 → 应用 → 安装的应用」。[Windows 使用手册](docs/WINDOWS.md) · [Windows 真机验收](docs/QA-WINDOWS-0.3.0.md) · [Windows 设置截图](docs/qa/windows-0.3.0/settings/README.md)
 
 **[前往 GitHub Releases](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases)**
 
-**独立角色包**　[卡提希娅 1.2.1](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/tag/pack-cartethyia-v1.2.1) · [莉莉 1.2.1](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/tag/pack-lily-v1.2.1) · [弗洛洛 1.1.1](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/tag/pack-phrolova-v1.1.1) · [菲比 1.1.1](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/tag/pack-phoebe-v1.1.1) · [达妮娅 1.1.1](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/tag/pack-denia-v1.1.1) · [守岸人 1.1.1](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/tag/pack-shorekeeper-v1.1.1) · [西格莉卡 1.1.1](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/tag/pack-sigrika-v1.1.1) · [Pack format / 角色包格式](docs/CHARACTER-PACKS.md)
+**独立角色包**　[卡提希娅 2.0.0](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/tag/pack-cartethyia-v2.0.0) · [莉莉 1.2.1](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/tag/pack-lily-v1.2.1) · [弗洛洛 1.1.1](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/tag/pack-phrolova-v1.1.1) · [菲比 1.1.1](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/tag/pack-phoebe-v1.1.1) · [达妮娅 1.1.1](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/tag/pack-denia-v1.1.1) · [守岸人 1.1.1](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/tag/pack-shorekeeper-v1.1.1) · [西格莉卡 1.1.1](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/tag/pack-sigrika-v1.1.1) · [Pack format / 角色包格式](docs/CHARACTER-PACKS.md)
+
+Mac 安装包已含卡提 2.0.0，无需另装模型或角色包。Windows 下载保留已发布版本，在新版播放器适配前请继续使用原有角色目录。[Windows 同步说明](docs/WINDOWS-HANDOFF-0.4.0.md)
 
 ## 🗂️ 项目结构
 
 ```text
 art/         角色图集、应用图标、动作清单和透明动画帧
 characters/  离线角色库、可下载角色包源文件、公开更新目录与校验值
+  film/      卡提整段动画的时间轴、收势点和生成配方
 src/         macOS 原生窗口，以及事件、聊天与提醒服务
   mcp.py     pet-plus 的三个 MCP 工具
   web/       可选的本地网页舞台和气泡插画

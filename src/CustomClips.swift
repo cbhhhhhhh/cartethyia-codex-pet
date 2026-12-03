@@ -2,9 +2,16 @@ import AppKit
 import ImageIO
 import QuartzCore
 
+func localArt(_ root:URL, _ path:String) -> URL? {
+  let url=root.appendingPathComponent(path).resolvingSymlinksInPath().standardizedFileURL
+  return url.path.hasPrefix(root.resolvingSymlinksInPath().standardizedFileURL.path+"/") ? url : nil
+}
+
 // Optional per-pack image sequences. Resolve every file under the selected pet's directory.
 struct ClipSpec: Decodable {
   let file: String, frames: Int
+  let poster:String?, system:Bool?
+  let film: FilmCut?
   let fps: Double?
   let weight: Int?
   let group: String?
@@ -14,6 +21,8 @@ struct ClipSpec: Decodable {
 }
 struct ClipLibrary: Decodable {
   let clips: [String: ClipSpec]
+  let states: [String:String]?
+  let replacements: [String:String]?
   let idle: [String]?
   let sleep: [String]?
   let waking: [String]?
@@ -136,6 +145,15 @@ extension Sprite {
     if let exit = departingClip, ProcessInfo.processInfo.systemUptime < exit.start+exit.duration { return exit }
     return activeClip
   }
+  func effectiveMapping(_ value:String?,state:String) -> String {
+    let fallback=standardMap[state] ?? "idle"
+    guard let value else{return fallback}
+    guard value.hasPrefix("clip:") else{return names.contains(value) ? value : fallback}
+    let key=String(value.dropFirst(5))
+    if clipLibrary?.clips[key] != nil {return value}
+    if let replacement=clipLibrary?.replacements?[key],clipLibrary?.clips[replacement] != nil {return "clip:"+replacement}
+    return fallback
+  }
   func cancelDeparture() {
     finishDeparture?.cancel()
     finishDeparture = nil
@@ -159,6 +177,10 @@ extension Sprite {
     return now+exit.duration
   }
   func refreshClipLayer(visible: Bool) {
+    if let film {
+      film.setVisible(host?.browserActive==true || (visible && (host != nil || window?.occlusionState.contains(.visible)==true)))
+      showFilm();return
+    }
     CATransaction.begin()
     CATransaction.setDisableActions(true)
     defer { CATransaction.commit() }
@@ -197,6 +219,8 @@ extension Sprite {
     ).resolvingSymlinksInPath()
     let assets = [root, shippedPacks.appendingPathComponent(root.lastPathComponent), privateArt]
       .first { FileManager.default.fileExists(atPath: $0.appendingPathComponent("pet-plus.json").path) } ?? root
+    film?.setVisible(false);film=nil
+    clipLayer.removeAllAnimations();clipLayer.removeFromSuperlayer();clipLayer.contents=nil
     behavior = PetBehavior.load(assets)
     clipRoot = assets
     motionBook?.reset();motionSurface.stop();motionBook=MotionBook(assets);motionGaze=nil
@@ -210,6 +234,10 @@ extension Sprite {
       return
     }
     clipLibrary = try? JSONDecoder().decode(ClipLibrary.self, from: d)
+    if let clipLibrary {
+      film=FilmPlayer(self,root:assets,library:clipLibrary)
+      film?.setVisible(window?.isVisible==true)
+    }
   }
   @discardableResult func playMotion(_ key:String,loop:Bool=false,at clock:Double=ProcessInfo.processInfo.systemUptime)->Bool {
     if let book=motionBook,book.has(key),let motion=book.cue(key,loop:loop,at:clock),
@@ -226,6 +254,7 @@ extension Sprite {
     return false
   }
   @discardableResult func playClip(_ key: String, loop: Bool = false) -> Bool {
+    if film != nil {return requestFilm(key,loop:loop)}
     guard let root = clipRoot, let spec = clipLibrary?.clips[key], (1...48).contains(spec.frames)
     else { return false }
     let clock=ProcessInfo.processInfo.systemUptime

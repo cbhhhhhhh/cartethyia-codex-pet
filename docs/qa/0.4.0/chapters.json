@@ -1,0 +1,212 @@
+[
+  {
+    "id": "violin",
+    "title": "拉一段小提琴",
+    "startFrame": 0,
+    "frames": 243
+  },
+  {
+    "id": "write",
+    "title": "写下旅途一笔",
+    "startFrame": 243,
+    "frames": 209
+  },
+  {
+    "id": "spin",
+    "title": "转一圈给你看",
+    "startFrame": 452,
+    "frames": 141
+  },
+  {
+    "id": "bow",
+    "title": "提裙行骑士礼",
+    "startFrame": 593,
+    "frames": 141
+  },
+  {
+    "id": "tea",
+    "title": "捧一杯热茶",
+    "startFrame": 734,
+    "frames": 209
+  },
+  {
+    "id": "flower",
+    "title": "掌心绽开一朵花",
+    "startFrame": 943,
+    "frames": 175
+  },
+  {
+    "id": "heart",
+    "title": "送你一颗心",
+    "startFrame": 1118,
+    "frames": 141
+  },
+  {
+    "id": "read",
+    "title": "读一本喜欢的书",
+    "startFrame": 1259,
+    "frames": 192
+  },
+  {
+    "id": "butterfly",
+    "title": "让蝴蝶落在指尖",
+    "startFrame": 1451,
+    "frames": 175
+  },
+  {
+    "id": "dance",
+    "title": "跟着拍子跳支舞",
+    "startFrame": 1626,
+    "frames": 209
+  },
+  {
+    "id": "hug",
+    "title": "紧紧抱住小熊",
+    "startFrame": 1835,
+    "frames": 175
+  },
+  {
+    "id": "car",
+    "title": "陪小车跑一段",
+    "startFrame": 2010,
+    "frames": 192
+  },
+  {
+    "id": "idle",
+    "title": "发梢随呼吸",
+    "startFrame": 2202,
+    "frames": 141
+  },
+  {
+    "id": "nap",
+    "title": "抱着围巾合上眼",
+    "startFrame": 2343,
+    "frames": 243
+  },
+  {
+    "id": "work",
+    "title": "认真敲动按键",
+    "startFrame": 2586,
+    "frames": 298
+  },
+  {
+    "id": "think",
+    "title": "让我再想一想",
+    "startFrame": 2884,
+    "frames": 230
+  },
+  {
+    "id": "wait",
+    "title": "等你点头",
+    "startFrame": 3114,
+    "frames": 247
+  },
+  {
+    "id": "review",
+    "title": "拿起放大镜细看",
+    "startFrame": 3361,
+    "frames": 298
+  },
+  {
+    "id": "success",
+    "title": "见到你开心一跳",
+    "startFrame": 3659,
+    "frames": 124
+  },
+  {
+    "id": "error",
+    "title": "垂下眼睛轻轻叹气",
+    "startFrame": 3783,
+    "frames": 124
+  },
+  {
+    "id": "scarf",
+    "title": "把脸埋进围巾",
+    "startFrame": 3907,
+    "frames": 141
+  },
+  {
+    "id": "look",
+    "title": "侧耳听风",
+    "startFrame": 4048,
+    "frames": 141
+  },
+  {
+    "id": "stretch",
+    "title": "清晨舒展双臂",
+    "startFrame": 4189,
+    "frames": 141
+  },
+  {
+    "id": "listen",
+    "title": "认真听你说话",
+    "startFrame": 4330,
+    "frames": 124
+  },
+  {
+    "id": "talk",
+    "title": "和你说句悄悄话",
+    "startFrame": 4454,
+    "frames": 141
+  },
+  {
+    "id": "tap",
+    "title": "挥挥手打招呼",
+    "startFrame": 4595,
+    "frames": 124
+  },
+  {
+    "id": "held",
+    "title": "被提起时护住贝雷帽",
+    "startFrame": 4719,
+    "frames": 162
+  },
+  {
+    "id": "land",
+    "title": "稳稳落地",
+    "startFrame": 4881,
+    "frames": 56
+  },
+  {
+    "id": "bump",
+    "title": "哎呀，撞了一下",
+    "startFrame": 4937,
+    "frames": 73
+  },
+  {
+    "id": "turn",
+    "title": "转身看看四周",
+    "startFrame": 5010,
+    "frames": 124
+  },
+  {
+    "id": "walk",
+    "title": "轻轻散步",
+    "startFrame": 5134,
+    "frames": 158
+  },
+  {
+    "id": "run",
+    "title": "轻快小跑",
+    "startFrame": 5292,
+    "frames": 141
+  },
+  {
+    "id": "walkleft",
+    "title": "向左散步",
+    "startFrame": 5433,
+    "frames": 158
+  },
+  {
+    "id": "runleft",
+    "title": "向左小跑",
+    "startFrame": 5591,
+    "frames": 141
+  },
+  {
+    "id": "carleft",
+    "title": "向左陪小车跑",
+    "startFrame": 5732,
+    "frames": 192
+  }
+]

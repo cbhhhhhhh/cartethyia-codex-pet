@@ -90,6 +90,7 @@ extension Host {
     bubbleTimer?.invalidate();pendingReview?.invalidate();bubble?.orderOut(nil)
     galleryPreview?.orderOut(nil);heldSpeech.removeAll();pendingNotices.removeAll();shownNotice=nil;card.message="";card.picture="";card.art=nil
     speech.stopSpeaking(at:.immediate)
+    recentPerformances=[];nextRandomShow=0;lastEveryday=""
     stopFlight();lastChatGesture="";lastRandomClip="";terminalUntil=0;overrideUntil=0;nextPose=0
     lastWorkKey="";workCaption="";presentedWork="idle";showingWork=false
   }
@@ -152,6 +153,11 @@ struct CharacterLibrary:View {
     let root = installed ? petDirectory(chosen) : CharacterInfo.catalogDirectory
     let entries = installed ? (try? Data(contentsOf:root.appendingPathComponent("repertoire.json"))).flatMap{try? JSONSerialization.jsonObject(with:$0) as? [[String:Any]]} ?? [] : []
     let titles=entries.compactMap{$0["title"] as? String}
+    let current=titles.contains(controls.action) ? controls.action : titles.first ?? ""
+    let classic=shippedPacks.deletingLastPathComponent().appendingPathComponent("legacy-pets/"+chosen)
+    let fallback=FileManager.default.fileExists(atPath:classic.appendingPathComponent("character.json").path)
+    let old=root.standardizedFileURL.path==classic.standardizedFileURL.path
+    let movies=entries.first(where:{$0["title"] as? String == current})?["master"] as? String
     return HStack(spacing:0) {
       VStack(alignment:.leading,spacing:10) {
         ScrollView {
@@ -170,21 +176,38 @@ struct CharacterLibrary:View {
       }.frame(width:173).padding(14)
       Divider()
       VStack(alignment:.leading,spacing:12) {
-        HStack{Text(info.name).font(.title.bold());Text(info.nameEN).foregroundStyle(.secondary);Spacer()}
+        HStack {
+          Text(info.name).font(.title.bold());Text(info.nameEN).foregroundStyle(.secondary);Spacer()
+          Text(info.version).font(.caption.monospacedDigit()).foregroundStyle(.secondary)
+        }
         Text(info.description).font(.callout)
         if installed {
-          ActionPreview(role:chosen,clip:controls.action.isEmpty ? titles.first ?? "" : controls.action,revision:controls.revision)
+          ActionPreview(role:chosen,clip:current,revision:controls.revision)
             .frame(width:220,height:225).frame(maxWidth:.infinity)
-          Picker("动作预览",selection:Binding(get:{controls.action.isEmpty ? titles.first ?? "" : controls.action},set:{controls.action=$0})) {
-            ForEach(titles,id:\.self){Text($0).tag($0)}
-          }.disabled(titles.isEmpty)
+          HStack {
+            Picker("动作预览",selection:Binding(get:{current},set:{controls.action=$0})) {
+              ForEach(titles,id:\.self){Text($0).tag($0)}
+            }.disabled(titles.isEmpty)
+            if let movies,let file=localArt(root,movies),file.pathExtension=="mov" {
+              Button("查看 2K 原片") {host.filmPreview.open(file,title:current)}
+            }
+          }
+          if fallback {
+            HStack {
+              Text(old ? "正在使用经典动画" : "整段动画 · 24 帧/秒").font(.caption).foregroundStyle(.secondary)
+              Spacer()
+              Button(old ? "切回新版" : "使用经典版") {manage(old ? "latest" : "classic",chosen)}
+                .disabled(controls.busy)
+                .help("只切换动画版本，人设与对话记录保留。使用此角色的其他窗口重新打开后生效。")
+            }
+          }
         } else if let cover=NSImage(contentsOf:root.appendingPathComponent(info.cover)) {
           Image(nsImage:cover).resizable().scaledToFit().frame(height:225).frame(maxWidth:.infinity)
         }
         HStack {
           if installed {
           Button(state.config.pack==chosen ? "使用中" : "切换到"+info.shortName){host.chooseCharacter(chosen)}.disabled(state.config.pack==chosen || controls.busy)
-          if !info.version.isEmpty {
+          if !info.version.isEmpty && !old {
             Button(controls.available.isEmpty ? "检查角色更新" : "更新至 "+controls.available){manage(controls.available.isEmpty ? "check" : "update",chosen)}.disabled(controls.busy)
           }
           } else {
@@ -234,7 +257,7 @@ struct CharacterLibrary:View {
         let updated=obj["id"] as? String ?? value
         if updated==state.config.pack {host.resetCharacterSurface();host.currentPack="";host.apply()}
         controls.revision+=1;state.libraryRevision+=1;controls.available="";controls.action=""
-        controls.feedback=op=="import" ? "角色包已导入。" : op=="download" ? "角色包已下载，可以切换角色。" : "角色包已更新。"
+        controls.feedback=["classic","latest"].contains(op) ? "动画版本已切换，人设和聊天记录已保留。" : op=="import" ? "角色包已导入。" : op=="download" ? "角色包已下载，可以切换角色。" : "角色包已更新。"
       }
     }
   }

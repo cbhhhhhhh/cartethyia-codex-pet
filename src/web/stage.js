@@ -286,6 +286,7 @@ function libraryCard() {
   const select = document.createElement("select"),
     groups = new Map();
   for (const [key, spec] of Object.entries(clips)) {
+    if(spec.system)continue;
     const group = spec.group || "角色动作";
     if (!groups.has(group)) {
       const g = document.createElement("optgroup");
@@ -317,7 +318,7 @@ function frameAt(spec, started, loop, clock=performance.now()) {
 function paintCel(spec, cell) {
   pet.style.backgroundPosition=(spec.frames>1 ? 100*cell/(spec.frames-1) : 0)+"% 0%";
 }
-let clipLoop=false, returning=false, motionStage=null;
+let clipLoop=false, returning=false, motionStage=null, filmStage=null;
 async function finishVisibleCel() {
   const spec=clips[clipName], anchors=spec?.drawnCels;
   if(!anchors?.length || document.hidden || matchMedia("(prefers-reduced-motion: reduce)").matches)return;
@@ -334,6 +335,7 @@ async function finishVisibleCel() {
   } finally {returning=false;}
 }
 async function selectArt(action) {
+  if(filmStage){await filmStage.select(state);return;}
   if(motionStage){motionStage.select(action,Number(state.clipStart)||0,Boolean(state.clipLoop),state.gazeIndex);return;}
   const name=action?.startsWith("clip:") ? action.slice(5) : "";
   const stamp=Number(state.clipStart)||0;
@@ -535,7 +537,9 @@ async function poll() {
       atlas = url;
       clips = await (await api("clips")).json();
       motionStage?.dispose();motionStage=null;
-      motionStage=await PetStageMotion.load(pet,api);
+      filmStage?.dispose();filmStage=null;
+      if(Object.values(clips).some(c=>c.film))filmStage=new PetStageFilm(pet,api,clips,atlas);
+      else motionStage=await PetStageMotion.load(pet,api);
       pack = state.pack;
       clipName = "";
     }
@@ -565,6 +569,7 @@ let paintTimer;
 function paint() {
   clearTimeout(paintTimer);
   if (document.hidden) return;
+  if(filmStage)return;
   if(motionStage){motionStage.paint();return;}
   let delay = 170;
   if (atlas && clipName && clips[clipName]) {
@@ -579,10 +584,12 @@ function paint() {
 }
 document.addEventListener("visibilitychange", paint);
 paint();
-setInterval(poll, 750);
+async function schedulePoll() {
+  try {await poll();} finally {setTimeout(schedulePoll,document.hidden?2000:filmStage?160:750);}
+}
 window.addEventListener("resize", position);
 home();
-poll();
+schedulePoll();
 const effects = { tilt: false, shake: false, buzz: false };
 if (navigator.maxTouchPoints > 0) {
   const panel = $("#motion");

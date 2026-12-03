@@ -92,6 +92,10 @@ extension Host {
   func idleStep() {
     guard !leased, !sleeping, !sprite.held, !windowImage.held, flight == nil, overlay.isVisible,
           overrideUntil <= uptime, s.status == "idle", uptime >= nextIdleAction else { return }
+    if let film=sprite.film {
+      idleMovie(film,roll:Double.random(in:0..<1))
+      return
+    }
     if neutralAfterEvent {
       neutralAfterEvent=false; completedTurn=false
       if let key=sprite.pickClip(sprite.behavior?.idle) { sprite.mirrored=facingRight; _=sprite.playClip(key) }
@@ -125,6 +129,34 @@ extension Host {
     if performClip(key,speak:false,remember:false) {
       completedTurn = kind == "turn"
       lastRandomClip = key
+    }
+  }
+
+  // A quiet draw leaves the breathing loop and pointer tracking alone.
+  // Disabled choices also become quiet time, so disabling roaming never
+  // increases the number of performances. Manual requests bypass cooldowns.
+  func idleMovie(_ film:FilmPlayer,roll:Double) {
+    nextIdleAction=uptime+Double.random(in:5...10)
+    neutralAfterEvent=false
+    if film.time.wanted != film.time.idle {sprite.pose("idle")}
+    guard s.config.randomActions ?? true, !s.talking, !overPet, !showingWork,
+          bubble?.isVisible != true, !s.config.focus, let plan=sprite.behavior else {return}
+    switch roll {
+    case ..<0.60: return
+    case ..<0.85:
+      let pool=plan.idle.filter{$0 != film.time.idle.key}+plan.turn
+      if let key=sprite.pickClip(pool,excluding:lastEveryday) {
+        lastEveryday=key;_=performClip(key,speak:false,remember:false)
+      }
+    case ..<0.95:
+      guard uptime>=nextRandomShow else{return}
+      let pool=plan.categories.flatMap{$0.actions}.filter{sprite.clipLibrary?.clips[$0]?.travel==nil}
+      if let key=sprite.pickClip(pool,excluding:lastRandomClip),performClip(key,speak:false,remember:false) {
+        lastRandomClip=key;nextRandomShow=uptime+180
+      }
+    default:
+      guard s.config.roaming==true,canTravel,let key=sprite.pickClip(plan.moves,excluding:lastEveryday) else{return}
+      lastEveryday=key;_=performClip(key,speak:false,remember:false)
     }
   }
 

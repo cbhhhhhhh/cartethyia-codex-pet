@@ -9,7 +9,9 @@ mkdir -p "$app"/{MacOS,Resources}
 swiftc -target arm64-apple-macos27.2 -O -swift-version 5 src/*.swift -o "$app/MacOS/Companion"
 swiftc -target arm64-apple-macos27.2 -O scripts/pet-place.swift -o "$app/MacOS/pet-place"
 clang -target arm64-apple-macos27.2 -Os -fobjc-arc -Wno-incompatible-pointer-types -framework Foundation src/hook.m -o "$app/MacOS/pet-hook"
-for role in cartethyia lily; do python3 -B scripts/stage_pet.py "$app/Resources/pets/$role" "$role"; done
+python3 -B scripts/stage_pet.py "$app/Resources/legacy-pets/cartethyia" cartethyia
+python3 -B scripts/stage_pet.py "$app/Resources/pets/lily" lily
+python3 -B scripts/stage_film.py "$app/Resources/pets/cartethyia"
 cp -R characters/catalog "$app/Resources/character-catalog"
 cp art/Cartethyia.icns "$app/Resources/"
 cp LICENSE NOTICE "$app/Resources/"
@@ -23,11 +25,11 @@ chmod +x "$app/Resources/configure-app.sh"
 for file in src/*.py; do [[ "$file" == src/chat.py || "$file" == src/win_credentials.py ]] || cp "$file" "$app/Resources/"; done
 cp src/api-prices.json "$app/Resources/"
 mkdir "$app/Resources/web"
-cp src/web/{index.html,stage.js,stage.css,phrases.js,motion.js,motion-stage.js} "$app/Resources/web/"
+cp src/web/{index.html,stage.js,stage.css,phrases.js,motion.js,motion-stage.js,film-stage.js} "$app/Resources/web/"
 python3 - "$app/Info.plist" <<'PY'
 import plistlib,sys
 with open(sys.argv[1],'wb') as f:
- plistlib.dump(dict(CFBundleIdentifier='local.cartethyia.petplus',CFBundleName='Codex Pet Plus',CFBundleExecutable='Companion',CFBundlePackageType='APPL',CFBundleShortVersionString='0.3.2',CFBundleVersion='13',LSMinimumSystemVersion='27.2',CFBundleInfoDictionaryVersion='6.0',CFBundleDisplayName='Codex Pet Plus',CFBundleIconFile='Cartethyia.icns',CFBundleIconName='Cartethyia',NSMicrophoneUsageDescription='按住话筒时在本机识别语音。',NSSpeechRecognitionUsageDescription='将语音在本机转换为对话草稿。',LSUIElement=True,NSHighResolutionCapable=True),f)
+ plistlib.dump(dict(CFBundleIdentifier='local.cartethyia.petplus',CFBundleName='Codex Pet Plus',CFBundleExecutable='Companion',CFBundlePackageType='APPL',CFBundleShortVersionString='0.4.0',CFBundleVersion='14',LSMinimumSystemVersion='27.2',CFBundleInfoDictionaryVersion='6.0',CFBundleDisplayName='Codex Pet Plus',CFBundleIconFile='Cartethyia.icns',CFBundleIconName='Cartethyia',NSMicrophoneUsageDescription='按住话筒时在本机识别语音。',NSSpeechRecognitionUsageDescription='将语音在本机转换为对话草稿。',LSUIElement=True,NSHighResolutionCapable=True),f)
 PY
 codesign --force --sign - "$stage/Codex Pet Plus.app"
 codesign --verify --deep --strict "$stage/Codex Pet Plus.app"
