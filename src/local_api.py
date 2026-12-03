@@ -154,7 +154,7 @@ class LocalStage:
                                      if (p / "pet-plus.json").is_file()), local).resolve()
                         if path.startswith("/v1/motion/"):
                             name = path.removeprefix("/v1/motion/")
-                            if name not in ("rig.json", "eyes.webp", "body.webp", "props.webp"):
+                            if name not in ("rig.json", "eyes.webp", "body.webp", "props.webp", "arm0.webp", "arm1.webp"):
                                 return self.answer(404, {})
                             asset = (pool/"motion"/name).resolve()
                             try:

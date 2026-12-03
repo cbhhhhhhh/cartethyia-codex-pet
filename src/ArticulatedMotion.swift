@@ -8,7 +8,9 @@ private let motionVM = JSVirtualMachine()!
 private struct PuppetDescriptor: Decodable {
   struct Part: Decodable { let size, pivot: [Double], rect: [Int]; let artAngle: Double }
   struct Action: Decodable { let seconds: Double }
-  let version, headCells: Int
+  struct ArmGrid: Decodable { let step: Double; let limit,columns,count: Int }
+  struct Leg: Decodable { let thigh, shin: Double; let sole: [[Double]] }
+  let version, headCells: Int, legs: [Leg]?, integratedArms: Bool?, armCels: ArmGrid?
   let parts: [String:Part], objects: [String:[Int]], actions: [String:Action]
 }
 private func motionImage(_ url:URL, root:URL) -> CGImage? {
@@ -21,15 +23,34 @@ private func motionImage(_ url:URL, root:URL) -> CGImage? {
   return CGImageSourceCreateImageAtIndex(s,0,[kCGImageSourceShouldCacheImmediately:true] as CFDictionary)
 }
 final class MotionTexture {
-  let image:CGImage, pivot:CGPoint, cells:Int
+  let image:CGImage, pivot:CGPoint, cells:Int, columns:Int, rows:Int
   private lazy var alpha=SpriteAlpha(image)
-  init(_ image:CGImage,_ pivot:CGPoint,_ cells:Int=1){
-    self.image=image;self.pivot=pivot;self.cells=cells
+  private var crops=[Int:CGImage]()
+  init(_ image:CGImage,_ pivot:CGPoint,_ cells:Int=1,columns:Int?=nil){
+    self.image=image;self.pivot=pivot;self.cells=cells;self.columns=columns ?? cells
+    self.rows=(cells+self.columns-1)/self.columns
+  }
+  // AppKit's unflipped CALayer reads the atlas from its bottom edge. ImageIO,
+  // the hit mask and Canvas use the top edge; convert between them here.
+  func layerRect(_ cell:Int)->CGRect {
+    let i=max(0,min(cells-1,cell))
+    return CGRect(x:Double(i%columns)/Double(columns),y:Double(rows-1-i/columns)/Double(rows),
+                  width:1/Double(columns),height:1/Double(rows))
+  }
+  func frame(_ cell:Int)->CGImage {
+    if cells==1{return image}
+    let i=max(0,min(cells-1,cell))
+    if let existing=crops[i]{return existing}
+    let w=image.width/columns,h=image.height/rows
+    let rect=CGRect(x:(i%columns)*w,y:(i/columns)*h,width:w,height:h)
+    guard let cut=image.cropping(to:rect) else{return image}
+    crops[i]=cut
+    return cut
   }
   func contains(_ nx:Double,_ ny:Double,cell:Int)->Bool {
     guard (0..<1).contains(nx),(0..<1).contains(ny),let alpha else {return false}
-    let w=image.width/cells
-    return alpha.contains(x:min(image.width-1,max(0,cell)*w+Int(nx*Double(w))),y:Int(ny*Double(image.height)))
+    let i=max(0,min(cells-1,cell)),w=image.width/columns,h=image.height/rows
+    return alpha.contains(x:(i%columns)*w+Int(nx*Double(w)),y:(i/columns)*h+Int(ny*Double(h)))
   }
 }
 struct MotionSample {
@@ -91,8 +112,7 @@ final class MotionPlan {
       ctx.translateBy(x:-tex.pivot.x*f.width,y:-tex.pivot.y*f.height)
       ctx.clip(to:CGRect(x:0,y:(1-f.reveal)*f.height,width:f.width,height:f.reveal*f.height))
       ctx.translateBy(x:0,y:f.height);ctx.scaleBy(x:1,y:-1)
-      let cel=max(0,min(tex.cells-1,f.cell))
-      ctx.draw(tex.image,in:CGRect(x:-Double(cel)*f.width,y:0,width:f.width*Double(tex.cells),height:f.height))
+      ctx.draw(tex.frame(f.cell),in:CGRect(x:0,y:0,width:f.width,height:f.height))
       ctx.restoreGState()
     }
   }
@@ -126,11 +146,35 @@ final class MotionBook {
     }
     var images=[String:MotionTexture]()
     let names:Set<String>=["body","head","hair","upper0","upper1","sleeve0","sleeve1","hand0","hand1","thigh0","thigh1","shin0","shin1"]
-    guard Set(d.parts.keys)==names,d.objects.count<=256 else{return nil}
+    var allNames = d.legs == nil ? names : names.union(["foot0","foot1"])
+    if d.integratedArms == true {
+      allNames.subtract(["sleeve0","sleeve1","hand0","hand1"]);allNames.formUnion(["forearm0","forearm1"])
+    }
+    if let grid=d.armCels {
+      guard d.integratedArms==true,grid.step==1.5,grid.limit==147,grid.count==197,grid.columns==16 else{return nil}
+      allNames.subtract(["upper0","upper1","forearm0","forearm1"]);allNames.formUnion(["arm0","arm1","yoke0","yoke1"])
+    }
+    guard Set(d.parts.keys)==allNames,d.objects.count<=256 else{return nil}
+    if let legs=d.legs {
+      guard legs.count==2,legs.allSatisfy({ leg in
+        (1...100).contains(leg.thigh) && (1...100).contains(leg.shin) && (3...64).contains(leg.sole.count)
+          && leg.sole.allSatisfy { $0.count==2 && $0.allSatisfy { (-64...64).contains($0) } }
+      }) else{return nil}
+    }
     for (name,p) in d.parts {
       guard p.size.count==2,p.pivot.count==2,p.pivot.allSatisfy({(0...1).contains($0)}),
-            p.size.allSatisfy({$0.isFinite && (0.1...400).contains($0)}),let cut=crop(atlas,p.rect) else{return nil}
-      images[name]=MotionTexture(name=="head" ? eyes:cut,CGPoint(x:p.pivot[0],y:p.pivot[1]),name=="head" ? d.headCells:1)
+            p.size.allSatisfy({$0.isFinite && (0.1...400).contains($0)}) else{return nil}
+      let pivot=CGPoint(x:p.pivot[0],y:p.pivot[1])
+      if let grid=d.armCels, name=="arm0" || name=="arm1" {
+        let rows=(grid.count+grid.columns-1)/grid.columns
+        guard let sheet=motionImage(dir.appendingPathComponent(name+".webp"),root:root),
+              sheet.width%grid.columns==0,sheet.height%rows==0,
+              p.rect==[0,0,sheet.width/grid.columns,sheet.height/rows] else{return nil}
+        images[name]=MotionTexture(sheet,pivot,grid.count,columns:grid.columns)
+      }else{
+        guard let cut=crop(atlas,p.rect) else{return nil}
+        images[name]=MotionTexture(name=="head" ? eyes:cut,pivot,name=="head" ? d.headCells:1)
+      }
     }
     for(name,rect) in d.objects {
       guard images[name]==nil,let cut=crop(props,rect) else{return nil}

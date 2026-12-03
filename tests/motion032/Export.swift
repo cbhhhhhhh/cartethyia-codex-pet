@@ -4,7 +4,7 @@ import CoreVideo
 
 // A frame-accurate export of the production renderer also works while the user's screen is locked.
 func exportPerformance(_ output:URL, single:Bool, actors:[Sprite], titles:[String], cues:[[String]]) throws {
-  let width=single ? 680:1120, height=single ? 650:700
+  let width=single ? 680:1120, height=single ? 650:800
   let writer=try AVAssetWriter(outputURL:output,fileType:.mp4)
   let input=AVAssetWriterInput(mediaType:.video,outputSettings:[
     AVVideoCodecKey:AVVideoCodecType.h264, AVVideoWidthKey:width, AVVideoHeightKey:height,
@@ -61,7 +61,7 @@ func exportPerformance(_ output:URL, single:Bool, actors:[Sprite], titles:[Strin
         ctx.setFillColor(bg);ctx.fill(CGRect(x:0,y:0,width:width,height:height))
         for i in actors.indices {
           let w=single ? 453:239,h=single ? 491:259
-          let x=single ? (width-w)/2:(i%4)*274+(i<4 ? 26:161),y=single ? 55:(i<4 ? 385:73)
+          let x=single ? (width-w)/2:(i%4)*274+(i<4 ? 26:161),y=single ? 55:(i<4 ? 465:80)
           actors[i].motionBook!.plan!.draw(in:ctx,rect:CGRect(x:x,y:y,width:w,height:h),at:base+time)
           label(titles[i],CGRect(x:x,y:y+h+5,width:w,height:single ? 42:30),single ? 25:18)
           label(subtitles[i],CGRect(x:x-13,y:y-36,width:w+26,height:single ? 34:28),single ? 19:15)

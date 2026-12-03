@@ -5,6 +5,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 from PIL import Image
+from motion_arms import add_arms
 
 ROOT = Path(__file__).resolve().parents[1]
 ROLES = ("cartethyia","lily","phrolova","phoebe","denia","shorekeeper","sigrika")
@@ -19,6 +20,12 @@ MODELS={
     "denia":(146,35,240,17,241,.50,.5,.97),
     "shorekeeper":(153,39,246,16,246,.50,.50,.82),
     "sigrika":(153,38,245,17,244,.50,.50,1.10),
+}
+
+LEG_MARKS = {
+    "cartethyia": (.49,.84), "lily": (.48,.84), "phrolova": (.48,.84),
+    "phoebe": (.47,.85), "denia": (.49,.84), "shorekeeper": (.47,.85),
+    "sigrika": (.48,.83),
 }
 
 def clean(im):
@@ -65,12 +72,53 @@ def axis(im,level):
     band=a[max(0,y-2):y+3].mean(axis=0);x=np.flatnonzero(band>48)
     return [float(x.mean())/im.width if len(x) else .5,level]
 
-def segment(im,length):
-    a,b=axis(im,.105),axis(im,.90)
-    dx,dy=(b[0]-a[0])*im.width,(b[1]-a[1])*im.height
-    length_px=np.hypot(dx,dy)
-    k=length/max(1,length_px)
-    return dict(size=[im.width*k,im.height*k],pivot=a,artAngle=float(np.degrees(np.arctan2(dx,dy))))
+def leg_segments(im,role,hip):
+    """Cut one continuous painting at the actual knee and ankle, retaining overlap."""
+    knee_level,ankle_level=LEG_MARKS[role]
+    def mark(level):
+        x,y=axis(im,level)
+        return np.array([x*im.width,y*im.height])
+    top,knee,ankle=map(mark,(.09,knee_level,ankle_level))
+    ys,xs=np.nonzero(np.array(im.getchannel("A"))>48)
+    scale=(294-hip+2.4)/(float(ys.max())+.5-top[1])
+    # The overlap is round on both sides of a joint and uses the source pixels.
+    yy,xx=np.mgrid[:im.height,:im.width]
+    def piece(proximal,distal,anchor,angle):
+        alpha=np.array(im.getchannel("A"))
+        for point,sign in [(proximal,-1),(distal,1)]:
+            if point is None:continue
+            dy=(yy+.5-point[1])*sign
+            band=np.flatnonzero(alpha[min(im.height-1,int(point[1]))]>48)
+            radius=max(2,(band[-1]-band[0]+1)*.48)
+            dist=np.hypot(xx+.5-point[0],dy)
+            coverage=np.where(dy<=0,1,np.clip(radius+.5-dist,0,1))
+            alpha=np.rint(alpha*coverage).astype(np.uint8)
+        im2=im.copy();im2.putalpha(Image.fromarray(alpha))
+        l,t,r,b=im2.getchannel("A").getbbox()
+        return im2.crop((l,t,r,b)),dict(size=[(r-l)*scale,(b-t)*scale],
+            pivot=[float((anchor[0]-l)/(r-l)),float((anchor[1]-t)/(b-t))],artAngle=angle)
+    thigh=knee-top;shin=ankle-knee
+    slope=lambda v:float(np.degrees(np.arctan2(v[0],v[1])))
+    # The toe points straight ahead in front view, even if the source boot was
+    # painted on a slight diagonal. Calibrate from the actual forefoot pixels.
+    toe_band=ys>=ys.max()-max(2,im.height*.045)
+    toe=np.array([xs[toe_band].mean()+.5,ys[toe_band].mean()+.5])
+    foot_angle=slope(toe-ankle)
+    pieces=[piece(None,knee,knee,slope(thigh)),
+            piece(knee,ankle,knee,slope(shin)),
+            piece(ankle,None,ankle,foot_angle)]
+    # Support polygon in ankle-local design coordinates. The foot rolls around
+    # its actual sole while planted, irrespective of the shape of the shoe.
+    mask=np.array(pieces[-1][0].getchannel("A"))>48
+    fy,fx=np.nonzero(mask)
+    spec=pieces[-1][1];dims=np.array(pieces[-1][0].size)
+    hull=cv2.convexHull(np.stack([fx,fy],axis=1).astype(np.int32))
+    hull=cv2.approxPolyDP(hull,im.height*.003,True).reshape((-1,2))
+    a=np.radians(foot_angle)
+    transform=np.array([[np.cos(a),-np.sin(a)],[np.sin(a),np.cos(a)]])
+    sole=(((hull+.5-np.array(spec["pivot"])*dims)*scale)@transform.T).round(4).tolist()
+    return pieces,dict(thigh=round(float(np.linalg.norm(thigh))*scale,5),
+                       shin=round(float(np.linalg.norm(shin))*scale,5),sole=sole)
 
 def atlas(items,path,width=1024):
     items=sorted(items.items(),key=lambda pair:(-pair[1].height,pair[0]))
@@ -114,10 +162,6 @@ def create(role,src,properties,output=None):
     base=packdir(role);dest=(output/role if output else base)/"motion";dest.mkdir(parents=True,exist_ok=True)
     head,hair,body,bothLegs=grid(Image.open(src/(role+"-plates.png")),2,2)
     legA,legB=legs(bothLegs)
-    if role=="cartethyia":
-        prev=ROOT/"art/motion/reference"
-        arms=[Image.open(prev/(n+".png")) for n in ("ru","rf","rh","lu","lf","lh")]
-    else:arms=grid(Image.open(src/(role+"-limbs.png")),3,2)
     neck,crown,hem,span,hair_end,head_centre,torso_centre,accent=MODELS[role]
     hip=hem-23
     upper=round((hip-neck)*.445,2);lower=upper*.96
@@ -134,22 +178,36 @@ def create(role,src,properties,output=None):
     rear_top=crown+(42 if role=="shorekeeper" else 27 if role in ("sigrika","cartethyia","phoebe") else 19)
     solid("hair",hair,hair_end-rear_top,[.50,(neck-rear_top)/(hair_end-rear_top)])
     solid("body",body,hem-neck+4,[torso_centre,(hip-neck+4)/(hem-neck+4)])
+    # Bring the original neckline, scarf or cape over the shoulder insertion.
+    # This is clothing from the torso, registered at the shoulder even as the arm turns.
+    bw,bh=spec["body"]["size"]
+    original=parts["body"]
+    for side in range(2):
+        shoulder=(1 if side else -1)*span
+        radius=20
+        scale=3
+        yy,xx=np.mgrid[:radius*2*scale,:radius*2*scale].astype(np.float32)
+        x=(xx+.5)/scale-radius;y=(yy+.5)/scale-radius
+        mx=(.5+(x+shoulder)/bw)*original.width-.5
+        my=(y+13)/bh*original.height-.5
+        fresh=cv2.remap(np.array(original),mx,my,cv2.INTER_LINEAR)
+        dist=np.hypot(x/(radius*.96),(y+3)/radius)
+        a=np.clip((1-dist)/.28,0,1)
+        fresh[:,:,3]=np.rint(fresh[:,:,3]*a*a*(3-2*a)).astype(np.uint8)
+        add("yoke"+str(side),Image.fromarray(fresh),dict(size=[radius*2,radius*2],pivot=[.5,.5],artAngle=0))
+    chains=[]
     for side,img in enumerate((legA,legB)):
-        # Overlapping material at the knee stays beneath the rounded contour, with one rigid shoe per shin.
-        y=img.height;pieces=(img.crop((0,0,img.width,round(y*.57))),img.crop((0,round(y*.44),img.width,y)))
-        for j,cut in enumerate(pieces):
-            cut=cut.crop(cut.getchannel("A").getbbox());m=segment(cut,leg if j==0 else leg*.99)
-            if j: m["pivot"]=axis(cut,.105)
-            add(("thigh","shin")[j]+str(side),cut,m)
-    for i,im in enumerate(arms):
-        j=i%3;name=("upper","sleeve","hand")[j]+str(i//3)
-        data=segment(im,[upper,lower,9.8][j]);add(name,im,data)
+        pieces,chain=leg_segments(img,role,hip)
+        chains.append(chain)
+        for name,(cut,desc) in zip(("thigh","shin","foot"),pieces):
+            add(name+str(side),cut,desc)
     # For a wink and a blink only registered eye regions are replaced in the common head cell.
     from motion_eyes import expression_strip
     faces=expression_strip(role,parts["head"],src)
     faces.save(dest/"eyes.webp",lossless=True,method=4)
     rects=atlas(parts,dest/"body.webp")
     for name in spec:spec[name]["rect"]=rects[name]
+    arm_cels=add_arms(role,upper,lower,dest,spec)
     items=json.loads((base/"repertoire.json").read_text())
     rows=(ROOT/"art/motion/scores"/(role+".txt")).read_text().splitlines()
     scores={}
@@ -180,7 +238,7 @@ def create(role,src,properties,output=None):
         actions["@"+key]=dict(gesture=verb,style="",props=objects,seconds=3.8,ordinal=200+i)
     used={n:properties[n] for n in sorted(need)};pr=atlas(used,dest/"props.webp")
     config=dict(version=1,canvas=[288,312],role=role,neck=neck,hip=hip,span=span,upper=upper,lower=lower,leg=leg,
-                accent=accent,headCells=12,parts=spec,objects=pr,actions=actions)
+                accent=accent,headCells=12,integratedArms=True,armCels=arm_cels,legs=chains,parts=spec,objects=pr,actions=actions)
     (dest/"rig.json").write_text(json.dumps(config,ensure_ascii=False,separators=(",",":"),allow_nan=False)+"\n")
     return config
 

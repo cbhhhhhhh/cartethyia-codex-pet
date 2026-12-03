@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import {createRequire} from "node:module";
 import {fileURLToPath} from "node:url";
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),".."),require=createRequire(import.meta.url);
+const paintedArm=require("./motion-arm-probe.cjs");
 require(path.join(root,"src/web/phrases.js"));require(path.join(root,"src/web/motion.js"));
 const {Motion,pose,geometry,delta}=globalThis.PetMotion,roles=["cartethyia","lily","phrolova","phoebe","denia","shorekeeper","sigrika"];
 const report={canvas:[288,312],hz:60,roles:{},adjacentOrders:0,sequences:0};
@@ -53,7 +54,11 @@ for(const [ri,id] of roles.entries()){
      assert.ok(Array.from(p.j).every(Number.isFinite),k+" nonfinite");
      for(const b of parts){
        assert.ok([b.x,b.y,b.a,b.w,b.h,b.show].every(Number.isFinite)&&b.w>0&&b.h>0,b.key);
-       if(r.parts[b.key]){assert.equal(b.show,1);assert.equal(b.w,r.parts[b.key].size[0]);assert.equal(b.h,r.parts[b.key].size[1]);}
+       if(r.parts[b.key]){
+         if(r.legs && b.key.startsWith("thigh"))assert.ok(b.show>0 && b.show<=1);
+         else assert.equal(b.show,1);
+         assert.equal(b.w,r.parts[b.key].size[0]);assert.equal(b.h,r.parts[b.key].size[1]);
+       }
      }
      if(a.gesture==="violin" && t/a.seconds>=1.22/7.05 && t/a.seconds<=5.85/7.05){
        for(const side of [0,1]){
@@ -66,7 +71,8 @@ for(const [ri,id] of roles.entries()){
          assert.ok(Math.hypot(x-px,y-py)<1.3,k+" hand lost the bow/instrument "+[side,t,Math.hypot(x-px,y-py)]);
        }
      }
-     const H=parts.find(x=>x.key==="head"),W=parts.find(x=>x.key==="hand0");
+     const H=parts.find(x=>x.key==="head"),arm=parts.find(x=>x.key==="arm0");
+     const W=paintedArm(r,arm).grasp;
      if(f>.19*N&&f<.82*N){
        hmin=Math.min(hmin,p.j[3]);hmax=Math.max(hmax,p.j[3]);vmin=Math.min(vmin,W.y);vmax=Math.max(vmax,W.y);
        if(prev){const v=Math.hypot(W.x-prev.wx,W.y-prev.wy)+Math.abs(delta(H.a,prev.ha));

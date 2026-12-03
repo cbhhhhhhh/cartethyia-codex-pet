@@ -35,7 +35,7 @@ class Packs(unittest.TestCase):
             clips=chars.read(root/"pet-plus.json")["clips"]
             images=gallery(root,role)
             cues=chars.read(root/"behavior.json")["cues"]
-            self.assertEqual(manifest["version"],"1.2.0")
+            self.assertEqual(manifest["version"],"1.2.1")
             self.assertEqual(set(chars.read(root/"motion/rig.json")["actions"]),set(clips)|{"@"+n for n in ("idle","running-right","running-left","waving","jumping","failed","waiting","running","review")}|{"@"+n for n in chars.read(ROOT/"art/motion/system.json")})
             self.assertEqual((len(clips),len(images)),(109,10))
             self.assertEqual(len({chars.digest(root/v["file"]) for v in clips.values()}),109)
@@ -59,7 +59,7 @@ class Packs(unittest.TestCase):
             for remove_layer in (True,False):
                 broken=copy.deepcopy(original)
                 if remove_layer:
-                    del broken["parts"]["sleeve1"]
+                    del broken["parts"]["arm1"]
                 else:
                     broken["parts"]["head"]["rect"]=[0,0,65000,4]
                 chars.put(rigfile,broken)

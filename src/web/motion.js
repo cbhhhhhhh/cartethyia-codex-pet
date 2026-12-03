@@ -80,22 +80,120 @@ const rhythm=[1,.93,1.07,.97,1.03], sizes={
 const grips={parasol:[.19,.88],baton:[.10,.60],staff:[.34,.73],flag:[.20,.78],sign:[.46,.81],
  pen:[.35,.66],brush:[.43,.59],chalk:[.56,.44],spoon:[.78,.22],fork:[.26,.77],ladle:[.78,.23],
  bell:[.50,.25],feather:[.16,.86],sprig:[.20,.82],lily:[.29,.82],redflower:[.35,.80],ruler:[.28,.74]};
-const rigidIDs=new Set(["body","head","hair","thigh0","shin0","thigh1","shin1","upper0","sleeve0","hand0","upper1","sleeve1","hand1"]);
+const rigidIDs=new Set(["arm0","arm1","body","head","hair","thigh0","shin0","foot0","thigh1","shin1","foot1","upper0","forearm0","upper1","forearm1","sleeve0","hand0","sleeve1","hand1"]);
 // Both compositors and still-image hit tests paint held props between sleeves and hands.
-const paintOrder=["hair","thigh1","shin1","thigh0","shin0","body","head","upper1","sleeve1","upper0","sleeve0"];
-function depth(key){
+const paintOrder=["hair","thigh1","shin1","thigh0","shin0","body","frontShin1","foot1","frontShin0","foot0","upper1","upper0","head","sleeve1","sleeve0"];
+function depth(key,integrated=false,whole=false){
  if(key.endsWith(".parasol"))return -1;
+ if(key==="arm1")return 40;if(key==="yoke1")return 41;
+ if(key==="arm0")return 44;if(key==="yoke0")return 45;
+ if(whole && key.endsWith(".violin"))return 42;
+ if(whole && key.endsWith(".fiddlebow"))return 43;
+ if(integrated){
+   if(key==="upper1")return 40;if(key==="forearm1")return 41;
+   if(key==="upper0")return 42;if(key==="forearm0")return 43;
+ }
  const base=paintOrder.indexOf(key);
  if(base>=0)return base;
- if(key==="hand1")return 21;if(key==="hand0")return 22;
- return 12+Number(key.slice(1,key.indexOf(".")));
+ if(key==="hand1")return 31;if(key==="hand0")return 32;
+ return 18+Number(key.slice(1,key.indexOf(".")));
 }
-const jointCount=19,angular=new Set([2,3,6,9,10,11,12,13,14,15,16,17,18]);
+const jointCount=27,angular=new Set([2,3,6]);
+const palmLength=8, floorY=294, hipHalf=11, stanceHalf=11;
+const walking=new Set(["right","left","side","return","dance","turn","heel","tip","kick"]);
+// Angles here describe the upper arm, then elbow and wrist bends relative to the preceding bone.
+// A wrist never chooses its own route around the back of its sleeve.
+function armTarget(r,side,tip,palmBend,branch,reference){
+ const sign=side?1:-1, dx=sign*(tip[0]-sign*r.span),dy=tip[1]-9;
+ const wrist=palmBend*DEG, low=Math.hypot(r.lower+palmLength*Math.cos(wrist),palmLength*Math.sin(wrist));
+ const offset=Math.atan2(palmLength*Math.sin(wrist),r.lower+palmLength*Math.cos(wrist))/DEG;
+ const d=clamp(Math.hypot(dx,dy),Math.abs(r.upper-low)+.5,r.upper+low-.35);
+ const acos=x=>Math.acos(clamp(x,-1,1))/DEG;
+ let shoulder=Math.atan2(dx,dy)/DEG+branch*acos((r.upper*r.upper+d*d-low*low)/(2*r.upper*d));
+ shoulder=reference+delta(shoulder,reference);
+ // A small cross-body reach is possible while the elbow remains on its own half of the chest.
+ const inward=Math.asin(clamp((r.span-2)/r.upper,0,.80))/DEG;
+ shoulder=clamp(shoulder,-inward,145);
+ const elbow=clamp(-branch*acos((d*d-r.upper*r.upper-low*low)/(2*r.upper*low))-offset,-146,146);
+ return [-sign*shoulder,-sign*elbow,-sign*palmBend];
+}
+function armDofs(j,side){
+ const n=9+side*3;return [j[n],j[n+1]-j[n],j[n+2]-j[n+1]];
+}
+function reachLane(role,side,point,reference){
+ const shoulder=[side?role.span:-role.span,9],line=sub(reference,shoulder);
+ const d=Math.hypot(...line),axis=d>1?mul(line,1/d):[side?-.65:.65,.76];
+ const v=sub(point,shoulder),along=v[0]*axis[0]+v[1]*axis[1];
+ // Keep an authored close gesture on the same side of its shoulder. A hand circling
+ // the shoulder pivot would otherwise make the mathematical bearing wind through 360°.
+ const minimum=(role.upper+role.lower+palmLength)*.305;
+ return add(point,mul(axis,Math.max(0,minimum-along)));
+}
+function setArm(j,side,angles){
+ const n=9+side*3;j[n]=angles[0];j[n+1]=angles[0]+angles[1];j[n+2]=j[n+1]+angles[2];
+}
+function localJoints(j){
+ const q=Float64Array.from(j);
+ for(const side of [0,1])q.set(armDofs(j,side),9+side*3);
+ return q;
+}
+function restoreJoints(role,j,grounded){
+ for(const side of [0,1]){
+   const sign=side?1:-1,n=9+side*3;
+   const inward=Math.asin(clamp((role.span-2)/role.upper,0,.80))/DEG;
+   const shoulder=-sign*clamp(-sign*j[n],-inward,145);
+   setArm(j,side,[shoulder,clamp(j[n+1],-146,146),role.integratedArms?0:clamp(j[n+2],-38,38)]);
+ }
+ if(role.legs)fitLegs(role,j,grounded);
+}
+function soleDrop(leg,angle){
+ const a=angle*DEG,co=Math.cos(a),si=Math.sin(a);
+ let bottom=-Infinity;
+ for(const p of leg.sole)bottom=Math.max(bottom,p[0]*si+p[1]*co);
+ return bottom;
+}
+function ankleFor(r,j,side){
+ // Return to the support lane over the whole last portion of a descending step.
+ // Driving the lateral reach to zero only at ground contact makes the knee snap.
+ const n=19+side*3,plant=(side?1:-1)*stanceHalf,weight=ramp(j[n+1],0,10);
+ return [144+mix(plant,j[n],weight),floorY-j[n+1]-soleDrop(r.legs[side],0)];
+}
+function fitLegs(r,j,grounded){
+ if(grounded){
+   const lift=Math.max(0,Math.min(j[20],j[23]));
+   j[20]-=lift;j[23]-=lift;
+ }
+ for(const side of [0,1]){
+   const sign=side?1:-1,n=19+side*3,s=r.legs[side];
+   j[n]=sign*clamp(sign*j[n],9.5,37);j[n+1]=clamp(j[n+1],0,24);
+   const a=ankleFor(r,j,side),dx=a[0]-(144+j[0]+sign*hipHalf),reach=s.thigh+s.shin-.30;
+   j[1]=Math.max(j[1],a[1]-Math.sqrt(Math.max(1,reach*reach-dx*dx))-r.hip);
+ }
+}
+function toCollar(r,j,world){
+ const p=rot(sub(world,[144+j[0],r.hip+j[1]]),-j[2]);return [p[0],p[1]+r.hip-r.neck];
+}
+function legsAt(r,j,side){
+ const sign=side?1:-1,leg=r.legs[side],hip=[144+j[0]+sign*hipHalf,r.hip+j[1]];
+ const ankle=ankleFor(r,j,side),v=sub(ankle,hip),d=Math.max(.1,Math.hypot(...v));
+ // A front-facing knee bends forward in depth. The upper-leg painting travels under
+ // the skirt while the shin keeps its complete silhouette and the shoe keeps its sole.
+ const available=Math.acos(clamp((d*d+leg.shin**2-leg.thigh**2)/(2*d*leg.shin),-1,1))/DEG;
+ const line=direction(v);
+ const resting=clamp(j[16+side*2],-14,14);
+ const shin=delta(line+clamp(delta(resting,line),-available,available),0);
+ const knee=sub(ankle,down(shin,leg.shin)),upper=sub(knee,hip);
+ // The thigh is behind the hem as it turns toward the camera. An edge-on knee
+ // can pass the hip in projection without flipping a painted stocking above the waist.
+ const thigh=direction([upper[0],Math.max(leg.thigh*.46,upper[1])]);
+ const paintLength=clamp(upper[1]/Math.cos(thigh*DEG),0,leg.thigh);
+ return {hip,knee,ankle,thigh,shin,paintLength,upperSpan:Math.hypot(...upper)};
+}
 function phraseFor(role, key, t, gaze){
  const spec=role.actions[key],g=spec.gesture,p=root.PetPhrases[g],duration=spec.seconds, style=spec.style, ord=Math.max(0,spec.ordinal),base=style==="base";
  if(!p)throw Error("Unknown performance "+g);
  t=clamp(t,0,duration);const u=t/duration, rest=key==="@idle", travel=p.feet, canon=role.accent;
- const entry=Math.min(1.08,duration*.235),exit=Math.min(1.10,duration*.255);
+ const entry=Math.min(1.13,duration*.253),exit=Math.min(1.12,duration*.26);
  const env=(lead=0)=>gate(t,Math.max(0,.035+lead),entry+lead,duration-exit+lead,Math.min(duration,duration-.025+lead));
  const body=rest?1:env(-.045), head=rest?1:env(-.12), arms=rest?1:env(.02), props=env(.08);
  const progress=clamp((t-entry*.62)/(duration-exit*.68-entry*.62));
@@ -153,31 +251,23 @@ function phraseFor(role, key, t, gaze){
    const hand=umbrellaSide===0?fore:far,sign=umbrellaSide===0?-1:1;
    hand[0]=sign*(40+2.2*wave);hand[1]=-12+2*leadWave;
  }
- const poseHands=[],armPhase=g==="violin"?gate(t*7.05/duration,.03,1.17,5.95,7.015):arms;
  for(let side=0;side<2;side++){
-   const sign=side===0?-1:1, S=[sign*role.span,9],home=[sign*(role.span+9),9+(role.upper+role.lower)*.98+6],goal=side?far:fore;
-   const palm=(side?1:-1)*(g==="violin"?(side?157:78+14*wave):(["high","up","ear","temple","brim","eye","face"].includes(side?p.far:p.near)?151:100)+(side?6*after[0]:stroke[0])*.6);
-   const handAng=mix(sign*-11,palm,armPhase*(rest?.08:1)),elbowSign=side===0?1:-1;
-   const intended=side===umbrellaSide?[-40,-12]:(side?farTarget:nearTarget),nominal=[side?-intended[0]:intended[0],intended[1]];
-   const route=g==="violin"?(side?1:-1):(nominal[0]-S[0]>=0?1:-1);
-   const outside=g==="violin"?side===1:(Math.abs(intended[0])>role.span+8 && intended[1]<42);
-   const atTarget=(tip,palm)=>{
-     const w=sub(tip,down(palm,8)),dx=w[0]-S[0],dy=w[1]-S[1];
-     const band=1-ramp(Math.abs(dy),5,34);
-     if(g!=="violin")w[0]=S[0]+mix(dx,route*Math.max(17.5,dx*route),band);
-     return joints(S,w,role.upper,role.lower,outside&&!rest?-elbowSign:elbowSign);
-   };
-   // Lift and lower along shoulder/elbow arcs. The reference selects an unwrapped turn for
-   // the entire phrase, including when a hand passes in front of its shoulder or above the ear.
-   const homeJ=joints(S,sub(home,down(-sign*11,8)),role.upper,role.lower,elbowSign);
-   const reference=atTarget(nominal,sign*(g==="violin"?(side?157:78):110)),aim=atTarget(goal,palm);
-   const reach=armPhase*(rest?.22:1);
-   const [upper,lower]=homeJ.map((h,i)=>h+(delta(reference[i],h)+delta(aim[i],reference[i]))*reach);
-   const n=9+3*side;j[n]=upper;j[n+1]=lower;j[n+2]=handAng;
-   poseHands.push(add(add(S,down(upper,role.upper)),add(down(lower,role.lower),down(handAng,8))));
- }
- for(let side=0;side<2;side++){
-   const sign=side===0?-1:1,phase=TAU*beat+(side?PI:0);
+   const sign=side?1:-1,phase=TAU*beat+(side?PI:0);
+   if(role.legs){
+     const stride=Math.pow(Math.max(0,Math.sin(phase)),2.4)*body;
+     const lifted=travel==="kick"?(side===0?stride:0):walking.has(travel)?stride:0;
+     const jump=travel==="hop"||travel==="hover"?hop*body:0;
+     const kick=travel==="kick",toe=travel==="tip"||travel==="heel";
+     const lateral=kick?sign*16:["right","left","side","return","dance"].includes(travel)?vx*1.2:0;
+     const h=kick?18:toe?3.2:travel==="turn"?4.0:8.0;
+     const n=19+side*3;
+     j[n]=sign*stanceHalf+lateral*lifted;
+     j[n+1]=jump+h*lifted;
+     if(g==="lace" && side===1){j[n]=stanceHalf+20*body;j[n+1]=24*body;j[25+side]=.29*body;}
+     if(kick && side===0)j[25+side]=.30*lifted;
+     j[16+side*2]=(kick?sign*8:vx*3)*lifted;
+   }else{
+     // Original third-party two-part legs still paint with their saved lengths.
    const walk=["right","left","side","return","dance","turn","kick","heel","tip"].includes(travel);
    const swing=walk?Math.sin(phase):0;
    let fx=sign*9+(walk?Math.sin(phase)*(travel==="kick"?14:travel==="dance"?8:5)*vx*body:0);
@@ -187,10 +277,42 @@ function phraseFor(role, key, t, gaze){
    const S=[sign*8+j[0],role.hip+j[1]],toe=[fx,fy];
    const [thigh,shin]=joints(S,toe,role.leg,role.leg*.99,side===0?1:-1);
    j[15+2*side]=thigh;j[16+2*side]=shin;
+   }
  }
- return {j,objects:makeProps(role,spec,p,poseHands,stroke,beat,core,arms,props,violin),core};
+ if(role.legs){
+   if(travel==="crouch"||travel==="seated"||travel==="curtsey"){
+     j[1]+=body*Math.min(13,p.bend*.43);
+   }
+   if(g==="lace"){j[0]=body*4;j[1]=body*(36+1.3*wave);j[2]=body*(13+2*leadWave);}
+   fitLegs(role,j,travel!=="hop" && travel!=="hover");
+ }
+ if(role.legs && g==="lace"){
+   const ankle=ankleFor(role,j,1),shoe=toCollar(role,j,[ankle[0],ankle[1]-1.4]);
+   fore[0]=shoe[0]-5+1.3*wave;fore[1]=shoe[1]+1.25*leadWave;
+   far[0]=shoe[0]+5-1.3*wave;far[1]=shoe[1]-1.25*leadWave;
+ }
+ const poseHands=[],armPhase=g==="violin"?gate(t*7.05/duration,.03,1.17,5.95,7.015):arms;
+ for(let side=0;side<2;side++){
+   const sign=side?1:-1, hand=side?far:fore, named=side?p.far:p.near;
+   const point=points[named], outward=-point[0];
+   const raised=["high","up","brim","temple","ear"].includes(named);
+   const branch=g==="violin"?(side?-1:1):side===umbrellaSide?-1:
+     (outward>role.span+6 && point[1]<24 ? -1:1);
+   const wrist=role.integratedArms?0:g==="violin"?(side?-17:-11+3.5*wave):side===umbrellaSide?-10:
+     (["wave","fan","brushteeth","turntool"].includes(g)?14+13*wave:raised?-12:8+5*leadWave);
+   const home=armTarget(role,side,[sign*(role.span+8),9+(role.upper+role.lower)*.98+5],0,1,12);
+   const nominal=g==="violin"?(side?[46,18]:[6,40]):side===umbrellaSide?[sign*40,-12]:[sign*outward,point[1]];
+   const ref=armTarget(role,side,nominal,wrist,branch,raised||branch<0?85:18);
+   const reachable=(g==="violin"||g==="lace")?hand:reachLane(role,side,hand,nominal);
+   const goal=armTarget(role,side,reachable,wrist,branch,-sign*ref[0]);
+   const reach=armPhase*(rest?.16:1);
+   setArm(j,side,home.map((v,i)=>mix(v,goal[i],reach)));
+   poseHands.push(gripFor(role,j,side));
+ }
+ return {j,objects:makeProps(role,spec,p,poseHands,stroke,beat,core,arms,props,violin,j,body),core,
+         canFly:travel==="hop" || travel==="hover"};
 }
-function makeProps(role,spec,phrase,hands,stroke,beat,core,arms,env,violin){
+function makeProps(role,spec,phrase,hands,stroke,beat,core,arms,env,violin,j,body){
  const writingUnderCover=spec.gesture==="write"&&spec.props.includes("parasol")&&role.objects.note;
  const ids=writingUnderCover?[...spec.props,"note"]:spec.props,out=[],mode=phrase.objects, wave=Math.sin(TAU*beat);
  const a=hands[0],b=hands[1],mid=lerp(a,b,.5);
@@ -211,6 +333,21 @@ function makeProps(role,spec,phrase,hands,stroke,beat,core,arms,env,violin){
        else pos=add(a,[2,-8+4*wave]);
        if(mode==="inflate"){width*=.72+.32*core;pos=add(a,[4,-12]);}
      }
+   }
+   if(role.legs && spec.gesture==="lace" && k===0){
+     const ankle=ankleFor(role,j,1);pos=toCollar(role,j,[ankle[0],ankle[1]-1.4]);
+     width=18;ang=-j[2]+4*wave;slot=-1;
+   }
+   if(role.legs && spec.gesture==="kick" && k===0){
+     const cycle=(beat%1+1)%1,ankle=ankleFor(role,j,0);
+     width=24;slot=-1;ang=-j[2];
+     let centre=[ankle[0],ankle[1]+2-width/2];
+     if(cycle>.25){
+       const t=(cycle-.25)/.75;
+       const lift=18*(1-t*t)+33*4*t*(1-t);
+       centre=[144-stanceHalf-16*body*(1-smooth(t)),floorY-soleDrop(role.legs[0],0)+2-width/2-lift*body];
+     }
+     pos=toCollar(role,j,centre);
    }
    if(violin){const U=rot([1,0],violin.angle),B=rot([1,0],violin.bow);
      pos=k===0?add(violin.tail,mul(U,38)):add(violin.frog,mul(B,30));ang=k===0?violin.angle:violin.bow;width=k===0?78:82;slot=k===0?1:0;}
@@ -244,16 +381,48 @@ function partGeometry(role,pose){
  const local=(p)=>add(hip,rot([p[0],p[1]+role.neck-role.hip],j[2]));
  function place(name,p,angle,cel=0){items.push({key:name,tex:name,x:p[0],y:p[1],a:angle+parts[name].artAngle,w:parts[name].size[0],h:parts[name].size[1],show:1,cel});}
  const neck=local([0,0]);place("hair",add(neck,[.25*j[4],.2*j[5]]),j[2]+j[6]);
+ const footwear=[];
  for(const side of [1,0]){
-   const joint=add(hip,[side===0?-8:8,0]),a=j[15+side*2],b=j[16+side*2];
-   place("thigh"+side,joint,a);place("shin"+side,add(joint,down(a,role.leg)),b);
+   if(role.legs){
+     const leg=legsAt(role,j,side),name="thigh"+side;
+     place(name,leg.knee,leg.thigh);
+     const upper=items[items.length-1],skin=parts[name],kneeAnchor=skin.pivot[1]*skin.size[1];
+     upper.show=clamp((skin.size[1]-kneeAnchor+leg.paintLength+3)/skin.size[1]);
+     place("shin"+side,leg.knee,leg.shin);
+     const front=clamp(j[25+side]);
+     if(front>.00002)footwear.push({...items[items.length-1],key:"frontShin"+side,show:front});
+     place("foot"+side,leg.ankle,0);
+     footwear.push(items.pop());
+   }else{
+     const joint=add(hip,[side===0?-8:8,0]),a=j[15+side*2],b=j[16+side*2];
+     place("thigh"+side,joint,a);place("shin"+side,add(joint,down(a,role.leg)),b);
+   }
  }
- place("body",hip,j[2]);place("head",local([j[4],j[5]]),j[2]+j[3],j[7]<-.10?6+Math.max(1,Math.round(5*-j[7])):Math.max(0,Math.round(6*j[7])));
- const hand=[];
+ place("body",hip,j[2]);items.push(...footwear);
+ const hand=[],sleeves=[],wholeArms=[];
  for(const side of [1,0]){
    const sign=side===0?-1:1,n=9+3*side,S=[sign*role.span,9],e=add(S,down(j[n],role.upper)),w=add(e,down(j[n+1],role.lower));
-   place("upper"+side,local(S),j[2]+j[n]);place("sleeve"+side,local(e),j[2]+j[n+1]);hand[side]=[local(w),j[2]+j[n+2]];
+   if(role.armCels){
+     // A single shoulder-to-fingertip cel. Orient its chord continuously so the
+     // painted grasp follows the same arc as a held prop, including between two elbow cels.
+     const grid=role.armCels,flex=j[n+1]-j[n];
+     const cel=clamp(Math.round((flex+grid.limit)/grid.step),0,grid.count-1);
+     const chord=b=>Math.atan2((role.lower+8)*Math.sin(b*DEG),role.upper+(role.lower+8)*Math.cos(b*DEG))/DEG;
+     const angle=j[2]+j[n]+chord(flex),shift=.5*role.upper*Math.sin(chord(cel*grid.step-grid.limit)*DEG);
+     place("arm"+side,add(local(S),rot([shift,0],angle)),angle,cel);
+     wholeArms.push(items.pop());
+     place("yoke"+side,local(S),j[2]);wholeArms.push(items.pop());continue;
+   }
+   place("upper"+side,local(S),j[2]+j[n]);
+   if(role.integratedArms){
+     wholeArms.push(items.pop());place("forearm"+side,local(e),j[2]+j[n+1]);wholeArms.push(items.pop());
+   }else{
+     place("sleeve"+side,local(e),j[2]+j[n+1]);
+     sleeves.push(items.pop());hand[side]=[local(w),j[2]+j[n+2]];
+   }
  }
+ place("head",local([j[4],j[5]]),j[2]+j[3],j[7]<-.10?6+Math.max(1,Math.round(5*-j[7])):Math.max(0,Math.round(6*j[7])));
+ items.push(...sleeves);
  for(const o of pose.objects){if(o.show<.00002)continue;
    const rec=role.objects[o.id];if(!rec)continue;
    const ratio=rec[2]/rec[3],width=ratio>=1?o.w:o.w*ratio,height=ratio>=1?o.w/ratio:o.w;
@@ -261,7 +430,11 @@ function partGeometry(role,pose){
    const part={key:"p"+o.k+"."+o.id,tex:o.id,x:wp[0],y:wp[1],a:j[2]+o.a,w:width,h:height,show:o.show,cel:0};
    if(o.id==="parasol")items.unshift(part);else items.push(part);
  }
- for(const side of [1,0])place("hand"+side,hand[side][0],hand[side][1]);
+ if(role.armCels){
+   items.push(...wholeArms);
+   items.sort((a,b)=>depth(a.key,true,true)-depth(b.key,true,true));
+ }else if(role.integratedArms)items.push(...wholeArms);
+ else for(const side of [1,0])place("hand"+side,hand[side][0],hand[side][1]);
  return items;
 }
 class Motion {
@@ -276,28 +449,26 @@ class Motion {
    const elapsed=Math.max(0,time-s.start),pose=this.bare(s,elapsed+s.skip);
    if(!s.from||elapsed>=s.bridge)return pose;
    const u=clamp(elapsed/s.bridge),fall=1-smooth(u),velocity=u*Math.pow(1-u,3)*(1+3*u)*s.bridge;
+   const targetCoords=localJoints(pose.j);
    for(let i=0;i<jointCount;i++){
-     const dx=angular.has(i)?delta(s.from.j[i],s.target.j[i]):s.from.j[i]-s.target.j[i];
-     const origin=s.target.j[i]+dx;
-     pose.j[i]=mix(pose.j[i],origin,fall)+s.vOld[i]*velocity;
+     const origin=angular.has(i)?targetCoords[i]+delta(s.origin[i],targetCoords[i]):s.origin[i];
+     pose.j[i]=mix(targetCoords[i],origin,fall)+s.vOld[i]*velocity;
    }
    const source=s.from.objects.filter(o=>o.show>.00002),target=pose.objects;
    // Hands pass the outgoing prop down beside the costume. The head, hips and the other
    // joints continue their current phrase. Consecutive orders never force a standing cel.
-   const handoff=gate(u,.015,.45,.48,.94)*.54;
+   const handoff=gate(u,.015,.45,.48,.94)*.39;
    const slopes=new Set();
    for(const o of source)if(o.slot>=0&&!target.some(v=>v.id===o.id&&v.k===o.k)){
      if(o.slot===2){slopes.add(0);slopes.add(1);}else slopes.add(o.slot);
    }
    for(const side of slopes){
      const n=9+3*side,sign=side?1:-1;
-     const stow=joints([sign*this.role.span,9],[sign*(this.role.span+8),this.role.hip-this.role.neck-5],this.role.upper,this.role.lower,side?-1:1);
-     [stow[0],stow[1],-sign*23].forEach((angle,k)=>{
-       const j=n+k,entry=s.target.j[j]+delta(s.from.j[j],s.target.j[j]);
-       const tuck=entry+delta(angle,entry);
-       pose.j[j]+=clamp(tuck-pose.j[j],-78,78)*handoff;
-     });
+     const stow=armTarget(this.role,side,[sign*(this.role.span+9),this.role.hip-this.role.neck+1],0,1,12);
+     for(let k=0;k<3;k++)pose.j[n+k]+=clamp(stow[k]-pose.j[n+k],-75,75)*handoff;
    }
+   pose.canFly=pose.canFly||s.from.canFly;
+   restoreJoints(this.role,pose.j,!pose.canFly);
    const nominal=this.bare(s,elapsed+s.skip);
    for(const n of target)if(n.slot>=0){
      const offset=sub(anchor(this.role,pose.j,n.slot),anchor(this.role,nominal.j,n.slot));
@@ -327,15 +498,16 @@ class Motion {
    const phase=old?time-old.start+old.skip:0;
    const inFlight=old&&!oldIdle&&(old.loop||phase<this.role.actions[old.key].seconds-.12);
    const strong=from.objects.some(o=>o.show>.06);
-   const bridge=old?(strong?.67:(inFlight?.48:.33)):.24;
+   const bridge=old?(idle?.72:strong?.85:(inFlight?.69:.33)):.24;
    const d=this.role.actions[key].seconds;
    const skip=!idle&&inFlight?Math.min(.56,d*.145):0;
-   const s={key,loop:!!loop,start:time,skip,bridge,from,vOld:[],gaze};
+   const origin=localJoints(from.j),prevCoords=localJoints(prev.j);
+   const s={key,loop:!!loop,start:time,skip,bridge,from,origin,vOld:[],gaze};
    s.target=this.bare(s,skip);
    for(let i=0;i<jointCount;i++){
      const diff=(x,y)=>angular.has(i)?delta(x,y):x-y;
-     const cap=angular.has(i)?320:140;
-     s.vOld.push(clamp(diff(from.j[i],prev.j[i])/dt,-cap,cap));
+     const cap=angular.has(i)||(i>=9&&i<=14)?230:110;
+     s.vOld.push(clamp(diff(origin[i],prevCoords[i])/dt,-cap,cap));
    }
    this.state=s;return true;
  }
@@ -350,7 +522,7 @@ class Motion {
      const data=partGeometry(this.role,p);rows.push(data);
      for(const item of data)if(!keys.has(item.key))keys.set(item.key,item.tex);
    }
-   this.assets=Array.from(keys.entries()).sort((a,b)=>depth(a[0])-depth(b[0]));
+   this.assets=Array.from(keys.entries()).sort((a,b)=>depth(a[0],this.role.integratedArms,this.role.armCels)-depth(b[0],this.role.integratedArms,this.role.armCels));
    const stride=this.assets.length*7,out=new Float32Array(count*stride),index=new Map(this.assets.map(([k],i)=>[k,i]));
    for(let i=0;i<count;i++)for(const v of rows[i]){
      const off=i*stride+index.get(v.key)*7;
@@ -365,5 +537,5 @@ class Motion {
    return out;
  }
 }
-root.PetMotion={Motion,geometry:partGeometry,pose:smoothPose,paths,points,rigidIDs,delta,version:1};
+root.PetMotion={Motion,legsAt,armDofs,ankleFor,geometry:partGeometry,pose:smoothPose,paths,points,rigidIDs,delta,version:1};
 })(globalThis);

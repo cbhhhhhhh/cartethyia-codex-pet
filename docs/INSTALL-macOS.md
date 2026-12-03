@@ -17,6 +17,6 @@ Requires Apple Silicon, macOS 27.2 or newer, and Codex Desktop with local plugin
 
 In the character library, select one of the five downloadable characters, choose **下载角色包** (Download pack), preview an action, then choose **切换到** (Switch to). Installed packs work offline. Each character retains its own chat history and persona.
 
-已安装的按需角色可在「角色库 → 检查更新」更新，各自的聊天、记忆和人设保存在用户档案中。0.3.2 对应卡提希娅／莉莉 1.2.0，其余五位 1.1.0。
+已安装的按需角色可在「角色库 → 检查更新」更新，各自的聊天、记忆和人设保存在用户档案中。0.3.2 对应卡提希娅／莉莉 1.2.1，其余五位 1.1.1。
 
-For an existing optional character, open its card in the character library and choose **检查更新** (Check for updates). In macOS 0.3.2 the bundled character packs are at 1.2.0 and the five downloadable packs are at 1.1.0.
+For an existing optional character, open its card in the character library and choose **检查更新** (Check for updates). In macOS 0.3.2 the bundled character packs are at 1.2.1 and the five downloadable packs are at 1.1.1.

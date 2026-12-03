@@ -24,11 +24,19 @@ final class MotionSurface {
     let first=plan.first,cycle=plan.cycle
     var keys=first.keys
     if let cycle{keys.append(contentsOf:cycle.keys.filter{!keys.contains($0)})}
+    let joined=keys.contains("forearm0")
+    let armNames=["upper1","forearm1","upper0","forearm0"]
+    var arms=[String:CALayer]()
     func depth(_ key:String)->Int{
       if key.hasSuffix(".parasol"){return -1}
-      let names=["hair","thigh1","shin1","thigh0","shin0","body","head","upper1","sleeve1","upper0","sleeve0"]
+      if key=="arm1"{return 40};if key=="yoke1"{return 41}
+      if key=="arm0"{return 44};if key=="yoke0"{return 45}
+      if keys.contains("arm0") && key.hasSuffix(".violin"){return 42}
+      if keys.contains("arm0") && key.hasSuffix(".fiddlebow"){return 43}
+      if joined,let n=armNames.firstIndex(of:key){return 40+n}
+      let names=["hair","thigh1","shin1","thigh0","shin0","body","frontShin1","foot1","frontShin0","foot0","upper1","upper0","head","sleeve1","sleeve0"]
       if let n=names.firstIndex(of:key){return n}
-      if key=="hand1"{return 21};if key=="hand0"{return 22};return 12+(Int(String(key.dropFirst().prefix(1))) ?? 0)
+      if key=="hand1"{return 31};if key=="hand0"{return 32};return 18+(Int(String(key.dropFirst().prefix(1))) ?? 0)
     }
     for key in keys.sorted(by:{depth($0)<depth($1)}){
       let i=first.keys.firstIndex(of:key),ci=cycle?.keys.firstIndex(of:key)
@@ -41,15 +49,22 @@ final class MotionSurface {
       layer.bounds=CGRect(x:0,y:0,width:max(0.1,ref.width),height:max(0.1,ref.height))
       let prop=key.hasPrefix("p") && key.contains(".")
       var mask:CALayer?
-      if prop {
+      if prop || key.hasPrefix("thigh") || key.hasPrefix("frontShin") {
         let m=CALayer();m.backgroundColor=NSColor.white.cgColor;m.anchorPoint=CGPoint(x:0.5,y:0)
         m.bounds=layer.bounds;m.position=CGPoint(x:layer.bounds.midX,y:0);layer.mask=m;mask=m
       }
-      stage.addSublayer(layer)
+      if joined,armNames.contains(key),let side=key.last {
+        let name="arm"+String(side)
+        if arms[name]==nil{
+          let arm=CALayer();arm.name=name;arm.anchorPoint = .zero;arm.position = .zero
+          arm.bounds=stage.bounds;stage.addSublayer(arm);arms[name]=arm
+        }
+        arms[name]?.addSublayer(layer)
+      }else{stage.addSublayer(layer)}
       let final=still ? i.map{first.sample($0,first.seconds * 0.46)} : (cycle.flatMap {s in ci.map{s.sample($0,s.seconds)}} ?? i.map{first.sample($0,first.seconds)})
       if let f=final {
         layer.position=CGPoint(x:f.x,y:312-f.y);layer.setValue(-f.angle * .pi/180,forKeyPath:"transform.rotation.z")
-        if tex.cells>1{layer.contentsRect=CGRect(x:Double(f.cell)/Double(tex.cells),y:0,width:1/Double(tex.cells),height:1)}
+        if tex.cells>1{layer.contentsRect=tex.layerRect(f.cell)}
         mask?.setValue(f.reveal,forKeyPath:"transform.scale.y")
       }else{mask?.setValue(0,forKeyPath:"transform.scale.y")}
       if still{continue}
@@ -98,7 +113,7 @@ final class MotionSurface {
     }
     if tex.cells>1{
       var k=[0];for i in 1..<n-1 where cels[i] != cels[i-1]{k.append(i)};k.append(n-1)
-      add(target,"contentsRect",k.map{NSValue(rect:CGRect(x:Double(cels[$0])/Double(tex.cells),y:0,width:1/Double(tex.cells),height:1))},k,discrete:true)
+      add(target,"contentsRect",k.map{NSValue(rect:tex.layerRect(cels[$0]))},k,discrete:true)
     }
   }
 }

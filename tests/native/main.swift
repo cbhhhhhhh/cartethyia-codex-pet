@@ -264,9 +264,11 @@ _ = Timer.scheduledTimer(withTimeInterval: 0.5, repeats: false) { _ in
       host.s.config.size == 168 && host.s.config.persona == "本机测试卡提"
         && host.overlay.frame.height == 168, "restart_restores_settings")
   } else {
-    check(
-      FileManager.default.fileExists(atPath: root.appendingPathComponent("events.sock").path),
-      "isolated_broker_ready")
+    // AppKit launch and the isolated Python broker start independently. Begin
+    // measuring hook latency only after the broker has actually bound its socket.
+    let socket=root.appendingPathComponent("events.sock").path
+    _ = wait {FileManager.default.fileExists(atPath:socket)}
+    check(FileManager.default.fileExists(atPath:socket),"isolated_broker_ready")
     host.s.config.notifications = false
     host.s.config.whispers = false
     check(

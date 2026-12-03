@@ -1,13 +1,13 @@
 # Character packs · 角色包
 
-Codex Pet Plus 0.3.2 uses character manifest schema version 1. The app, its local Codex plugin, and each character have separate versions. Mac bundles Cartethyia and Lily 1.2.0. Five additional companions are offered at 1.1.0. Choose **下载角色包** on a catalog card to install one. Open **角色库** in the menu bar or the pet menu. Select a card and an action to preview it. **切换到** changes your displayed character. **导入本地角色包** accepts a data-only `.petpack` file. **检查角色更新** reads the public GitHub catalog only when pressed. If a newer version exists, a second click downloads it.
+Codex Pet Plus 0.3.2 uses character manifest schema version 1. The app, its local Codex plugin, and each character have separate versions. Mac bundles Cartethyia and Lily 1.2.1. Five additional companions are offered at 1.1.1. Choose **下载角色包** on a catalog card to install one. Open **角色库** in the menu bar or the pet menu. Select a card and an action to preview it. **切换到** changes your displayed character. **导入本地角色包** accepts a data-only `.petpack` file. **检查角色更新** reads the public GitHub catalog only when pressed. If a newer version exists, a second click downloads it.
 
 Each pack contains `character.json` (stable ID, localized names, version, default persona, cover and action aliases), `pet.json`, `spritesheet.webp`, `display/`, `pet-plus.json`, `clips/`, `repertoire.json`, `behavior.json`, `gallery.json`, and `portraits/`. The ZIP-format distribution also includes SHA-256 hashes for individual files. The public index pins the download hash. Imported packs contain JSON, PNG and WebP only. They cannot register hooks, run commands or set API credentials.
 
 The 192 × 208 cells in the base atlas use the Codex state order. Two additional rows hold 16 clockwise gaze directions starting at north. A clip defines a file, frame count, FPS and a timeline of zero-based frame indices. The public samples are buildable examples.
 
 ```sh
-python3 -B src/characters.py export art/pets/lily Lily-1.2.0.petpack
+python3 -B src/characters.py export art/pets/lily Lily-1.2.1.petpack
 python3 -B scripts/package-characters.py
 ```
 
@@ -17,11 +17,11 @@ A new version of an existing ID installs to a separate immutable directory and a
 
 | 角色 | 角色包版本 | 角色库中的两个动作 | Signature gestures |
 | --- | --- | --- | --- |
-| 弗洛洛 · Phrolova | 1.1.0 | 托花起拍、回腕带出一串弱拍 | Cue the first beat with a flower, then conduct a quieter phrase. |
-| 菲比 · Phoebe | 1.1.0 | 把帽檐向上轻轻一挑、手杖尖描出一弯光 | Tip her hat and draw an arc of light with her staff. |
-| 达妮娅 · Denia | 1.1.0 | 红手套掩口打个哈欠、顺着脸颊滑下指尖 | Hide a yawn behind her glove and brush her cheek. |
-| 守岸人 · The Shorekeeper | 1.1.0 | 让蓝蝶从指尖起飞、目送蓝蝶落回掌心 | Release a blue butterfly and watch it return to her palm. |
-| 西格莉卡 · Sigrika | 1.1.0 | 指尖描出一枚金色菱符、把完成的符印捧在心口 | Trace a golden diamond and hold the finished symbol to her heart. |
+| 弗洛洛 · Phrolova | 1.1.1 | 托花起拍、回腕带出一串弱拍 | Cue the first beat with a flower, then conduct a quieter phrase. |
+| 菲比 · Phoebe | 1.1.1 | 把帽檐向上轻轻一挑、手杖尖描出一弯光 | Tip her hat and draw an arc of light with her staff. |
+| 达妮娅 · Denia | 1.1.1 | 红手套掩口打个哈欠、顺着脸颊滑下指尖 | Hide a yawn behind her glove and brush her cheek. |
+| 守岸人 · The Shorekeeper | 1.1.1 | 让蓝蝶从指尖起飞、目送蓝蝶落回掌心 | Release a blue butterfly and watch it return to her palm. |
+| 西格莉卡 · Sigrika | 1.1.1 | 指尖描出一枚金色菱符、把完成的符印捧在心口 | Trace a golden diamond and hold the finished symbol to her heart. |
 
 [五人原速动作 / Five companions in motion](qa/0.3.1/new-companions.mp4) · [配图选录 / Dialogue illustration gallery](qa/0.3.1/gallery.webp)
 
@@ -35,13 +35,19 @@ Mac ships the two built-in packs and five preview cards in `characters/catalog/`
 
 A pack that declares `motionFormat: 1` includes `motion/rig.json`, `body.webp`, `eyes.webp` and `props.webp`. The 288 × 312 coordinate plane uses a top-left origin. The rig declares texture rectangles, part dimensions, rotation anchors, arm/leg lengths and a named score for each action. Its artwork is data-only. The app supplies the shared choreography in `src/web/phrases.js` and the joint solver in `src/web/motion.js`. On Mac, JavaScriptCore samples transforms at 60 Hz when a cue changes. Core Animation presents the layers. A legacy character with a standard atlas can still be selected.
 
-To rebuild the seven sets of motion assets, extract `Codex-Pet-Plus-0.3.2-motion-artwork.zip` from the application release. In a Python environment with Pillow, NumPy and OpenCV, run the following from the repository root. The texture builder also reads the violin, bow and arm masters checked into `art/motion/reference`. The two Node checks run without npm dependencies.
+The seven first-party rigs include `armCels` and `integratedArms`. Each side supplies a single shoulder-to-fingertip painting as `arm0.webp` or `arm1.webp`. Each lossless atlas contains 197 complete poses at 1.5° increments from −147° to +147°, in 16 columns. `yoke0` and `yoke1` reuse the costume around the shoulders. The shared solver chooses a cel, aligns it to the shoulder-to-grasp direction and respects occlusion at the collar and violin. Atlas rows in the pack are listed from the top. The two foot textures have individual ankle anchors and measured sole outlines. A planted shoe faces forward, with its knee directly above the ankle in idle. During a deep bend the thigh painting moves behind the costume. Older rigs with separately painted hands or two-piece legs continue through their original texture schema.
+
+To rebuild the seven sets of motion assets, extract `Codex-Pet-Plus-0.3.2-motion-artwork.zip` from the application release. In a Python environment with Pillow, NumPy and OpenCV, run the following from the repository root. The texture builder also reads the violin and bow originals in `art/motion/reference` and the fourteen whole-arm masters and registration marks in `art/motion/arms`. The Node checks run without npm dependencies.
 
 ```sh
 python scripts/motion_art.py /path/to/extracted/source --output /tmp/companion-art
 node tests/motion032.mjs
+node tests/motion-anatomy032.mjs
+python tests/motion-art-joints.py
 node tests/motion-pairs032.mjs
 node tests/motion-parity032.mjs
+# macOS, with an unlocked desktop and the same Python environment
+tests/macos-motion032.sh /tmp/pet-window-qa
 ```
 
 每行以制表符分隔动作名称与手势／道具。点播动作名与编排的对应表位于 `art/motion/scores/`。角色包提供部位锚点、无损纹理、道具和时长。播放器在相同的坐标系中处理空手起势、当前动作被打断和自然收势。眼睑图只替换登记的眼部区域，头部、美术轮廓和道具保持原图比例。

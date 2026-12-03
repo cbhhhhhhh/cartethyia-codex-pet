@@ -13,7 +13,7 @@ class StageMotion {
     const role=await res.json();if(role.version!==1)return null;
     const images={};
     try{
-      await Promise.all(["body","eyes","props"].map(async id=>{
+      await Promise.all((role.armCels?["body","eyes","props","arm0","arm1"]:["body","eyes","props"]).map(async id=>{
         const response=await api("motion/"+id+".webp");if(!response.ok)throw Error("角色绘制素材不完整");
         images[id]=await createImageBitmap(await response.blob());
       }));
@@ -46,7 +46,11 @@ class StageMotion {
       if(part){
         pivot=part.pivot;
         if(v.tex==="head"){atlas=this.images.eyes;const cw=atlas.width/this.role.headCells;rect=[cw*v.cel,0,cw,atlas.height]}
-        else{atlas=this.images.body;rect=part.rect;}
+        else if(this.role.armCels && (v.tex==="arm0" || v.tex==="arm1")){
+          atlas=this.images[v.tex];
+          const cols=this.role.armCels.columns, [, ,cw,ch]=part.rect;
+          rect=[(v.cel%cols)*cw,Math.floor(v.cel/cols)*ch,cw,ch];
+        }else{atlas=this.images.body;rect=part.rect;}
       }else{atlas=this.images.props;rect=this.role.objects[v.tex];pivot=[.5,.5];}
       context.save();context.translate(v.x,v.y);context.rotate(v.a*Math.PI/180);
       context.translate(-pivot[0]*v.w,-pivot[1]*v.h);

@@ -152,7 +152,11 @@ def validate_motion(path, meta, clips):
         if type(value) not in (int,float) or not 0.1 <= value <= 312:
             raise ValueError("角色关节位置无效")
     sizes = {}
-    for name in ("body","eyes","props"):
+    arm_grid = data.get("armCels")
+    if "armCels" in data and (arm_grid != {"limit":147,"step":1.5,"columns":16,"count":197}
+                                or data.get("integratedArms") is not True):
+        raise ValueError("整臂姿势图集格式无效")
+    for name in (("body","eyes","props","arm0","arm1") if arm_grid else ("body","eyes","props")):
         file = directory / (name+".webp")
         if file.is_symlink() or not file.is_file() or file.stat().st_size > 16*1024*1024:
             raise ValueError("缺少动作绘制素材 " + name)
@@ -161,14 +165,42 @@ def validate_motion(path, meta, clips):
             raise ValueError("动作绘制素材尺寸无效")
     parts = data["parts"]
     expected = {"body","head","hair"} | {k+str(i) for k in ("upper","sleeve","hand","thigh","shin") for i in (0,1)}
+    if "integratedArms" in data:
+        if type(data["integratedArms"]) is not bool:
+            raise ValueError("角色手臂格式无效")
+        if data["integratedArms"]:
+            expected.difference_update(("sleeve0","sleeve1","hand0","hand1"))
+            expected.update(("forearm0","forearm1"))
+    if arm_grid:
+        expected.difference_update(("upper0","upper1","forearm0","forearm1"))
+        expected.update(("arm0","arm1","yoke0","yoke1"))
+    if "legs" in data:
+        expected.update(("foot0","foot1"))
+        legs = data["legs"]
+        if not isinstance(legs,list) or len(legs)!=2:
+            raise ValueError("角色需要左右两条腿")
+        for chain in legs:
+            if not isinstance(chain,dict) or not all(type(chain.get(k)) in (int,float) and 1<=chain[k]<=100 for k in ("thigh","shin")):
+                raise ValueError("角色腿长无效")
+            sole = chain.get("sole")
+            if (not isinstance(sole,list) or not 3<=len(sole)<=64 or
+                    not all(isinstance(p,list) and len(p)==2 and all(type(v) in (int,float) and -64<=v<=64 for v in p) for p in sole)):
+                raise ValueError("角色脚掌支撑轮廓无效")
     if set(parts) != expected or len(data["objects"]) > 256:
         raise ValueError("角色关节图层不完整")
     def region(rect, size):
         if (not isinstance(rect,list) or len(rect)!=4 or any(type(v) is not int for v in rect)
                 or min(rect[:2])<0 or min(rect[2:])<1 or rect[0]+rect[2]>size[0] or rect[1]+rect[3]>size[1]):
             raise ValueError("角色纹理区域无效")
-    for desc in parts.values():
-        region(desc["rect"], sizes["body"])
+    for name,desc in parts.items():
+        if arm_grid and name in ("arm0","arm1"):
+            cols,count=arm_grid["columns"],arm_grid["count"]
+            rows=(count+cols-1)//cols
+            w,h=sizes[name]
+            if w%cols or h%rows or desc["rect"] != [0,0,w//cols,h//rows]:
+                raise ValueError("整臂姿势格尺寸无效")
+        else:
+            region(desc["rect"], sizes["body"])
         if (len(desc["pivot"])!=2 or not all(0<=p<=1 for p in desc["pivot"]) or
                 len(desc["size"])!=2 or not all(.1<=v<=400 for v in desc["size"]) or not -180<=desc["artAngle"]<=180):
             raise ValueError("角色关节锚点无效")

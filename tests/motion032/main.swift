@@ -19,6 +19,26 @@ func sprite(_ index:Int)->Sprite {
  require(s.load(roles[index]),"load "+roles[index]);require(s.motionBook?.plan != nil,"native joint path "+roles[index])
  return s
 }
+if mode=="surface-parity" {
+ Task { @MainActor in
+   do {try await captureSurfaceParity(output,roles:roles,cues:demo,makeSprite:sprite);NSApp.terminate(nil)}
+   catch {FileHandle.standardError.write(Data(String(describing:error).utf8));exit(1)}
+ }
+ app.run();exit(0)
+}
+if mode=="pose" {
+ guard args.count==5,let index=roles.firstIndex(of:args[2]),let fraction=Double(args[4]) else{fatalError("pose OUTPUT ROLE ACTION FRACTION")}
+ let s=sprite(index),book=s.motionBook!,t=ProcessInfo.processInfo.systemUptime
+ _=book.cue("@idle",loop:true,at:t-2)
+ guard let plan=book.cue(args[3],loop:false,at:t) else{fatalError(args[3])}
+ let img=NSImage(size:NSSize(width:432,height:468))
+ img.lockFocus()
+ NSColor(srgbRed:0.95,green:0.93,blue:0.89,alpha:1).setFill();NSBezierPath(rect:CGRect(origin:.zero,size:img.size)).fill()
+ plan.draw(in:NSGraphicsContext.current!.cgContext,rect:CGRect(origin:.zero,size:img.size),at:t+fraction*plan.first.seconds)
+ img.unlockFocus()
+ try NSBitmapImageRep(data:img.tiffRepresentation!)!.representation(using:.png,properties:[:])!.write(to:output)
+ exit(0)
+}
 if mode=="export-single" || mode=="export-seven" {
  let solo=mode=="export-single",indices=solo ? [0]:Array(roles.indices)
  try exportPerformance(output,single:solo,actors:indices.map(sprite),titles:indices.map{roleLabels[$0]},cues:indices.map{demo[$0]})
@@ -117,7 +137,7 @@ final class Recorder:NSObject,SCRecordingOutputDelegate {
  func recordingOutputDidFinishRecording(_ recordingOutput:SCRecordingOutput){DispatchQueue.main.async{NSApp.terminate(nil)}}
  func recordingOutput(_ recordingOutput:SCRecordingOutput,didFailWithError error:Error){fatalError(error.localizedDescription)}
 }
-let single=mode=="single",W=single ? 680:1120,H=single ? 650:700
+let limbs=mode=="limbs",single=mode=="single" || limbs,W=single ? 680:1120,H=single ? 650:800
 let win=NSWindow(contentRect:NSRect(x:0,y:0,width:W,height:H),styleMask:.borderless,backing:.buffered,defer:false)
 let board=NSView(frame:win.frame);board.wantsLayer=true;board.layer?.backgroundColor=NSColor(srgbRed:0.97,green:0.955,blue:0.925,alpha:1).cgColor
 win.contentView=board;win.isOpaque=true;win.isReleasedWhenClosed=false;win.hasShadow=false;win.level = .floating;win.ignoresMouseEvents=true
@@ -129,7 +149,7 @@ func label(_ text:String,_ x:Int,_ y:Int,_ w:Int,_ size:Int)->NSTextField{
 }
 for i in (single ? [0]:Array(roles.indices)){
  let s=sprite(i),w=single ? 453:239,h=single ? 491:259;
- let x=single ? (W-w)/2:(i%4)*274+(i<4 ? 26:161),y=single ? 55:(i<4 ? 385:73)
+ let x=single ? (W-w)/2:(i%4)*274+(i<4 ? 26:161),y=single ? 55:(i<4 ? 465:80)
  s.frame=CGRect(x:x,y:y,width:w,height:h);board.addSubview(s);actors.append(s)
  _=label(roleLabels[i],x,y+h+5,w,single ? 25:18);labels.append(label("空手待机",x-13,y-36,w+26,single ? 19:15))
 }
@@ -138,6 +158,13 @@ for s in actors{s.refreshClipLayer(visible:true)}
 let rec=Recorder()
 func schedule(_ after:Double,_ f:@escaping ()->Void){DispatchQueue.main.asyncAfter(deadline:.now()+after,execute:f)}
 rec.onStart={
+ if limbs{
+  let cues:[(Double,String)]=[(0.65,"踢起一支羽毽"),(5.05,"蹲下系好鞋带"),(9.95,"睡眼惺忪地醒来")]
+  for (time,key) in cues{schedule(time){require(actors[0].playClip(key),key);labels[0].stringValue=key}}
+  schedule(14.6){actors[0].pose("idle");labels[0].stringValue="空手待机"}
+  schedule(15.85){Task{try await rec.stream?.stopCapture()}}
+  return
+ }
  schedule(0.65){for i in actors.indices {require(actors[i].playClip(demo[i][0]),"first cue");labels[i].stringValue=demo[i][0]}}
  if single{
   schedule(7.78){actors[0].pose("idle");labels[0].stringValue="收弓 · 空手待机"}
