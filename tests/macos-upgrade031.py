@@ -1,4 +1,4 @@
-"""Exercise the public 0.3.0 app and the final 0.3.1 DMG in an isolated macOS profile."""
+"""Exercise an earlier public app and a new DMG in an isolated macOS profile."""
 
 import argparse
 import json
@@ -76,6 +76,8 @@ if __name__ == "__main__":
     parser.add_argument("old", type=Path)
     parser.add_argument("dmg", type=Path)
     parser.add_argument("report", type=Path)
+    parser.add_argument("--previous-version", default="0.3.0")
+    parser.add_argument("--new-version", default="0.3.1")
     args = parser.parse_args()
     evidence = {}
     with tempfile.TemporaryDirectory(dir="/tmp", prefix="cp31-") as scratch:
@@ -131,7 +133,7 @@ if __name__ == "__main__":
                 [dict(user="test " + role)],
             )
         put(support / "onboarding-v3.json", {})
-        check(version(args.old) == "0.3.0", "original 0.3.0 bundle")
+        check(version(args.old) == args.previous_version, "original "+args.previous_version+" bundle")
         copy(args.old, app)
         run(app / "Contents/Resources/configure-app.sh", env=env)
         check(launch(app, env), "original GUI and broker run")
@@ -153,7 +155,7 @@ if __name__ == "__main__":
             source = mount / "Codex Pet Plus.app"
             resources = source / "Contents/Resources"
             check(
-                version(source) == "0.3.1"
+                version(source) == args.new_version
                 and os.readlink(mount / "Applications") == "/Applications",
                 "DMG installation layout and version",
             )

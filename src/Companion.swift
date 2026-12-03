@@ -174,6 +174,10 @@ class Sprite: NSView {
   var row = 0, index = 0
   var clipRoot: URL?, clipLibrary: ClipLibrary?
   let clipLayer = CALayer()
+  let motionSurface = MotionSurface()
+  var motionBook:MotionBook?
+  var motionGaze:Int?
+  var lastMotionLook = -1.0
   var mirrored = false
   var behavior: PetBehavior?
   var activeClip: ClipPlayer? { didSet { refreshClipLayer(visible: window?.isVisible == true) } }
@@ -275,6 +279,17 @@ class Sprite: NSView {
       let key = String(name.dropFirst(5))
       if activeClip?.key == key || playClip(key, loop: true) { return }
     }
+    if let book=motionBook, book.has("@"+name) {
+      let wasClip = activeClip != nil
+      if wasClip || book.plan?.key != "@"+name {
+        motionGaze=nil
+        book.cue("@"+name,loop:true,at:ProcessInfo.processInfo.systemUptime)
+        activeClip=nil
+        refreshClipLayer(visible:window?.isVisible==true)
+        if let host,host.windowPet.isVisible{host.windowImage.display(self)}
+      }
+      row=names.firstIndex(of:name) ?? 0;index=0;return
+    }
     if activeClip != nil {
       _ = closeCurrentPose(at:ProcessInfo.processInfo.systemUptime)
       activeClip = nil
@@ -287,7 +302,7 @@ class Sprite: NSView {
     }
   }
   func advance() {
-    guard activeClip == nil, gaze == nil, frames.count > row else { return }
+    guard motionBook?.plan == nil, activeClip == nil, gaze == nil, frames.count > row else { return }
     index = (index + 1) % frames[row].count
     needsDisplay = true
   }
@@ -299,11 +314,13 @@ class Sprite: NSView {
       clipLayer.bounds = CGRect(origin:.zero,size:bounds.size)
       clipLayer.position = CGPoint(x:bounds.midX,y:bounds.midY)
       lastPoseRect = bounds
+      if motionBook?.plan != nil {motionSurface.resize(in:clipLayer,size:bounds.size)}
       CATransaction.commit()
     }
   }
   override func draw(_ dirtyRect: NSRect) {
-    if displayedClip == nil || clipLayer.superlayer == nil { renderFrame() }
+    if clipLayer.superlayer == nil || (motionBook?.plan == nil && displayedClip == nil) { renderFrame() }
+    else {NSGraphicsContext.current?.cgContext.clear(dirtyRect)}
   }
   func hit(_ screen: CGPoint) -> Bool {
     guard let w = window, w.frame.contains(screen), let baseMask else { return false }
@@ -311,6 +328,10 @@ class Sprite: NSView {
     let rect = lastPoseRect ?? bounds
     guard rect.contains(p) else { return false }
 
+    if let motion=motionBook?.plan {
+      let design=CGPoint(x:(p.x-rect.minX)/rect.width*288,y:(1-(p.y-rect.minY)/rect.height)*312)
+      return motion.contains(design,at:ProcessInfo.processInfo.systemUptime)
+    }
     let clip = displayedClip
     guard let mask = clip == nil ? baseMask : clip?.mask else { return false }
     let width = clip.map { $0.atlas.width/$0.frames.count } ?? 192

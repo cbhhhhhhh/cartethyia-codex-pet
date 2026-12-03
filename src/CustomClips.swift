@@ -54,7 +54,8 @@ final class ClipPlayer {
     self.facingRight = facingRight
     self.wallStartMilliseconds = Int64(((Date().timeIntervalSince1970 + (start-ProcessInfo.processInfo.systemUptime))*1000).rounded())
   }
-  var duration: Double { Double(timeline.count)/fps }
+  var motionDuration: Double?
+  var duration: Double { motionDuration ?? Double(timeline.count)/fps }
   private func phase(at elapsed: Double) -> Double {
     let time = max(0, elapsed)
     return loops ? time.truncatingRemainder(dividingBy: duration) : min(time, duration)
@@ -161,7 +162,18 @@ extension Sprite {
     CATransaction.begin()
     CATransaction.setDisableActions(true)
     defer { CATransaction.commit() }
-    clipLayer.removeAnimation(forKey: "frames")
+    clipLayer.removeAnimation(forKey:"frames")
+    if let motion=motionBook?.plan, visible {
+      wantsLayer=true
+      if let backing=layer {
+        if clipLayer.superlayer !== backing {backing.addSublayer(clipLayer)}
+        clipLayer.contents=nil;clipLayer.contentsRect=CGRect(x:0,y:0,width:1,height:1)
+        clipLayer.bounds=CGRect(origin:.zero,size:bounds.size);clipLayer.position=CGPoint(x:bounds.midX,y:bounds.midY)
+        clipLayer.setAffineTransform(.identity);motionSurface.show(motion,in:clipLayer,size:bounds.size)
+        lastPoseRect=bounds;lastPoseTransform = .identity;needsDisplay=true
+      };return
+    }
+    motionSurface.stop()
     guard visible, let clip = displayedClip else {
       clipLayer.contents = nil
       clipLayer.removeFromSuperlayer()
@@ -187,6 +199,8 @@ extension Sprite {
       .first { FileManager.default.fileExists(atPath: $0.appendingPathComponent("pet-plus.json").path) } ?? root
     behavior = PetBehavior.load(assets)
     clipRoot = assets
+    motionBook?.reset();motionSurface.stop();motionBook=MotionBook(assets);motionGaze=nil
+    motionBook?.cue("@idle",loop:true,at:ProcessInfo.processInfo.systemUptime)
     cancelDeparture()
     activeClip = nil
     guard let d = try? Data(contentsOf: assets.appendingPathComponent("pet-plus.json")),
@@ -197,9 +211,25 @@ extension Sprite {
     }
     clipLibrary = try? JSONDecoder().decode(ClipLibrary.self, from: d)
   }
+  @discardableResult func playMotion(_ key:String,loop:Bool=false,at clock:Double=ProcessInfo.processInfo.systemUptime)->Bool {
+    if let book=motionBook,book.has(key),let motion=book.cue(key,loop:loop,at:clock),
+       let neutral=book.textures["body"]?.image {
+      cancelDeparture();motionGaze=nil;gaze=nil
+      let marker=ClipPlayer(key:key,frames:[NSImage(cgImage:neutral,size:.zero)],atlas:neutral,
+                            fps:60,start:clock,timeline:[0],loops:loop)
+      marker.motionDuration=motion.first.seconds;activeClip=marker
+      effect=nil;activeScene=nil;effectEnd=0
+      host?.overrideUntil=loop ? .greatestFiniteMagnitude : clock+motion.first.seconds
+      if let host,host.windowPet.isVisible{host.windowImage.display(self)}
+      return true
+    }
+    return false
+  }
   @discardableResult func playClip(_ key: String, loop: Bool = false) -> Bool {
     guard let root = clipRoot, let spec = clipLibrary?.clips[key], (1...48).contains(spec.frames)
     else { return false }
+    let clock=ProcessInfo.processInfo.systemUptime
+    if playMotion(key,loop:loop,at:clock) {return true}
     let path = root.appendingPathComponent(spec.file).resolvingSymlinksInPath()
     guard path.path.hasPrefix(root.resolvingSymlinksInPath().path + "/"),
       let source = CGImageSourceCreateWithURL(path as CFURL, nil),
@@ -223,7 +253,6 @@ extension Sprite {
     let anchors = spec.drawnCels ?? []
     guard anchors.isEmpty || (anchors.first == 0 && anchors.last == images.count-1 &&
                               anchors == Array(Set(anchors)).sorted() && anchors.allSatisfy(images.indices.contains)) else {return false}
-    let clock = ProcessInfo.processInfo.systemUptime
     let now:Double
     if let skip=displayedClip?.compatibleEntry(in:images,anchors:anchors,timeline:steps,mirrored:mirrored) {
       cancelDeparture()

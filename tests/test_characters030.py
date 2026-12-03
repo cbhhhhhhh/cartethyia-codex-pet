@@ -35,7 +35,8 @@ class Packs(unittest.TestCase):
             clips=chars.read(root/"pet-plus.json")["clips"]
             images=gallery(root,role)
             cues=chars.read(root/"behavior.json")["cues"]
-            self.assertEqual(manifest["version"],"1.1.0")
+            self.assertEqual(manifest["version"],"1.2.0")
+            self.assertEqual(set(chars.read(root/"motion/rig.json")["actions"]),set(clips)|{"@"+n for n in ("idle","running-right","running-left","waving","jumping","failed","waiting","running","review")}|{"@"+n for n in chars.read(ROOT/"art/motion/system.json")})
             self.assertEqual((len(clips),len(images)),(109,10))
             self.assertEqual(len({chars.digest(root/v["file"]) for v in clips.values()}),109)
             self.assertEqual(len({chars.digest(Path(v["file"])) for v in images.values()}),10)
@@ -46,12 +47,35 @@ class Packs(unittest.TestCase):
             inventories.append({chars.digest(root/v["file"]) for v in clips.values()})
         self.assertFalse(inventories[0]&inventories[1])
 
+    def test_articulated_pack_rejects_missing_layers_or_a_wrong_atlas_rectangle(self):
+        source=chars.bundled()/"cartethyia"
+        manifest=chars.metadata(source)
+        clips=chars.read(source/"pet-plus.json")["clips"]
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder)
+            shutil.copytree(source/"motion",root/"motion",copy_function=os.link)
+            rigfile=root/"motion/rig.json"
+            original=chars.read(rigfile)
+            for remove_layer in (True,False):
+                broken=copy.deepcopy(original)
+                if remove_layer:
+                    del broken["parts"]["sleeve1"]
+                else:
+                    broken["parts"]["head"]["rect"]=[0,0,65000,4]
+                chars.put(rigfile,broken)
+                with self.assertRaises(ValueError):
+                    chars.validate_motion(root,manifest,clips)
+            chars.put(rigfile,original)
+            chars.validate_motion(root,manifest,clips)
+
     def test_atomic_updates_retain_profile_and_reject_downgrade(self):
         with tempfile.TemporaryDirectory() as tmp,patch.dict(os.environ,{"PET_PLUS_HOME":tmp}):
             base=Path(tmp);src=base/"source"
             shutil.copytree(chars.bundled()/"lily",src,copy_function=os.link)
             manifest=chars.metadata(src)
             # Make a small custom pack with one real clip, a picture and a full base sheet.
+            manifest.pop("motionFormat",None)
+            shutil.rmtree(src/"motion")
             manifest.update(id="tester",actionAliases={},version="1.0.0",cover="portraits/happy-0.png")
             chars.put(src/"character.json",manifest)
             pet=chars.read(src/"pet.json");pet["id"]="tester";chars.put(src/"pet.json",pet)

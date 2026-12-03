@@ -363,6 +363,7 @@ def run():
                                         "action",
                                         "clipStart",
                                         "clipLoop",
+                                        "gazeIndex",
                                         "asleep",
                                         "clientVisible",
                                     )

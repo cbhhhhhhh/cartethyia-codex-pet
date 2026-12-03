@@ -19,7 +19,7 @@ def pet_roots(name):
     home = Path(os.environ.get("CODEX_HOME", Path.home() / ".codex"))
     return role_root(name), SHIPPED_PETS / name
 
-PUBLIC = {"/": "index.html", "/stage.js": "stage.js", "/stage.css": "stage.css"}
+PUBLIC = {**{ "/"+name:name for name in ("phrases.js","motion.js","motion-stage.js") },"/": "index.html", "/stage.js": "stage.js", "/stage.css": "stage.css"}
 CONTROL = {
     "say",
     "play",
@@ -68,7 +68,7 @@ class LocalStage:
             def answer(self, status, value, mime="application/json"):
                 data = (
                     json.dumps(value, ensure_ascii=False).encode()
-                    if mime == "application/json"
+                    if mime == "application/json" and not isinstance(value,bytes)
                     else value
                 )
                 self.send_response(status)
@@ -140,7 +140,7 @@ class LocalStage:
                             except OSError:
                                 pass
                         return self.answer(404, {})
-                    if path == "/v1/clips" or path.startswith("/v1/clip/"):
+                    if path == "/v1/clips" or path.startswith(("/v1/clip/", "/v1/motion/")):
                         pack = snapshot.get("pack", "cartethyia")
                         if (
                             not isinstance(pack, str)
@@ -152,6 +152,18 @@ class LocalStage:
                         private = folder.parent.parent / "appearance" / pack / "current"
                         pool = next((p for p in (local, shipped, private)
                                      if (p / "pet-plus.json").is_file()), local).resolve()
+                        if path.startswith("/v1/motion/"):
+                            name = path.removeprefix("/v1/motion/")
+                            if name not in ("rig.json", "eyes.webp", "body.webp", "props.webp"):
+                                return self.answer(404, {})
+                            asset = (pool/"motion"/name).resolve()
+                            try:
+                                if pool in asset.parents and asset.stat().st_size <= 16 * 1024 * 1024:
+                                    mime = "application/json" if name == "rig.json" else "image/webp"
+                                    return self.answer(200, asset.read_bytes(), mime)
+                            except OSError:
+                                pass
+                            return self.answer(404, {})
                         try:
                             clips = json.loads((pool / "pet-plus.json").read_text())[
                                 "clips"

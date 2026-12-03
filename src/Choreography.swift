@@ -112,6 +112,7 @@ enum PetScene: String, CaseIterable {
 }
 extension Sprite {
   func playScene(_ scene: PetScene) {
+    if playMotion("@"+scene.rawValue){return}
     activeScene = scene
     effect = nil
     effectStart = ProcessInfo.processInfo.systemUptime

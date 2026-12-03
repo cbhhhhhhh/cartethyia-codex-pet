@@ -61,7 +61,7 @@ capture(host.libraryWindow,"library.png")
 let before=host.s.config.pack, token=host.roleToken, prev=host.sprite.activeClip?.key
 let preview=Sprite(frame:NSRect(x:0,y:0,width:156,height:169))
 check(preview.load("lily") && preview.playClip("轻闻指间的百合",loop:true),"Lily preview decodes real action")
-check((preview.activeClip?.drawnCels.count ?? 0)>=8 && before==host.s.config.pack && token==host.roleToken && host.sprite.activeClip?.key==prev,"preview leaves displayed character alone")
+check((preview.motionBook?.plan?.first.count ?? 0)>=100 && before==host.s.config.pack && token==host.roleToken && host.sprite.activeClip?.key==prev,"preview leaves displayed character alone")
 host.chooseCharacter("lily")
 wait("library switch selects Lily and loads ten pictures"){host.currentPack=="lily" && host.s.pictures.count==10}
 check(host.s.pairs.isEmpty && host.s.config.persona.contains("调香师"),"Lily begins with her own persona and empty memory")
@@ -88,12 +88,12 @@ for id in ["cartethyia","lily"] {
     autoreleasepool {
       if preview.loadOnceAndPlay(id,name),let clip=preview.activeClip {
         decoded+=1
-        if clip.passesInterruptionSamples() {recoverable+=1}
+        if preview.motionBook?.plan?.passesRigSamples() ?? clip.passesInterruptionSamples() {recoverable+=1}
       }
     }
   }
   check(decoded==109,id+" all native animation strips decode")
-  check(recoverable==files.count,id+" every action recovers on the same texture at three interruption times")
+  check(recoverable==files.count,id+" every action retains full-resolution painted layers across three sample times")
   let menu=host.petMenu()
   check(menu.items.contains{$0.title.contains("角色库")} && menu.items.contains{$0.title=="配图"},id+" native menus")
 }
@@ -121,14 +121,14 @@ if publicDownloads || env["PET_PLUS_STAGED_PACKS"] != nil {
     for action in actions {
       autoreleasepool {
         if preview.loadOnceAndPlay(info.id,action),let clip=preview.activeClip,
-           clip.drawnCels.count>=7 && clip.frame(atElapsed:clip.duration+1)==clip.frames.count-1 {
+           (preview.motionBook?.plan?.passesRigSamples() ?? (clip.drawnCels.count>=7 && clip.frame(atElapsed:clip.duration+1)==clip.frames.count-1)) {
           rendered+=1
-          if clip.passesInterruptionSamples() {recoverable+=1}
+          if preview.motionBook?.plan?.passesRigSamples() ?? clip.passesInterruptionSamples() {recoverable+=1}
         }
       }
     }
     check(rendered==actions.count,info.id+" every point-play action decodes and comes to rest")
-    check(recoverable==actions.count,info.id+" every action recovers on the same texture at three interruption times")
+    check(recoverable==actions.count,info.id+" every action retains full-resolution painted layers across three sample times")
     if publicDownloads {
       library.manage("check",info.id)
       wait(info.id+" public update check finished",seconds:45){!host.libraryControls.busy}
@@ -169,5 +169,14 @@ extension ClipPlayer {
       }
     }
     return true
+  }
+}
+
+extension MotionPlan {
+  func passesRigSamples()->Bool {
+    guard cycle==nil, let i=first.keys.firstIndex(of:"head"),let head=textures["head"],head.cells==12 else{return false}
+    let samples=[0.15,0.5,0.82].map{first.sample(i,first.seconds*$0)}
+    let (last,t)=section(at:start+first.seconds+1)
+    return t==first.seconds && last.sample(i,t).reveal==1 && samples.allSatisfy{$0.reveal==1 && $0.width==samples[0].width && $0.height==samples[0].height}
   }
 }

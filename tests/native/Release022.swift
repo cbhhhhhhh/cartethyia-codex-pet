@@ -93,14 +93,19 @@ func exercise022() {
   let right=plan.next(roll:0.9,categoryRoll:0.999,fixed:false,right:true).1
   check(!right.isEmpty && right != plan.categories.last!.actions,"direction_skips_text_category")
   _=host.sprite.playClip("拉一段小提琴")
-  let clip=host.sprite.activeClip!
-  _ = wait { host.sprite.displayedClip === clip }
+  let playing=host.sprite.activeClip!
+  _ = wait { host.sprite.displayedClip === playing }
   host.windowImage.display(host.sprite)
-  let secondaryLayer=host.windowImage.layer?.sublayers?.first(where:{$0.animation(forKey:"frames") != nil})
-  let primary=host.sprite.clipLayer.animation(forKey:"frames") as? CAKeyframeAnimation
-  let secondary=secondaryLayer?.animation(forKey:"frames") as? CAKeyframeAnimation
-  check(clip.duration >= 5.5 && clip.duration <= 8.5 && primary?.values?.count==clip.timeline.count+1 && secondary?.values?.count==primary?.values?.count && primary?.keyTimes?.last==1,"two_windows_share_long_timeline")
-  check(primary?.repeatCount==1 && secondary?.repeatCount==1,"one_shot_runs_once_in_both_windows")
+  let primary=qaLayer(host.sprite.clipLayer,"head")?.animation(forKey:"position.entry") as? CAKeyframeAnimation
+  let secondary=qaLayer(host.windowImage.layer,"head")?.animation(forKey:"position.entry") as? CAKeyframeAnimation
+  check(playing.duration >= 5.5 && playing.duration <= 8.5 && (primary?.values?.count ?? 0)>10 &&
+        primary?.keyTimes==secondary?.keyTimes && primary?.keyTimes?.last==1,"two_windows_share_long_timeline")
+  check(primary?.repeatCount==0 && secondary?.repeatCount==0,"one_shot_runs_once_in_both_windows")
+  let legacy=Sprite(frame:host.sprite.bounds)
+  check(legacy.load("cartethyia"),"legacy_source_available")
+  legacy.motionBook=nil
+  check(legacy.playClip("拉一段小提琴"),"legacy_clip_without_rig")
+  let clip=legacy.activeClip!
   let last = clip.frames.count-1
   let middle = last/2
   func probeClip(loops: Bool) -> ClipPlayer {
@@ -200,4 +205,11 @@ func exercise022() {
   spin(0.15)
   let storedConfig=try! JSONDecoder().decode(Config.self,from:Data(contentsOf:host.s.folder.appendingPathComponent("config.json")))
   check(handled && editor.string=="本机测试第一行\n第二行" && storedConfig.persona==editor.string,"command_v_pastes_multiline_persona_and_persists")
+}
+
+func qaLayer(_ root:CALayer?,_ name:String)->CALayer? {
+  guard let root else{return nil}
+  if root.name==name{return root}
+  for child in root.sublayers ?? []{if let found=qaLayer(child,name){return found}}
+  return nil
 }

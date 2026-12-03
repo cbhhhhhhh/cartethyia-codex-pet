@@ -1,6 +1,11 @@
 卡提希娅 Codex 桌宠的原创软件代码采用根目录 LICENSE 中的 MIT 许可证。下文列出角色美术、衍生动画和第三方组件各自的权利与许可。Windows 发行包的组件许可另见 windows/THIRD-PARTY.txt。
 The MIT License in LICENSE covers the original software in Cartethyia Codex Pet. Separate artwork rights, attributions and third-party licenses are described below and in windows/THIRD-PARTY.txt.
 
+Mac 0.3.2 character animation / 角色动画
+
+The seven layered character rigs and hand-painted-style prop illustrations were created for this release using the project's character art. The optional source archive contains the new image masters. The characters are credited to Kuro Games.
+本版的七套角色分层美术与道具插画以项目已有角色美术为参考制作。发行页另附本版美术原稿。原角色设计出自库洛游戏《鸣潮》。
+
 Mac 0.3.1 character packs / 角色美术
 
 弗洛洛、菲比、达妮娅、守岸人、西格莉卡、卡提希娅与莉莉的原角色设计属于库洛游戏《鸣潮》。本项目为非官方粉丝作品。本版角色造型、表演画帧和对话配图为桌宠重新绘制或基于项目已有的粉丝美术制作。软件代码遵循 MIT，角色及衍生美术依其权利人的授权使用。

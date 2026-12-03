@@ -1,6 +1,14 @@
 # 架构与本机勘察
 
 
+## macOS 0.3.2 动作播放
+
+角色包在 `motion/rig.json` 中登记部位锚点、道具、动作名和以秒为单位的时长。制作时用 `art/motion/scores/` 里的动作名对应手势和道具，表中缺少或重复一个名字都会使构建失败。三份无损图集分别保存身体、眼睑和道具。角色包的数据定义见[角色包说明](docs/CHARACTER-PACKS.md)。
+
+`src/web/phrases.js` 描述手势，`src/web/motion.js` 根据当前时间计算关节、运弓、脚步、头部和发梢的姿态。每个实例独立保存当前动作。收到下一次点播时先采样当前可见姿态与速度，再把头、身体、双臂和在手道具接到新动作。自然结束时双手回到空手姿势。换道具时按手臂分别处理，连续打断能接住上一段尚未做完的收势。
+
+Mac 在收到动作时通过 JavaScriptCore 一次计算 60 Hz 的轨迹。`MotionSurface` 把轨迹交给 Core Animation，显示器按自己的刷新率绘制。桌面和 Codex 窗内两处可同时使用同一条轨迹，角色库预览有独立实例。点击命中依当前姿态和原图透明区域计算。网页舞台从带本机令牌的接口读取四个动作文件，在 Canvas 上运行相同的手势与关节代码。保留图集播放器供较早的第三方角色包使用。
+
 ## macOS 0.3.0
 
 `src/characters.py` resolves bundled, independently updated and loose local characters. Pack imports verify a bounded data-only archive, dimensions, frame indices and file hashes before committing the version pointer. The app stores defaults and art in the pack; per-profile user overrides, dialogue, images and memory live under Application Support. Switching inside the library rotates a session token, cancels model generation and reloads the visible character. The work reducer and token ledger continue monitoring the same real Codex turns. The local browser and native windows use the same authenticated character gallery.

@@ -4,8 +4,17 @@ import AppKit
 final class WindowPet: NSImageView {
   weak var host: Host?
   private let framesLayer = CALayer()
+  private let motionSurface=MotionSurface()
   private var lastStart = -1.0
   func display(_ sprite: Sprite) {
+    if let motion=sprite.motionBook?.plan {
+      wantsLayer=true
+      if let backing=layer {
+        if framesLayer.superlayer != nil {framesLayer.removeFromSuperlayer();framesLayer.removeAllAnimations()}
+        image=nil;lastStart=motion.start;motionSurface.show(motion,in:backing,size:bounds.size)
+      };return
+    }
+    motionSurface.stop()
     if let clip = sprite.displayedClip {
       CATransaction.begin(); CATransaction.setDisableActions(true)
       defer { CATransaction.commit() }
@@ -24,6 +33,7 @@ final class WindowPet: NSImageView {
     }
   }
   func stopPlayback() {
+    motionSurface.stop()
     guard lastStart >= 0 else { return }
     framesLayer.removeAllAnimations(); framesLayer.contents=nil
     framesLayer.removeFromSuperlayer(); lastStart = -1
@@ -64,6 +74,12 @@ final class WindowPet: NSImageView {
 
 extension Sprite {
   var currentImage: NSImage? {
+    if let motion=motionBook?.plan {
+      return NSImage(size:NSSize(width:288,height:312),flipped:false){rect in
+        guard let ctx=NSGraphicsContext.current?.cgContext else{return false}
+        motion.draw(in:ctx,rect:rect,at:ProcessInfo.processInfo.systemUptime);return true
+      }
+    }
     if let clip = displayedClip { return clip.frames[clip.frame] }
     if let gaze, gazeImages.indices.contains(gaze) { return gazeImages[gaze] }
     guard frames.indices.contains(row), frames[row].indices.contains(index) else { return nil }

@@ -184,13 +184,13 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
         let f = self.overlay.frame
         let pose = "\(Int(f.minX)),\(Int(f.minY))"
         let action = self.sprite.activeClip.map { "clip:" + $0.key } ?? names[self.sprite.row]
-        let stamp = self.sprite.activeClip?.wallStartMilliseconds ?? 0
+        let stamp = self.sprite.motionBook?.plan?.wallStartMilliseconds ?? self.sprite.activeClip?.wallStartMilliseconds ?? 0
         if pose != self.lastStagePose || action != self.lastStageAction || stamp != self.lastStageClipStart {
           self.lastStagePose = pose
           self.lastStageAction = action
           self.lastStageClipStart = stamp
           self.send(["op": "display", "pose": pose, "action": action, "clipStart":stamp,
-                     "clipLoop":self.sprite.activeClip?.loops ?? false])
+                     "clipLoop":self.sprite.activeClip?.loops ?? false,"gazeIndex":self.sprite.motionGaze ?? -1])
         }
       }
       if self.sleeping {

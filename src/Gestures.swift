@@ -91,6 +91,12 @@ extension Sprite {
     let next: Int? =
       dist > f.width * 0.52 && dist < f.height * 2.6
       ? (Int((atan2(dx, dy) * 8 / Double.pi).rounded()) + 16) % 16 : nil
+    if let book=motionBook,next != motionGaze,host.uptime-lastMotionLook>0.14 {
+      motionGaze=next;lastMotionLook=host.uptime
+      book.cue("@idle",loop:true,at:host.uptime,gaze:next)
+      refreshClipLayer(visible:window?.isVisible==true)
+      if host.windowPet.isVisible{host.windowImage.display(self)}
+    }
     if gaze != next {
       gaze = next
       needsDisplay = true
@@ -99,6 +105,10 @@ extension Sprite {
   func renderFrame() {
     guard frames.indices.contains(row) else { return }
     NSGraphicsContext.current?.imageInterpolation = .high
+    if let plan=motionBook?.plan,let ctx=NSGraphicsContext.current?.cgContext {
+      lastPoseRect=bounds;lastPoseTransform = .identity
+      plan.draw(in:ctx,rect:bounds,at:ProcessInfo.processInfo.systemUptime);return
+    }
     if let clip = displayedClip {
       lastPoseRect = bounds
       lastPoseTransform = .identity
@@ -161,6 +171,7 @@ extension Sprite {
     }
   }
   func play(_ trick: PetTrick) {
+    if playMotion("@"+trick.rawValue){return}
     activeScene = nil
     effect = trick
     effectStart = ProcessInfo.processInfo.systemUptime

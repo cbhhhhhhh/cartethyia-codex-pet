@@ -84,7 +84,7 @@ try {
   };
   await rpc("Page.navigate", { url: secret.origin + "/#" + secret.token });
   await until(
-    "document.querySelector('#pet')?.style.backgroundImage?.startsWith('url(')",
+    "Boolean(document.querySelector('#pet canvas') && motionStage?.key==='@idle')",
   );
   const bounds = await evaluate(
     "(()=>{let b=document.querySelector('#pet').getBoundingClientRect();return {x:b.x+b.width/2,y:b.y+b.height/2}})()",
@@ -131,30 +131,22 @@ try {
   await evaluate(
     "(()=>{document.querySelector('#card select').value='拉一段小提琴';document.querySelector('#card button').click()})()",
   );
-  await until(
-    "clipName === '拉一段小提琴' && parseFloat(pet.style.backgroundSize) === clips[clipName].frames * 100",
-  );
+  await until("motionStage?.key === '拉一段小提琴' && pet.querySelector('canvas') !== null");
   const followsTimeline = await evaluate('(' + (async () => {
-    const score = clips["拉一段小提琴"];
-    if (!score || score.fps !== 20 || !Array.isArray(score.drawnCels) || score.drawnCels.length < 9 ||
-        !score.timeline || score.timeline.length / score.fps < 5) return false;
-    const deadline = performance.now() + 4100;
-    let matches = 0, last = -1;
-    while (performance.now() < deadline) {
-      await new Promise(resolve => setTimeout(resolve, 70));
-      const tick = Math.floor((performance.now() - clipStarted) * score.fps / 1000);
-      if (tick < 25 || tick === last) continue;
-      const actual = Math.round(parseFloat(pet.style.backgroundPositionX) * (score.frames - 1) / 100);
-      const allowed = [tick, tick-1, tick-2].map(i => score.timeline[Math.min(i, score.timeline.length-1)]);
-      const legacy = [tick, tick-1, tick-2].map(i => i % score.frames);
-      if (allowed.includes(actual) && !legacy.includes(actual)) {
-        last = tick;
-        if (++matches >= 3) return true;
-      }
+    const score=motionStage.role.actions["拉一段小提琴"];
+    if(score.seconds!==7.05 || score.gesture!=="violin")return false;
+    const ctx=motionStage.canvas.getContext("2d"), marks=new Set(), angles=new Set();
+    for(let i=0;i<12;i++){
+      await new Promise(resolve=>setTimeout(resolve,120));
+      const layers=motionStage.actor.layersAt(performance.now()/1000);
+      const head=layers.find(x=>x.key==="head");angles.add(Math.round(head.a*3));
+      const pixels=ctx.getImageData(0,0,ctx.canvas.width,ctx.canvas.height).data;
+      let hash=0;for(let k=0;k<pixels.length;k+=68)hash=(hash*31+pixels[k])|0;
+      marks.add(hash);
     }
-    return false;
-  }).toString() + ')()');
-  if (!followsTimeline) throw Error("长动作在浏览器中没有按发行包的帧序播放");
+    return marks.size>=8 && angles.size>=5 && motionStage.actor.layersAt(performance.now()/1000).some(v=>v.tex==="fiddlebow" && v.show>.5);
+  }).toString()+')()');
+  if(!followsTimeline)throw Error("浏览器实际画面、运弓或头部没有随动作变化");
   await evaluate("document.querySelector('[data-op=home]').click()");
   const point = await evaluate("(()=>{const b=document.querySelector('#pet').getBoundingClientRect();return{x:b.x+b.width/2,y:b.y+b.height/2}})()");
   await rpc("Input.dispatchMouseEvent", {...point,type:"mousePressed",button:"left",buttons:1,clickCount:1});

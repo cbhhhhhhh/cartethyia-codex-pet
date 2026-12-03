@@ -140,9 +140,9 @@ _ = Timer.scheduledTimer(withTimeInterval: 0.5, repeats: false) { _ in
     host.closeCard()
     check(host.sprite.playClip("提裙行礼") || host.sprite.playClip(host.sprite.clipLibrary!.clips.keys.first!),"play_transition")
     if !NSWorkspace.shared.accessibilityDisplayShouldReduceMotion {
-      check(host.sprite.layer?.sublayers?.contains(where: { $0.animation(forKey:"blend") != nil }) == true,"blend_on_entry")
+      check(qaLayer(host.sprite.clipLayer,"head")?.animation(forKey:"position.entry") != nil && host.sprite.layer?.animation(forKey:"blend")==nil,"articulated_entry_keeps_crisp_head")
       host.sprite.pose("idle")
-      check(host.sprite.layer?.sublayers?.contains(where: { $0.animation(forKey:"blend") != nil }) == true,"blend_on_exit")
+      check(host.sprite.motionBook?.plan?.key=="@idle" && qaLayer(host.sprite.clipLayer,"head")?.animation(forKey:"position.entry") != nil,"articulated_exit_to_empty_idle")
     }
   } else if phase == "actions" {
     host.s.config.notifications = false
@@ -452,7 +452,7 @@ _ = Timer.scheduledTimer(withTimeInterval: 0.5, repeats: false) { _ in
     scene.representedObject = "scene:祈愿水环"
     host.petCommand(scene)
     check(
-      host.sprite.activeScene == .ward && names[host.sprite.row] == "jumping",
+      host.sprite.motionBook?.plan?.key=="@祈愿水环",
       "cartethyia_tide_scene")
     let f0 = NSRect(x: 0, y: 0, width: 1000, height: 800)
     let f1 = NSRect(x: 1000, y: 200, width: 900, height: 550)
@@ -641,16 +641,16 @@ _ = Timer.scheduledTimer(withTimeInterval: 0.5, repeats: false) { _ in
     if let library = host.sprite.clipLibrary, library.clips["牵着线放风筝"] != nil {
       check(
         library.clips.count == 109 && host.sprite.playClip("牵着线放风筝")
-          && (host.sprite.activeClip?.drawnCels.count ?? 0) >= 8, "full_109_action_library_plays_native_clip"
+          && (host.sprite.motionBook?.plan?.first.count ?? 0) >= 100, "full_109_action_library_plays_native_clip"
       )
-      check(host.sprite.clipLayer.animation(forKey: "frames") != nil, "custom_clip_uses_its_frame_rate")
-      let firstRect = host.sprite.clipLayer.presentation()?.contentsRect
+      let head = qaLayer(host.sprite.clipLayer,"head")
+      check(head?.animation(forKey:"position.entry") != nil, "custom_clip_uses_its_frame_rate")
+      let firstPoint=head?.presentation()?.position
       spin(0.36)
-      let nextRect = host.sprite.clipLayer.presentation()?.contentsRect
-      check(nextRect != nil && firstRect != nextRect && (nextRect?.width ?? 1) < 0.05,
-            "compositor_advances_individual_transparent_frames")
+      let nextPoint=head?.presentation()?.position
+      check(nextPoint != nil && firstPoint != nextPoint, "compositor_advances_individual_transparent_layers")
       host.timers(false)
-      check(host.sprite.clipLayer.animation(forKey: "frames") == nil, "hidden_clip_stops_compositor")
+      check(qaLayer(host.sprite.clipLayer,"head")==nil, "hidden_clip_stops_compositor")
       host.timers(true)
     }
     host.stopFlight()

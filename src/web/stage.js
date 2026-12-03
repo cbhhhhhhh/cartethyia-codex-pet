@@ -41,7 +41,7 @@ let state = {},
   heightRows = 9,
   requesting = false;
 const clamp = (a, b, c) => Math.max(b, Math.min(c, a));
-async function api(path, data) {
+async function api(path, data, allowMissing=false) {
   const r = await fetch("/v1/" + path, {
     method: data ? "POST" : "GET",
     headers: {
@@ -51,7 +51,7 @@ async function api(path, data) {
     },
     body: data ? JSON.stringify(data) : undefined,
   });
-  if (!r.ok) throw Error("连接已失效，请从桌宠右键菜单重新打开舞台");
+  if (!r.ok && !(allowMissing && r.status===404)) throw Error("连接已失效，请从桌宠右键菜单重新打开舞台");
   return r;
 }
 const cmd = (op, values = {}) =>
@@ -317,7 +317,7 @@ function frameAt(spec, started, loop, clock=performance.now()) {
 function paintCel(spec, cell) {
   pet.style.backgroundPosition=(spec.frames>1 ? 100*cell/(spec.frames-1) : 0)+"% 0%";
 }
-let clipLoop=false, returning=false;
+let clipLoop=false, returning=false, motionStage=null;
 async function finishVisibleCel() {
   const spec=clips[clipName], anchors=spec?.drawnCels;
   if(!anchors?.length || document.hidden || matchMedia("(prefers-reduced-motion: reduce)").matches)return;
@@ -334,6 +334,7 @@ async function finishVisibleCel() {
   } finally {returning=false;}
 }
 async function selectArt(action) {
+  if(motionStage){motionStage.select(action,Number(state.clipStart)||0,Boolean(state.clipLoop),state.gazeIndex);return;}
   const name=action?.startsWith("clip:") ? action.slice(5) : "";
   const stamp=Number(state.clipStart)||0;
   if(name===clipName && stamp===clipStamp)return;
@@ -532,8 +533,10 @@ async function poll() {
       pet.style.backgroundImage = "url(" + url + ")";
       if (atlas) URL.revokeObjectURL(atlas);
       atlas = url;
-      pack = state.pack;
       clips = await (await api("clips")).json();
+      motionStage?.dispose();motionStage=null;
+      motionStage=await PetStageMotion.load(pet,api);
+      pack = state.pack;
       clipName = "";
     }
     await selectArt(state.action);
@@ -562,6 +565,7 @@ let paintTimer;
 function paint() {
   clearTimeout(paintTimer);
   if (document.hidden) return;
+  if(motionStage){motionStage.paint();return;}
   let delay = 170;
   if (atlas && clipName && clips[clipName]) {
     const spec=clips[clipName];

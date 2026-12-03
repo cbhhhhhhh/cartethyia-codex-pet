@@ -136,6 +136,57 @@ def image_size(file):
     raise ValueError("图片格式无效 " + file.name)
 
 
+def validate_motion(path, meta, clips):
+    directory = path / "motion"
+    if not directory.exists() and "motionFormat" not in meta:
+        return
+    manifest = directory / "rig.json"
+    if directory.is_symlink() or manifest.is_symlink() or not manifest.is_file() or manifest.stat().st_size > 1_048_576:
+        raise ValueError("角色动作描述无效")
+    data = read(manifest)
+    if (meta.get("motionFormat", 1) != 1 or data.get("version") != 1 or data.get("role") != meta["id"]
+            or data.get("canvas") != [288,312] or data.get("headCells") != 12):
+        raise ValueError("角色动作格式不匹配")
+    for key in ("neck","hip","span","upper","lower","leg","accent"):
+        value = data.get(key)
+        if type(value) not in (int,float) or not 0.1 <= value <= 312:
+            raise ValueError("角色关节位置无效")
+    sizes = {}
+    for name in ("body","eyes","props"):
+        file = directory / (name+".webp")
+        if file.is_symlink() or not file.is_file() or file.stat().st_size > 16*1024*1024:
+            raise ValueError("缺少动作绘制素材 " + name)
+        w,h = sizes[name] = image_size(file)
+        if min(w,h) < 1 or w*h > 8_388_608 or (name == "eyes" and w % 12):
+            raise ValueError("动作绘制素材尺寸无效")
+    parts = data["parts"]
+    expected = {"body","head","hair"} | {k+str(i) for k in ("upper","sleeve","hand","thigh","shin") for i in (0,1)}
+    if set(parts) != expected or len(data["objects"]) > 256:
+        raise ValueError("角色关节图层不完整")
+    def region(rect, size):
+        if (not isinstance(rect,list) or len(rect)!=4 or any(type(v) is not int for v in rect)
+                or min(rect[:2])<0 or min(rect[2:])<1 or rect[0]+rect[2]>size[0] or rect[1]+rect[3]>size[1]):
+            raise ValueError("角色纹理区域无效")
+    for desc in parts.values():
+        region(desc["rect"], sizes["body"])
+        if (len(desc["pivot"])!=2 or not all(0<=p<=1 for p in desc["pivot"]) or
+                len(desc["size"])!=2 or not all(.1<=v<=400 for v in desc["size"]) or not -180<=desc["artAngle"]<=180):
+            raise ValueError("角色关节锚点无效")
+    for name,rect in data["objects"].items():
+        role_id(name)
+        if name in parts: raise ValueError("道具与图层重名")
+        region(rect,sizes["props"])
+    actions=data["actions"]
+    if len(actions)>420 or set(clips)!={k for k in actions if not k.startswith("@")} or "@idle" not in actions:
+        raise ValueError("动作目录与关节表不一致")
+    for item in actions.values():
+        if (not re.fullmatch("[A-Za-z]{1,24}",item["gesture"]) or not isinstance(item.get("style"),str)
+                or len(item["style"])>24 or not .5<=item["seconds"]<=30 or type(item["ordinal"]) is not int
+                or not isinstance(item["props"],list) or len(item["props"])>3 or set(item["props"])-data["objects"].keys()):
+            raise ValueError("动作节拍或道具无效")
+
+
+
 def validate(path):
     m = metadata(path)
     pet = read(path/"pet.json")
@@ -190,6 +241,7 @@ def validate(path):
             raise ValueError("缺少休息动作")
     if any(v not in clips for v in m.get("actionAliases",{}).values()):
         raise ValueError("动作别名错误")
+    validate_motion(path,m,clips)
     return m
 
 

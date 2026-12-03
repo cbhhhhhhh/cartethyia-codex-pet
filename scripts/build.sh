@@ -23,11 +23,11 @@ chmod +x "$app/Resources/configure-app.sh"
 for file in src/*.py; do [[ "$file" == src/chat.py || "$file" == src/win_credentials.py ]] || cp "$file" "$app/Resources/"; done
 cp src/api-prices.json "$app/Resources/"
 mkdir "$app/Resources/web"
-cp src/web/{index.html,stage.js,stage.css} "$app/Resources/web/"
+cp src/web/{index.html,stage.js,stage.css,phrases.js,motion.js,motion-stage.js} "$app/Resources/web/"
 python3 - "$app/Info.plist" <<'PY'
 import plistlib,sys
 with open(sys.argv[1],'wb') as f:
- plistlib.dump(dict(CFBundleIdentifier='local.cartethyia.petplus',CFBundleName='Codex Pet Plus',CFBundleExecutable='Companion',CFBundlePackageType='APPL',CFBundleShortVersionString='0.3.1',CFBundleVersion='10',LSMinimumSystemVersion='27.2',CFBundleInfoDictionaryVersion='6.0',CFBundleDisplayName='Codex Pet Plus',CFBundleIconFile='Cartethyia.icns',CFBundleIconName='Cartethyia',NSMicrophoneUsageDescription='按住话筒时在本机识别语音。',NSSpeechRecognitionUsageDescription='将语音在本机转换为对话草稿。',LSUIElement=True,NSHighResolutionCapable=True),f)
+ plistlib.dump(dict(CFBundleIdentifier='local.cartethyia.petplus',CFBundleName='Codex Pet Plus',CFBundleExecutable='Companion',CFBundlePackageType='APPL',CFBundleShortVersionString='0.3.2',CFBundleVersion='11',LSMinimumSystemVersion='27.2',CFBundleInfoDictionaryVersion='6.0',CFBundleDisplayName='Codex Pet Plus',CFBundleIconFile='Cartethyia.icns',CFBundleIconName='Cartethyia',NSMicrophoneUsageDescription='按住话筒时在本机识别语音。',NSSpeechRecognitionUsageDescription='将语音在本机转换为对话草稿。',LSUIElement=True,NSHighResolutionCapable=True),f)
 PY
 codesign --force --sign - "$stage/Codex Pet Plus.app"
 codesign --verify --deep --strict "$stage/Codex Pet Plus.app"
