@@ -1,0 +1,37 @@
+[
+  {
+    "actions" : 109,
+    "id" : "cartethyia",
+    "maximumRequestMs" : 61.147416708990932
+  },
+  {
+    "actions" : 109,
+    "id" : "lily",
+    "maximumRequestMs" : 63.911500037647784
+  },
+  {
+    "actions" : 96,
+    "id" : "phrolova",
+    "maximumRequestMs" : 48.875958425924182
+  },
+  {
+    "actions" : 96,
+    "id" : "phoebe",
+    "maximumRequestMs" : 42.283124988898635
+  },
+  {
+    "actions" : 96,
+    "id" : "denia",
+    "maximumRequestMs" : 39.932166691869497
+  },
+  {
+    "actions" : 96,
+    "id" : "shorekeeper",
+    "maximumRequestMs" : 51.009791670367122
+  },
+  {
+    "actions" : 96,
+    "id" : "sigrika",
+    "maximumRequestMs" : 42.555416701361537
+  }
+]

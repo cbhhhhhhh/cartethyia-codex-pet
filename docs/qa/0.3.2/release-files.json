@@ -1,0 +1,42 @@
+{
+  "Codex-Pet-Plus-0.3.2-macOS-arm64.dmg": {
+    "bytes": 305266084,
+    "sha256": "7b578bab9026e87869c778264d1aeef92826cbfd8a026ed237c0560e5967368b"
+  },
+  "Codex-Pet-Plus-0.3.2-motion-artwork.zip": {
+    "bytes": 51460983,
+    "sha256": "d1581a937fa365c8a308733e498dd8fe3c3d73a3f835c3109d789c686bac5efc"
+  },
+  "Codex-Pet-Plus-0.3.2-pose-catalog.zip": {
+    "bytes": 71452641,
+    "sha256": "a0dd337fe21244175688c2e77dc6b4e58a49ed9d09dd94b39c2a10c657b2a383"
+  },
+  "cartethyia-1.2.1.petpack": {
+    "bytes": 123414147,
+    "sha256": "693c7a28534f680e29ea2d5681b81c8a71fece2b387e9a6308b0fccbcdc8de84"
+  },
+  "denia-1.1.1.petpack": {
+    "bytes": 83081030,
+    "sha256": "8b70d8217b8382b5de2c2e829f8e147facc760de2878960b8e4462823ac870fe"
+  },
+  "lily-1.2.1.petpack": {
+    "bytes": 151269989,
+    "sha256": "f9a24bba7a26f218e48a09fbf2c8defb00faa6ca6f41565391c857b9983c9fb8"
+  },
+  "phoebe-1.1.1.petpack": {
+    "bytes": 101213459,
+    "sha256": "812a15aa4c25e646d5c2d806f420644cc8bc59be44b69f79925b4831712e97de"
+  },
+  "phrolova-1.1.1.petpack": {
+    "bytes": 76769641,
+    "sha256": "3d0e916676a389c267d15983fb35aaddda99a8167ad721a9b27ff88638cb79e0"
+  },
+  "shorekeeper-1.1.1.petpack": {
+    "bytes": 76773035,
+    "sha256": "e2082afb06cbd691a88ad2b3b89642de9526b851656b68aa87061c7b6f867600"
+  },
+  "sigrika-1.1.1.petpack": {
+    "bytes": 105082916,
+    "sha256": "560246f4bbe377a95aa31ac9242a23c4c0032c3b9454568899af3fa871d50e53"
+  }
+}

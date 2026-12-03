@@ -147,6 +147,26 @@ try {
     return marks.size>=8 && angles.size>=5 && motionStage.actor.layersAt(performance.now()/1000).some(v=>v.tex==="fiddlebow" && v.show>.5);
   }).toString()+')()');
   if(!followsTimeline)throw Error("浏览器实际画面、运弓或头部没有随动作变化");
+  const armsDrawn = await evaluate('(' + (() => {
+    const stage=motionStage,grid=stage.role.armCels,ctx=stage.canvas.getContext("2d");
+    if(!grid || grid.count!==197 || ["upper0","forearm0","hand0"].some(k=>stage.role.parts[k]))return false;
+    const original=ctx.drawImage,initial=stage.actor.layersAt,observed=[];
+    const poses=initial.call(stage.actor,stage.actor.state.start+3.2);
+    try{
+      stage.actor.layersAt=()=>poses;
+      ctx.drawImage=function(image,...args){
+        const side=["arm0","arm1"].find(k=>stage.images[k]===image);
+        if(side)observed.push({side,rect:args.slice(0,4)});
+        return original.call(this,image,...args);
+      };
+      stage.paint();
+    }finally{stage.actor.layersAt=initial;ctx.drawImage=original;}
+    return observed.length===2 && observed.every(({side,rect})=>{
+      const cel=poses.find(p=>p.key===side).cel,[,,w,h]=stage.role.parts[side].rect;
+      return rect.toString()===[(cel%grid.columns)*w,Math.floor(cel/grid.columns)*h,w,h].toString();
+    });
+  }).toString()+')()');
+  if(!armsDrawn)throw Error("网页舞台的整臂纹理格与实际画面不一致");
   await evaluate("document.querySelector('[data-op=home]').click()");
   const point = await evaluate("(()=>{const b=document.querySelector('#pet').getBoundingClientRect();return{x:b.x+b.width/2,y:b.y+b.height/2}})()");
   await rpc("Input.dispatchMouseEvent", {...point,type:"mousePressed",button:"left",buttons:1,clickCount:1});
@@ -171,6 +191,7 @@ try {
   if(!rebound) throw Error("浏览器舞台画圈后未观察到侧墙反弹");
   const checks = {
     sprite: true,
+    complete_arms_use_correct_painted_cells: armsDrawn,
     ordinary_text_only: true,
     selected_gallery_illustration: true,
     circle_rebounds: rebound,

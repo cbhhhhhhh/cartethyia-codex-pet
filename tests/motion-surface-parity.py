@@ -14,6 +14,15 @@ parser.add_argument("output",type=Path)
 args=parser.parse_args()
 result={"source":"ScreenCaptureKit, isolated first-party AppKit window","roles":{}}
 failed=[]
+def hit_overlap(tile,mask):
+    small=cv2.resize(tile.astype(np.float32),(mask.shape[1],mask.shape[0]),interpolation=cv2.INTER_AREA)
+    background=np.median(small[:3],axis=(0,1))
+    painted=np.max(abs(small-background),axis=2)>15
+    near_paint=cv2.dilate(painted.astype(np.uint8),np.ones((3,3),np.uint8)).astype(bool)
+    near_mask=cv2.dilate(mask.astype(np.uint8),np.ones((3,3),np.uint8)).astype(bool)
+    return dict(visibleMatch=round(float((mask & near_paint).sum()/max(1,mask.sum())),5),
+                coverage=round(float((painted & near_mask).sum()/max(1,painted.sum())),5))
+
 for role in roles:
     image=np.array(Image.open(args.screenshots/(role+".png")).convert("RGB"),dtype=np.int16)
     height,width=image.shape[:2]
@@ -43,16 +52,12 @@ for role in roles:
     # independently with the visible pixels from each arms-only WindowServer tile.
     for col in (2,3):
         mask=np.asarray(Image.open(args.screenshots/f"{role}-{col}.pgm"))>128
-        tile=reference[:,col*w:(col+1)*w]
-        small=cv2.resize(tile.astype(np.float32),(mask.shape[1],mask.shape[0]),interpolation=cv2.INTER_AREA)
-        background=np.median(small[:3],axis=(0,1))
-        painted=np.max(abs(small-background),axis=2)>15
-        near_paint=cv2.dilate(painted.astype(np.uint8),np.ones((3,3),np.uint8)).astype(bool)
-        near_mask=cv2.dilate(mask.astype(np.uint8),np.ones((3,3),np.uint8)).astype(bool)
-        precision=float((mask & near_paint).sum()/max(1,mask.sum()))
-        recall=float((painted & near_mask).sum()/max(1,painted.sum()))
+        states={state:hit_overlap(image[row*h:(row+1)*h,col*w:(col+1)*w],mask)
+                for row,state in enumerate(("held","runningKeyframe"))}
+        precision=min(v["visibleMatch"] for v in states.values())
+        recall=min(v["coverage"] for v in states.values())
         result.setdefault("hitRegions",{}).setdefault(role,[]).append(dict(
-            pose=col,visibleMatch=round(precision,5),coverage=round(recall,5),targetPixels=int(mask.sum())))
+            pose=col,visibleMatch=precision,coverage=recall,states=states,targetPixels=int(mask.sum())))
         if min(precision,recall)<.985:failed.append((role,"hit region",col,precision,recall))
 result["passed"]=not failed
 result["comparisons"]=sum(len(v) for v in result["roles"].values())

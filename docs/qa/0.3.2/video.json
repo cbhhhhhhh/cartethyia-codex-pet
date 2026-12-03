@@ -1,0 +1,57 @@
+{
+  "seven-companions.mp4": {
+    "avg_frame_rate": "60/1",
+    "distinctDecodedFrames": 462,
+    "duration": "7.700000",
+    "height": 800,
+    "longestConsecutiveIdenticalFrames": 1,
+    "nb_frames": "462",
+    "sha256": "52fec722675e79731e8bf4e3b404ee39fb72042ba83cc12cefdf10c83ccf48a7",
+    "source": "Native MotionPlan drawing sampled at 60 Hz",
+    "width": 1120
+  },
+  "violin-and-handoff.mp4": {
+    "avg_frame_rate": "60/1",
+    "distinctDecodedFrames": 1083,
+    "duration": "18.050000",
+    "height": 650,
+    "longestConsecutiveIdenticalFrames": 1,
+    "nb_frames": "1083",
+    "sha256": "b0e38929513ca62b886d52fc6de00dce91a5ac0398c9de3c7b4d403064e2e0c5",
+    "source": "Native MotionPlan drawing sampled at 60 Hz",
+    "width": 680
+  },
+  "window-limbs.mp4": {
+    "avg_frame_rate": "516000/9991",
+    "distinctDecodedFrames": 860,
+    "duration": "16.651667",
+    "height": 650,
+    "longestConsecutiveIdenticalFrames": 1,
+    "nb_frames": "860",
+    "sha256": "7805dc5c7dd3908a3e05b256f1fcd273c443ac79875ccf3fc5d55a6a0fa2f31c",
+    "source": "ScreenCaptureKit recording of the release AppKit window, original variable presentation timestamps",
+    "width": 680
+  },
+  "window-seven.mp4": {
+    "avg_frame_rate": "55680/971",
+    "distinctDecodedFrames": 464,
+    "duration": "8.091667",
+    "height": 800,
+    "longestConsecutiveIdenticalFrames": 1,
+    "nb_frames": "464",
+    "sha256": "76ed03e56e91ee3aa45cb4c1a7c6f93358ec1f9a3ea45fd50eb80a34b7285f7a",
+    "source": "ScreenCaptureKit recording of the release AppKit window, original variable presentation timestamps",
+    "width": 1120
+  },
+  "window-violin.mp4": {
+    "avg_frame_rate": "23832/455",
+    "distinctDecodedFrames": 993,
+    "duration": "18.958333",
+    "height": 650,
+    "longestConsecutiveIdenticalFrames": 1,
+    "nb_frames": "993",
+    "sha256": "591f1f2e62dbb79f811929373984cf403661b4019ec0ac2822ebb54d4486384b",
+    "source": "ScreenCaptureKit recording of the release AppKit window, original variable presentation timestamps",
+    "width": 680
+  }
+}

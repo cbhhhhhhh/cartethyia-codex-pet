@@ -1,0 +1,58 @@
+{
+  "cartethyia": {
+    "arm0.webp": "a14e8780ed56fad9c504bd33d5b0dfac141ca036ad5d7c3a584b9a77f8782910",
+    "arm1.webp": "b2686dc0d42fde0037590109bfe8d4a196ab1d6262704653631b4817f4ac6bfc",
+    "body.webp": "05ad5d88179cd1f387c5b22d92beaef014f9015dd0d120d0548e236faf8f0c7d",
+    "eyes.webp": "58dfdf96adb962b04d95fff1aecc43f0f880991ae82fa7c748a55df30ad41085",
+    "props.webp": "5dfa0d1adfcc9ef491cd8686f915686363b22163bce57f4b5535338defc336ee",
+    "rig.json": "d10724d05f26cefd0448dc712f9140c6e65660d14701a427ea259bc7a39c640a"
+  },
+  "denia": {
+    "arm0.webp": "009b24cdd2ef9e3598ac73ed3ab3b7047fe5eed7dc76d7cb8466aaeff0c41b31",
+    "arm1.webp": "170a33c3cb52684bad7cdc9bd4ffda9455aa842dad696c6404f1c120e7ce1d9a",
+    "body.webp": "bbce0c1bac665ab4eb394a97774a7003afe12dac292d97ad93dc92d2e40f083e",
+    "eyes.webp": "7f8bcaad43d328847845e73fac9ea7129dd142e9af5231f8d367578c86082164",
+    "props.webp": "a0b6b0c4a8c562247325ee70b7b680ce0f6e818c95e3d8aa7b2a4ffcb40242ff",
+    "rig.json": "efd60ebd59b79ade4dbd45970e1689113893f3b34aa76b273663c49c2f82ec4e"
+  },
+  "lily": {
+    "arm0.webp": "fc4c0ba5a874f209df626fef04ad3138ccf97eb144699f301102e0b3e9c22223",
+    "arm1.webp": "b15d1a370fbcbdf1f623aedb1599ecb749342e2ab39aab23cc726561ef63c36b",
+    "body.webp": "bd56ad550f530cd54a32143d3eec375854bb9353b9bd7289c4eff170fa947834",
+    "eyes.webp": "a27d5144906f535c565c467db11182aec50e35e94baf9f691c2858d6f84ba993",
+    "props.webp": "f01db9e1531e60c667edbacc965972a5b6d440e4f3e576014be23253cdd6673a",
+    "rig.json": "4a221a05aba60011821cc4f8820ff37f06be6c7c017a545be4ea1ab374463056"
+  },
+  "phoebe": {
+    "arm0.webp": "c5e4638e2178a1f71322428ebf666b0353f534f7d0943867a3e5a6b7ae83f6c7",
+    "arm1.webp": "bf35b237a210b2d8a929b4dd17808d1d0f12ad234c08bcebaab9109786a77d72",
+    "body.webp": "8476bcafce56bb514478942fe174b2ea1bcce933138e9c6a0d965f918fea251c",
+    "eyes.webp": "58c559599a8853439a2ff2f60aff07e0cb9689b8b726907d166d9588ff60e0de",
+    "props.webp": "2f735469fc1e65543631662e2bd0528873c0247aea4643b4090746fa2dad58fc",
+    "rig.json": "4edd15a83b86e77afd4a72016233cc11bbdcb50770a05b120993c27269775558"
+  },
+  "phrolova": {
+    "arm0.webp": "967bbb7df63982d9ce748425dbae605a3ed3034516621bf73476f16392b81c41",
+    "arm1.webp": "d48f01fe26e5659c38995966e359556062b5ab33a84fc17cf7f8efc73e05c776",
+    "body.webp": "1d90b8903080f4a3c6e2f06470e098e504f6d400c6d357d47feb685665b7dddc",
+    "eyes.webp": "6d368c849a65483cd7227ce5775160eaab3f9ab794585954ed8fccd95fd6cc01",
+    "props.webp": "a41a666d89246754c332f222a4551c6006b2da2c6b009b96ec86adf6bd0c8e9f",
+    "rig.json": "f5d653a22b68be6a192f7bc2fb8d68ebd425fc9c34bb2baa0d32ced2ce309fbb"
+  },
+  "shorekeeper": {
+    "arm0.webp": "5bd2313c9f08dd178d17f9cf1487eeafdf101de86dd517b2edc7c33c1c7eb31b",
+    "arm1.webp": "7e133f458c85b613df4efe132f37a3835923ce714a0bf7c5740ffd1ddc41f2b7",
+    "body.webp": "04babfa57b6d84639c8c2f704a6350c48aeef6617f42648f411d8895003231ed",
+    "eyes.webp": "3a0506ada68211d8ff4a136d2f67627932f35711e197bfa1ea3edd59355d31ea",
+    "props.webp": "7f6ff014e1cc011e433fb831a408a4c38a069096a93e879c0bdd2bb68425270e",
+    "rig.json": "cfb1010818d6d9ca9ee591429b8f282f012ddb3c8fed1e97b4cddff285e6cae7"
+  },
+  "sigrika": {
+    "arm0.webp": "0f41c4250e54d8a88bc0e8b175edb72b31253a8d8bb879834b5e5cf81035758c",
+    "arm1.webp": "a9284e298a1a18f84bd258347afd827235da6b9caf7f99f05ad706a591f7bfd5",
+    "body.webp": "370c776d126a2968ef14c1751d30fe1b01fe56186a6a4a419234c9a9987740e9",
+    "eyes.webp": "517f2897d79f97136a00b2ba78094698920f80393edbe847734b54b5372c4027",
+    "props.webp": "a9a9a283e78f5d6dae1709794eed6e44c6a7c33273fcc216ee3c9b01f0c2475f",
+    "rig.json": "86ce796a962fc92e4307d551058a62d99757539a597e9750aa0b0a8f876ff7db"
+  }
+}

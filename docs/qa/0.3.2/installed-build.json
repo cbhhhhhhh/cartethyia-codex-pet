@@ -1,0 +1,27 @@
+{
+  "adHocSigned": true,
+  "architecture": "arm64",
+  "build": "13",
+  "bundleIdentifier": "local.cartethyia.petplus",
+  "bundledMotionSHA256": {
+    "cartethyia": {
+      "arm0.webp": "a14e8780ed56fad9c504bd33d5b0dfac141ca036ad5d7c3a584b9a77f8782910",
+      "arm1.webp": "b2686dc0d42fde0037590109bfe8d4a196ab1d6262704653631b4817f4ac6bfc",
+      "body.webp": "05ad5d88179cd1f387c5b22d92beaef014f9015dd0d120d0548e236faf8f0c7d",
+      "eyes.webp": "58dfdf96adb962b04d95fff1aecc43f0f880991ae82fa7c748a55df30ad41085",
+      "props.webp": "5dfa0d1adfcc9ef491cd8686f915686363b22163bce57f4b5535338defc336ee",
+      "rig.json": "d10724d05f26cefd0448dc712f9140c6e65660d14701a427ea259bc7a39c640a"
+    },
+    "lily": {
+      "arm0.webp": "fc4c0ba5a874f209df626fef04ad3138ccf97eb144699f301102e0b3e9c22223",
+      "arm1.webp": "b15d1a370fbcbdf1f623aedb1599ecb749342e2ab39aab23cc726561ef63c36b",
+      "body.webp": "bd56ad550f530cd54a32143d3eec375854bb9353b9bd7289c4eff170fa947834",
+      "eyes.webp": "a27d5144906f535c565c467db11182aec50e35e94baf9f691c2858d6f84ba993",
+      "props.webp": "f01db9e1531e60c667edbacc965972a5b6d440e4f3e576014be23253cdd6673a",
+      "rig.json": "4a221a05aba60011821cc4f8820ff37f06be6c7c017a545be4ea1ab374463056"
+    }
+  },
+  "cdhash": "e5b0991bc6a12115463ac7e8e8eede2e09a06165",
+  "strictSignatureVerified": true,
+  "version": "0.3.2"
+}

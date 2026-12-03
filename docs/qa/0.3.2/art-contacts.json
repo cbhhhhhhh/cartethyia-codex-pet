@@ -1,0 +1,366 @@
+{
+  "cartethyia": {
+    "thigh0/joint": {
+      "centreAlpha": 255,
+      "minimumAlphaAtOneDesignPixel": 255
+    },
+    "shin0/joint": {
+      "centreAlpha": 255,
+      "minimumAlphaAtOneDesignPixel": 255
+    },
+    "shin0/end": {
+      "centreAlpha": 255,
+      "minimumAlphaAtOneDesignPixel": 255
+    },
+    "foot0/joint": {
+      "centreAlpha": 255,
+      "minimumAlphaAtOneDesignPixel": 255
+    },
+    "foot0/toe": {
+      "paintedAxisDegreesFromForward": -0.033
+    },
+    "thigh1/joint": {
+      "centreAlpha": 255,
+      "minimumAlphaAtOneDesignPixel": 255
+    },
+    "shin1/joint": {
+      "centreAlpha": 255,
+      "minimumAlphaAtOneDesignPixel": 255
+    },
+    "shin1/end": {
+      "centreAlpha": 255,
+      "minimumAlphaAtOneDesignPixel": 255
+    },
+    "foot1/joint": {
+      "centreAlpha": 255,
+      "minimumAlphaAtOneDesignPixel": 255
+    },
+    "foot1/toe": {
+      "paintedAxisDegreesFromForward": -0.013
+    },
+    "arm0": {
+      "wholeIllustrationCels": 197,
+      "connectedSitesPerCel": 33,
+      "minimumCentreAlpha": 255,
+      "minimumGraspPatchAlpha": 255
+    },
+    "arm1": {
+      "wholeIllustrationCels": 197,
+      "connectedSitesPerCel": 33,
+      "minimumCentreAlpha": 255,
+      "minimumGraspPatchAlpha": 255
+    }
+  },
+  "lily": {
+    "thigh0/joint": {
+      "centreAlpha": 255,
+      "minimumAlphaAtOneDesignPixel": 255
+    },
+    "shin0/joint": {
+      "centreAlpha": 255,
+      "minimumAlphaAtOneDesignPixel": 255
+    },
+    "shin0/end": {
+      "centreAlpha": 255,
+      "minimumAlphaAtOneDesignPixel": 255
+    },
+    "foot0/joint": {
+      "centreAlpha": 255,
+      "minimumAlphaAtOneDesignPixel": 255
+    },
+    "foot0/toe": {
+      "paintedAxisDegreesFromForward": -0.209
+    },
+    "thigh1/joint": {
+      "centreAlpha": 255,
+      "minimumAlphaAtOneDesignPixel": 255
+    },
+    "shin1/joint": {
+      "centreAlpha": 255,
+      "minimumAlphaAtOneDesignPixel": 255
+    },
+    "shin1/end": {
+      "centreAlpha": 255,
+      "minimumAlphaAtOneDesignPixel": 255
+    },
+    "foot1/joint": {
+      "centreAlpha": 255,
+      "minimumAlphaAtOneDesignPixel": 255
+    },
+    "foot1/toe": {
+      "paintedAxisDegreesFromForward": -0.008
+    },
+    "arm0": {
+      "wholeIllustrationCels": 197,
+      "connectedSitesPerCel": 33,
+      "minimumCentreAlpha": 255,
+      "minimumGraspPatchAlpha": 255
+    },
+    "arm1": {
+      "wholeIllustrationCels": 197,
+      "connectedSitesPerCel": 33,
+      "minimumCentreAlpha": 255,
+      "minimumGraspPatchAlpha": 255
+    }
+  },
+  "phrolova": {
+    "thigh0/joint": {
+      "centreAlpha": 255,
+      "minimumAlphaAtOneDesignPixel": 255
+    },
+    "shin0/joint": {
+      "centreAlpha": 255,
+      "minimumAlphaAtOneDesignPixel": 255
+    },
+    "shin0/end": {
+      "centreAlpha": 255,
+      "minimumAlphaAtOneDesignPixel": 255
+    },
+    "foot0/joint": {
+      "centreAlpha": 255,
+      "minimumAlphaAtOneDesignPixel": 255
+    },
+    "foot0/toe": {
+      "paintedAxisDegreesFromForward": 0.1
+    },
+    "thigh1/joint": {
+      "centreAlpha": 255,
+      "minimumAlphaAtOneDesignPixel": 255
+    },
+    "shin1/joint": {
+      "centreAlpha": 255,
+      "minimumAlphaAtOneDesignPixel": 255
+    },
+    "shin1/end": {
+      "centreAlpha": 255,
+      "minimumAlphaAtOneDesignPixel": 255
+    },
+    "foot1/joint": {
+      "centreAlpha": 255,
+      "minimumAlphaAtOneDesignPixel": 255
+    },
+    "foot1/toe": {
+      "paintedAxisDegreesFromForward": 0.031
+    },
+    "arm0": {
+      "wholeIllustrationCels": 197,
+      "connectedSitesPerCel": 33,
+      "minimumCentreAlpha": 255,
+      "minimumGraspPatchAlpha": 255
+    },
+    "arm1": {
+      "wholeIllustrationCels": 197,
+      "connectedSitesPerCel": 33,
+      "minimumCentreAlpha": 255,
+      "minimumGraspPatchAlpha": 255
+    }
+  },
+  "phoebe": {
+    "thigh0/joint": {
+      "centreAlpha": 255,
+      "minimumAlphaAtOneDesignPixel": 255
+    },
+    "shin0/joint": {
+      "centreAlpha": 255,
+      "minimumAlphaAtOneDesignPixel": 255
+    },
+    "shin0/end": {
+      "centreAlpha": 255,
+      "minimumAlphaAtOneDesignPixel": 255
+    },
+    "foot0/joint": {
+      "centreAlpha": 255,
+      "minimumAlphaAtOneDesignPixel": 255
+    },
+    "foot0/toe": {
+      "paintedAxisDegreesFromForward": -0.003
+    },
+    "thigh1/joint": {
+      "centreAlpha": 255,
+      "minimumAlphaAtOneDesignPixel": 255
+    },
+    "shin1/joint": {
+      "centreAlpha": 255,
+      "minimumAlphaAtOneDesignPixel": 255
+    },
+    "shin1/end": {
+      "centreAlpha": 255,
+      "minimumAlphaAtOneDesignPixel": 255
+    },
+    "foot1/joint": {
+      "centreAlpha": 255,
+      "minimumAlphaAtOneDesignPixel": 255
+    },
+    "foot1/toe": {
+      "paintedAxisDegreesFromForward": -0.037
+    },
+    "arm0": {
+      "wholeIllustrationCels": 197,
+      "connectedSitesPerCel": 33,
+      "minimumCentreAlpha": 255,
+      "minimumGraspPatchAlpha": 255
+    },
+    "arm1": {
+      "wholeIllustrationCels": 197,
+      "connectedSitesPerCel": 33,
+      "minimumCentreAlpha": 255,
+      "minimumGraspPatchAlpha": 255
+    }
+  },
+  "denia": {
+    "thigh0/joint": {
+      "centreAlpha": 255,
+      "minimumAlphaAtOneDesignPixel": 255
+    },
+    "shin0/joint": {
+      "centreAlpha": 255,
+      "minimumAlphaAtOneDesignPixel": 255
+    },
+    "shin0/end": {
+      "centreAlpha": 255,
+      "minimumAlphaAtOneDesignPixel": 255
+    },
+    "foot0/joint": {
+      "centreAlpha": 255,
+      "minimumAlphaAtOneDesignPixel": 255
+    },
+    "foot0/toe": {
+      "paintedAxisDegreesFromForward": 0.384
+    },
+    "thigh1/joint": {
+      "centreAlpha": 255,
+      "minimumAlphaAtOneDesignPixel": 255
+    },
+    "shin1/joint": {
+      "centreAlpha": 255,
+      "minimumAlphaAtOneDesignPixel": 255
+    },
+    "shin1/end": {
+      "centreAlpha": 255,
+      "minimumAlphaAtOneDesignPixel": 255
+    },
+    "foot1/joint": {
+      "centreAlpha": 255,
+      "minimumAlphaAtOneDesignPixel": 255
+    },
+    "foot1/toe": {
+      "paintedAxisDegreesFromForward": -0.238
+    },
+    "arm0": {
+      "wholeIllustrationCels": 197,
+      "connectedSitesPerCel": 33,
+      "minimumCentreAlpha": 255,
+      "minimumGraspPatchAlpha": 255
+    },
+    "arm1": {
+      "wholeIllustrationCels": 197,
+      "connectedSitesPerCel": 33,
+      "minimumCentreAlpha": 255,
+      "minimumGraspPatchAlpha": 255
+    }
+  },
+  "shorekeeper": {
+    "thigh0/joint": {
+      "centreAlpha": 255,
+      "minimumAlphaAtOneDesignPixel": 255
+    },
+    "shin0/joint": {
+      "centreAlpha": 255,
+      "minimumAlphaAtOneDesignPixel": 255
+    },
+    "shin0/end": {
+      "centreAlpha": 255,
+      "minimumAlphaAtOneDesignPixel": 255
+    },
+    "foot0/joint": {
+      "centreAlpha": 255,
+      "minimumAlphaAtOneDesignPixel": 255
+    },
+    "foot0/toe": {
+      "paintedAxisDegreesFromForward": -0.048
+    },
+    "thigh1/joint": {
+      "centreAlpha": 255,
+      "minimumAlphaAtOneDesignPixel": 255
+    },
+    "shin1/joint": {
+      "centreAlpha": 255,
+      "minimumAlphaAtOneDesignPixel": 255
+    },
+    "shin1/end": {
+      "centreAlpha": 255,
+      "minimumAlphaAtOneDesignPixel": 255
+    },
+    "foot1/joint": {
+      "centreAlpha": 255,
+      "minimumAlphaAtOneDesignPixel": 255
+    },
+    "foot1/toe": {
+      "paintedAxisDegreesFromForward": 0.05
+    },
+    "arm0": {
+      "wholeIllustrationCels": 197,
+      "connectedSitesPerCel": 33,
+      "minimumCentreAlpha": 255,
+      "minimumGraspPatchAlpha": 255
+    },
+    "arm1": {
+      "wholeIllustrationCels": 197,
+      "connectedSitesPerCel": 33,
+      "minimumCentreAlpha": 255,
+      "minimumGraspPatchAlpha": 255
+    }
+  },
+  "sigrika": {
+    "thigh0/joint": {
+      "centreAlpha": 255,
+      "minimumAlphaAtOneDesignPixel": 255
+    },
+    "shin0/joint": {
+      "centreAlpha": 255,
+      "minimumAlphaAtOneDesignPixel": 255
+    },
+    "shin0/end": {
+      "centreAlpha": 255,
+      "minimumAlphaAtOneDesignPixel": 255
+    },
+    "foot0/joint": {
+      "centreAlpha": 255,
+      "minimumAlphaAtOneDesignPixel": 255
+    },
+    "foot0/toe": {
+      "paintedAxisDegreesFromForward": 0.043
+    },
+    "thigh1/joint": {
+      "centreAlpha": 255,
+      "minimumAlphaAtOneDesignPixel": 255
+    },
+    "shin1/joint": {
+      "centreAlpha": 255,
+      "minimumAlphaAtOneDesignPixel": 255
+    },
+    "shin1/end": {
+      "centreAlpha": 255,
+      "minimumAlphaAtOneDesignPixel": 255
+    },
+    "foot1/joint": {
+      "centreAlpha": 255,
+      "minimumAlphaAtOneDesignPixel": 255
+    },
+    "foot1/toe": {
+      "paintedAxisDegreesFromForward": -0.157
+    },
+    "arm0": {
+      "wholeIllustrationCels": 197,
+      "connectedSitesPerCel": 33,
+      "minimumCentreAlpha": 255,
+      "minimumGraspPatchAlpha": 255
+    },
+    "arm1": {
+      "wholeIllustrationCels": 197,
+      "connectedSitesPerCel": 33,
+      "minimumCentreAlpha": 255,
+      "minimumGraspPatchAlpha": 255
+    }
+  }
+}

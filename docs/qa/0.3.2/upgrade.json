@@ -1,0 +1,21 @@
+{
+  "original 0.3.1 bundle": true,
+  "original GUI and broker run": true,
+  "DMG installation layout and version": true,
+  "DMG signature verification": true,
+  "only two full packs in DMG": true,
+  "offline catalog lists five optional downloads": true,
+  "upgrade GUI and local broker run": true,
+  "upgrade role settings and mapping preserved": true,
+  "upgrade separate histories and memories preserved": true,
+  "rollback GUI and local broker run": true,
+  "rollback role settings and mapping preserved": true,
+  "rollback separate histories and memories preserved": true,
+  "second upgrade GUI and local broker run": true,
+  "second upgrade role settings and mapping preserved": true,
+  "second upgrade separate histories and memories preserved": true,
+  "registration kept original Codex backup": true,
+  "uninstall limited to disposable app": true,
+  "uninstall removed program and fixture support": true,
+  "Codex config and unrelated pet restored": true
+}

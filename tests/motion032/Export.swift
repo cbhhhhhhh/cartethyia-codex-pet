@@ -34,11 +34,23 @@ func exportPerformance(_ output:URL, single:Bool, actors:[Sprite], titles:[Strin
   guard let pool=adapter.pixelBufferPool else{throw NSError(domain:"Pixel buffer pool",code:1)}
   for frame in 0..<Int((length*60).rounded()){
     let time=Double(frame)/60
+    // A standalone MotionBook has no Host timer to resume idle after a one-shot.
+    for i in actors.indices {
+      guard let book=actors[i].motionBook, let plan=book.plan, !plan.loop else { continue }
+      let end=plan.start+plan.first.seconds
+      if base+time >= end {
+        guard book.cue("@idle",loop:true,at:end) != nil else {throw NSError(domain:"Resume idle",code:1)}
+        subtitles[i]="空手待机"
+      }
+    }
     while next<events.count && time+0.000001>=events[next].0{
       let (when,index)=events[next]
       for i in actors.indices {
         let key=index<0 ? "@idle":cues[i][index]
-        guard actors[i].motionBook!.cue(key,loop:index<0,at:base+when) != nil else{throw NSError(domain:key,code:1)}
+        let book=actors[i].motionBook!
+        if index>=0 || book.plan?.key != key {
+          guard book.cue(key,loop:index<0,at:base+when) != nil else{throw NSError(domain:key,code:1)}
+        }
         subtitles[i]=index<0 ? "空手待机":key
       }
       next+=1

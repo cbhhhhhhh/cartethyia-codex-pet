@@ -58,6 +58,13 @@ func snapshot(_ label: String) {
         .appendingPathComponent("pet-preview-" + label + ".png"))
   }
 }
+func waitForTestBroker() {
+  _ = wait {host.process?.isRunning == true}
+  host.stageReady = false
+  host.send(["op":"web-open","open":false])
+  _ = wait {host.stageReady}
+  check(host.stageReady,"isolated_broker_responds")
+}
 let thread = UUID().uuidString.lowercased()
 var turn = UUID().uuidString.lowercased()
 func hook(_ kind: String) {
@@ -199,13 +206,14 @@ _ = Timer.scheduledTimer(withTimeInterval: 0.5, repeats: false) { _ in
     check(CGImageDestinationFinalize(gif), "five_choreographies_rendered")
   } else if phase == "recovery" {
     host.s.config.notifications = false
+    waitForTestBroker()
     transition("PreToolUse", "working", "running")
     let old = host.process!.processIdentifier
     kill(old, SIGKILL)
     _ = wait { host.s.status == "idle" }
     check(host.s.status == "idle" && host.sprite.row == 0, "broker_death_resets_sprite")
     _ = wait { host.process?.processIdentifier != old && host.process?.isRunning == true }
-    spin(0.35)
+    waitForTestBroker()
     transition("UserPromptSubmit", "thinking", "review")
     check(host.process?.processIdentifier != old, "broker_restarted")
   } else if phase == "real-cli" {

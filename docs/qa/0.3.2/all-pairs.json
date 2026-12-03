@@ -1,0 +1,180 @@
+{
+  "hz": 60,
+  "phases": [
+    0.15,
+    0.5,
+    0.82
+  ],
+  "roles": {
+    "cartethyia": {
+      "pairs": 11881,
+      "handoffs": 35643,
+      "maxPositionStep": 17.326,
+      "maxRotationStep": 15.341,
+      "maximumPositionExample": [
+        "被提起时护住贝雷帽",
+        "夏日摇扇",
+        0.5,
+        21,
+        "p0.fan"
+      ],
+      "maximumRotationExample": [
+        "蹲下系好鞋带",
+        "踢起一支羽毽",
+        0.15,
+        26,
+        "thigh1"
+      ],
+      "anatomicalSamples": 1759260,
+      "maxRelativeWrist": 0,
+      "maxElbowFlexion": 146,
+      "minimumKneeSpacing": 19.0484
+    },
+    "lily": {
+      "pairs": 11881,
+      "handoffs": 35643,
+      "maxPositionStep": 14.544,
+      "maxRotationStep": 12.879,
+      "maximumPositionExample": [
+        "睡眼惺忪伸懒腰",
+        "把花冠戴得端正",
+        0.15,
+        23,
+        "p0.lily"
+      ],
+      "maximumRotationExample": [
+        "睡眼惺忪伸懒腰",
+        "把花冠戴得端正",
+        0.15,
+        22,
+        "arm0"
+      ],
+      "anatomicalSamples": 1815177,
+      "maxRelativeWrist": 0,
+      "maxElbowFlexion": 146,
+      "minimumKneeSpacing": 18.2674
+    },
+    "phrolova": {
+      "pairs": 9216,
+      "handoffs": 27648,
+      "maxPositionStep": 15.459,
+      "maxRotationStep": 12.739,
+      "maximumPositionExample": [
+        "掩着嘴低声哼唱",
+        "托花起拍",
+        0.5,
+        22,
+        "p0.redflower"
+      ],
+      "maximumRotationExample": [
+        "眨眼拨过一缕银发",
+        "用小臂带出宽阔下拍",
+        0.5,
+        21,
+        "arm0"
+      ],
+      "anatomicalSamples": 1396224,
+      "maxRelativeWrist": 0,
+      "maxElbowFlexion": 146,
+      "minimumKneeSpacing": 18.7133
+    },
+    "phoebe": {
+      "pairs": 9216,
+      "handoffs": 27648,
+      "maxPositionStep": 14.497,
+      "maxRotationStep": 12.993,
+      "maximumPositionExample": [
+        "踮脚蹦过一条细线",
+        "用小勺尝一口奶霜",
+        0.5,
+        21,
+        "p0.spoon"
+      ],
+      "maximumRotationExample": [
+        "从宽帽檐下探出脸",
+        "用软刷梳理帽饰",
+        0.5,
+        21,
+        "arm0"
+      ],
+      "anatomicalSamples": 1396224,
+      "maxRelativeWrist": 0,
+      "maxElbowFlexion": 146,
+      "minimumKneeSpacing": 18.2029
+    },
+    "denia": {
+      "pairs": 9216,
+      "handoffs": 27648,
+      "maxPositionStep": 15.459,
+      "maxRotationStep": 12.777,
+      "maximumPositionExample": [
+        "轻轻蹦过一片软云",
+        "拿羽毛偷偷碰自己的鼻尖",
+        0.5,
+        20,
+        "p0.feather"
+      ],
+      "maximumRotationExample": [
+        "靠近悄声说个小秘密",
+        "从袖口探出手来问好",
+        0.5,
+        20,
+        "arm0"
+      ],
+      "anatomicalSamples": 1398816,
+      "maxRelativeWrist": 0,
+      "maxElbowFlexion": 146,
+      "minimumKneeSpacing": 18.2351
+    },
+    "shorekeeper": {
+      "pairs": 9216,
+      "handoffs": 27648,
+      "maxPositionStep": 15.088,
+      "maxRotationStep": 12.213,
+      "maximumPositionExample": [
+        "合着双手安静入眠",
+        "提起玻璃小灯照亮页角",
+        0.15,
+        23,
+        "p0.lantern"
+      ],
+      "maximumRotationExample": [
+        "轻碰额头后整理头纱",
+        "提起玻璃小灯照亮页角",
+        0.15,
+        23,
+        "arm0"
+      ],
+      "anatomicalSamples": 1419552,
+      "maxRelativeWrist": 0,
+      "maxElbowFlexion": 146,
+      "minimumKneeSpacing": 17.9261
+    },
+    "sigrika": {
+      "pairs": 9216,
+      "handoffs": 27648,
+      "maxPositionStep": 15.806,
+      "maxRotationStep": 13.513,
+      "maximumPositionExample": [
+        "从橙色发辫旁探出脸",
+        "收起纸地图招手回家",
+        0.15,
+        23,
+        "p0.map"
+      ],
+      "maximumRotationExample": [
+        "从橙色发辫旁探出脸",
+        "收起纸地图招手回家",
+        0.5,
+        21,
+        "arm0"
+      ],
+      "anatomicalSamples": 1385856,
+      "maxRelativeWrist": 0,
+      "maxElbowFlexion": 146,
+      "minimumKneeSpacing": 18.3883
+    }
+  },
+  "orderedTitlePairs": 69842,
+  "timedInterruptions": 209526
+}

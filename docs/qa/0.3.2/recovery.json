@@ -1,0 +1,9 @@
+{
+  "broker_death_resets_sprite" : true,
+  "broker_restarted" : true,
+  "isolated_broker_responds" : true,
+  "PreToolUse_ms" : 208,
+  "PreToolUse-working" : true,
+  "UserPromptSubmit_ms" : 245,
+  "UserPromptSubmit-thinking" : true
+}

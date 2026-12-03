@@ -1,0 +1,822 @@
+{
+  "source": "ScreenCaptureKit, isolated first-party AppKit window",
+  "roles": {
+    "cartethyia": [
+      {
+        "state": "held",
+        "pose": 0,
+        "armOnly": false,
+        "meanChannelError": 5.609,
+        "fractionAbove38": 0.00221,
+        "artPixels": 18095
+      },
+      {
+        "state": "held",
+        "pose": 1,
+        "armOnly": false,
+        "meanChannelError": 5.68,
+        "fractionAbove38": 0.00233,
+        "artPixels": 18850
+      },
+      {
+        "state": "held",
+        "pose": 2,
+        "armOnly": true,
+        "meanChannelError": 2.84,
+        "fractionAbove38": 0.0,
+        "artPixels": 2946
+      },
+      {
+        "state": "held",
+        "pose": 3,
+        "armOnly": true,
+        "meanChannelError": 2.643,
+        "fractionAbove38": 0.0,
+        "artPixels": 3234
+      },
+      {
+        "state": "held",
+        "pose": 4,
+        "armOnly": false,
+        "meanChannelError": 5.262,
+        "fractionAbove38": 0.00233,
+        "artPixels": 18036
+      },
+      {
+        "state": "runningKeyframe",
+        "pose": 0,
+        "armOnly": false,
+        "meanChannelError": 5.609,
+        "fractionAbove38": 0.00221,
+        "artPixels": 18095
+      },
+      {
+        "state": "runningKeyframe",
+        "pose": 1,
+        "armOnly": false,
+        "meanChannelError": 5.681,
+        "fractionAbove38": 0.00233,
+        "artPixels": 18851
+      },
+      {
+        "state": "runningKeyframe",
+        "pose": 2,
+        "armOnly": true,
+        "meanChannelError": 2.841,
+        "fractionAbove38": 0.0,
+        "artPixels": 2946
+      },
+      {
+        "state": "runningKeyframe",
+        "pose": 3,
+        "armOnly": true,
+        "meanChannelError": 2.643,
+        "fractionAbove38": 0.0,
+        "artPixels": 3234
+      },
+      {
+        "state": "runningKeyframe",
+        "pose": 4,
+        "armOnly": false,
+        "meanChannelError": 5.262,
+        "fractionAbove38": 0.00233,
+        "artPixels": 18036
+      }
+    ],
+    "lily": [
+      {
+        "state": "held",
+        "pose": 0,
+        "armOnly": false,
+        "meanChannelError": 4.773,
+        "fractionAbove38": 0.00229,
+        "artPixels": 24026
+      },
+      {
+        "state": "held",
+        "pose": 1,
+        "armOnly": false,
+        "meanChannelError": 4.696,
+        "fractionAbove38": 0.00176,
+        "artPixels": 23869
+      },
+      {
+        "state": "held",
+        "pose": 2,
+        "armOnly": true,
+        "meanChannelError": 3.862,
+        "fractionAbove38": 0.0,
+        "artPixels": 1425
+      },
+      {
+        "state": "held",
+        "pose": 3,
+        "armOnly": true,
+        "meanChannelError": 3.888,
+        "fractionAbove38": 0.00396,
+        "artPixels": 1515
+      },
+      {
+        "state": "held",
+        "pose": 4,
+        "armOnly": false,
+        "meanChannelError": 4.828,
+        "fractionAbove38": 0.0022,
+        "artPixels": 24112
+      },
+      {
+        "state": "runningKeyframe",
+        "pose": 0,
+        "armOnly": false,
+        "meanChannelError": 4.773,
+        "fractionAbove38": 0.00229,
+        "artPixels": 24026
+      },
+      {
+        "state": "runningKeyframe",
+        "pose": 1,
+        "armOnly": false,
+        "meanChannelError": 4.696,
+        "fractionAbove38": 0.0018,
+        "artPixels": 23869
+      },
+      {
+        "state": "runningKeyframe",
+        "pose": 2,
+        "armOnly": true,
+        "meanChannelError": 3.862,
+        "fractionAbove38": 0.0,
+        "artPixels": 1425
+      },
+      {
+        "state": "runningKeyframe",
+        "pose": 3,
+        "armOnly": true,
+        "meanChannelError": 3.888,
+        "fractionAbove38": 0.00396,
+        "artPixels": 1515
+      },
+      {
+        "state": "runningKeyframe",
+        "pose": 4,
+        "armOnly": false,
+        "meanChannelError": 4.829,
+        "fractionAbove38": 0.0022,
+        "artPixels": 24112
+      }
+    ],
+    "phrolova": [
+      {
+        "state": "held",
+        "pose": 0,
+        "armOnly": false,
+        "meanChannelError": 4.224,
+        "fractionAbove38": 0.00398,
+        "artPixels": 20113
+      },
+      {
+        "state": "held",
+        "pose": 1,
+        "armOnly": false,
+        "meanChannelError": 4.111,
+        "fractionAbove38": 0.00373,
+        "artPixels": 19855
+      },
+      {
+        "state": "held",
+        "pose": 2,
+        "armOnly": true,
+        "meanChannelError": 3.37,
+        "fractionAbove38": 0.00049,
+        "artPixels": 2034
+      },
+      {
+        "state": "held",
+        "pose": 3,
+        "armOnly": true,
+        "meanChannelError": 3.203,
+        "fractionAbove38": 0.0,
+        "artPixels": 1781
+      },
+      {
+        "state": "held",
+        "pose": 4,
+        "armOnly": false,
+        "meanChannelError": 4.355,
+        "fractionAbove38": 0.00386,
+        "artPixels": 20232
+      },
+      {
+        "state": "runningKeyframe",
+        "pose": 0,
+        "armOnly": false,
+        "meanChannelError": 4.224,
+        "fractionAbove38": 0.00398,
+        "artPixels": 20113
+      },
+      {
+        "state": "runningKeyframe",
+        "pose": 1,
+        "armOnly": false,
+        "meanChannelError": 4.111,
+        "fractionAbove38": 0.00373,
+        "artPixels": 19855
+      },
+      {
+        "state": "runningKeyframe",
+        "pose": 2,
+        "armOnly": true,
+        "meanChannelError": 3.369,
+        "fractionAbove38": 0.00049,
+        "artPixels": 2034
+      },
+      {
+        "state": "runningKeyframe",
+        "pose": 3,
+        "armOnly": true,
+        "meanChannelError": 3.203,
+        "fractionAbove38": 0.0,
+        "artPixels": 1781
+      },
+      {
+        "state": "runningKeyframe",
+        "pose": 4,
+        "armOnly": false,
+        "meanChannelError": 4.355,
+        "fractionAbove38": 0.00386,
+        "artPixels": 20232
+      }
+    ],
+    "phoebe": [
+      {
+        "state": "held",
+        "pose": 0,
+        "armOnly": false,
+        "meanChannelError": 3.308,
+        "fractionAbove38": 0.00067,
+        "artPixels": 28290
+      },
+      {
+        "state": "held",
+        "pose": 1,
+        "armOnly": false,
+        "meanChannelError": 3.386,
+        "fractionAbove38": 0.00081,
+        "artPixels": 28518
+      },
+      {
+        "state": "held",
+        "pose": 2,
+        "armOnly": true,
+        "meanChannelError": 2.803,
+        "fractionAbove38": 0.0,
+        "artPixels": 2026
+      },
+      {
+        "state": "held",
+        "pose": 3,
+        "armOnly": true,
+        "meanChannelError": 2.803,
+        "fractionAbove38": 0.0,
+        "artPixels": 2021
+      },
+      {
+        "state": "held",
+        "pose": 4,
+        "armOnly": false,
+        "meanChannelError": 3.573,
+        "fractionAbove38": 0.00098,
+        "artPixels": 28558
+      },
+      {
+        "state": "runningKeyframe",
+        "pose": 0,
+        "armOnly": false,
+        "meanChannelError": 3.308,
+        "fractionAbove38": 0.00067,
+        "artPixels": 28290
+      },
+      {
+        "state": "runningKeyframe",
+        "pose": 1,
+        "armOnly": false,
+        "meanChannelError": 3.386,
+        "fractionAbove38": 0.00081,
+        "artPixels": 28517
+      },
+      {
+        "state": "runningKeyframe",
+        "pose": 2,
+        "armOnly": true,
+        "meanChannelError": 2.803,
+        "fractionAbove38": 0.0,
+        "artPixels": 2026
+      },
+      {
+        "state": "runningKeyframe",
+        "pose": 3,
+        "armOnly": true,
+        "meanChannelError": 2.803,
+        "fractionAbove38": 0.0,
+        "artPixels": 2021
+      },
+      {
+        "state": "runningKeyframe",
+        "pose": 4,
+        "armOnly": false,
+        "meanChannelError": 3.573,
+        "fractionAbove38": 0.00098,
+        "artPixels": 28557
+      }
+    ],
+    "denia": [
+      {
+        "state": "held",
+        "pose": 0,
+        "armOnly": false,
+        "meanChannelError": 4.441,
+        "fractionAbove38": 0.00034,
+        "artPixels": 23305
+      },
+      {
+        "state": "held",
+        "pose": 1,
+        "armOnly": false,
+        "meanChannelError": 4.64,
+        "fractionAbove38": 0.00021,
+        "artPixels": 23349
+      },
+      {
+        "state": "held",
+        "pose": 2,
+        "armOnly": true,
+        "meanChannelError": 3.203,
+        "fractionAbove38": 0.0,
+        "artPixels": 2303
+      },
+      {
+        "state": "held",
+        "pose": 3,
+        "armOnly": true,
+        "meanChannelError": 3.487,
+        "fractionAbove38": 0.0,
+        "artPixels": 2247
+      },
+      {
+        "state": "held",
+        "pose": 4,
+        "armOnly": false,
+        "meanChannelError": 4.393,
+        "fractionAbove38": 0.00035,
+        "artPixels": 22956
+      },
+      {
+        "state": "runningKeyframe",
+        "pose": 0,
+        "armOnly": false,
+        "meanChannelError": 4.441,
+        "fractionAbove38": 0.00034,
+        "artPixels": 23305
+      },
+      {
+        "state": "runningKeyframe",
+        "pose": 1,
+        "armOnly": false,
+        "meanChannelError": 4.64,
+        "fractionAbove38": 0.00021,
+        "artPixels": 23349
+      },
+      {
+        "state": "runningKeyframe",
+        "pose": 2,
+        "armOnly": true,
+        "meanChannelError": 3.203,
+        "fractionAbove38": 0.0,
+        "artPixels": 2303
+      },
+      {
+        "state": "runningKeyframe",
+        "pose": 3,
+        "armOnly": true,
+        "meanChannelError": 3.487,
+        "fractionAbove38": 0.0,
+        "artPixels": 2247
+      },
+      {
+        "state": "runningKeyframe",
+        "pose": 4,
+        "armOnly": false,
+        "meanChannelError": 4.393,
+        "fractionAbove38": 0.00035,
+        "artPixels": 22956
+      }
+    ],
+    "shorekeeper": [
+      {
+        "state": "held",
+        "pose": 0,
+        "armOnly": false,
+        "meanChannelError": 3.236,
+        "fractionAbove38": 0.00017,
+        "artPixels": 23783
+      },
+      {
+        "state": "held",
+        "pose": 1,
+        "armOnly": false,
+        "meanChannelError": 3.425,
+        "fractionAbove38": 0.00033,
+        "artPixels": 23889
+      },
+      {
+        "state": "held",
+        "pose": 2,
+        "armOnly": true,
+        "meanChannelError": 3.266,
+        "fractionAbove38": 0.00052,
+        "artPixels": 1932
+      },
+      {
+        "state": "held",
+        "pose": 3,
+        "armOnly": true,
+        "meanChannelError": 3.509,
+        "fractionAbove38": 0.0,
+        "artPixels": 1984
+      },
+      {
+        "state": "held",
+        "pose": 4,
+        "armOnly": false,
+        "meanChannelError": 3.634,
+        "fractionAbove38": 0.00108,
+        "artPixels": 24024
+      },
+      {
+        "state": "runningKeyframe",
+        "pose": 0,
+        "armOnly": false,
+        "meanChannelError": 3.236,
+        "fractionAbove38": 0.00017,
+        "artPixels": 23783
+      },
+      {
+        "state": "runningKeyframe",
+        "pose": 1,
+        "armOnly": false,
+        "meanChannelError": 3.425,
+        "fractionAbove38": 0.00033,
+        "artPixels": 23889
+      },
+      {
+        "state": "runningKeyframe",
+        "pose": 2,
+        "armOnly": true,
+        "meanChannelError": 3.265,
+        "fractionAbove38": 0.00052,
+        "artPixels": 1932
+      },
+      {
+        "state": "runningKeyframe",
+        "pose": 3,
+        "armOnly": true,
+        "meanChannelError": 3.509,
+        "fractionAbove38": 0.0,
+        "artPixels": 1984
+      },
+      {
+        "state": "runningKeyframe",
+        "pose": 4,
+        "armOnly": false,
+        "meanChannelError": 3.635,
+        "fractionAbove38": 0.00108,
+        "artPixels": 24024
+      }
+    ],
+    "sigrika": [
+      {
+        "state": "held",
+        "pose": 0,
+        "armOnly": false,
+        "meanChannelError": 4.436,
+        "fractionAbove38": 0.00093,
+        "artPixels": 24814
+      },
+      {
+        "state": "held",
+        "pose": 1,
+        "armOnly": false,
+        "meanChannelError": 4.414,
+        "fractionAbove38": 0.00069,
+        "artPixels": 24798
+      },
+      {
+        "state": "held",
+        "pose": 2,
+        "armOnly": true,
+        "meanChannelError": 3.634,
+        "fractionAbove38": 0.0,
+        "artPixels": 2016
+      },
+      {
+        "state": "held",
+        "pose": 3,
+        "armOnly": true,
+        "meanChannelError": 3.479,
+        "fractionAbove38": 0.0,
+        "artPixels": 1950
+      },
+      {
+        "state": "held",
+        "pose": 4,
+        "armOnly": false,
+        "meanChannelError": 4.356,
+        "fractionAbove38": 0.00065,
+        "artPixels": 24549
+      },
+      {
+        "state": "runningKeyframe",
+        "pose": 0,
+        "armOnly": false,
+        "meanChannelError": 4.436,
+        "fractionAbove38": 0.00093,
+        "artPixels": 24814
+      },
+      {
+        "state": "runningKeyframe",
+        "pose": 1,
+        "armOnly": false,
+        "meanChannelError": 4.413,
+        "fractionAbove38": 0.00069,
+        "artPixels": 24798
+      },
+      {
+        "state": "runningKeyframe",
+        "pose": 2,
+        "armOnly": true,
+        "meanChannelError": 3.63,
+        "fractionAbove38": 0.0,
+        "artPixels": 2016
+      },
+      {
+        "state": "runningKeyframe",
+        "pose": 3,
+        "armOnly": true,
+        "meanChannelError": 3.48,
+        "fractionAbove38": 0.0,
+        "artPixels": 1950
+      },
+      {
+        "state": "runningKeyframe",
+        "pose": 4,
+        "armOnly": false,
+        "meanChannelError": 4.356,
+        "fractionAbove38": 0.00065,
+        "artPixels": 24549
+      }
+    ]
+  },
+  "hitRegions": {
+    "cartethyia": [
+      {
+        "pose": 2,
+        "visibleMatch": 1.0,
+        "coverage": 1.0,
+        "states": {
+          "held": {
+            "visibleMatch": 1.0,
+            "coverage": 1.0
+          },
+          "runningKeyframe": {
+            "visibleMatch": 1.0,
+            "coverage": 1.0
+          }
+        },
+        "targetPixels": 707
+      },
+      {
+        "pose": 3,
+        "visibleMatch": 1.0,
+        "coverage": 1.0,
+        "states": {
+          "held": {
+            "visibleMatch": 1.0,
+            "coverage": 1.0
+          },
+          "runningKeyframe": {
+            "visibleMatch": 1.0,
+            "coverage": 1.0
+          }
+        },
+        "targetPixels": 763
+      }
+    ],
+    "lily": [
+      {
+        "pose": 2,
+        "visibleMatch": 1.0,
+        "coverage": 1.0,
+        "states": {
+          "held": {
+            "visibleMatch": 1.0,
+            "coverage": 1.0
+          },
+          "runningKeyframe": {
+            "visibleMatch": 1.0,
+            "coverage": 1.0
+          }
+        },
+        "targetPixels": 338
+      },
+      {
+        "pose": 3,
+        "visibleMatch": 1.0,
+        "coverage": 1.0,
+        "states": {
+          "held": {
+            "visibleMatch": 1.0,
+            "coverage": 1.0
+          },
+          "runningKeyframe": {
+            "visibleMatch": 1.0,
+            "coverage": 1.0
+          }
+        },
+        "targetPixels": 356
+      }
+    ],
+    "phrolova": [
+      {
+        "pose": 2,
+        "visibleMatch": 1.0,
+        "coverage": 1.0,
+        "states": {
+          "held": {
+            "visibleMatch": 1.0,
+            "coverage": 1.0
+          },
+          "runningKeyframe": {
+            "visibleMatch": 1.0,
+            "coverage": 1.0
+          }
+        },
+        "targetPixels": 478
+      },
+      {
+        "pose": 3,
+        "visibleMatch": 1.0,
+        "coverage": 1.0,
+        "states": {
+          "held": {
+            "visibleMatch": 1.0,
+            "coverage": 1.0
+          },
+          "runningKeyframe": {
+            "visibleMatch": 1.0,
+            "coverage": 1.0
+          }
+        },
+        "targetPixels": 416
+      }
+    ],
+    "phoebe": [
+      {
+        "pose": 2,
+        "visibleMatch": 1.0,
+        "coverage": 1.0,
+        "states": {
+          "held": {
+            "visibleMatch": 1.0,
+            "coverage": 1.0
+          },
+          "runningKeyframe": {
+            "visibleMatch": 1.0,
+            "coverage": 1.0
+          }
+        },
+        "targetPixels": 479
+      },
+      {
+        "pose": 3,
+        "visibleMatch": 1.0,
+        "coverage": 1.0,
+        "states": {
+          "held": {
+            "visibleMatch": 1.0,
+            "coverage": 1.0
+          },
+          "runningKeyframe": {
+            "visibleMatch": 1.0,
+            "coverage": 1.0
+          }
+        },
+        "targetPixels": 479
+      }
+    ],
+    "denia": [
+      {
+        "pose": 2,
+        "visibleMatch": 1.0,
+        "coverage": 1.0,
+        "states": {
+          "held": {
+            "visibleMatch": 1.0,
+            "coverage": 1.0
+          },
+          "runningKeyframe": {
+            "visibleMatch": 1.0,
+            "coverage": 1.0
+          }
+        },
+        "targetPixels": 551
+      },
+      {
+        "pose": 3,
+        "visibleMatch": 1.0,
+        "coverage": 1.0,
+        "states": {
+          "held": {
+            "visibleMatch": 1.0,
+            "coverage": 1.0
+          },
+          "runningKeyframe": {
+            "visibleMatch": 1.0,
+            "coverage": 1.0
+          }
+        },
+        "targetPixels": 529
+      }
+    ],
+    "shorekeeper": [
+      {
+        "pose": 2,
+        "visibleMatch": 1.0,
+        "coverage": 1.0,
+        "states": {
+          "held": {
+            "visibleMatch": 1.0,
+            "coverage": 1.0
+          },
+          "runningKeyframe": {
+            "visibleMatch": 1.0,
+            "coverage": 1.0
+          }
+        },
+        "targetPixels": 464
+      },
+      {
+        "pose": 3,
+        "visibleMatch": 1.0,
+        "coverage": 1.0,
+        "states": {
+          "held": {
+            "visibleMatch": 1.0,
+            "coverage": 1.0
+          },
+          "runningKeyframe": {
+            "visibleMatch": 1.0,
+            "coverage": 1.0
+          }
+        },
+        "targetPixels": 465
+      }
+    ],
+    "sigrika": [
+      {
+        "pose": 2,
+        "visibleMatch": 1.0,
+        "coverage": 1.0,
+        "states": {
+          "held": {
+            "visibleMatch": 1.0,
+            "coverage": 1.0
+          },
+          "runningKeyframe": {
+            "visibleMatch": 1.0,
+            "coverage": 1.0
+          }
+        },
+        "targetPixels": 484
+      },
+      {
+        "pose": 3,
+        "visibleMatch": 1.0,
+        "coverage": 1.0,
+        "states": {
+          "held": {
+            "visibleMatch": 1.0,
+            "coverage": 1.0
+          },
+          "runningKeyframe": {
+            "visibleMatch": 1.0,
+            "coverage": 1.0
+          }
+        },
+        "targetPixels": 461
+      }
+    ]
+  },
+  "passed": true,
+  "comparisons": 70,
+  "armOnlyComparisons": 28
+}

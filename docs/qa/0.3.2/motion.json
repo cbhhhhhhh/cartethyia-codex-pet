@@ -1,0 +1,7361 @@
+{
+  "canvas": [
+    288,
+    312
+  ],
+  "hz": 60,
+  "roles": {
+    "cartethyia": {
+      "actions": 109,
+      "base": 9,
+      "system": 39,
+      "samples": 41644,
+      "minimumHeadTravelDeg": 5.3,
+      "minHandYRange": 0.08,
+      "maximumLayerPixels": 7.43,
+      "maximumLayerDegrees": 7.21,
+      "maximumInterruptedLayerPixels": 8.77,
+      "maximumInterruptedLayerDegrees": 6.96,
+      "maximumSingleTickHeadDegrees": 1.44,
+      "maximumSingleTickHandPixels": 7.47,
+      "perAction": [
+        {
+          "title": "发梢随呼吸",
+          "seconds": 3.65,
+          "headDegrees": 12.72,
+          "maxHeadStep": 0.48,
+          "maxHandStep": 0.63
+        },
+        {
+          "title": "侧耳听风",
+          "seconds": 3.6,
+          "headDegrees": 18.47,
+          "maxHeadStep": 0.7,
+          "maxHandStep": 5.99
+        },
+        {
+          "title": "骑士的横步",
+          "seconds": 3.65,
+          "headDegrees": 10.48,
+          "maxHeadStep": 0.83,
+          "maxHandStep": 0.96
+        },
+        {
+          "title": "踏风悬浮",
+          "seconds": 3.65,
+          "headDegrees": 9.47,
+          "maxHeadStep": 0.36,
+          "maxHandStep": 1.61
+        },
+        {
+          "title": "踏着月光折返",
+          "seconds": 3.65,
+          "headDegrees": 15.37,
+          "maxHeadStep": 0.87,
+          "maxHandStep": 2.09
+        },
+        {
+          "title": "小声哼一支歌",
+          "seconds": 4.45,
+          "headDegrees": 10.85,
+          "maxHeadStep": 0.68,
+          "maxHandStep": 3.75
+        },
+        {
+          "title": "清晨舒展双臂",
+          "seconds": 4.45,
+          "headDegrees": 7.97,
+          "maxHeadStep": 0.33,
+          "maxHandStep": 4.96
+        },
+        {
+          "title": "敲两下茶桌",
+          "seconds": 4.45,
+          "headDegrees": 11.55,
+          "maxHeadStep": 0.75,
+          "maxHandStep": 1.75
+        },
+        {
+          "title": "蹲下系好鞋带",
+          "seconds": 4.45,
+          "headDegrees": 16.65,
+          "maxHeadStep": 0.91,
+          "maxHandStep": 2
+        },
+        {
+          "title": "遮住一个哈欠",
+          "seconds": 4.45,
+          "headDegrees": 7.22,
+          "maxHeadStep": 0.43,
+          "maxHandStep": 3.78
+        },
+        {
+          "title": "靠着围巾小睡",
+          "seconds": 6.3,
+          "headDegrees": 23.09,
+          "maxHeadStep": 0.73,
+          "maxHandStep": 3.49
+        },
+        {
+          "title": "提裙行骑士礼",
+          "seconds": 3.2,
+          "headDegrees": 18.47,
+          "maxHeadStep": 0.84,
+          "maxHandStep": 2.45
+        },
+        {
+          "title": "被小鸟吓了一跳",
+          "seconds": 4.3,
+          "headDegrees": 8.35,
+          "maxHeadStep": 0.66,
+          "maxHandStep": 4.8
+        },
+        {
+          "title": "转一圈给你看",
+          "seconds": 4.45,
+          "headDegrees": 11.93,
+          "maxHeadStep": 0.49,
+          "maxHandStep": 1.78
+        },
+        {
+          "title": "偷吃一块饼干",
+          "seconds": 4.45,
+          "headDegrees": 11.54,
+          "maxHeadStep": 0.73,
+          "maxHandStep": 3.71
+        },
+        {
+          "title": "用鞋跟点地",
+          "seconds": 4.45,
+          "headDegrees": 7.43,
+          "maxHeadStep": 0.3,
+          "maxHandStep": 1.67
+        },
+        {
+          "title": "睡眼惺忪地醒来",
+          "seconds": 4.45,
+          "headDegrees": 7.48,
+          "maxHeadStep": 0.4,
+          "maxHandStep": 3.76
+        },
+        {
+          "title": "看看贝雷帽戴正了吗",
+          "seconds": 4.45,
+          "headDegrees": 11.01,
+          "maxHeadStep": 0.72,
+          "maxHandStep": 5.12
+        },
+        {
+          "title": "在围巾边比对新丝带",
+          "seconds": 4.45,
+          "headDegrees": 6.8,
+          "maxHeadStep": 0.39,
+          "maxHandStep": 1.85
+        },
+        {
+          "title": "写下旅途一笔",
+          "seconds": 4.45,
+          "headDegrees": 14.15,
+          "maxHeadStep": 1.31,
+          "maxHandStep": 2.47
+        },
+        {
+          "title": "帮你敲几行代码",
+          "seconds": 4.45,
+          "headDegrees": 11.75,
+          "maxHeadStep": 1.1,
+          "maxHandStep": 1.91
+        },
+        {
+          "title": "夏日摇扇",
+          "seconds": 4.45,
+          "headDegrees": 14.01,
+          "maxHeadStep": 0.7,
+          "maxHandStep": 3.11
+        },
+        {
+          "title": "饭后刷刷牙",
+          "seconds": 4.45,
+          "headDegrees": 9.51,
+          "maxHeadStep": 0.86,
+          "maxHandStep": 3.69
+        },
+        {
+          "title": "转动小魔方",
+          "seconds": 7.05,
+          "headDegrees": 9.47,
+          "maxHeadStep": 0.23,
+          "maxHandStep": 1.88
+        },
+        {
+          "title": "陪小车跑一段",
+          "seconds": 4.85,
+          "headDegrees": 10.57,
+          "maxHeadStep": 0.96,
+          "maxHandStep": 1.3
+        },
+        {
+          "title": "吹出一串水泡",
+          "seconds": 4.85,
+          "headDegrees": 5.3,
+          "maxHeadStep": 0.36,
+          "maxHandStep": 3.84
+        },
+        {
+          "title": "跃起接住星片",
+          "seconds": 4.85,
+          "headDegrees": 6.08,
+          "maxHeadStep": 0.51,
+          "maxHandStep": 4.06
+        },
+        {
+          "title": "棋差一步皱眉",
+          "seconds": 4.85,
+          "headDegrees": 14.4,
+          "maxHeadStep": 0.77,
+          "maxHandStep": 3.13
+        },
+        {
+          "title": "向远处洒出水花",
+          "seconds": 4.85,
+          "headDegrees": 6.49,
+          "maxHeadStep": 0.47,
+          "maxHandStep": 1.24
+        },
+        {
+          "title": "拉一段小提琴",
+          "seconds": 7.05,
+          "headDegrees": 19.3,
+          "maxHeadStep": 0.65,
+          "maxHandStep": 2.71
+        },
+        {
+          "title": "召来海潮的回声",
+          "seconds": 4.85,
+          "headDegrees": 10.52,
+          "maxHeadStep": 0.49,
+          "maxHandStep": 1.99
+        },
+        {
+          "title": "城堡里的圆舞曲",
+          "seconds": 7.05,
+          "headDegrees": 13.2,
+          "maxHeadStep": 0.54,
+          "maxHandStep": 3.18
+        },
+        {
+          "title": "踩着节拍摇摆",
+          "seconds": 4.85,
+          "headDegrees": 15.78,
+          "maxHeadStep": 0.61,
+          "maxHandStep": 2.51
+        },
+        {
+          "title": "困倦也要跳支舞",
+          "seconds": 4.7,
+          "headDegrees": 15.48,
+          "maxHeadStep": 0.85,
+          "maxHandStep": 3.42
+        },
+        {
+          "title": "吹起淡紫色气球",
+          "seconds": 4.85,
+          "headDegrees": 11.03,
+          "maxHeadStep": 0.36,
+          "maxHandStep": 3.86
+        },
+        {
+          "title": "被小兔子围住",
+          "seconds": 4.85,
+          "headDegrees": 18.14,
+          "maxHeadStep": 0.53,
+          "maxHandStep": 2.07
+        },
+        {
+          "title": "牵着线放风筝",
+          "seconds": 4.85,
+          "headDegrees": 10.89,
+          "maxHeadStep": 0.46,
+          "maxHandStep": 4.43
+        },
+        {
+          "title": "拆开丝带礼物",
+          "seconds": 4.85,
+          "headDegrees": 11.55,
+          "maxHeadStep": 0.69,
+          "maxHandStep": 2.15
+        },
+        {
+          "title": "从披风中变出白鸽",
+          "seconds": 4.85,
+          "headDegrees": 7.17,
+          "maxHeadStep": 0.48,
+          "maxHandStep": 4.37
+        },
+        {
+          "title": "翻出红心纸牌",
+          "seconds": 4.85,
+          "headDegrees": 5.7,
+          "maxHeadStep": 0.29,
+          "maxHandStep": 1.88
+        },
+        {
+          "title": "看木陀螺转呀转",
+          "seconds": 7.05,
+          "headDegrees": 13.86,
+          "maxHeadStep": 0.52,
+          "maxHandStep": 1.86
+        },
+        {
+          "title": "吹响旅人的短笛",
+          "seconds": 7.05,
+          "headDegrees": 15.91,
+          "maxHeadStep": 0.41,
+          "maxHandStep": 3.79
+        },
+        {
+          "title": "让蝴蝶落在花上",
+          "seconds": 4.85,
+          "headDegrees": 16.87,
+          "maxHeadStep": 0.5,
+          "maxHandStep": 1.88
+        },
+        {
+          "title": "蹲下来摸猫",
+          "seconds": 4.85,
+          "headDegrees": 15.48,
+          "maxHeadStep": 0.88,
+          "maxHandStep": 0.69
+        },
+        {
+          "title": "掌心绽开一朵花",
+          "seconds": 4.85,
+          "headDegrees": 5.7,
+          "maxHeadStep": 0.31,
+          "maxHandStep": 1.85
+        },
+        {
+          "title": "骑一会小木马",
+          "seconds": 4.85,
+          "headDegrees": 9.56,
+          "maxHeadStep": 0.73,
+          "maxHandStep": 1.8
+        },
+        {
+          "title": "抛接三颗彩球",
+          "seconds": 4.85,
+          "headDegrees": 17.17,
+          "maxHeadStep": 0.65,
+          "maxHandStep": 2.37
+        },
+        {
+          "title": "踢起一支羽毽",
+          "seconds": 4.85,
+          "headDegrees": 12.67,
+          "maxHeadStep": 0.53,
+          "maxHandStep": 2.7
+        },
+        {
+          "title": "在棋盘上落子",
+          "seconds": 6.3,
+          "headDegrees": 15.8,
+          "maxHeadStep": 0.5,
+          "maxHandStep": 1.79
+        },
+        {
+          "title": "坐上花藤秋千",
+          "seconds": 4.85,
+          "headDegrees": 11.52,
+          "maxHeadStep": 0.41,
+          "maxHandStep": 4.81
+        },
+        {
+          "title": "午间捧起饭团",
+          "seconds": 5.05,
+          "headDegrees": 11.44,
+          "maxHeadStep": 0.62,
+          "maxHandStep": 3.75
+        },
+        {
+          "title": "掰开一块曲奇",
+          "seconds": 4.85,
+          "headDegrees": 16.63,
+          "maxHeadStep": 0.45,
+          "maxHandStep": 1.84
+        },
+        {
+          "title": "尝一颗字节糖",
+          "seconds": 4.85,
+          "headDegrees": 15.64,
+          "maxHeadStep": 0.35,
+          "maxHandStep": 3.52
+        },
+        {
+          "title": "早餐可颂出炉",
+          "seconds": 4.85,
+          "headDegrees": 5.3,
+          "maxHeadStep": 0.3,
+          "maxHandStep": 1.8
+        },
+        {
+          "title": "打开野餐便当",
+          "seconds": 4.85,
+          "headDegrees": 16.53,
+          "maxHeadStep": 0.55,
+          "maxHandStep": 1.81
+        },
+        {
+          "title": "营地的热汤",
+          "seconds": 4.85,
+          "headDegrees": 8.86,
+          "maxHeadStep": 0.38,
+          "maxHandStep": 3.77
+        },
+        {
+          "title": "接住融化的冰淇淋",
+          "seconds": 4.85,
+          "headDegrees": 6.08,
+          "maxHeadStep": 0.51,
+          "maxHandStep": 4.06
+        },
+        {
+          "title": "尝尝秋日螃蟹",
+          "seconds": 4.85,
+          "headDegrees": 12.67,
+          "maxHeadStep": 0.72,
+          "maxHandStep": 1.76
+        },
+        {
+          "title": "拿起一串糖葫芦",
+          "seconds": 4.85,
+          "headDegrees": 5.57,
+          "maxHeadStep": 0.32,
+          "maxHandStep": 1.73
+        },
+        {
+          "title": "吹一吹长寿面",
+          "seconds": 4.85,
+          "headDegrees": 11.03,
+          "maxHeadStep": 0.34,
+          "maxHandStep": 3.78
+        },
+        {
+          "title": "切开清凉西瓜",
+          "seconds": 4.85,
+          "headDegrees": 12.65,
+          "maxHeadStep": 0.71,
+          "maxHandStep": 1.83
+        },
+        {
+          "title": "在锅边涮菜",
+          "seconds": 7.05,
+          "headDegrees": 16.98,
+          "maxHeadStep": 0.6,
+          "maxHandStep": 1.73
+        },
+        {
+          "title": "从落叶堆里探头",
+          "seconds": 4.85,
+          "headDegrees": 7.87,
+          "maxHeadStep": 0.65,
+          "maxHandStep": 3.78
+        },
+        {
+          "title": "月下分你一块月饼",
+          "seconds": 4.85,
+          "headDegrees": 15.8,
+          "maxHeadStep": 0.5,
+          "maxHandStep": 1.79
+        },
+        {
+          "title": "堆出围巾雪人",
+          "seconds": 4.85,
+          "headDegrees": 13.64,
+          "maxHeadStep": 0.78,
+          "maxHandStep": 1.26
+        },
+        {
+          "title": "夜空点起烟花",
+          "seconds": 4.85,
+          "headDegrees": 9.95,
+          "maxHeadStep": 0.43,
+          "maxHandStep": 4.61
+        },
+        {
+          "title": "端午剥开粽叶",
+          "seconds": 4.85,
+          "headDegrees": 11.46,
+          "maxHeadStep": 0.68,
+          "maxHandStep": 2.14
+        },
+        {
+          "title": "烤炉旁等年糕",
+          "seconds": 4.85,
+          "headDegrees": 12.67,
+          "maxHeadStep": 0.74,
+          "maxHandStep": 0.8
+        },
+        {
+          "title": "春日揉好青团",
+          "seconds": 4.85,
+          "headDegrees": 10.7,
+          "maxHeadStep": 0.94,
+          "maxHandStep": 1.67
+        },
+        {
+          "title": "熬好一锅腊八粥",
+          "seconds": 4.85,
+          "headDegrees": 16.82,
+          "maxHeadStep": 0.85,
+          "maxHandStep": 1.94
+        },
+        {
+          "title": "登高分享重阳糕",
+          "seconds": 4.85,
+          "headDegrees": 5.3,
+          "maxHeadStep": 0.36,
+          "maxHandStep": 1.72
+        },
+        {
+          "title": "收下新年红包",
+          "seconds": 4.85,
+          "headDegrees": 18.7,
+          "maxHeadStep": 0.47,
+          "maxHandStep": 1.81
+        },
+        {
+          "title": "挥笔写下福字",
+          "seconds": 4.85,
+          "headDegrees": 14.56,
+          "maxHeadStep": 1.14,
+          "maxHandStep": 2.58
+        },
+        {
+          "title": "灯下穿针乞巧",
+          "seconds": 4.85,
+          "headDegrees": 13.81,
+          "maxHeadStep": 1.11,
+          "maxHandStep": 1.97
+        },
+        {
+          "title": "举起小狮头",
+          "seconds": 4.85,
+          "headDegrees": 6.76,
+          "maxHeadStep": 0.42,
+          "maxHandStep": 4.73
+        },
+        {
+          "title": "南瓜灯旁要颗糖",
+          "seconds": 4.85,
+          "headDegrees": 6.62,
+          "maxHeadStep": 0.45,
+          "maxHandStep": 3.16
+        },
+        {
+          "title": "把菊花别在帽沿",
+          "seconds": 4.85,
+          "headDegrees": 16.01,
+          "maxHeadStep": 0.35,
+          "maxHandStep": 4.75
+        },
+        {
+          "title": "让河灯顺流远去",
+          "seconds": 4.85,
+          "headDegrees": 7.59,
+          "maxHeadStep": 0.53,
+          "maxHandStep": 4.4
+        },
+        {
+          "title": "学着小幽灵飘动",
+          "seconds": 4.85,
+          "headDegrees": 14.33,
+          "maxHeadStep": 0.8,
+          "maxHandStep": 3.54
+        },
+        {
+          "title": "给圣诞树挂上星星",
+          "seconds": 4.85,
+          "headDegrees": 6.49,
+          "maxHeadStep": 0.43,
+          "maxHandStep": 5.11
+        },
+        {
+          "title": "放手让天灯升起",
+          "seconds": 4.85,
+          "headDegrees": 7.41,
+          "maxHeadStep": 0.55,
+          "maxHandStep": 4.43
+        },
+        {
+          "title": "冬夜煮一碗汤圆",
+          "seconds": 4.85,
+          "headDegrees": 16.98,
+          "maxHeadStep": 0.86,
+          "maxHandStep": 1.95
+        },
+        {
+          "title": "把饺子送进汤里",
+          "seconds": 4.85,
+          "headDegrees": 16.25,
+          "maxHeadStep": 0.53,
+          "maxHandStep": 2.28
+        },
+        {
+          "title": "今天一起吃什么",
+          "seconds": 4.45,
+          "headDegrees": 7.43,
+          "maxHeadStep": 0.41,
+          "maxHandStep": 3.22
+        },
+        {
+          "title": "让我再想一想",
+          "seconds": 4.45,
+          "headDegrees": 14.75,
+          "maxHeadStep": 0.84,
+          "maxHandStep": 3.18
+        },
+        {
+          "title": "见到你开心一跳",
+          "seconds": 2.9,
+          "headDegrees": 10.52,
+          "maxHeadStep": 0.8,
+          "maxHandStep": 7.05
+        },
+        {
+          "title": "被叫到名字红了脸",
+          "seconds": 3.05,
+          "headDegrees": 19.7,
+          "maxHeadStep": 0.87,
+          "maxHandStep": 5.15
+        },
+        {
+          "title": "轻轻别过脸",
+          "seconds": 3.05,
+          "headDegrees": 10.03,
+          "maxHeadStep": 0.92,
+          "maxHandStep": 2.65
+        },
+        {
+          "title": "没忍住笑出声",
+          "seconds": 3.05,
+          "headDegrees": 10.7,
+          "maxHeadStep": 0.99,
+          "maxHandStep": 5.18
+        },
+        {
+          "title": "举高小手问好",
+          "seconds": 3.05,
+          "headDegrees": 15.37,
+          "maxHeadStep": 1.01,
+          "maxHandStep": 7.09
+        },
+        {
+          "title": "被提起时护住贝雷帽",
+          "seconds": 3.05,
+          "headDegrees": 17.53,
+          "maxHeadStep": 0.81,
+          "maxHandStep": 7.22
+        },
+        {
+          "title": "满袋星砂溢出来",
+          "seconds": 3.05,
+          "headDegrees": 17.85,
+          "maxHeadStep": 0.78,
+          "maxHandStep": 7.47
+        },
+        {
+          "title": "晃响旅行钱袋",
+          "seconds": 3.05,
+          "headDegrees": 15.13,
+          "maxHeadStep": 1.02,
+          "maxHandStep": 2.82
+        },
+        {
+          "title": "轻轻拍好钱袋",
+          "seconds": 2.9,
+          "headDegrees": 12.11,
+          "maxHeadStep": 1.06,
+          "maxHandStep": 2.47
+        },
+        {
+          "title": "逐枚数剩下的星币",
+          "seconds": 3.05,
+          "headDegrees": 11.84,
+          "maxHeadStep": 1.42,
+          "maxHandStep": 3.73
+        },
+        {
+          "title": "翻开快空的钱袋",
+          "seconds": 3.05,
+          "headDegrees": 18.14,
+          "maxHeadStep": 0.8,
+          "maxHandStep": 2.7
+        },
+        {
+          "title": "收起最后一枚星币",
+          "seconds": 3.05,
+          "headDegrees": 18.47,
+          "maxHeadStep": 0.85,
+          "maxHandStep": 1.45
+        },
+        {
+          "title": "擦着桌子和你说话",
+          "seconds": 4.45,
+          "headDegrees": 12.66,
+          "maxHeadStep": 0.81,
+          "maxHandStep": 1.95
+        },
+        {
+          "title": "托着腮想起一句话",
+          "seconds": 4.45,
+          "headDegrees": 19.54,
+          "maxHeadStep": 0.64,
+          "maxHandStep": 3.74
+        },
+        {
+          "title": "隔着屏幕轻声呼唤",
+          "seconds": 4.45,
+          "headDegrees": 7.22,
+          "maxHeadStep": 0.48,
+          "maxHandStep": 3.8
+        },
+        {
+          "title": "思考时冒出气泡",
+          "seconds": 4.45,
+          "headDegrees": 18.76,
+          "maxHeadStep": 0.58,
+          "maxHandStep": 2.54
+        },
+        {
+          "title": "认真敲动按键",
+          "seconds": 4.45,
+          "headDegrees": 13.51,
+          "maxHeadStep": 1.38,
+          "maxHandStep": 1.99
+        },
+        {
+          "title": "把完成的记录归档",
+          "seconds": 6.3,
+          "headDegrees": 16.25,
+          "maxHeadStep": 0.51,
+          "maxHandStep": 1.63
+        },
+        {
+          "title": "等你点头时踱步",
+          "seconds": 4.45,
+          "headDegrees": 14.96,
+          "maxHeadStep": 0.9,
+          "maxHandStep": 2.09
+        },
+        {
+          "title": "收好剑鞘庆祝",
+          "seconds": 4.45,
+          "headDegrees": 15.29,
+          "maxHeadStep": 0.54,
+          "maxHandStep": 1.96
+        },
+        {
+          "title": "垂下眼睛轻轻叹气",
+          "seconds": 4.45,
+          "headDegrees": 19.99,
+          "maxHeadStep": 0.68,
+          "maxHandStep": 2.04
+        },
+        {
+          "title": "抱着围巾合上眼",
+          "seconds": 6.3,
+          "headDegrees": 19.71,
+          "maxHeadStep": 0.59,
+          "maxHandStep": 2.41
+        },
+        {
+          "title": "风声里的梦",
+          "seconds": 6.3,
+          "headDegrees": 16.77,
+          "maxHeadStep": 0.7,
+          "maxHandStep": 3.44
+        },
+        {
+          "title": "揉揉眼睛伸懒腰",
+          "seconds": 6.3,
+          "headDegrees": 5.69,
+          "maxHeadStep": 0.37,
+          "maxHandStep": 3.77
+        },
+        {
+          "title": "@idle",
+          "seconds": 5.6,
+          "headDegrees": 6.8,
+          "maxHeadStep": 0.09,
+          "maxHandStep": 0.37
+        },
+        {
+          "title": "@running-right",
+          "seconds": 3.4,
+          "headDegrees": 9.56,
+          "maxHeadStep": 1.11,
+          "maxHandStep": 3.05
+        },
+        {
+          "title": "@running-left",
+          "seconds": 3.4,
+          "headDegrees": 14.73,
+          "maxHeadStep": 0.76,
+          "maxHandStep": 2.95
+        },
+        {
+          "title": "@waving",
+          "seconds": 3.4,
+          "headDegrees": 15.98,
+          "maxHeadStep": 0.91,
+          "maxHandStep": 6.16
+        },
+        {
+          "title": "@jumping",
+          "seconds": 3.4,
+          "headDegrees": 7.76,
+          "maxHeadStep": 0.54,
+          "maxHandStep": 5.38
+        },
+        {
+          "title": "@failed",
+          "seconds": 3.4,
+          "headDegrees": 19.99,
+          "maxHeadStep": 0.87,
+          "maxHandStep": 2.58
+        },
+        {
+          "title": "@waiting",
+          "seconds": 3.4,
+          "headDegrees": 15.1,
+          "maxHeadStep": 1.06,
+          "maxHandStep": 3.79
+        },
+        {
+          "title": "@running",
+          "seconds": 3.4,
+          "headDegrees": 11.72,
+          "maxHeadStep": 1.44,
+          "maxHandStep": 2.68
+        },
+        {
+          "title": "@review",
+          "seconds": 3.4,
+          "headDegrees": 13.25,
+          "maxHeadStep": 1.03,
+          "maxHandStep": 2.53
+        },
+        {
+          "title": "@向你挥手",
+          "seconds": 3.8,
+          "headDegrees": 15.98,
+          "maxHeadStep": 0.81,
+          "maxHandStep": 5.51
+        },
+        {
+          "title": "@骑士礼",
+          "seconds": 3.8,
+          "headDegrees": 17.85,
+          "maxHeadStep": 0.71,
+          "maxHandStep": 0.67
+        },
+        {
+          "title": "@春日小舞",
+          "seconds": 3.8,
+          "headDegrees": 13.23,
+          "maxHeadStep": 0.95,
+          "maxHandStep": 4.49
+        },
+        {
+          "title": "@唤起微风",
+          "seconds": 3.8,
+          "headDegrees": 11.93,
+          "maxHeadStep": 0.55,
+          "maxHandStep": 2.07
+        },
+        {
+          "title": "@收集星光",
+          "seconds": 3.8,
+          "headDegrees": 7.21,
+          "maxHeadStep": 0.56,
+          "maxHandStep": 4.97
+        },
+        {
+          "title": "@翻阅手记",
+          "seconds": 3.8,
+          "headDegrees": 13.26,
+          "maxHeadStep": 0.93,
+          "maxHandStep": 2.36
+        },
+        {
+          "title": "@喝下午茶",
+          "seconds": 3.8,
+          "headDegrees": 12.03,
+          "maxHeadStep": 0.71,
+          "maxHandStep": 4.3
+        },
+        {
+          "title": "@开心转圈",
+          "seconds": 3.8,
+          "headDegrees": 11.37,
+          "maxHeadStep": 0.59,
+          "maxHandStep": 2.48
+        },
+        {
+          "title": "@打个盹",
+          "seconds": 3.8,
+          "headDegrees": 22.05,
+          "maxHeadStep": 0.9,
+          "maxHandStep": 3.94
+        },
+        {
+          "title": "@听雨",
+          "seconds": 3.8,
+          "headDegrees": 17.16,
+          "maxHeadStep": 0.65,
+          "maxHandStep": 5.31
+        },
+        {
+          "title": "@初雪",
+          "seconds": 3.8,
+          "headDegrees": 6.97,
+          "maxHeadStep": 0.63,
+          "maxHandStep": 4.7
+        },
+        {
+          "title": "@花瓣起舞",
+          "seconds": 3.8,
+          "headDegrees": 9.56,
+          "maxHeadStep": 0.55,
+          "maxHandStep": 4.83
+        },
+        {
+          "title": "@拾秋叶",
+          "seconds": 3.8,
+          "headDegrees": 18.73,
+          "maxHeadStep": 0.75,
+          "maxHandStep": 1.08
+        },
+        {
+          "title": "@月下守望",
+          "seconds": 3.8,
+          "headDegrees": 15.48,
+          "maxHeadStep": 1.01,
+          "maxHandStep": 3.59
+        },
+        {
+          "title": "@迎接晨光",
+          "seconds": 3.8,
+          "headDegrees": 8.13,
+          "maxHeadStep": 0.32,
+          "maxHandStep": 6
+        },
+        {
+          "title": "@祈愿水环",
+          "seconds": 3.8,
+          "headDegrees": 13.26,
+          "maxHeadStep": 0.93,
+          "maxHandStep": 2.64
+        },
+        {
+          "title": "@细雨成瀑",
+          "seconds": 3.8,
+          "headDegrees": 8.8,
+          "maxHeadStep": 0.65,
+          "maxHandStep": 5.29
+        },
+        {
+          "title": "@潮声回旋",
+          "seconds": 3.8,
+          "headDegrees": 11.37,
+          "maxHeadStep": 0.56,
+          "maxHandStep": 2.41
+        },
+        {
+          "title": "@风中羽翼",
+          "seconds": 3.8,
+          "headDegrees": 13.03,
+          "maxHeadStep": 0.6,
+          "maxHandStep": 3.42
+        },
+        {
+          "title": "@追逐流星",
+          "seconds": 3.8,
+          "headDegrees": 10.56,
+          "maxHeadStep": 1.2,
+          "maxHandStep": 1.66
+        },
+        {
+          "title": "@描画星座",
+          "seconds": 3.8,
+          "headDegrees": 13.87,
+          "maxHeadStep": 0.96,
+          "maxHandStep": 3.17
+        },
+        {
+          "title": "@拆开来信",
+          "seconds": 3.8,
+          "headDegrees": 11.46,
+          "maxHeadStep": 0.85,
+          "maxHandStep": 3.09
+        },
+        {
+          "title": "@轻轻哼歌",
+          "seconds": 3.8,
+          "headDegrees": 11.01,
+          "maxHeadStep": 0.8,
+          "maxHandStep": 4.28
+        },
+        {
+          "title": "@查看旅图",
+          "seconds": 3.8,
+          "headDegrees": 13.2,
+          "maxHeadStep": 0.93,
+          "maxHandStep": 2.34
+        },
+        {
+          "title": "@提灯夜行",
+          "seconds": 3.8,
+          "headDegrees": 14.74,
+          "maxHeadStep": 1.05,
+          "maxHandStep": 2.37
+        },
+        {
+          "title": "@记下见闻",
+          "seconds": 3.8,
+          "headDegrees": 14.6,
+          "maxHeadStep": 1.3,
+          "maxHandStep": 3.36
+        },
+        {
+          "title": "@送出礼物",
+          "seconds": 3.8,
+          "headDegrees": 6.15,
+          "maxHeadStep": 0.42,
+          "maxHandStep": 1.92
+        },
+        {
+          "title": "@分享蛋糕",
+          "seconds": 3.8,
+          "headDegrees": 16.25,
+          "maxHeadStep": 0.59,
+          "maxHandStep": 2.2
+        },
+        {
+          "title": "@采摘草莓",
+          "seconds": 3.8,
+          "headDegrees": 18.29,
+          "maxHeadStep": 0.77,
+          "maxHandStep": 1.06
+        },
+        {
+          "title": "@品尝蜂蜜",
+          "seconds": 3.8,
+          "headDegrees": 14.67,
+          "maxHeadStep": 0.42,
+          "maxHandStep": 4.39
+        },
+        {
+          "title": "@捧一碗热汤",
+          "seconds": 3.8,
+          "headDegrees": 8.86,
+          "maxHeadStep": 0.46,
+          "maxHandStep": 4.29
+        },
+        {
+          "title": "@午后苹果",
+          "seconds": 3.8,
+          "headDegrees": 11.46,
+          "maxHeadStep": 0.83,
+          "maxHandStep": 4.23
+        },
+        {
+          "title": "@烤小饼干",
+          "seconds": 3.8,
+          "headDegrees": 12.67,
+          "maxHeadStep": 0.92,
+          "maxHandStep": 1.15
+        },
+        {
+          "title": "@星囊充盈",
+          "seconds": 3.8,
+          "headDegrees": 17.04,
+          "maxHeadStep": 0.61,
+          "maxHandStep": 6.01
+        },
+        {
+          "title": "@星囊闪耀",
+          "seconds": 3.8,
+          "headDegrees": 14.74,
+          "maxHeadStep": 0.81,
+          "maxHandStep": 2.71
+        },
+        {
+          "title": "@细数星砂",
+          "seconds": 3.8,
+          "headDegrees": 12.11,
+          "maxHeadStep": 1.07,
+          "maxHandStep": 2.64
+        },
+        {
+          "title": "@收好余星",
+          "seconds": 3.8,
+          "headDegrees": 12.03,
+          "maxHeadStep": 0.87,
+          "maxHandStep": 1.73
+        },
+        {
+          "title": "@仅余星火",
+          "seconds": 3.8,
+          "headDegrees": 17.49,
+          "maxHeadStep": 0.63,
+          "maxHandStep": 2.33
+        },
+        {
+          "title": "@星囊见底",
+          "seconds": 3.8,
+          "headDegrees": 17.67,
+          "maxHeadStep": 0.69,
+          "maxHandStep": 1.33
+        }
+      ]
+    },
+    "lily": {
+      "actions": 109,
+      "base": 9,
+      "system": 39,
+      "samples": 41068,
+      "minimumHeadTravelDeg": 4.44,
+      "minHandYRange": 1.06,
+      "maximumLayerPixels": 5.3,
+      "maximumLayerDegrees": 6.13,
+      "maximumInterruptedLayerPixels": 8.75,
+      "maximumInterruptedLayerDegrees": 7.54,
+      "maximumSingleTickHeadDegrees": 1.19,
+      "maximumSingleTickHandPixels": 6.25,
+      "perAction": [
+        {
+          "title": "轻闻指间的百合",
+          "seconds": 4,
+          "headDegrees": 11.01,
+          "maxHeadStep": 0.7,
+          "maxHandStep": 3.71
+        },
+        {
+          "title": "听花穗轻轻响",
+          "seconds": 3.65,
+          "headDegrees": 15.33,
+          "maxHeadStep": 0.58,
+          "maxHandStep": 5.15
+        },
+        {
+          "title": "提起裙摆转身",
+          "seconds": 3.05,
+          "headDegrees": 14.51,
+          "maxHeadStep": 0.7,
+          "maxHandStep": 0.56
+        },
+        {
+          "title": "绕着花梗回头",
+          "seconds": 3.05,
+          "headDegrees": 8.02,
+          "maxHeadStep": 0.75,
+          "maxHandStep": 3.57
+        },
+        {
+          "title": "提着花篮侧步",
+          "seconds": 3.65,
+          "headDegrees": 8.78,
+          "maxHeadStep": 0.68,
+          "maxHandStep": 0.7
+        },
+        {
+          "title": "踮脚追花瓣",
+          "seconds": 3.65,
+          "headDegrees": 7.35,
+          "maxHeadStep": 0.4,
+          "maxHandStep": 5.26
+        },
+        {
+          "title": "踱出安静的拍子",
+          "seconds": 3.65,
+          "headDegrees": 12.67,
+          "maxHeadStep": 0.93,
+          "maxHandStep": 2.43
+        },
+        {
+          "title": "害羞藏进花束",
+          "seconds": 3.25,
+          "headDegrees": 15.54,
+          "maxHeadStep": 0.65,
+          "maxHandStep": 4.41
+        },
+        {
+          "title": "朝你招招小手",
+          "seconds": 3.05,
+          "headDegrees": 12.95,
+          "maxHeadStep": 0.84,
+          "maxHandStep": 6.25
+        },
+        {
+          "title": "轻点鼻尖笑起来",
+          "seconds": 3.05,
+          "headDegrees": 5.4,
+          "maxHeadStep": 0.37,
+          "maxHandStep": 4.71
+        },
+        {
+          "title": "送出一颗指尖爱心",
+          "seconds": 3.05,
+          "headDegrees": 13.54,
+          "maxHeadStep": 0.47,
+          "maxHandStep": 2.55
+        },
+        {
+          "title": "双手捧住脸颊",
+          "seconds": 3.25,
+          "headDegrees": 14.82,
+          "maxHeadStep": 0.6,
+          "maxHandStep": 4.43
+        },
+        {
+          "title": "被拎起时护住小花",
+          "seconds": 3.05,
+          "headDegrees": 12.98,
+          "maxHeadStep": 0.61,
+          "maxHandStep": 2.4
+        },
+        {
+          "title": "花瓣被撞得飞起",
+          "seconds": 3.65,
+          "headDegrees": 7.24,
+          "maxHeadStep": 0.64,
+          "maxHandStep": 4.91
+        },
+        {
+          "title": "踉跄着扶稳花瓶",
+          "seconds": 3.65,
+          "headDegrees": 6.19,
+          "maxHeadStep": 0.46,
+          "maxHandStep": 2.08
+        },
+        {
+          "title": "盖好小花毯",
+          "seconds": 6.3,
+          "headDegrees": 15.57,
+          "maxHeadStep": 0.47,
+          "maxHandStep": 0.51
+        },
+        {
+          "title": "枕着百合做梦",
+          "seconds": 6.3,
+          "headDegrees": 18.94,
+          "maxHeadStep": 0.63,
+          "maxHandStep": 2.96
+        },
+        {
+          "title": "睡眼惺忪伸懒腰",
+          "seconds": 6.3,
+          "headDegrees": 4.44,
+          "maxHeadStep": 0.32,
+          "maxHandStep": 3.17
+        },
+        {
+          "title": "把悄悄话捧给你",
+          "seconds": 3.85,
+          "headDegrees": 5.15,
+          "maxHeadStep": 0.32,
+          "maxHandStep": 1.53
+        },
+        {
+          "title": "歪头讲一个小秘密",
+          "seconds": 3.65,
+          "headDegrees": 6.39,
+          "maxHeadStep": 0.49,
+          "maxHandStep": 4.06
+        },
+        {
+          "title": "举起花签轻声念",
+          "seconds": 3.65,
+          "headDegrees": 11,
+          "maxHeadStep": 0.8,
+          "maxHandStep": 1.87
+        },
+        {
+          "title": "捧着香谱想一想",
+          "seconds": 4.65,
+          "headDegrees": 12.44,
+          "maxHeadStep": 0.67,
+          "maxHandStep": 2.46
+        },
+        {
+          "title": "埋头填写调香记录",
+          "seconds": 4.45,
+          "headDegrees": 12.04,
+          "maxHeadStep": 1.04,
+          "maxHandStep": 2.91
+        },
+        {
+          "title": "对着光核对色样",
+          "seconds": 6.3,
+          "headDegrees": 9.46,
+          "maxHeadStep": 0.34,
+          "maxHandStep": 3.22
+        },
+        {
+          "title": "托住沙漏等你点头",
+          "seconds": 4.45,
+          "headDegrees": 9.57,
+          "maxHeadStep": 0.6,
+          "maxHandStep": 1.61
+        },
+        {
+          "title": "指间转着等待的花环",
+          "seconds": 4.45,
+          "headDegrees": 11.51,
+          "maxHeadStep": 0.67,
+          "maxHandStep": 1.84
+        },
+        {
+          "title": "守着铃铛等回音",
+          "seconds": 4.45,
+          "headDegrees": 15.33,
+          "maxHeadStep": 0.48,
+          "maxHandStep": 4.18
+        },
+        {
+          "title": "抛起满怀的小花瓣",
+          "seconds": 4.45,
+          "headDegrees": 8.53,
+          "maxHeadStep": 0.37,
+          "maxHandStep": 3.53
+        },
+        {
+          "title": "抱紧花束垂下眼睛",
+          "seconds": 4.45,
+          "headDegrees": 14.66,
+          "maxHeadStep": 0.48,
+          "maxHandStep": 1.77
+        },
+        {
+          "title": "给百合系一条缎带",
+          "seconds": 4.45,
+          "headDegrees": 10.87,
+          "maxHeadStep": 0.66,
+          "maxHandStep": 1.74
+        },
+        {
+          "title": "给花枝换上清水",
+          "seconds": 4.45,
+          "headDegrees": 14.05,
+          "maxHeadStep": 0.48,
+          "maxHandStep": 1.94
+        },
+        {
+          "title": "把小花压进书页",
+          "seconds": 4.45,
+          "headDegrees": 10.95,
+          "maxHeadStep": 0.68,
+          "maxHandStep": 1.43
+        },
+        {
+          "title": "轻转玻璃滴管",
+          "seconds": 4.45,
+          "headDegrees": 8.55,
+          "maxHeadStep": 0.28,
+          "maxHandStep": 1.87
+        },
+        {
+          "title": "叠一朵纸百合",
+          "seconds": 4.45,
+          "headDegrees": 10.96,
+          "maxHeadStep": 0.69,
+          "maxHandStep": 1.82
+        },
+        {
+          "title": "在瓶口封一小圈蜡",
+          "seconds": 4.45,
+          "headDegrees": 14.18,
+          "maxHeadStep": 0.45,
+          "maxHandStep": 1.5
+        },
+        {
+          "title": "为小花梳理花瓣",
+          "seconds": 4.45,
+          "headDegrees": 11.51,
+          "maxHeadStep": 0.67,
+          "maxHandStep": 4.58
+        },
+        {
+          "title": "把干花装进香囊",
+          "seconds": 4.45,
+          "headDegrees": 13.6,
+          "maxHeadStep": 0.81,
+          "maxHandStep": 1.36
+        },
+        {
+          "title": "将书签夹进香谱",
+          "seconds": 4.45,
+          "headDegrees": 14,
+          "maxHeadStep": 0.45,
+          "maxHandStep": 1.42
+        },
+        {
+          "title": "给玻璃瓶擦出亮光",
+          "seconds": 4.45,
+          "headDegrees": 8.86,
+          "maxHeadStep": 0.81,
+          "maxHandStep": 2.01
+        },
+        {
+          "title": "把花束分成两份",
+          "seconds": 4.45,
+          "headDegrees": 5.47,
+          "maxHeadStep": 0.32,
+          "maxHandStep": 1.64
+        },
+        {
+          "title": "在窗台摆一排花盆",
+          "seconds": 4.45,
+          "headDegrees": 9.52,
+          "maxHeadStep": 0.74,
+          "maxHandStep": 2.42
+        },
+        {
+          "title": "晃一晃试香小瓶",
+          "seconds": 4.45,
+          "headDegrees": 12.68,
+          "maxHeadStep": 0.57,
+          "maxHandStep": 1.83
+        },
+        {
+          "title": "把花冠戴得端正",
+          "seconds": 4.45,
+          "headDegrees": 9.14,
+          "maxHeadStep": 0.6,
+          "maxHandStep": 4.51
+        },
+        {
+          "title": "绕好一小卷花梗线",
+          "seconds": 4.45,
+          "headDegrees": 9.39,
+          "maxHeadStep": 0.83,
+          "maxHandStep": 2.01
+        },
+        {
+          "title": "剪出几片软毡叶子",
+          "seconds": 4.45,
+          "headDegrees": 10.87,
+          "maxHeadStep": 0.68,
+          "maxHandStep": 1.65
+        },
+        {
+          "title": "翻开香味手账",
+          "seconds": 4.45,
+          "headDegrees": 11,
+          "maxHeadStep": 0.66,
+          "maxHandStep": 1.62
+        },
+        {
+          "title": "安放一朵浮水花",
+          "seconds": 4.45,
+          "headDegrees": 14.82,
+          "maxHeadStep": 0.5,
+          "maxHandStep": 0.59
+        },
+        {
+          "title": "用银镊挑起小花籽",
+          "seconds": 4.45,
+          "headDegrees": 11.47,
+          "maxHeadStep": 0.7,
+          "maxHandStep": 1.65
+        },
+        {
+          "title": "给小藤架打个结",
+          "seconds": 4.45,
+          "headDegrees": 10.96,
+          "maxHeadStep": 0.67,
+          "maxHandStep": 1.79
+        },
+        {
+          "title": "转起星星八音盒",
+          "seconds": 7.05,
+          "headDegrees": 8.73,
+          "maxHeadStep": 0.54,
+          "maxHandStep": 1.68
+        },
+        {
+          "title": "跟着丝带跳圆舞曲",
+          "seconds": 6.9,
+          "headDegrees": 11.01,
+          "maxHeadStep": 0.45,
+          "maxHandStep": 2.71
+        },
+        {
+          "title": "拨动小小的竖琴",
+          "seconds": 7.05,
+          "headDegrees": 10.29,
+          "maxHeadStep": 0.59,
+          "maxHandStep": 1.62
+        },
+        {
+          "title": "让玻璃风铃唱歌",
+          "seconds": 4.85,
+          "headDegrees": 8.55,
+          "maxHeadStep": 0.31,
+          "maxHandStep": 4.22
+        },
+        {
+          "title": "吹出彩虹泡泡",
+          "seconds": 4.85,
+          "headDegrees": 4.62,
+          "maxHeadStep": 0.27,
+          "maxHandStep": 3.26
+        },
+        {
+          "title": "和纸蝴蝶捉迷藏",
+          "seconds": 4.85,
+          "headDegrees": 6.8,
+          "maxHeadStep": 0.52,
+          "maxHandStep": 3.19
+        },
+        {
+          "title": "折一只小纸船",
+          "seconds": 4.85,
+          "headDegrees": 11,
+          "maxHeadStep": 0.6,
+          "maxHandStep": 1.69
+        },
+        {
+          "title": "把丝绒小兔抱起来",
+          "seconds": 4.85,
+          "headDegrees": 15.33,
+          "maxHeadStep": 0.45,
+          "maxHandStep": 1.68
+        },
+        {
+          "title": "追着毛线球转圈",
+          "seconds": 4.85,
+          "headDegrees": 8.96,
+          "maxHeadStep": 0.75,
+          "maxHandStep": 1.2
+        },
+        {
+          "title": "在掌心转起花陀螺",
+          "seconds": 4.85,
+          "headDegrees": 11.42,
+          "maxHeadStep": 0.63,
+          "maxHandStep": 1.88
+        },
+        {
+          "title": "踮脚捉住小星灯",
+          "seconds": 4.85,
+          "headDegrees": 5.62,
+          "maxHeadStep": 0.33,
+          "maxHandStep": 4.35
+        },
+        {
+          "title": "玩一串木珠算盘",
+          "seconds": 4.85,
+          "headDegrees": 10.05,
+          "maxHeadStep": 0.69,
+          "maxHandStep": 1.98
+        },
+        {
+          "title": "给布偶梳小辫子",
+          "seconds": 4.85,
+          "headDegrees": 9.53,
+          "maxHeadStep": 0.71,
+          "maxHandStep": 1.96
+        },
+        {
+          "title": "把小拼图合起来",
+          "seconds": 4.85,
+          "headDegrees": 14,
+          "maxHeadStep": 0.44,
+          "maxHandStep": 1.64
+        },
+        {
+          "title": "摇摇手里的铃鼓",
+          "seconds": 4.85,
+          "headDegrees": 12.42,
+          "maxHeadStep": 0.5,
+          "maxHandStep": 1.82
+        },
+        {
+          "title": "在画板描一朵百合",
+          "seconds": 4.85,
+          "headDegrees": 11.32,
+          "maxHeadStep": 0.63,
+          "maxHandStep": 1.96
+        },
+        {
+          "title": "跟着节拍踩花步",
+          "seconds": 4.85,
+          "headDegrees": 8.46,
+          "maxHeadStep": 0.65,
+          "maxHandStep": 3.42
+        },
+        {
+          "title": "轻摇月牙形秋千",
+          "seconds": 4.85,
+          "headDegrees": 8.13,
+          "maxHeadStep": 0.36,
+          "maxHandStep": 4.16
+        },
+        {
+          "title": "从手帕里变出花朵",
+          "seconds": 4.85,
+          "headDegrees": 5.84,
+          "maxHeadStep": 0.4,
+          "maxHandStep": 3.81
+        },
+        {
+          "title": "让指偶点点头",
+          "seconds": 4.85,
+          "headDegrees": 12.42,
+          "maxHeadStep": 0.52,
+          "maxHandStep": 1.72
+        },
+        {
+          "title": "把花形饼干送给你",
+          "seconds": 4.85,
+          "headDegrees": 4.73,
+          "maxHeadStep": 0.26,
+          "maxHandStep": 1.53
+        },
+        {
+          "title": "搅动一杯蜂蜜茶",
+          "seconds": 4.85,
+          "headDegrees": 14.03,
+          "maxHeadStep": 0.7,
+          "maxHandStep": 1.65
+        },
+        {
+          "title": "烘暖手中的小面包",
+          "seconds": 4.85,
+          "headDegrees": 10.47,
+          "maxHeadStep": 0.59,
+          "maxHandStep": 1.64
+        },
+        {
+          "title": "给松饼淋一圈糖浆",
+          "seconds": 4.85,
+          "headDegrees": 14,
+          "maxHeadStep": 0.44,
+          "maxHandStep": 4.4
+        },
+        {
+          "title": "挑一颗草莓放上去",
+          "seconds": 4.85,
+          "headDegrees": 10.5,
+          "maxHeadStep": 0.6,
+          "maxHandStep": 1.73
+        },
+        {
+          "title": "把糖果包进花纸",
+          "seconds": 4.85,
+          "headDegrees": 10.87,
+          "maxHeadStep": 0.62,
+          "maxHandStep": 1.66
+        },
+        {
+          "title": "舀起一勺香草布丁",
+          "seconds": 4.85,
+          "headDegrees": 13,
+          "maxHeadStep": 0.67,
+          "maxHandStep": 1.32
+        },
+        {
+          "title": "吹凉一碗玉米浓汤",
+          "seconds": 4.85,
+          "headDegrees": 7.7,
+          "maxHeadStep": 0.31,
+          "maxHandStep": 3.18
+        },
+        {
+          "title": "把百合花瓣摆成小碟",
+          "seconds": 4.85,
+          "headDegrees": 9.49,
+          "maxHeadStep": 0.75,
+          "maxHandStep": 2.49
+        },
+        {
+          "title": "在茶盏放一片柠檬",
+          "seconds": 4.85,
+          "headDegrees": 10.5,
+          "maxHeadStep": 0.59,
+          "maxHandStep": 1.5
+        },
+        {
+          "title": "把果酱抹在小吐司上",
+          "seconds": 4.85,
+          "headDegrees": 10.87,
+          "maxHeadStep": 0.61,
+          "maxHandStep": 1.49
+        },
+        {
+          "title": "拿起花糖轻轻敲",
+          "seconds": 4.85,
+          "headDegrees": 9.5,
+          "maxHeadStep": 0.55,
+          "maxHandStep": 1.47
+        },
+        {
+          "title": "托着奶泡画一朵云",
+          "seconds": 4.85,
+          "headDegrees": 14.09,
+          "maxHeadStep": 0.73,
+          "maxHandStep": 1.89
+        },
+        {
+          "title": "给茶壶织一件暖套",
+          "seconds": 4.85,
+          "headDegrees": 12.08,
+          "maxHeadStep": 0.91,
+          "maxHandStep": 2.56
+        },
+        {
+          "title": "晃动果冻看它摇摆",
+          "seconds": 4.85,
+          "headDegrees": 12.95,
+          "maxHeadStep": 0.52,
+          "maxHandStep": 1.82
+        },
+        {
+          "title": "装好两层小点心盒",
+          "seconds": 4.85,
+          "headDegrees": 13.21,
+          "maxHeadStep": 0.46,
+          "maxHandStep": 1.56
+        },
+        {
+          "title": "放飞一盏莲花灯",
+          "seconds": 4.85,
+          "headDegrees": 6.15,
+          "maxHeadStep": 0.46,
+          "maxHandStep": 3.94
+        },
+        {
+          "title": "把红纸叠成小灯笼",
+          "seconds": 4.85,
+          "headDegrees": 10.96,
+          "maxHeadStep": 0.62,
+          "maxHandStep": 1.7
+        },
+        {
+          "title": "替雪兔点上红眼睛",
+          "seconds": 4.85,
+          "headDegrees": 11.95,
+          "maxHeadStep": 0.64,
+          "maxHandStep": 1.58
+        },
+        {
+          "title": "摇出一阵银铃雪",
+          "seconds": 4.85,
+          "headDegrees": 12.42,
+          "maxHeadStep": 0.5,
+          "maxHandStep": 1.82
+        },
+        {
+          "title": "收集第一片金色落叶",
+          "seconds": 4.85,
+          "headDegrees": 5.41,
+          "maxHeadStep": 0.39,
+          "maxHandStep": 3.74
+        },
+        {
+          "title": "把彩蛋藏在篮子里",
+          "seconds": 4.85,
+          "headDegrees": 16.08,
+          "maxHeadStep": 0.46,
+          "maxHandStep": 3.15
+        },
+        {
+          "title": "给小树挂上星星",
+          "seconds": 4.85,
+          "headDegrees": 5.11,
+          "maxHeadStep": 0.38,
+          "maxHandStep": 4.41
+        },
+        {
+          "title": "在雨伞下听雨滴",
+          "seconds": 4.85,
+          "headDegrees": 15.03,
+          "maxHeadStep": 0.45,
+          "maxHandStep": 4.01
+        },
+        {
+          "title": "在团扇上绘花枝",
+          "seconds": 4.85,
+          "headDegrees": 11.42,
+          "maxHeadStep": 0.64,
+          "maxHandStep": 1.95
+        },
+        {
+          "title": "用红线穿起祝福结",
+          "seconds": 4.85,
+          "headDegrees": 14.39,
+          "maxHeadStep": 0.73,
+          "maxHandStep": 1.74
+        },
+        {
+          "title": "对着蜡烛许个愿",
+          "seconds": 4.85,
+          "headDegrees": 5.27,
+          "maxHeadStep": 0.37,
+          "maxHandStep": 1.69
+        },
+        {
+          "title": "做一张小花贺卡",
+          "seconds": 4.85,
+          "headDegrees": 12.13,
+          "maxHeadStep": 0.91,
+          "maxHandStep": 2.29
+        },
+        {
+          "title": "捻起三色绒球",
+          "seconds": 4.85,
+          "headDegrees": 14,
+          "maxHeadStep": 0.4,
+          "maxHandStep": 1.64
+        },
+        {
+          "title": "抱着小南瓜纸灯",
+          "seconds": 4.85,
+          "headDegrees": 14.66,
+          "maxHeadStep": 0.48,
+          "maxHandStep": 1.71
+        },
+        {
+          "title": "要不要闻闻这一瓶",
+          "seconds": 4.45,
+          "headDegrees": 4.75,
+          "maxHeadStep": 0.24,
+          "maxHandStep": 1.58
+        },
+        {
+          "title": "让我陪你歇一会儿",
+          "seconds": 4.45,
+          "headDegrees": 11.51,
+          "maxHeadStep": 0.67,
+          "maxHandStep": 1.69
+        },
+        {
+          "title": "今天想听哪种花香",
+          "seconds": 4.45,
+          "headDegrees": 6.04,
+          "maxHeadStep": 0.36,
+          "maxHandStep": 2.8
+        },
+        {
+          "title": "用手比出一点点",
+          "seconds": 4.45,
+          "headDegrees": 14,
+          "maxHeadStep": 0.43,
+          "maxHandStep": 1.67
+        },
+        {
+          "title": "把鼓励藏在花里",
+          "seconds": 4.45,
+          "headDegrees": 4.92,
+          "maxHeadStep": 0.27,
+          "maxHandStep": 1.54
+        },
+        {
+          "title": "悄声数到三",
+          "seconds": 4.45,
+          "headDegrees": 9.8,
+          "maxHeadStep": 0.88,
+          "maxHandStep": 2.61
+        },
+        {
+          "title": "我在这里听着",
+          "seconds": 4.45,
+          "headDegrees": 15.57,
+          "maxHeadStep": 0.5,
+          "maxHandStep": 4.17
+        },
+        {
+          "title": "给你留一枚花印",
+          "seconds": 4.45,
+          "headDegrees": 16.56,
+          "maxHeadStep": 0.5,
+          "maxHandStep": 1.48
+        },
+        {
+          "title": "把好消息举高高",
+          "seconds": 4.45,
+          "headDegrees": 9.43,
+          "maxHeadStep": 0.39,
+          "maxHandStep": 4.04
+        },
+        {
+          "title": "向你认真行花礼",
+          "seconds": 4.45,
+          "headDegrees": 14.15,
+          "maxHeadStep": 0.51,
+          "maxHandStep": 0.45
+        },
+        {
+          "title": "@idle",
+          "seconds": 5.6,
+          "headDegrees": 6.8,
+          "maxHeadStep": 0.09,
+          "maxHandStep": 0.29
+        },
+        {
+          "title": "@running-right",
+          "seconds": 3.4,
+          "headDegrees": 7.93,
+          "maxHeadStep": 0.92,
+          "maxHandStep": 2.75
+        },
+        {
+          "title": "@running-left",
+          "seconds": 3.4,
+          "headDegrees": 12.22,
+          "maxHeadStep": 0.63,
+          "maxHandStep": 2.71
+        },
+        {
+          "title": "@waving",
+          "seconds": 3.4,
+          "headDegrees": 13.27,
+          "maxHeadStep": 0.75,
+          "maxHandStep": 5.47
+        },
+        {
+          "title": "@jumping",
+          "seconds": 3.4,
+          "headDegrees": 6.44,
+          "maxHeadStep": 0.44,
+          "maxHandStep": 4.79
+        },
+        {
+          "title": "@failed",
+          "seconds": 3.4,
+          "headDegrees": 16.59,
+          "maxHeadStep": 0.72,
+          "maxHandStep": 2.32
+        },
+        {
+          "title": "@waiting",
+          "seconds": 3.4,
+          "headDegrees": 12.53,
+          "maxHeadStep": 0.88,
+          "maxHandStep": 3.33
+        },
+        {
+          "title": "@running",
+          "seconds": 3.4,
+          "headDegrees": 9.72,
+          "maxHeadStep": 1.19,
+          "maxHandStep": 2.36
+        },
+        {
+          "title": "@review",
+          "seconds": 3.4,
+          "headDegrees": 11,
+          "maxHeadStep": 0.85,
+          "maxHandStep": 2.12
+        },
+        {
+          "title": "@向你挥手",
+          "seconds": 3.8,
+          "headDegrees": 13.26,
+          "maxHeadStep": 0.67,
+          "maxHandStep": 4.88
+        },
+        {
+          "title": "@骑士礼",
+          "seconds": 3.8,
+          "headDegrees": 14.82,
+          "maxHeadStep": 0.59,
+          "maxHandStep": 0.47
+        },
+        {
+          "title": "@春日小舞",
+          "seconds": 3.8,
+          "headDegrees": 10.98,
+          "maxHeadStep": 0.79,
+          "maxHandStep": 3.92
+        },
+        {
+          "title": "@唤起微风",
+          "seconds": 3.8,
+          "headDegrees": 9.9,
+          "maxHeadStep": 0.46,
+          "maxHandStep": 1.76
+        },
+        {
+          "title": "@收集星光",
+          "seconds": 3.8,
+          "headDegrees": 5.99,
+          "maxHeadStep": 0.46,
+          "maxHandStep": 4.4
+        },
+        {
+          "title": "@翻阅手记",
+          "seconds": 3.8,
+          "headDegrees": 11,
+          "maxHeadStep": 0.77,
+          "maxHandStep": 1.91
+        },
+        {
+          "title": "@喝下午茶",
+          "seconds": 3.8,
+          "headDegrees": 9.99,
+          "maxHeadStep": 0.59,
+          "maxHandStep": 3.9
+        },
+        {
+          "title": "@开心转圈",
+          "seconds": 3.8,
+          "headDegrees": 9.43,
+          "maxHeadStep": 0.49,
+          "maxHandStep": 2.07
+        },
+        {
+          "title": "@打个盹",
+          "seconds": 3.8,
+          "headDegrees": 18.3,
+          "maxHeadStep": 0.75,
+          "maxHandStep": 3.57
+        },
+        {
+          "title": "@听雨",
+          "seconds": 3.8,
+          "headDegrees": 14.24,
+          "maxHeadStep": 0.54,
+          "maxHandStep": 4.64
+        },
+        {
+          "title": "@初雪",
+          "seconds": 3.8,
+          "headDegrees": 5.79,
+          "maxHeadStep": 0.52,
+          "maxHandStep": 4.2
+        },
+        {
+          "title": "@花瓣起舞",
+          "seconds": 3.8,
+          "headDegrees": 7.93,
+          "maxHeadStep": 0.46,
+          "maxHandStep": 4.27
+        },
+        {
+          "title": "@拾秋叶",
+          "seconds": 3.8,
+          "headDegrees": 15.54,
+          "maxHeadStep": 0.62,
+          "maxHandStep": 0.77
+        },
+        {
+          "title": "@月下守望",
+          "seconds": 3.8,
+          "headDegrees": 12.85,
+          "maxHeadStep": 0.84,
+          "maxHandStep": 3.17
+        },
+        {
+          "title": "@迎接晨光",
+          "seconds": 3.8,
+          "headDegrees": 6.75,
+          "maxHeadStep": 0.26,
+          "maxHandStep": 5.32
+        },
+        {
+          "title": "@祈愿水环",
+          "seconds": 3.8,
+          "headDegrees": 11,
+          "maxHeadStep": 0.77,
+          "maxHandStep": 2.36
+        },
+        {
+          "title": "@细雨成瀑",
+          "seconds": 3.8,
+          "headDegrees": 7.3,
+          "maxHeadStep": 0.54,
+          "maxHandStep": 4.68
+        },
+        {
+          "title": "@潮声回旋",
+          "seconds": 3.8,
+          "headDegrees": 9.43,
+          "maxHeadStep": 0.47,
+          "maxHandStep": 2.19
+        },
+        {
+          "title": "@风中羽翼",
+          "seconds": 3.8,
+          "headDegrees": 10.82,
+          "maxHeadStep": 0.5,
+          "maxHandStep": 2.98
+        },
+        {
+          "title": "@追逐流星",
+          "seconds": 3.8,
+          "headDegrees": 8.77,
+          "maxHeadStep": 0.99,
+          "maxHandStep": 1.46
+        },
+        {
+          "title": "@描画星座",
+          "seconds": 3.8,
+          "headDegrees": 11.51,
+          "maxHeadStep": 0.8,
+          "maxHandStep": 2.77
+        },
+        {
+          "title": "@拆开来信",
+          "seconds": 3.8,
+          "headDegrees": 9.51,
+          "maxHeadStep": 0.71,
+          "maxHandStep": 2.63
+        },
+        {
+          "title": "@轻轻哼歌",
+          "seconds": 3.8,
+          "headDegrees": 9.14,
+          "maxHeadStep": 0.67,
+          "maxHandStep": 3.88
+        },
+        {
+          "title": "@查看旅图",
+          "seconds": 3.8,
+          "headDegrees": 10.95,
+          "maxHeadStep": 0.77,
+          "maxHandStep": 1.95
+        },
+        {
+          "title": "@提灯夜行",
+          "seconds": 3.8,
+          "headDegrees": 12.23,
+          "maxHeadStep": 0.87,
+          "maxHandStep": 2.48
+        },
+        {
+          "title": "@记下见闻",
+          "seconds": 3.8,
+          "headDegrees": 12.12,
+          "maxHeadStep": 1.08,
+          "maxHandStep": 3.33
+        },
+        {
+          "title": "@送出礼物",
+          "seconds": 3.8,
+          "headDegrees": 5.11,
+          "maxHeadStep": 0.35,
+          "maxHandStep": 1.53
+        },
+        {
+          "title": "@分享蛋糕",
+          "seconds": 3.8,
+          "headDegrees": 13.49,
+          "maxHeadStep": 0.49,
+          "maxHandStep": 1.56
+        },
+        {
+          "title": "@采摘草莓",
+          "seconds": 3.8,
+          "headDegrees": 15.18,
+          "maxHeadStep": 0.64,
+          "maxHandStep": 0.78
+        },
+        {
+          "title": "@品尝蜂蜜",
+          "seconds": 3.8,
+          "headDegrees": 12.17,
+          "maxHeadStep": 0.35,
+          "maxHandStep": 3.96
+        },
+        {
+          "title": "@捧一碗热汤",
+          "seconds": 3.8,
+          "headDegrees": 7.35,
+          "maxHeadStep": 0.38,
+          "maxHandStep": 3.88
+        },
+        {
+          "title": "@午后苹果",
+          "seconds": 3.8,
+          "headDegrees": 9.51,
+          "maxHeadStep": 0.69,
+          "maxHandStep": 3.77
+        },
+        {
+          "title": "@烤小饼干",
+          "seconds": 3.8,
+          "headDegrees": 10.51,
+          "maxHeadStep": 0.76,
+          "maxHandStep": 0.87
+        },
+        {
+          "title": "@星囊充盈",
+          "seconds": 3.8,
+          "headDegrees": 14.15,
+          "maxHeadStep": 0.51,
+          "maxHandStep": 5.25
+        },
+        {
+          "title": "@星囊闪耀",
+          "seconds": 3.8,
+          "headDegrees": 12.23,
+          "maxHeadStep": 0.67,
+          "maxHandStep": 2.2
+        },
+        {
+          "title": "@细数星砂",
+          "seconds": 3.8,
+          "headDegrees": 10.05,
+          "maxHeadStep": 0.88,
+          "maxHandStep": 2.74
+        },
+        {
+          "title": "@收好余星",
+          "seconds": 3.8,
+          "headDegrees": 9.99,
+          "maxHeadStep": 0.72,
+          "maxHandStep": 1.48
+        },
+        {
+          "title": "@仅余星火",
+          "seconds": 3.8,
+          "headDegrees": 14.51,
+          "maxHeadStep": 0.52,
+          "maxHandStep": 1.64
+        },
+        {
+          "title": "@星囊见底",
+          "seconds": 3.8,
+          "headDegrees": 14.66,
+          "maxHeadStep": 0.57,
+          "maxHandStep": 1.09
+        }
+      ]
+    },
+    "phrolova": {
+      "actions": 96,
+      "base": 9,
+      "system": 39,
+      "samples": 34161,
+      "minimumHeadTravelDeg": 5.24,
+      "minHandYRange": 1.11,
+      "maximumLayerPixels": 7.96,
+      "maximumLayerDegrees": 7.33,
+      "maximumInterruptedLayerPixels": 8.89,
+      "maximumInterruptedLayerDegrees": 7.14,
+      "maximumSingleTickHeadDegrees": 1.24,
+      "maximumSingleTickHandPixels": 8.05,
+      "perAction": [
+        {
+          "title": "轻拂红花的花蕊",
+          "seconds": 3.65,
+          "headDegrees": 11.4,
+          "maxHeadStep": 0.81,
+          "maxHandStep": 6.06
+        },
+        {
+          "title": "闭眼听一段远音",
+          "seconds": 3.65,
+          "headDegrees": 15.88,
+          "maxHeadStep": 0.6,
+          "maxHandStep": 5.6
+        },
+        {
+          "title": "半转身让红绸掠过肩",
+          "seconds": 3.05,
+          "headDegrees": 8.26,
+          "maxHeadStep": 0.79,
+          "maxHandStep": 3.87
+        },
+        {
+          "title": "回眸收拢银色发辫",
+          "seconds": 3.05,
+          "headDegrees": 11.83,
+          "maxHeadStep": 0.94,
+          "maxHandStep": 7.47
+        },
+        {
+          "title": "沿拍点轻移两步",
+          "seconds": 3.4,
+          "headDegrees": 8.55,
+          "maxHeadStep": 1.07,
+          "maxHandStep": 5.06
+        },
+        {
+          "title": "垂着手杖缓缓踱步",
+          "seconds": 3.6,
+          "headDegrees": 13.2,
+          "maxHeadStep": 0.97,
+          "maxHandStep": 2.69
+        },
+        {
+          "title": "踩着休止符轻轻跃起",
+          "seconds": 3.4,
+          "headDegrees": 6.79,
+          "maxHeadStep": 0.44,
+          "maxHandStep": 5.28
+        },
+        {
+          "title": "抬起指尖向你致意",
+          "seconds": 3.1,
+          "headDegrees": 13.57,
+          "maxHeadStep": 0.86,
+          "maxHandStep": 6.56
+        },
+        {
+          "title": "按住胸口微微颔首",
+          "seconds": 3.1,
+          "headDegrees": 10.41,
+          "maxHeadStep": 0.84,
+          "maxHandStep": 2.57
+        },
+        {
+          "title": "从红花背后悄悄探看",
+          "seconds": 3.1,
+          "headDegrees": 8.6,
+          "maxHeadStep": 0.82,
+          "maxHandStep": 4.96
+        },
+        {
+          "title": "眨眼拨过一缕银发",
+          "seconds": 2.95,
+          "headDegrees": 5.69,
+          "maxHeadStep": 0.47,
+          "maxHandStep": 5.12
+        },
+        {
+          "title": "合掌为你轻轻打拍",
+          "seconds": 3.1,
+          "headDegrees": 13.07,
+          "maxHeadStep": 1.02,
+          "maxHandStep": 3.24
+        },
+        {
+          "title": "扶稳歪掉的花饰",
+          "seconds": 2.75,
+          "headDegrees": 9.47,
+          "maxHeadStep": 0.89,
+          "maxHandStep": 8.05
+        },
+        {
+          "title": "撞到软垫后捂住额头",
+          "seconds": 2.85,
+          "headDegrees": 9.36,
+          "maxHeadStep": 0.56,
+          "maxHandStep": 5.34
+        },
+        {
+          "title": "倒退一步托住指挥棒",
+          "seconds": 2.85,
+          "headDegrees": 6.67,
+          "maxHeadStep": 0.63,
+          "maxHandStep": 2.77
+        },
+        {
+          "title": "把红绸披在膝头",
+          "seconds": 4.6,
+          "headDegrees": 16.13,
+          "maxHeadStep": 0.53,
+          "maxHandStep": 0.73
+        },
+        {
+          "title": "靠着软垫抱花小睡",
+          "seconds": 5.8,
+          "headDegrees": 19.63,
+          "maxHeadStep": 0.65,
+          "maxHandStep": 3.16
+        },
+        {
+          "title": "醒来揉眼舒展指尖",
+          "seconds": 4.6,
+          "headDegrees": 6.45,
+          "maxHeadStep": 0.33,
+          "maxHandStep": 3.37
+        },
+        {
+          "title": "把一个音符悄悄递来",
+          "seconds": 3.65,
+          "headDegrees": 5.37,
+          "maxHeadStep": 0.35,
+          "maxHandStep": 2.03
+        },
+        {
+          "title": "掩着嘴低声哼唱",
+          "seconds": 3.65,
+          "headDegrees": 9.5,
+          "maxHeadStep": 0.71,
+          "maxHandStep": 4.3
+        },
+        {
+          "title": "凑近听你接下一句",
+          "seconds": 3.65,
+          "headDegrees": 16.13,
+          "maxHeadStep": 0.61,
+          "maxHandStep": 5.58
+        },
+        {
+          "title": "抵着下巴默数节拍",
+          "seconds": 4.05,
+          "headDegrees": 17.48,
+          "maxHeadStep": 0.61,
+          "maxHandStep": 3.91
+        },
+        {
+          "title": "展开乐谱逐行指读",
+          "seconds": 4.05,
+          "headDegrees": 11.38,
+          "maxHeadStep": 0.77,
+          "maxHandStep": 2.08
+        },
+        {
+          "title": "举起小镜核对谱号",
+          "seconds": 4.05,
+          "headDegrees": 9.8,
+          "maxHeadStep": 0.4,
+          "maxHandStep": 3.98
+        },
+        {
+          "title": "托着沙漏等你点头",
+          "seconds": 4.05,
+          "headDegrees": 9.92,
+          "maxHeadStep": 0.67,
+          "maxHandStep": 2.26
+        },
+        {
+          "title": "轻敲谱架后停下来",
+          "seconds": 4.05,
+          "headDegrees": 9.84,
+          "maxHeadStep": 0.68,
+          "maxHandStep": 1.64
+        },
+        {
+          "title": "执棒悬腕等候开拍",
+          "seconds": 4.05,
+          "headDegrees": 5.56,
+          "maxHeadStep": 0.35,
+          "maxHandStep": 5.15
+        },
+        {
+          "title": "举起红花谢幕致意",
+          "seconds": 4.05,
+          "headDegrees": 15.57,
+          "maxHeadStep": 0.58,
+          "maxHandStep": 2.18
+        },
+        {
+          "title": "放下指挥棒抚平折页",
+          "seconds": 4.25,
+          "headDegrees": 11.35,
+          "maxHeadStep": 0.74,
+          "maxHandStep": 1.86
+        },
+        {
+          "title": "托花起拍",
+          "seconds": 3.9,
+          "headDegrees": 9.91,
+          "maxHeadStep": 0.38,
+          "maxHandStep": 5.1
+        },
+        {
+          "title": "回腕带出一串弱拍",
+          "seconds": 3.9,
+          "headDegrees": 7.67,
+          "maxHeadStep": 0.73,
+          "maxHandStep": 2.28
+        },
+        {
+          "title": "提起裙侧低首行礼",
+          "seconds": 3.9,
+          "headDegrees": 15.36,
+          "maxHeadStep": 0.6,
+          "maxHandStep": 0.63
+        },
+        {
+          "title": "双手举棒准备开场",
+          "seconds": 4.1,
+          "headDegrees": 6.34,
+          "maxHeadStep": 0.44,
+          "maxHandStep": 4.84
+        },
+        {
+          "title": "左掌引出缓慢前奏",
+          "seconds": 4.1,
+          "headDegrees": 15.98,
+          "maxHeadStep": 0.5,
+          "maxHandStep": 3.04
+        },
+        {
+          "title": "画一个柔和的三拍圆",
+          "seconds": 4.1,
+          "headDegrees": 11.26,
+          "maxHeadStep": 0.75,
+          "maxHandStep": 5.55
+        },
+        {
+          "title": "用棒尖标出四拍节奏",
+          "seconds": 4.1,
+          "headDegrees": 10.88,
+          "maxHeadStep": 0.72,
+          "maxHandStep": 5.95
+        },
+        {
+          "title": "手腕向下点出重音",
+          "seconds": 4.1,
+          "headDegrees": 15.63,
+          "maxHeadStep": 0.96,
+          "maxHandStep": 5.91
+        },
+        {
+          "title": "张开左臂让旋律渐强",
+          "seconds": 4.1,
+          "headDegrees": 8.82,
+          "maxHeadStep": 0.4,
+          "maxHandStep": 2.96
+        },
+        {
+          "title": "压低双掌让音量渐弱",
+          "seconds": 4.1,
+          "headDegrees": 14.66,
+          "maxHeadStep": 0.53,
+          "maxHandStep": 0.78
+        },
+        {
+          "title": "突然合指示意休止",
+          "seconds": 4.1,
+          "headDegrees": 6.17,
+          "maxHeadStep": 0.36,
+          "maxHandStep": 2.23
+        },
+        {
+          "title": "用掌侧切出切分音",
+          "seconds": 4.1,
+          "headDegrees": 8.76,
+          "maxHeadStep": 0.78,
+          "maxHandStep": 2.92
+        },
+        {
+          "title": "抬起食指给出弱起",
+          "seconds": 4.1,
+          "headDegrees": 8.42,
+          "maxHeadStep": 0.39,
+          "maxHandStep": 4.81
+        },
+        {
+          "title": "双手交错接过旋律",
+          "seconds": 4.1,
+          "headDegrees": 9.78,
+          "maxHeadStep": 0.42,
+          "maxHandStep": 2.65
+        },
+        {
+          "title": "棒尖沿弧线引出长音",
+          "seconds": 4.1,
+          "headDegrees": 11.83,
+          "maxHeadStep": 0.77,
+          "maxHandStep": 3.27
+        },
+        {
+          "title": "把拍子从左手递给右手",
+          "seconds": 4.1,
+          "headDegrees": 10.8,
+          "maxHeadStep": 0.4,
+          "maxHandStep": 2.64
+        },
+        {
+          "title": "用小臂带出宽阔下拍",
+          "seconds": 4.1,
+          "headDegrees": 15.61,
+          "maxHeadStep": 0.95,
+          "maxHandStep": 6.01
+        },
+        {
+          "title": "垂腕停住最后一音",
+          "seconds": 4.1,
+          "headDegrees": 15.89,
+          "maxHeadStep": 0.56,
+          "maxHandStep": 2.16
+        },
+        {
+          "title": "合起谱页鞠躬谢幕",
+          "seconds": 4.1,
+          "headDegrees": 15.57,
+          "maxHeadStep": 0.57,
+          "maxHandStep": 2.17
+        },
+        {
+          "title": "解开红花上的细丝带",
+          "seconds": 4.1,
+          "headDegrees": 14.12,
+          "maxHeadStep": 0.47,
+          "maxHandStep": 2.27
+        },
+        {
+          "title": "拿银剪修齐一支花梗",
+          "seconds": 4.1,
+          "headDegrees": 11.26,
+          "maxHeadStep": 0.75,
+          "maxHandStep": 1.85
+        },
+        {
+          "title": "用小壶沿盆边浇水",
+          "seconds": 4.1,
+          "headDegrees": 14.55,
+          "maxHeadStep": 0.54,
+          "maxHandStep": 2.22
+        },
+        {
+          "title": "把一朵彼岸花放进细瓶",
+          "seconds": 4.1,
+          "headDegrees": 14.3,
+          "maxHeadStep": 0.5,
+          "maxHandStep": 1.78
+        },
+        {
+          "title": "指腹轻轻托开卷曲花瓣",
+          "seconds": 4.1,
+          "headDegrees": 5.77,
+          "maxHeadStep": 0.38,
+          "maxHandStep": 1.72
+        },
+        {
+          "title": "弯腰捡起飘落的花瓣",
+          "seconds": 4.1,
+          "headDegrees": 15.73,
+          "maxHeadStep": 0.61,
+          "maxHandStep": 0.83
+        },
+        {
+          "title": "把干花夹进旧谱本",
+          "seconds": 4.1,
+          "headDegrees": 11.26,
+          "maxHeadStep": 0.75,
+          "maxHandStep": 1.61
+        },
+        {
+          "title": "捻起缎带打成双环",
+          "seconds": 4.1,
+          "headDegrees": 11.4,
+          "maxHeadStep": 0.73,
+          "maxHandStep": 2.08
+        },
+        {
+          "title": "用镊子夹走细小枯叶",
+          "seconds": 4.1,
+          "headDegrees": 11.86,
+          "maxHeadStep": 0.77,
+          "maxHandStep": 1.81
+        },
+        {
+          "title": "旋转花瓶端详正面",
+          "seconds": 4.1,
+          "headDegrees": 8.86,
+          "maxHeadStep": 0.32,
+          "maxHandStep": 2.17
+        },
+        {
+          "title": "把花枝摆成一弯月牙",
+          "seconds": 4.1,
+          "headDegrees": 11.35,
+          "maxHeadStep": 0.76,
+          "maxHandStep": 2.3
+        },
+        {
+          "title": "用白纸包起迷你花束",
+          "seconds": 4.1,
+          "headDegrees": 11.26,
+          "maxHeadStep": 0.75,
+          "maxHandStep": 1.93
+        },
+        {
+          "title": "往刚种下的种子盖土",
+          "seconds": 4.1,
+          "headDegrees": 16.13,
+          "maxHeadStep": 0.61,
+          "maxHandStep": 0.73
+        },
+        {
+          "title": "指尖掸去围裙上的土",
+          "seconds": 4.1,
+          "headDegrees": 10.85,
+          "maxHeadStep": 0.72,
+          "maxHandStep": 1.88
+        },
+        {
+          "title": "把小花别在胸口",
+          "seconds": 4.1,
+          "headDegrees": 13.44,
+          "maxHeadStep": 0.35,
+          "maxHandStep": 4.96
+        },
+        {
+          "title": "双手捧花送到你面前",
+          "seconds": 4.3,
+          "headDegrees": 5.24,
+          "maxHeadStep": 0.29,
+          "maxHandStep": 1.68
+        },
+        {
+          "title": "旋紧小提琴的弦轴",
+          "seconds": 5.8,
+          "headDegrees": 11.73,
+          "maxHeadStep": 0.55,
+          "maxHandStep": 2.16
+        },
+        {
+          "title": "提弓拉过一段短旋律",
+          "seconds": 4.1,
+          "headDegrees": 19.3,
+          "maxHeadStep": 1.1,
+          "maxHandStep": 4.27
+        },
+        {
+          "title": "用拨片弹两下琴弦",
+          "seconds": 4.1,
+          "headDegrees": 12.01,
+          "maxHeadStep": 1.05,
+          "maxHandStep": 2.39
+        },
+        {
+          "title": "轻轻敲响一只三角铁",
+          "seconds": 4.1,
+          "headDegrees": 14.15,
+          "maxHeadStep": 0.89,
+          "maxHandStep": 5.55
+        },
+        {
+          "title": "转动小八音盒的发条",
+          "seconds": 5.8,
+          "headDegrees": 9.62,
+          "maxHeadStep": 0.65,
+          "maxHandStep": 1.89
+        },
+        {
+          "title": "侧耳贴近唱片的喇叭",
+          "seconds": 4.1,
+          "headDegrees": 14.76,
+          "maxHeadStep": 0.52,
+          "maxHandStep": 4.97
+        },
+        {
+          "title": "把唱针放上转盘",
+          "seconds": 4.1,
+          "headDegrees": 14.55,
+          "maxHeadStep": 0.51,
+          "maxHandStep": 1.74
+        },
+        {
+          "title": "依次敲过三个小音叉",
+          "seconds": 4.1,
+          "headDegrees": 12.01,
+          "maxHeadStep": 1.07,
+          "maxHandStep": 5.51
+        },
+        {
+          "title": "缓缓展开折叠谱架",
+          "seconds": 4.3,
+          "headDegrees": 15.04,
+          "maxHeadStep": 0.49,
+          "maxHandStep": 1.74
+        },
+        {
+          "title": "把圆木节拍器拨起来",
+          "seconds": 4.1,
+          "headDegrees": 9.95,
+          "maxHeadStep": 0.69,
+          "maxHandStep": 1.62
+        },
+        {
+          "title": "在五线谱上添一个音符",
+          "seconds": 4.1,
+          "headDegrees": 12.2,
+          "maxHeadStep": 1.21,
+          "maxHandStep": 2.56
+        },
+        {
+          "title": "用橡皮擦去错写的音符",
+          "seconds": 4.1,
+          "headDegrees": 9.86,
+          "maxHeadStep": 0.83,
+          "maxHandStep": 1.9
+        },
+        {
+          "title": "用绒布擦亮指挥棒",
+          "seconds": 4.1,
+          "headDegrees": 9.31,
+          "maxHeadStep": 0.84,
+          "maxHandStep": 2.27
+        },
+        {
+          "title": "把铅笔夹回谱本",
+          "seconds": 4.1,
+          "headDegrees": 14.51,
+          "maxHeadStep": 0.51,
+          "maxHandStep": 1.69
+        },
+        {
+          "title": "抬起短笛吹一个颤音",
+          "seconds": 4.1,
+          "headDegrees": 13.41,
+          "maxHeadStep": 0.65,
+          "maxHandStep": 3.91
+        },
+        {
+          "title": "合上琴盒扣好搭扣",
+          "seconds": 4.1,
+          "headDegrees": 13.15,
+          "maxHeadStep": 0.49,
+          "maxHandStep": 1.61
+        },
+        {
+          "title": "伸手接住一只红纸蝶",
+          "seconds": 4.1,
+          "headDegrees": 5.94,
+          "maxHeadStep": 0.5,
+          "maxHandStep": 4.21
+        },
+        {
+          "title": "捧着热红茶吹凉一口",
+          "seconds": 4.3,
+          "headDegrees": 7.98,
+          "maxHeadStep": 0.33,
+          "maxHandStep": 3.67
+        },
+        {
+          "title": "用小银勺搅动方糖",
+          "seconds": 4.1,
+          "headDegrees": 14.65,
+          "maxHeadStep": 0.88,
+          "maxHandStep": 2.11
+        },
+        {
+          "title": "把软毯披到肩上",
+          "seconds": 4.1,
+          "headDegrees": 15.19,
+          "maxHeadStep": 0.57,
+          "maxHandStep": 0.7
+        },
+        {
+          "title": "拉开一卷深红色丝绒",
+          "seconds": 4.1,
+          "headDegrees": 5.88,
+          "maxHeadStep": 0.36,
+          "maxHandStep": 2.14
+        },
+        {
+          "title": "在信封上按下火漆印",
+          "seconds": 4.1,
+          "headDegrees": 17.57,
+          "maxHeadStep": 0.59,
+          "maxHandStep": 1.65
+        },
+        {
+          "title": "把一枚书签轻推入页间",
+          "seconds": 4.1,
+          "headDegrees": 14.83,
+          "maxHeadStep": 0.53,
+          "maxHandStep": 1.58
+        },
+        {
+          "title": "举起小灯照清乐谱",
+          "seconds": 4.1,
+          "headDegrees": 6.34,
+          "maxHeadStep": 0.42,
+          "maxHandStep": 4.86
+        },
+        {
+          "title": "沿杯口绕一圈手指",
+          "seconds": 4.1,
+          "headDegrees": 14.6,
+          "maxHeadStep": 0.89,
+          "maxHandStep": 2.25
+        },
+        {
+          "title": "用软刷扫去桌边落花",
+          "seconds": 4.1,
+          "headDegrees": 12.2,
+          "maxHeadStep": 0.8,
+          "maxHandStep": 1.74
+        },
+        {
+          "title": "双手折好一只纸船",
+          "seconds": 4.1,
+          "headDegrees": 11.4,
+          "maxHeadStep": 0.75,
+          "maxHandStep": 1.92
+        },
+        {
+          "title": "翻动袖口整理花边",
+          "seconds": 4.1,
+          "headDegrees": 7.97,
+          "maxHeadStep": 0.32,
+          "maxHandStep": 2.47
+        },
+        {
+          "title": "让红色陀螺在掌心旋转",
+          "seconds": 4.1,
+          "headDegrees": 11.88,
+          "maxHeadStep": 0.76,
+          "maxHandStep": 2.18
+        },
+        {
+          "title": "别好松开的发绳",
+          "seconds": 4.1,
+          "headDegrees": 11.35,
+          "maxHeadStep": 0.74,
+          "maxHandStep": 2.01
+        },
+        {
+          "title": "站在原地踏两步圆舞曲",
+          "seconds": 5.8,
+          "headDegrees": 11.26,
+          "maxHeadStep": 0.56,
+          "maxHandStep": 3.22
+        },
+        {
+          "title": "把写好的便笺推给你",
+          "seconds": 4.1,
+          "headDegrees": 5.28,
+          "maxHeadStep": 0.34,
+          "maxHandStep": 1.64
+        },
+        {
+          "title": "@idle",
+          "seconds": 5.6,
+          "headDegrees": 6.8,
+          "maxHeadStep": 0.09,
+          "maxHandStep": 0.34
+        },
+        {
+          "title": "@running-right",
+          "seconds": 3.4,
+          "headDegrees": 8.22,
+          "maxHeadStep": 0.96,
+          "maxHandStep": 2.93
+        },
+        {
+          "title": "@running-left",
+          "seconds": 3.4,
+          "headDegrees": 12.66,
+          "maxHeadStep": 0.65,
+          "maxHandStep": 3.15
+        },
+        {
+          "title": "@waving",
+          "seconds": 3.4,
+          "headDegrees": 13.75,
+          "maxHeadStep": 0.78,
+          "maxHandStep": 5.93
+        },
+        {
+          "title": "@jumping",
+          "seconds": 3.4,
+          "headDegrees": 6.68,
+          "maxHeadStep": 0.46,
+          "maxHandStep": 5.18
+        },
+        {
+          "title": "@failed",
+          "seconds": 3.4,
+          "headDegrees": 17.19,
+          "maxHeadStep": 0.74,
+          "maxHandStep": 2.55
+        },
+        {
+          "title": "@waiting",
+          "seconds": 3.4,
+          "headDegrees": 12.99,
+          "maxHeadStep": 0.91,
+          "maxHandStep": 3.62
+        },
+        {
+          "title": "@running",
+          "seconds": 3.4,
+          "headDegrees": 10.08,
+          "maxHeadStep": 1.24,
+          "maxHandStep": 2.52
+        },
+        {
+          "title": "@review",
+          "seconds": 3.4,
+          "headDegrees": 11.4,
+          "maxHeadStep": 0.88,
+          "maxHandStep": 2.39
+        },
+        {
+          "title": "@向你挥手",
+          "seconds": 3.8,
+          "headDegrees": 13.74,
+          "maxHeadStep": 0.7,
+          "maxHandStep": 5.27
+        },
+        {
+          "title": "@骑士礼",
+          "seconds": 3.8,
+          "headDegrees": 15.36,
+          "maxHeadStep": 0.61,
+          "maxHandStep": 0.63
+        },
+        {
+          "title": "@春日小舞",
+          "seconds": 3.8,
+          "headDegrees": 11.38,
+          "maxHeadStep": 0.82,
+          "maxHandStep": 4.23
+        },
+        {
+          "title": "@唤起微风",
+          "seconds": 3.8,
+          "headDegrees": 10.26,
+          "maxHeadStep": 0.47,
+          "maxHandStep": 1.87
+        },
+        {
+          "title": "@收集星光",
+          "seconds": 3.8,
+          "headDegrees": 6.2,
+          "maxHeadStep": 0.48,
+          "maxHandStep": 4.76
+        },
+        {
+          "title": "@翻阅手记",
+          "seconds": 3.8,
+          "headDegrees": 11.4,
+          "maxHeadStep": 0.8,
+          "maxHandStep": 2.16
+        },
+        {
+          "title": "@喝下午茶",
+          "seconds": 3.8,
+          "headDegrees": 10.35,
+          "maxHeadStep": 0.61,
+          "maxHandStep": 4.15
+        },
+        {
+          "title": "@开心转圈",
+          "seconds": 3.8,
+          "headDegrees": 9.77,
+          "maxHeadStep": 0.51,
+          "maxHandStep": 2.24
+        },
+        {
+          "title": "@打个盹",
+          "seconds": 3.8,
+          "headDegrees": 18.96,
+          "maxHeadStep": 0.77,
+          "maxHandStep": 3.83
+        },
+        {
+          "title": "@听雨",
+          "seconds": 3.8,
+          "headDegrees": 14.75,
+          "maxHeadStep": 0.56,
+          "maxHandStep": 5.04
+        },
+        {
+          "title": "@初雪",
+          "seconds": 3.8,
+          "headDegrees": 6,
+          "maxHeadStep": 0.54,
+          "maxHandStep": 4.52
+        },
+        {
+          "title": "@花瓣起舞",
+          "seconds": 3.8,
+          "headDegrees": 8.22,
+          "maxHeadStep": 0.48,
+          "maxHandStep": 4.65
+        },
+        {
+          "title": "@拾秋叶",
+          "seconds": 3.8,
+          "headDegrees": 16.1,
+          "maxHeadStep": 0.64,
+          "maxHandStep": 0.99
+        },
+        {
+          "title": "@月下守望",
+          "seconds": 3.8,
+          "headDegrees": 13.31,
+          "maxHeadStep": 0.87,
+          "maxHandStep": 3.42
+        },
+        {
+          "title": "@迎接晨光",
+          "seconds": 3.8,
+          "headDegrees": 6.99,
+          "maxHeadStep": 0.27,
+          "maxHandStep": 5.72
+        },
+        {
+          "title": "@祈愿水环",
+          "seconds": 3.8,
+          "headDegrees": 11.4,
+          "maxHeadStep": 0.8,
+          "maxHandStep": 2.74
+        },
+        {
+          "title": "@细雨成瀑",
+          "seconds": 3.8,
+          "headDegrees": 7.56,
+          "maxHeadStep": 0.56,
+          "maxHandStep": 5.09
+        },
+        {
+          "title": "@潮声回旋",
+          "seconds": 3.8,
+          "headDegrees": 9.77,
+          "maxHeadStep": 0.48,
+          "maxHandStep": 2.16
+        },
+        {
+          "title": "@风中羽翼",
+          "seconds": 3.8,
+          "headDegrees": 11.21,
+          "maxHeadStep": 0.52,
+          "maxHandStep": 3.24
+        },
+        {
+          "title": "@追逐流星",
+          "seconds": 3.8,
+          "headDegrees": 9.08,
+          "maxHeadStep": 1.03,
+          "maxHandStep": 1.63
+        },
+        {
+          "title": "@描画星座",
+          "seconds": 3.8,
+          "headDegrees": 11.93,
+          "maxHeadStep": 0.83,
+          "maxHandStep": 3.11
+        },
+        {
+          "title": "@拆开来信",
+          "seconds": 3.8,
+          "headDegrees": 9.86,
+          "maxHeadStep": 0.73,
+          "maxHandStep": 2.86
+        },
+        {
+          "title": "@轻轻哼歌",
+          "seconds": 3.8,
+          "headDegrees": 9.47,
+          "maxHeadStep": 0.69,
+          "maxHandStep": 4.15
+        },
+        {
+          "title": "@查看旅图",
+          "seconds": 3.8,
+          "headDegrees": 11.35,
+          "maxHeadStep": 0.8,
+          "maxHandStep": 2.08
+        },
+        {
+          "title": "@提灯夜行",
+          "seconds": 3.8,
+          "headDegrees": 12.68,
+          "maxHeadStep": 0.91,
+          "maxHandStep": 2.56
+        },
+        {
+          "title": "@记下见闻",
+          "seconds": 3.8,
+          "headDegrees": 12.56,
+          "maxHeadStep": 1.12,
+          "maxHandStep": 3.37
+        },
+        {
+          "title": "@送出礼物",
+          "seconds": 3.8,
+          "headDegrees": 5.29,
+          "maxHeadStep": 0.36,
+          "maxHandStep": 2.04
+        },
+        {
+          "title": "@分享蛋糕",
+          "seconds": 3.8,
+          "headDegrees": 13.97,
+          "maxHeadStep": 0.51,
+          "maxHandStep": 1.72
+        },
+        {
+          "title": "@采摘草莓",
+          "seconds": 3.8,
+          "headDegrees": 15.73,
+          "maxHeadStep": 0.66,
+          "maxHandStep": 0.87
+        },
+        {
+          "title": "@品尝蜂蜜",
+          "seconds": 3.8,
+          "headDegrees": 12.61,
+          "maxHeadStep": 0.36,
+          "maxHandStep": 4.22
+        },
+        {
+          "title": "@捧一碗热汤",
+          "seconds": 3.8,
+          "headDegrees": 7.62,
+          "maxHeadStep": 0.39,
+          "maxHandStep": 4.13
+        },
+        {
+          "title": "@午后苹果",
+          "seconds": 3.8,
+          "headDegrees": 9.86,
+          "maxHeadStep": 0.72,
+          "maxHandStep": 4.03
+        },
+        {
+          "title": "@烤小饼干",
+          "seconds": 3.8,
+          "headDegrees": 10.89,
+          "maxHeadStep": 0.79,
+          "maxHandStep": 1.09
+        },
+        {
+          "title": "@星囊充盈",
+          "seconds": 3.8,
+          "headDegrees": 14.66,
+          "maxHeadStep": 0.53,
+          "maxHandStep": 5.74
+        },
+        {
+          "title": "@星囊闪耀",
+          "seconds": 3.8,
+          "headDegrees": 12.68,
+          "maxHeadStep": 0.69,
+          "maxHandStep": 2.49
+        },
+        {
+          "title": "@细数星砂",
+          "seconds": 3.8,
+          "headDegrees": 10.41,
+          "maxHeadStep": 0.92,
+          "maxHandStep": 2.84
+        },
+        {
+          "title": "@收好余星",
+          "seconds": 3.8,
+          "headDegrees": 10.35,
+          "maxHeadStep": 0.75,
+          "maxHandStep": 1.65
+        },
+        {
+          "title": "@仅余星火",
+          "seconds": 3.8,
+          "headDegrees": 15.04,
+          "maxHeadStep": 0.54,
+          "maxHandStep": 1.79
+        },
+        {
+          "title": "@星囊见底",
+          "seconds": 3.8,
+          "headDegrees": 15.19,
+          "maxHeadStep": 0.59,
+          "maxHandStep": 1.26
+        }
+      ]
+    },
+    "phoebe": {
+      "actions": 96,
+      "base": 9,
+      "system": 39,
+      "samples": 33852,
+      "minimumHeadTravelDeg": 6.12,
+      "minHandYRange": 1.33,
+      "maximumLayerPixels": 5.14,
+      "maximumLayerDegrees": 7.02,
+      "maximumInterruptedLayerPixels": 7.43,
+      "maximumInterruptedLayerDegrees": 7.4,
+      "maximumSingleTickHeadDegrees": 1.53,
+      "maximumSingleTickHandPixels": 6.96,
+      "perAction": [
+        {
+          "title": "让帽上的羽毛随呼吸轻颤",
+          "seconds": 3.65,
+          "headDegrees": 13.49,
+          "maxHeadStep": 0.51,
+          "maxHandStep": 0.33
+        },
+        {
+          "title": "侧过耳朵听小铃",
+          "seconds": 3.65,
+          "headDegrees": 19.58,
+          "maxHeadStep": 0.74,
+          "maxHandStep": 5.04
+        },
+        {
+          "title": "扶着帽檐向左转",
+          "seconds": 3.05,
+          "headDegrees": 11.67,
+          "maxHeadStep": 1.02,
+          "maxHandStep": 6.52
+        },
+        {
+          "title": "用手杖撑住转身回望",
+          "seconds": 3.05,
+          "headDegrees": 10.25,
+          "maxHeadStep": 0.96,
+          "maxHandStep": 3.37
+        },
+        {
+          "title": "提起裙边横跨两步",
+          "seconds": 3.4,
+          "headDegrees": 11.21,
+          "maxHeadStep": 0.91,
+          "maxHandStep": 0.71
+        },
+        {
+          "title": "拄着手杖迈步巡视",
+          "seconds": 3.4,
+          "headDegrees": 16.28,
+          "maxHeadStep": 1.27,
+          "maxHandStep": 2.58
+        },
+        {
+          "title": "踮脚蹦过一条细线",
+          "seconds": 3.4,
+          "headDegrees": 8.37,
+          "maxHeadStep": 0.54,
+          "maxHandStep": 4.65
+        },
+        {
+          "title": "扶正帽檐挥手问候",
+          "seconds": 2.95,
+          "headDegrees": 16.72,
+          "maxHeadStep": 1.11,
+          "maxHandStep": 6.22
+        },
+        {
+          "title": "合掌轻轻点头",
+          "seconds": 3.1,
+          "headDegrees": 12.83,
+          "maxHeadStep": 1.04,
+          "maxHandStep": 2.31
+        },
+        {
+          "title": "从宽帽檐下探出脸",
+          "seconds": 3.1,
+          "headDegrees": 10.6,
+          "maxHeadStep": 1.01,
+          "maxHandStep": 4.64
+        },
+        {
+          "title": "眨一只眼送个小问候",
+          "seconds": 2.95,
+          "headDegrees": 9.02,
+          "maxHeadStep": 0.79,
+          "maxHandStep": 6.13
+        },
+        {
+          "title": "拍两下手为你鼓劲",
+          "seconds": 3.1,
+          "headDegrees": 16.11,
+          "maxHeadStep": 1.25,
+          "maxHandStep": 2.59
+        },
+        {
+          "title": "双手按住差点飞走的帽子",
+          "seconds": 2.75,
+          "headDegrees": 17.88,
+          "maxHeadStep": 0.88,
+          "maxHandStep": 6.96
+        },
+        {
+          "title": "撞到靠垫后摸摸鼻尖",
+          "seconds": 2.85,
+          "headDegrees": 11.54,
+          "maxHeadStep": 0.69,
+          "maxHandStep": 4.83
+        },
+        {
+          "title": "退半步重新立好手杖",
+          "seconds": 2.85,
+          "headDegrees": 8.22,
+          "maxHeadStep": 0.78,
+          "maxHandStep": 2.53
+        },
+        {
+          "title": "摘下帽子放在膝头",
+          "seconds": 4.6,
+          "headDegrees": 19.23,
+          "maxHeadStep": 0.6,
+          "maxHandStep": 0.78
+        },
+        {
+          "title": "抱着小靠枕安睡",
+          "seconds": 5.8,
+          "headDegrees": 24.19,
+          "maxHeadStep": 0.8,
+          "maxHandStep": 2.94
+        },
+        {
+          "title": "伸个懒腰戴好帽子",
+          "seconds": 4.6,
+          "headDegrees": 8.5,
+          "maxHeadStep": 0.31,
+          "maxHandStep": 4.24
+        },
+        {
+          "title": "掩口悄悄告诉你",
+          "seconds": 3.65,
+          "headDegrees": 8.07,
+          "maxHeadStep": 0.64,
+          "maxHandStep": 3.89
+        },
+        {
+          "title": "捧着小铃凑到耳边",
+          "seconds": 3.85,
+          "headDegrees": 18.19,
+          "maxHeadStep": 0.68,
+          "maxHandStep": 4.76
+        },
+        {
+          "title": "抬起手掌邀请你倾诉",
+          "seconds": 3.65,
+          "headDegrees": 7.33,
+          "maxHeadStep": 0.54,
+          "maxHandStep": 1.45
+        },
+        {
+          "title": "托着下巴看笔记",
+          "seconds": 4.05,
+          "headDegrees": 21.55,
+          "maxHeadStep": 0.75,
+          "maxHandStep": 3.62
+        },
+        {
+          "title": "摊开小册逐条抄写",
+          "seconds": 4.05,
+          "headDegrees": 15.4,
+          "maxHeadStep": 1.44,
+          "maxHandStep": 3.28
+        },
+        {
+          "title": "对着光核对页角标记",
+          "seconds": 4.05,
+          "headDegrees": 12.08,
+          "maxHeadStep": 0.49,
+          "maxHandStep": 3.72
+        },
+        {
+          "title": "放下笔等你点头",
+          "seconds": 4.05,
+          "headDegrees": 16.86,
+          "maxHeadStep": 0.63,
+          "maxHandStep": 1.68
+        },
+        {
+          "title": "把小铃递到你面前",
+          "seconds": 4.05,
+          "headDegrees": 6.56,
+          "maxHeadStep": 0.43,
+          "maxHandStep": 1.44
+        },
+        {
+          "title": "扶杖坐等你回应",
+          "seconds": 4.05,
+          "headDegrees": 12.15,
+          "maxHeadStep": 0.82,
+          "maxHandStep": 1.9
+        },
+        {
+          "title": "高举小旗欢快道贺",
+          "seconds": 4.05,
+          "headDegrees": 12.05,
+          "maxHeadStep": 0.55,
+          "maxHandStep": 4.27
+        },
+        {
+          "title": "轻抚折皱的便签安慰你",
+          "seconds": 4.25,
+          "headDegrees": 13.99,
+          "maxHeadStep": 0.91,
+          "maxHandStep": 1.6
+        },
+        {
+          "title": "把帽檐向上轻轻一挑",
+          "seconds": 3.9,
+          "headDegrees": 11.71,
+          "maxHeadStep": 0.84,
+          "maxHandStep": 5.15
+        },
+        {
+          "title": "手杖尖描出一弯光",
+          "seconds": 3.9,
+          "headDegrees": 12.76,
+          "maxHeadStep": 0.88,
+          "maxHandStep": 2.47
+        },
+        {
+          "title": "抱着手杖屈膝行礼",
+          "seconds": 3.9,
+          "headDegrees": 18.93,
+          "maxHeadStep": 0.74,
+          "maxHandStep": 0.46
+        },
+        {
+          "title": "双手摇响一枚金铃",
+          "seconds": 3.95,
+          "headDegrees": 16.05,
+          "maxHeadStep": 0.83,
+          "maxHandStep": 2.18
+        },
+        {
+          "title": "用指腹止住摇晃的铃舌",
+          "seconds": 4.1,
+          "headDegrees": 17.41,
+          "maxHeadStep": 0.56,
+          "maxHandStep": 1.65
+        },
+        {
+          "title": "把两枚铜铃依次敲响",
+          "seconds": 4.1,
+          "headDegrees": 17.28,
+          "maxHeadStep": 1.07,
+          "maxHandStep": 5.1
+        },
+        {
+          "title": "用腕带系牢一串小铃",
+          "seconds": 4.1,
+          "headDegrees": 14.05,
+          "maxHeadStep": 0.89,
+          "maxHandStep": 1.9
+        },
+        {
+          "title": "转动装铃铛的小木轮",
+          "seconds": 4.1,
+          "headDegrees": 14.62,
+          "maxHeadStep": 0.93,
+          "maxHandStep": 1.8
+        },
+        {
+          "title": "合起双掌接住回荡的铃音",
+          "seconds": 4.1,
+          "headDegrees": 16.26,
+          "maxHeadStep": 1.02,
+          "maxHandStep": 2.08
+        },
+        {
+          "title": "举起小音叉侧耳倾听",
+          "seconds": 4.3,
+          "headDegrees": 18.73,
+          "maxHeadStep": 0.6,
+          "maxHandStep": 4.27
+        },
+        {
+          "title": "为金铃打一个蓝色绳结",
+          "seconds": 4.1,
+          "headDegrees": 13.88,
+          "maxHeadStep": 0.91,
+          "maxHandStep": 1.77
+        },
+        {
+          "title": "抬高手铃画出一圈弧",
+          "seconds": 4.1,
+          "headDegrees": 14.05,
+          "maxHeadStep": 0.92,
+          "maxHandStep": 2.31
+        },
+        {
+          "title": "让手杖底端敲两下地",
+          "seconds": 4.1,
+          "headDegrees": 12.15,
+          "maxHeadStep": 0.85,
+          "maxHandStep": 1.41
+        },
+        {
+          "title": "用指节敲一串轻快节拍",
+          "seconds": 4.1,
+          "headDegrees": 13.42,
+          "maxHeadStep": 1.28,
+          "maxHandStep": 1.51
+        },
+        {
+          "title": "抚平钟谱一角的折痕",
+          "seconds": 4.3,
+          "headDegrees": 13.99,
+          "maxHeadStep": 0.9,
+          "maxHandStep": 1.52
+        },
+        {
+          "title": "站上脚尖够一根铃绳",
+          "seconds": 4.1,
+          "headDegrees": 7.8,
+          "maxHeadStep": 0.46,
+          "maxHandStep": 4.58
+        },
+        {
+          "title": "打开便携手风琴",
+          "seconds": 4.1,
+          "headDegrees": 19.23,
+          "maxHeadStep": 0.67,
+          "maxHandStep": 1.58
+        },
+        {
+          "title": "一手按键一手拉开琴箱",
+          "seconds": 4.1,
+          "headDegrees": 11.48,
+          "maxHeadStep": 1.06,
+          "maxHandStep": 3.15
+        },
+        {
+          "title": "向着最后一声小铃鞠躬",
+          "seconds": 4.1,
+          "headDegrees": 19.19,
+          "maxHeadStep": 0.7,
+          "maxHandStep": 1.85
+        },
+        {
+          "title": "抚平白帽边的一道折纹",
+          "seconds": 4.3,
+          "headDegrees": 13.99,
+          "maxHeadStep": 0.9,
+          "maxHandStep": 1.52
+        },
+        {
+          "title": "将蓝羽毛插入帽带",
+          "seconds": 4.1,
+          "headDegrees": 15.55,
+          "maxHeadStep": 0.41,
+          "maxHandStep": 4.58
+        },
+        {
+          "title": "取下沾在羽毛上的细线",
+          "seconds": 4.1,
+          "headDegrees": 14.7,
+          "maxHeadStep": 0.95,
+          "maxHandStep": 1.62
+        },
+        {
+          "title": "对着小镜调整帽子角度",
+          "seconds": 4.1,
+          "headDegrees": 10.95,
+          "maxHeadStep": 0.51,
+          "maxHandStep": 3.64
+        },
+        {
+          "title": "用软刷梳理帽饰",
+          "seconds": 4.1,
+          "headDegrees": 14.64,
+          "maxHeadStep": 0.94,
+          "maxHandStep": 4.98
+        },
+        {
+          "title": "把一段蓝缎折成蝴蝶结",
+          "seconds": 4.1,
+          "headDegrees": 13.99,
+          "maxHeadStep": 0.93,
+          "maxHandStep": 2.35
+        },
+        {
+          "title": "双手接住滑落的软帽",
+          "seconds": 4.1,
+          "headDegrees": 7.61,
+          "maxHeadStep": 0.54,
+          "maxHandStep": 3.87
+        },
+        {
+          "title": "给迷你帽子缀一个扣子",
+          "seconds": 4.1,
+          "headDegrees": 14.8,
+          "maxHeadStep": 1.23,
+          "maxHandStep": 1.88
+        },
+        {
+          "title": "把裁好的帽带绕一圈",
+          "seconds": 4.1,
+          "headDegrees": 12.16,
+          "maxHeadStep": 1.05,
+          "maxHandStep": 2.03
+        },
+        {
+          "title": "拿起卷尺量帽围",
+          "seconds": 4.1,
+          "headDegrees": 17.23,
+          "maxHeadStep": 0.59,
+          "maxHandStep": 1.67
+        },
+        {
+          "title": "去掉一根翘起的绒毛",
+          "seconds": 4.1,
+          "headDegrees": 17.41,
+          "maxHeadStep": 0.56,
+          "maxHandStep": 1.65
+        },
+        {
+          "title": "用扇子给刚粘好的缎带吹风",
+          "seconds": 4.1,
+          "headDegrees": 14.28,
+          "maxHeadStep": 0.79,
+          "maxHandStep": 3.31
+        },
+        {
+          "title": "把白手帕叠成小方块",
+          "seconds": 4.1,
+          "headDegrees": 14.05,
+          "maxHeadStep": 0.92,
+          "maxHandStep": 2.38
+        },
+        {
+          "title": "捧出刚装好的帽盒",
+          "seconds": 4.3,
+          "headDegrees": 6.12,
+          "maxHeadStep": 0.36,
+          "maxHandStep": 1.5
+        },
+        {
+          "title": "打开帽盒朝里看一眼",
+          "seconds": 4.1,
+          "headDegrees": 18.53,
+          "maxHeadStep": 0.63,
+          "maxHandStep": 1.56
+        },
+        {
+          "title": "把宽帽举过头顶转半圈",
+          "seconds": 4.1,
+          "headDegrees": 7.87,
+          "maxHeadStep": 0.51,
+          "maxHandStep": 4.36
+        },
+        {
+          "title": "展开一张折叠的路线图",
+          "seconds": 4.1,
+          "headDegrees": 17.52,
+          "maxHeadStep": 0.62,
+          "maxHandStep": 1.56
+        },
+        {
+          "title": "沿地图画出一条蓝线",
+          "seconds": 4.1,
+          "headDegrees": 14.7,
+          "maxHeadStep": 0.95,
+          "maxHandStep": 2.72
+        },
+        {
+          "title": "用圆规圈出纸上的标记",
+          "seconds": 4.1,
+          "headDegrees": 13.99,
+          "maxHeadStep": 0.93,
+          "maxHandStep": 2.26
+        },
+        {
+          "title": "在手账上盖一枚小印章",
+          "seconds": 4.1,
+          "headDegrees": 20.49,
+          "maxHeadStep": 0.66,
+          "maxHandStep": 1.46
+        },
+        {
+          "title": "把小旗插进桌面沙盘",
+          "seconds": 4.1,
+          "headDegrees": 17.41,
+          "maxHeadStep": 0.66,
+          "maxHandStep": 0.45
+        },
+        {
+          "title": "用羽毛笔写下一行字",
+          "seconds": 4.1,
+          "headDegrees": 15.03,
+          "maxHeadStep": 1.49,
+          "maxHandStep": 2.71
+        },
+        {
+          "title": "举起压花书签端详",
+          "seconds": 4.1,
+          "headDegrees": 10.55,
+          "maxHeadStep": 0.52,
+          "maxHandStep": 3.64
+        },
+        {
+          "title": "夹好书页上的小夹子",
+          "seconds": 4.1,
+          "headDegrees": 18.27,
+          "maxHeadStep": 0.63,
+          "maxHandStep": 1.62
+        },
+        {
+          "title": "拿软布擦亮镜片",
+          "seconds": 4.1,
+          "headDegrees": 11.43,
+          "maxHeadStep": 1.08,
+          "maxHandStep": 2.2
+        },
+        {
+          "title": "把小指南针托在掌心",
+          "seconds": 4.1,
+          "headDegrees": 12.27,
+          "maxHeadStep": 0.82,
+          "maxHandStep": 1.57
+        },
+        {
+          "title": "一手撑伞另一手记笔记",
+          "seconds": 4.1,
+          "headDegrees": 15.03,
+          "maxHeadStep": 1.49,
+          "maxHandStep": 2.71
+        },
+        {
+          "title": "转动星形纸风车",
+          "seconds": 4.1,
+          "headDegrees": 14.7,
+          "maxHeadStep": 0.92,
+          "maxHandStep": 1.81
+        },
+        {
+          "title": "对着折纸信鸽吹口气",
+          "seconds": 4.1,
+          "headDegrees": 6.47,
+          "maxHeadStep": 0.41,
+          "maxHandStep": 3.56
+        },
+        {
+          "title": "双手展开旅行小画册",
+          "seconds": 4.1,
+          "headDegrees": 14.03,
+          "maxHeadStep": 0.94,
+          "maxHandStep": 1.86
+        },
+        {
+          "title": "将纸条卷进小玻璃瓶",
+          "seconds": 4.1,
+          "headDegrees": 14.58,
+          "maxHeadStep": 0.95,
+          "maxHandStep": 1.49
+        },
+        {
+          "title": "把整理好的小册递给你",
+          "seconds": 4.1,
+          "headDegrees": 6.55,
+          "maxHeadStep": 0.37,
+          "maxHandStep": 1.48
+        },
+        {
+          "title": "用蓝边茶杯接住一线红茶",
+          "seconds": 4.1,
+          "headDegrees": 17.94,
+          "maxHeadStep": 0.67,
+          "maxHandStep": 2
+        },
+        {
+          "title": "舀起一勺果酱抹在饼干上",
+          "seconds": 4.1,
+          "headDegrees": 13.99,
+          "maxHeadStep": 0.91,
+          "maxHandStep": 1.76
+        },
+        {
+          "title": "捧着小面包闻一闻",
+          "seconds": 4.3,
+          "headDegrees": 14.03,
+          "maxHeadStep": 0.87,
+          "maxHandStep": 3.47
+        },
+        {
+          "title": "把星形饼干摆成一排",
+          "seconds": 4.1,
+          "headDegrees": 12.01,
+          "maxHeadStep": 1.16,
+          "maxHandStep": 2.96
+        },
+        {
+          "title": "轻敲鸡蛋壳做烘焙",
+          "seconds": 4.1,
+          "headDegrees": 13.31,
+          "maxHeadStep": 0.89,
+          "maxHandStep": 1.43
+        },
+        {
+          "title": "用小擀面杖推开面团",
+          "seconds": 4.1,
+          "headDegrees": 14.05,
+          "maxHeadStep": 0.92,
+          "maxHandStep": 1.55
+        },
+        {
+          "title": "把两片水果夹进夹心饼",
+          "seconds": 4.1,
+          "headDegrees": 14.62,
+          "maxHeadStep": 0.97,
+          "maxHandStep": 1.46
+        },
+        {
+          "title": "端起盘子转身招待你",
+          "seconds": 4.1,
+          "headDegrees": 9.28,
+          "maxHeadStep": 0.7,
+          "maxHandStep": 2.48
+        },
+        {
+          "title": "把糖块放进杯中搅开",
+          "seconds": 4.1,
+          "headDegrees": 18,
+          "maxHeadStep": 1.08,
+          "maxHandStep": 1.83
+        },
+        {
+          "title": "用纸袋装好刚烤的点心",
+          "seconds": 4.1,
+          "headDegrees": 16.86,
+          "maxHeadStep": 0.62,
+          "maxHandStep": 1.58
+        },
+        {
+          "title": "给杯子系上蓝色小标签",
+          "seconds": 4.1,
+          "headDegrees": 14.05,
+          "maxHeadStep": 0.89,
+          "maxHandStep": 1.9
+        },
+        {
+          "title": "托住一颗差点滚落的樱桃",
+          "seconds": 4.1,
+          "headDegrees": 7.49,
+          "maxHeadStep": 0.59,
+          "maxHandStep": 3.72
+        },
+        {
+          "title": "轻拍桌布上的面包屑",
+          "seconds": 3.95,
+          "headDegrees": 13.42,
+          "maxHeadStep": 0.93,
+          "maxHandStep": 2.06
+        },
+        {
+          "title": "用小勺尝一口奶霜",
+          "seconds": 4.1,
+          "headDegrees": 16.1,
+          "maxHeadStep": 0.42,
+          "maxHandStep": 3.47
+        },
+        {
+          "title": "把最后一块饼干掰成两半",
+          "seconds": 4.1,
+          "headDegrees": 16.21,
+          "maxHeadStep": 0.55,
+          "maxHandStep": 1.59
+        },
+        {
+          "title": "从帽子后递来一颗糖",
+          "seconds": 4.1,
+          "headDegrees": 8.48,
+          "maxHeadStep": 0.6,
+          "maxHandStep": 4.06
+        },
+        {
+          "title": "@idle",
+          "seconds": 5.6,
+          "headDegrees": 6.8,
+          "maxHeadStep": 0.09,
+          "maxHandStep": 0.28
+        },
+        {
+          "title": "@running-right",
+          "seconds": 3.4,
+          "headDegrees": 10.13,
+          "maxHeadStep": 1.18,
+          "maxHandStep": 2.64
+        },
+        {
+          "title": "@running-left",
+          "seconds": 3.4,
+          "headDegrees": 15.61,
+          "maxHeadStep": 0.8,
+          "maxHandStep": 2.7
+        },
+        {
+          "title": "@waving",
+          "seconds": 3.4,
+          "headDegrees": 16.94,
+          "maxHeadStep": 0.96,
+          "maxHandStep": 5.25
+        },
+        {
+          "title": "@jumping",
+          "seconds": 3.4,
+          "headDegrees": 8.23,
+          "maxHeadStep": 0.57,
+          "maxHandStep": 4.56
+        },
+        {
+          "title": "@failed",
+          "seconds": 3.4,
+          "headDegrees": 21.19,
+          "maxHeadStep": 0.92,
+          "maxHandStep": 2.27
+        },
+        {
+          "title": "@waiting",
+          "seconds": 3.4,
+          "headDegrees": 16.01,
+          "maxHeadStep": 1.13,
+          "maxHandStep": 3.18
+        },
+        {
+          "title": "@running",
+          "seconds": 3.4,
+          "headDegrees": 12.42,
+          "maxHeadStep": 1.53,
+          "maxHandStep": 2.23
+        },
+        {
+          "title": "@review",
+          "seconds": 3.4,
+          "headDegrees": 14.05,
+          "maxHeadStep": 1.09,
+          "maxHandStep": 2.04
+        },
+        {
+          "title": "@向你挥手",
+          "seconds": 3.8,
+          "headDegrees": 16.94,
+          "maxHeadStep": 0.86,
+          "maxHandStep": 4.67
+        },
+        {
+          "title": "@骑士礼",
+          "seconds": 3.8,
+          "headDegrees": 18.93,
+          "maxHeadStep": 0.75,
+          "maxHandStep": 0.46
+        },
+        {
+          "title": "@春日小舞",
+          "seconds": 3.8,
+          "headDegrees": 14.03,
+          "maxHeadStep": 1.01,
+          "maxHandStep": 3.94
+        },
+        {
+          "title": "@唤起微风",
+          "seconds": 3.8,
+          "headDegrees": 12.65,
+          "maxHeadStep": 0.58,
+          "maxHandStep": 1.88
+        },
+        {
+          "title": "@收集星光",
+          "seconds": 3.8,
+          "headDegrees": 7.65,
+          "maxHeadStep": 0.59,
+          "maxHandStep": 4.18
+        },
+        {
+          "title": "@翻阅手记",
+          "seconds": 3.8,
+          "headDegrees": 14.05,
+          "maxHeadStep": 0.99,
+          "maxHandStep": 1.75
+        },
+        {
+          "title": "@喝下午茶",
+          "seconds": 3.8,
+          "headDegrees": 12.75,
+          "maxHeadStep": 0.75,
+          "maxHandStep": 3.7
+        },
+        {
+          "title": "@开心转圈",
+          "seconds": 3.8,
+          "headDegrees": 12.05,
+          "maxHeadStep": 0.62,
+          "maxHandStep": 1.92
+        },
+        {
+          "title": "@打个盹",
+          "seconds": 3.8,
+          "headDegrees": 23.37,
+          "maxHeadStep": 0.95,
+          "maxHandStep": 3.52
+        },
+        {
+          "title": "@听雨",
+          "seconds": 3.8,
+          "headDegrees": 18.18,
+          "maxHeadStep": 0.69,
+          "maxHandStep": 4.55
+        },
+        {
+          "title": "@初雪",
+          "seconds": 3.8,
+          "headDegrees": 7.39,
+          "maxHeadStep": 0.67,
+          "maxHandStep": 3.97
+        },
+        {
+          "title": "@花瓣起舞",
+          "seconds": 3.8,
+          "headDegrees": 10.13,
+          "maxHeadStep": 0.59,
+          "maxHandStep": 4.06
+        },
+        {
+          "title": "@拾秋叶",
+          "seconds": 3.8,
+          "headDegrees": 19.85,
+          "maxHeadStep": 0.79,
+          "maxHandStep": 0.73
+        },
+        {
+          "title": "@月下守望",
+          "seconds": 3.8,
+          "headDegrees": 16.41,
+          "maxHeadStep": 1.07,
+          "maxHandStep": 3.03
+        },
+        {
+          "title": "@迎接晨光",
+          "seconds": 3.8,
+          "headDegrees": 8.62,
+          "maxHeadStep": 0.34,
+          "maxHandStep": 5.13
+        },
+        {
+          "title": "@祈愿水环",
+          "seconds": 3.8,
+          "headDegrees": 14.05,
+          "maxHeadStep": 0.99,
+          "maxHandStep": 2.41
+        },
+        {
+          "title": "@细雨成瀑",
+          "seconds": 3.8,
+          "headDegrees": 9.32,
+          "maxHeadStep": 0.69,
+          "maxHandStep": 4.5
+        },
+        {
+          "title": "@潮声回旋",
+          "seconds": 3.8,
+          "headDegrees": 12.05,
+          "maxHeadStep": 0.59,
+          "maxHandStep": 2.14
+        },
+        {
+          "title": "@风中羽翼",
+          "seconds": 3.8,
+          "headDegrees": 13.82,
+          "maxHeadStep": 0.64,
+          "maxHandStep": 2.88
+        },
+        {
+          "title": "@追逐流星",
+          "seconds": 3.8,
+          "headDegrees": 11.19,
+          "maxHeadStep": 1.27,
+          "maxHandStep": 1.47
+        },
+        {
+          "title": "@描画星座",
+          "seconds": 3.8,
+          "headDegrees": 14.7,
+          "maxHeadStep": 1.02,
+          "maxHandStep": 2.85
+        },
+        {
+          "title": "@拆开来信",
+          "seconds": 3.8,
+          "headDegrees": 12.15,
+          "maxHeadStep": 0.9,
+          "maxHandStep": 2.62
+        },
+        {
+          "title": "@轻轻哼歌",
+          "seconds": 3.8,
+          "headDegrees": 11.67,
+          "maxHeadStep": 0.85,
+          "maxHandStep": 3.85
+        },
+        {
+          "title": "@查看旅图",
+          "seconds": 3.8,
+          "headDegrees": 13.99,
+          "maxHeadStep": 0.99,
+          "maxHandStep": 1.84
+        },
+        {
+          "title": "@提灯夜行",
+          "seconds": 3.8,
+          "headDegrees": 15.62,
+          "maxHeadStep": 1.12,
+          "maxHandStep": 2.43
+        },
+        {
+          "title": "@记下见闻",
+          "seconds": 3.8,
+          "headDegrees": 15.48,
+          "maxHeadStep": 1.38,
+          "maxHandStep": 3.48
+        },
+        {
+          "title": "@送出礼物",
+          "seconds": 3.8,
+          "headDegrees": 6.52,
+          "maxHeadStep": 0.44,
+          "maxHandStep": 1.44
+        },
+        {
+          "title": "@分享蛋糕",
+          "seconds": 3.8,
+          "headDegrees": 17.22,
+          "maxHeadStep": 0.63,
+          "maxHandStep": 1.5
+        },
+        {
+          "title": "@采摘草莓",
+          "seconds": 3.8,
+          "headDegrees": 19.39,
+          "maxHeadStep": 0.81,
+          "maxHandStep": 0.69
+        },
+        {
+          "title": "@品尝蜂蜜",
+          "seconds": 3.8,
+          "headDegrees": 15.55,
+          "maxHeadStep": 0.44,
+          "maxHandStep": 3.74
+        },
+        {
+          "title": "@捧一碗热汤",
+          "seconds": 3.8,
+          "headDegrees": 9.39,
+          "maxHeadStep": 0.49,
+          "maxHandStep": 3.65
+        },
+        {
+          "title": "@午后苹果",
+          "seconds": 3.8,
+          "headDegrees": 12.15,
+          "maxHeadStep": 0.88,
+          "maxHandStep": 3.53
+        },
+        {
+          "title": "@烤小饼干",
+          "seconds": 3.8,
+          "headDegrees": 13.43,
+          "maxHeadStep": 0.97,
+          "maxHandStep": 0.86
+        },
+        {
+          "title": "@星囊充盈",
+          "seconds": 3.8,
+          "headDegrees": 18.07,
+          "maxHeadStep": 0.65,
+          "maxHandStep": 5.14
+        },
+        {
+          "title": "@星囊闪耀",
+          "seconds": 3.8,
+          "headDegrees": 15.62,
+          "maxHeadStep": 0.86,
+          "maxHandStep": 2.19
+        },
+        {
+          "title": "@细数星砂",
+          "seconds": 3.8,
+          "headDegrees": 12.84,
+          "maxHeadStep": 1.13,
+          "maxHandStep": 2.8
+        },
+        {
+          "title": "@收好余星",
+          "seconds": 3.8,
+          "headDegrees": 12.75,
+          "maxHeadStep": 0.92,
+          "maxHandStep": 1.43
+        },
+        {
+          "title": "@仅余星火",
+          "seconds": 3.8,
+          "headDegrees": 18.53,
+          "maxHeadStep": 0.67,
+          "maxHandStep": 1.6
+        },
+        {
+          "title": "@星囊见底",
+          "seconds": 3.8,
+          "headDegrees": 18.73,
+          "maxHeadStep": 0.73,
+          "maxHandStep": 1.02
+        }
+      ]
+    },
+    "denia": {
+      "actions": 96,
+      "base": 9,
+      "system": 39,
+      "samples": 33780,
+      "minimumHeadTravelDeg": 5.64,
+      "minHandYRange": 1.13,
+      "maximumLayerPixels": 5.52,
+      "maximumLayerDegrees": 7.75,
+      "maximumInterruptedLayerPixels": 9.18,
+      "maximumInterruptedLayerDegrees": 7.63,
+      "maximumSingleTickHeadDegrees": 1.4,
+      "maximumSingleTickHandPixels": 6.77,
+      "perAction": [
+        {
+          "title": "看着小挂偶轻轻呼吸",
+          "seconds": 3.65,
+          "headDegrees": 12.34,
+          "maxHeadStep": 0.46,
+          "maxHandStep": 0.49
+        },
+        {
+          "title": "眯眼听袖口的铃声",
+          "seconds": 3.65,
+          "headDegrees": 17.92,
+          "maxHeadStep": 0.67,
+          "maxHandStep": 5.43
+        },
+        {
+          "title": "歪头转向左边",
+          "seconds": 3.05,
+          "headDegrees": 9.32,
+          "maxHeadStep": 0.89,
+          "maxHandStep": 3.69
+        },
+        {
+          "title": "绕着小挂偶回身",
+          "seconds": 3.05,
+          "headDegrees": 15.13,
+          "maxHeadStep": 1.01,
+          "maxHandStep": 2.12
+        },
+        {
+          "title": "晃着衣袖侧挪两步",
+          "seconds": 3.4,
+          "headDegrees": 10.26,
+          "maxHeadStep": 0.83,
+          "maxHandStep": 0.87
+        },
+        {
+          "title": "抱着挂偶漫步",
+          "seconds": 3.4,
+          "headDegrees": 14.89,
+          "maxHeadStep": 1.17,
+          "maxHandStep": 2.68
+        },
+        {
+          "title": "轻轻蹦过一片软云",
+          "seconds": 3.4,
+          "headDegrees": 7.66,
+          "maxHeadStep": 0.49,
+          "maxHandStep": 5.05
+        },
+        {
+          "title": "从袖口探出手来问好",
+          "seconds": 3.1,
+          "headDegrees": 15.3,
+          "maxHeadStep": 0.97,
+          "maxHandStep": 6.3
+        },
+        {
+          "title": "轻碰挂偶后向你点头",
+          "seconds": 3.1,
+          "headDegrees": 11.74,
+          "maxHeadStep": 0.95,
+          "maxHandStep": 2.49
+        },
+        {
+          "title": "鼓着脸躲进袖子",
+          "seconds": 3.1,
+          "headDegrees": 17.25,
+          "maxHeadStep": 0.83,
+          "maxHandStep": 4.82
+        },
+        {
+          "title": "单手贴脸偷偷眨眼",
+          "seconds": 2.95,
+          "headDegrees": 8.25,
+          "maxHeadStep": 0.72,
+          "maxHandStep": 6.77
+        },
+        {
+          "title": "伸出两根指头比个心",
+          "seconds": 3.1,
+          "headDegrees": 15.53,
+          "maxHeadStep": 0.52,
+          "maxHandStep": 2.68
+        },
+        {
+          "title": "双臂抱住晃动的小挂偶",
+          "seconds": 2.75,
+          "headDegrees": 17.56,
+          "maxHeadStep": 0.86,
+          "maxHandStep": 2.98
+        },
+        {
+          "title": "轻碰鼻尖揉一揉",
+          "seconds": 2.85,
+          "headDegrees": 10.56,
+          "maxHeadStep": 0.63,
+          "maxHandStep": 5.1
+        },
+        {
+          "title": "靠在软垫上把挂偶摆正",
+          "seconds": 2.85,
+          "headDegrees": 7.52,
+          "maxHeadStep": 0.71,
+          "maxHandStep": 2.67
+        },
+        {
+          "title": "铺好软枕盖上薄毯",
+          "seconds": 4.6,
+          "headDegrees": 18.2,
+          "maxHeadStep": 0.6,
+          "maxHandStep": 0.72
+        },
+        {
+          "title": "抱紧挂偶蜷起小睡",
+          "seconds": 5.8,
+          "headDegrees": 22.14,
+          "maxHeadStep": 0.73,
+          "maxHandStep": 3.09
+        },
+        {
+          "title": "坐起揉眼再伸个懒腰",
+          "seconds": 4.6,
+          "headDegrees": 7.28,
+          "maxHeadStep": 0.37,
+          "maxHandStep": 3.3
+        },
+        {
+          "title": "靠近悄声说个小秘密",
+          "seconds": 3.65,
+          "headDegrees": 7.39,
+          "maxHeadStep": 0.59,
+          "maxHandStep": 4.22
+        },
+        {
+          "title": "指着挂偶藏起笑意",
+          "seconds": 3.65,
+          "headDegrees": 11.18,
+          "maxHeadStep": 0.43,
+          "maxHandStep": 2.5
+        },
+        {
+          "title": "侧耳接住你的悄悄话",
+          "seconds": 3.65,
+          "headDegrees": 18.19,
+          "maxHeadStep": 0.69,
+          "maxHandStep": 5.38
+        },
+        {
+          "title": "用铅笔尾点点脸颊思考",
+          "seconds": 4.05,
+          "headDegrees": 19.72,
+          "maxHeadStep": 0.69,
+          "maxHandStep": 3.82
+        },
+        {
+          "title": "拉平草稿逐项做记号",
+          "seconds": 4.05,
+          "headDegrees": 14.09,
+          "maxHeadStep": 1.32,
+          "maxHandStep": 3.22
+        },
+        {
+          "title": "举起放大镜核对细节",
+          "seconds": 4.05,
+          "headDegrees": 11.06,
+          "maxHeadStep": 0.45,
+          "maxHandStep": 3.88
+        },
+        {
+          "title": "托着小枕头等你回答",
+          "seconds": 4.05,
+          "headDegrees": 11.19,
+          "maxHeadStep": 0.75,
+          "maxHandStep": 2.25
+        },
+        {
+          "title": "把沙漏转过来再放下",
+          "seconds": 4.05,
+          "headDegrees": 6,
+          "maxHeadStep": 0.37,
+          "maxHandStep": 1.67
+        },
+        {
+          "title": "把写好选项的纸递给你",
+          "seconds": 4.05,
+          "headDegrees": 5.97,
+          "maxHeadStep": 0.38,
+          "maxHandStep": 1.59
+        },
+        {
+          "title": "抱起挂偶开心转半圈",
+          "seconds": 4.05,
+          "headDegrees": 11.03,
+          "maxHeadStep": 0.53,
+          "maxHandStep": 2.16
+        },
+        {
+          "title": "搂紧挂偶陪你缓一缓",
+          "seconds": 4.05,
+          "headDegrees": 17.14,
+          "maxHeadStep": 0.6,
+          "maxHandStep": 2.32
+        },
+        {
+          "title": "红手套掩口打个哈欠",
+          "seconds": 3.9,
+          "headDegrees": 7.33,
+          "maxHeadStep": 0.48,
+          "maxHandStep": 3.97
+        },
+        {
+          "title": "顺着脸颊滑下指尖",
+          "seconds": 3.9,
+          "headDegrees": 12.86,
+          "maxHeadStep": 0.86,
+          "maxHandStep": 5.5
+        },
+        {
+          "title": "提着袖摆俏皮行礼",
+          "seconds": 3.9,
+          "headDegrees": 17.32,
+          "maxHeadStep": 0.68,
+          "maxHandStep": 0.57
+        },
+        {
+          "title": "给黑色挂偶整理小耳朵",
+          "seconds": 4.1,
+          "headDegrees": 10.68,
+          "maxHeadStep": 0.75,
+          "maxHandStep": 5.18
+        },
+        {
+          "title": "用木梳梳顺绒毛",
+          "seconds": 4.1,
+          "headDegrees": 13.35,
+          "maxHeadStep": 0.86,
+          "maxHandStep": 5.35
+        },
+        {
+          "title": "拿针线缝回一枚纽扣",
+          "seconds": 4.1,
+          "headDegrees": 13.17,
+          "maxHeadStep": 1.29,
+          "maxHandStep": 1.94
+        },
+        {
+          "title": "把粉色小围巾绕在挂偶颈上",
+          "seconds": 4.1,
+          "headDegrees": 12.86,
+          "maxHeadStep": 0.84,
+          "maxHandStep": 1.86
+        },
+        {
+          "title": "轻轻拍松填棉枕头",
+          "seconds": 3.95,
+          "headDegrees": 11.67,
+          "maxHeadStep": 0.82,
+          "maxHandStep": 1.55
+        },
+        {
+          "title": "举起两只绒偶互相碰鼻尖",
+          "seconds": 4.1,
+          "headDegrees": 12.84,
+          "maxHeadStep": 0.84,
+          "maxHandStep": 2.13
+        },
+        {
+          "title": "把绒偶藏在背后再拿出",
+          "seconds": 4.1,
+          "headDegrees": 17.74,
+          "maxHeadStep": 0.62,
+          "maxHandStep": 3.76
+        },
+        {
+          "title": "为小挂偶编一条辫子",
+          "seconds": 4.1,
+          "headDegrees": 10.84,
+          "maxHeadStep": 1.08,
+          "maxHandStep": 2.2
+        },
+        {
+          "title": "把小毯卷成绒偶的睡袋",
+          "seconds": 4.1,
+          "headDegrees": 13.45,
+          "maxHeadStep": 0.87,
+          "maxHandStep": 1.64
+        },
+        {
+          "title": "双手推着绒偶荡秋千",
+          "seconds": 4.1,
+          "headDegrees": 9.5,
+          "maxHeadStep": 0.47,
+          "maxHandStep": 4.7
+        },
+        {
+          "title": "套上手偶让它朝你挥手",
+          "seconds": 3.95,
+          "headDegrees": 14.69,
+          "maxHeadStep": 0.79,
+          "maxHandStep": 2.35
+        },
+        {
+          "title": "弯腰把掉下的布眼捡起",
+          "seconds": 4.1,
+          "headDegrees": 17.74,
+          "maxHeadStep": 0.69,
+          "maxHandStep": 0.83
+        },
+        {
+          "title": "捏一捏软绵绵的耳尖",
+          "seconds": 4.1,
+          "headDegrees": 15.43,
+          "maxHeadStep": 0.52,
+          "maxHandStep": 2.13
+        },
+        {
+          "title": "替挂偶整理歪掉的帽子",
+          "seconds": 4.1,
+          "headDegrees": 10.52,
+          "maxHeadStep": 0.72,
+          "maxHandStep": 5.06
+        },
+        {
+          "title": "用指尖让绒偶在掌上散步",
+          "seconds": 4.1,
+          "headDegrees": 11.12,
+          "maxHeadStep": 0.96,
+          "maxHandStep": 2.3
+        },
+        {
+          "title": "趴在枕边偷偷看它睡着",
+          "seconds": 4.1,
+          "headDegrees": 8.84,
+          "maxHeadStep": 0.69,
+          "maxHandStep": 3.79
+        },
+        {
+          "title": "旋开装有星砂的小瓶",
+          "seconds": 4.1,
+          "headDegrees": 13.35,
+          "maxHeadStep": 0.86,
+          "maxHandStep": 2.24
+        },
+        {
+          "title": "侧举玻璃瓶看星砂流动",
+          "seconds": 4.1,
+          "headDegrees": 11.67,
+          "maxHeadStep": 0.43,
+          "maxHandStep": 3.87
+        },
+        {
+          "title": "用镊子拣起一颗小珠",
+          "seconds": 4.1,
+          "headDegrees": 13.45,
+          "maxHeadStep": 0.87,
+          "maxHandStep": 1.75
+        },
+        {
+          "title": "将月牙书签夹进梦日记",
+          "seconds": 4.1,
+          "headDegrees": 16.72,
+          "maxHeadStep": 0.59,
+          "maxHandStep": 1.55
+        },
+        {
+          "title": "把彩色玻璃纸对着光转",
+          "seconds": 4.1,
+          "headDegrees": 9.99,
+          "maxHeadStep": 0.36,
+          "maxHandStep": 2.18
+        },
+        {
+          "title": "吹起一颗轻飘的小泡泡",
+          "seconds": 4.1,
+          "headDegrees": 5.94,
+          "maxHeadStep": 0.35,
+          "maxHandStep": 3.86
+        },
+        {
+          "title": "伸指戳破泡泡后偷笑",
+          "seconds": 4.1,
+          "headDegrees": 15.43,
+          "maxHeadStep": 0.55,
+          "maxHandStep": 2.19
+        },
+        {
+          "title": "把一枚银铃藏进纸盒",
+          "seconds": 4.1,
+          "headDegrees": 18.79,
+          "maxHeadStep": 0.66,
+          "maxHandStep": 3.74
+        },
+        {
+          "title": "轻摇合上的小盒听回音",
+          "seconds": 4.1,
+          "headDegrees": 14.81,
+          "maxHeadStep": 0.73,
+          "maxHandStep": 2.22
+        },
+        {
+          "title": "拧动音乐盒的发条",
+          "seconds": 4.1,
+          "headDegrees": 11.08,
+          "maxHeadStep": 1.01,
+          "maxHandStep": 2.2
+        },
+        {
+          "title": "用双手展开星座折纸",
+          "seconds": 4.1,
+          "headDegrees": 6.55,
+          "maxHeadStep": 0.42,
+          "maxHandStep": 1.65
+        },
+        {
+          "title": "对着羽毛吹一阵轻风",
+          "seconds": 4.1,
+          "headDegrees": 5.99,
+          "maxHeadStep": 0.33,
+          "maxHandStep": 3.87
+        },
+        {
+          "title": "用粉笔在小板上画月牙",
+          "seconds": 4.1,
+          "headDegrees": 13.45,
+          "maxHeadStep": 0.87,
+          "maxHandStep": 2.9
+        },
+        {
+          "title": "拉起一小串星星灯",
+          "seconds": 4.1,
+          "headDegrees": 7.12,
+          "maxHeadStep": 0.49,
+          "maxHandStep": 4.72
+        },
+        {
+          "title": "提着小夜灯照向枕边",
+          "seconds": 4.1,
+          "headDegrees": 10.5,
+          "maxHeadStep": 0.43,
+          "maxHandStep": 4.71
+        },
+        {
+          "title": "轻轻关上梦匣的盖子",
+          "seconds": 4.1,
+          "headDegrees": 15.33,
+          "maxHeadStep": 0.54,
+          "maxHandStep": 1.55
+        },
+        {
+          "title": "举起两张牌让你猜",
+          "seconds": 4.1,
+          "headDegrees": 5.69,
+          "maxHeadStep": 0.31,
+          "maxHandStep": 1.66
+        },
+        {
+          "title": "把一张小牌藏进袖里",
+          "seconds": 4.1,
+          "headDegrees": 18.79,
+          "maxHeadStep": 0.66,
+          "maxHandStep": 3.74
+        },
+        {
+          "title": "用拇指弹正立起的纸牌",
+          "seconds": 4.1,
+          "headDegrees": 6.5,
+          "maxHeadStep": 0.42,
+          "maxHandStep": 1.61
+        },
+        {
+          "title": "拿起积木垒一座小塔",
+          "seconds": 4.1,
+          "headDegrees": 13.4,
+          "maxHeadStep": 0.89,
+          "maxHandStep": 2.26
+        },
+        {
+          "title": "扶住摇晃的积木塔",
+          "seconds": 4.1,
+          "headDegrees": 7.18,
+          "maxHeadStep": 0.49,
+          "maxHandStep": 1.87
+        },
+        {
+          "title": "转着彩色陀螺趴近看",
+          "seconds": 4.1,
+          "headDegrees": 13.22,
+          "maxHeadStep": 0.85,
+          "maxHandStep": 2.16
+        },
+        {
+          "title": "双手绕出翻花绳",
+          "seconds": 4.1,
+          "headDegrees": 10.21,
+          "maxHeadStep": 0.5,
+          "maxHandStep": 4.47
+        },
+        {
+          "title": "用指尖弹一颗小玻璃珠",
+          "seconds": 4.1,
+          "headDegrees": 6.5,
+          "maxHeadStep": 0.42,
+          "maxHandStep": 1.61
+        },
+        {
+          "title": "盯着滚动的小骰子",
+          "seconds": 4.1,
+          "headDegrees": 15.11,
+          "maxHeadStep": 0.93,
+          "maxHandStep": 3.06
+        },
+        {
+          "title": "把拼图片转半圈嵌入",
+          "seconds": 4.1,
+          "headDegrees": 15.93,
+          "maxHeadStep": 0.56,
+          "maxHandStep": 2.14
+        },
+        {
+          "title": "将纸飞机举高掷出",
+          "seconds": 4.1,
+          "headDegrees": 6.96,
+          "maxHeadStep": 0.47,
+          "maxHandStep": 3.76
+        },
+        {
+          "title": "拿羽毛偷偷碰自己的鼻尖",
+          "seconds": 4.1,
+          "headDegrees": 10.21,
+          "maxHeadStep": 0.5,
+          "maxHandStep": 3.78
+        },
+        {
+          "title": "从口袋变出一颗星星糖",
+          "seconds": 4.1,
+          "headDegrees": 7.77,
+          "maxHeadStep": 0.53,
+          "maxHandStep": 4.43
+        },
+        {
+          "title": "把两枚彩球在掌中交换",
+          "seconds": 4.1,
+          "headDegrees": 12.84,
+          "maxHeadStep": 0.84,
+          "maxHandStep": 2.74
+        },
+        {
+          "title": "绕着飘落的彩纸轻跳",
+          "seconds": 3.95,
+          "headDegrees": 7.62,
+          "maxHeadStep": 0.38,
+          "maxHandStep": 4.41
+        },
+        {
+          "title": "为猜中的你拍两下软掌",
+          "seconds": 4.1,
+          "headDegrees": 14.85,
+          "maxHeadStep": 0.91,
+          "maxHandStep": 2.11
+        },
+        {
+          "title": "捧着牛奶杯吹去奶泡",
+          "seconds": 4.3,
+          "headDegrees": 8.59,
+          "maxHeadStep": 0.39,
+          "maxHandStep": 3.57
+        },
+        {
+          "title": "用小勺挖一口布丁",
+          "seconds": 4.1,
+          "headDegrees": 15.32,
+          "maxHeadStep": 0.95,
+          "maxHandStep": 1.47
+        },
+        {
+          "title": "把粉糖筛在小蛋糕上",
+          "seconds": 4.1,
+          "headDegrees": 11.08,
+          "maxHeadStep": 1.01,
+          "maxHandStep": 1.88
+        },
+        {
+          "title": "掰一块巧克力递给你",
+          "seconds": 4.1,
+          "headDegrees": 15.33,
+          "maxHeadStep": 0.5,
+          "maxHandStep": 1.71
+        },
+        {
+          "title": "取一颗浆果放上奶油",
+          "seconds": 4.1,
+          "headDegrees": 12.18,
+          "maxHeadStep": 0.81,
+          "maxHandStep": 1.99
+        },
+        {
+          "title": "抬起杯盖悄悄闻香",
+          "seconds": 4.1,
+          "headDegrees": 12.86,
+          "maxHeadStep": 0.8,
+          "maxHandStep": 3.78
+        },
+        {
+          "title": "捏起一颗棉花糖轻轻拉长",
+          "seconds": 4.1,
+          "headDegrees": 16.13,
+          "maxHeadStep": 0.54,
+          "maxHandStep": 2.05
+        },
+        {
+          "title": "把果冻晃到盘子中间",
+          "seconds": 4.1,
+          "headDegrees": 15.3,
+          "maxHeadStep": 0.76,
+          "maxHandStep": 2.1
+        },
+        {
+          "title": "用纸巾擦去嘴角的糖霜",
+          "seconds": 4.1,
+          "headDegrees": 12.27,
+          "maxHeadStep": 0.84,
+          "maxHandStep": 1.77
+        },
+        {
+          "title": "握住打蛋器搅两圈",
+          "seconds": 4.1,
+          "headDegrees": 16.31,
+          "maxHeadStep": 0.97,
+          "maxHandStep": 1.93
+        },
+        {
+          "title": "把小饼干藏到枕头后",
+          "seconds": 4.1,
+          "headDegrees": 18.79,
+          "maxHeadStep": 0.66,
+          "maxHandStep": 3.74
+        },
+        {
+          "title": "用糖棒在牛奶中画圈",
+          "seconds": 4.1,
+          "headDegrees": 16.47,
+          "maxHeadStep": 0.99,
+          "maxHandStep": 1.92
+        },
+        {
+          "title": "将软糖按颜色排好",
+          "seconds": 4.1,
+          "headDegrees": 11.08,
+          "maxHeadStep": 1.03,
+          "maxHandStep": 3.27
+        },
+        {
+          "title": "端稳装满点心的小托盘",
+          "seconds": 4.1,
+          "headDegrees": 5.64,
+          "maxHeadStep": 0.32,
+          "maxHandStep": 1.65
+        },
+        {
+          "title": "把蝴蝶形糖纸剪开",
+          "seconds": 4.1,
+          "headDegrees": 12.7,
+          "maxHeadStep": 0.85,
+          "maxHandStep": 1.79
+        },
+        {
+          "title": "靠着小挂偶慢慢喝茶",
+          "seconds": 4.1,
+          "headDegrees": 11.68,
+          "maxHeadStep": 0.63,
+          "maxHandStep": 3.73
+        },
+        {
+          "title": "@idle",
+          "seconds": 5.6,
+          "headDegrees": 6.8,
+          "maxHeadStep": 0.09,
+          "maxHandStep": 0.31
+        },
+        {
+          "title": "@running-right",
+          "seconds": 3.4,
+          "headDegrees": 9.27,
+          "maxHeadStep": 1.08,
+          "maxHandStep": 2.83
+        },
+        {
+          "title": "@running-left",
+          "seconds": 3.4,
+          "headDegrees": 14.28,
+          "maxHeadStep": 0.73,
+          "maxHandStep": 2.82
+        },
+        {
+          "title": "@waving",
+          "seconds": 3.4,
+          "headDegrees": 15.51,
+          "maxHeadStep": 0.88,
+          "maxHandStep": 5.69
+        },
+        {
+          "title": "@jumping",
+          "seconds": 3.4,
+          "headDegrees": 7.53,
+          "maxHeadStep": 0.52,
+          "maxHandStep": 4.95
+        },
+        {
+          "title": "@failed",
+          "seconds": 3.4,
+          "headDegrees": 19.39,
+          "maxHeadStep": 0.84,
+          "maxHandStep": 2.44
+        },
+        {
+          "title": "@waiting",
+          "seconds": 3.4,
+          "headDegrees": 14.65,
+          "maxHeadStep": 1.03,
+          "maxHandStep": 3.46
+        },
+        {
+          "title": "@running",
+          "seconds": 3.4,
+          "headDegrees": 11.37,
+          "maxHeadStep": 1.4,
+          "maxHandStep": 2.52
+        },
+        {
+          "title": "@review",
+          "seconds": 3.4,
+          "headDegrees": 12.86,
+          "maxHeadStep": 1,
+          "maxHandStep": 2.3
+        },
+        {
+          "title": "@向你挥手",
+          "seconds": 3.8,
+          "headDegrees": 15.5,
+          "maxHeadStep": 0.79,
+          "maxHandStep": 5.06
+        },
+        {
+          "title": "@骑士礼",
+          "seconds": 3.8,
+          "headDegrees": 17.32,
+          "maxHeadStep": 0.69,
+          "maxHandStep": 0.58
+        },
+        {
+          "title": "@春日小舞",
+          "seconds": 3.8,
+          "headDegrees": 12.84,
+          "maxHeadStep": 0.93,
+          "maxHandStep": 4.15
+        },
+        {
+          "title": "@唤起微风",
+          "seconds": 3.8,
+          "headDegrees": 11.57,
+          "maxHeadStep": 0.53,
+          "maxHandStep": 1.9
+        },
+        {
+          "title": "@收集星光",
+          "seconds": 3.8,
+          "headDegrees": 7,
+          "maxHeadStep": 0.54,
+          "maxHandStep": 4.55
+        },
+        {
+          "title": "@翻阅手记",
+          "seconds": 3.8,
+          "headDegrees": 12.86,
+          "maxHeadStep": 0.9,
+          "maxHandStep": 1.88
+        },
+        {
+          "title": "@喝下午茶",
+          "seconds": 3.8,
+          "headDegrees": 11.67,
+          "maxHeadStep": 0.69,
+          "maxHandStep": 4.03
+        },
+        {
+          "title": "@开心转圈",
+          "seconds": 3.8,
+          "headDegrees": 11.02,
+          "maxHeadStep": 0.57,
+          "maxHandStep": 2.18
+        },
+        {
+          "title": "@打个盹",
+          "seconds": 3.8,
+          "headDegrees": 21.39,
+          "maxHeadStep": 0.87,
+          "maxHandStep": 3.73
+        },
+        {
+          "title": "@听雨",
+          "seconds": 3.8,
+          "headDegrees": 16.64,
+          "maxHeadStep": 0.63,
+          "maxHandStep": 4.89
+        },
+        {
+          "title": "@初雪",
+          "seconds": 3.8,
+          "headDegrees": 6.76,
+          "maxHeadStep": 0.61,
+          "maxHandStep": 4.32
+        },
+        {
+          "title": "@花瓣起舞",
+          "seconds": 3.8,
+          "headDegrees": 9.27,
+          "maxHeadStep": 0.54,
+          "maxHandStep": 4.44
+        },
+        {
+          "title": "@拾秋叶",
+          "seconds": 3.8,
+          "headDegrees": 18.16,
+          "maxHeadStep": 0.72,
+          "maxHandStep": 0.93
+        },
+        {
+          "title": "@月下守望",
+          "seconds": 3.8,
+          "headDegrees": 15.02,
+          "maxHeadStep": 0.98,
+          "maxHandStep": 3.29
+        },
+        {
+          "title": "@迎接晨光",
+          "seconds": 3.8,
+          "headDegrees": 7.88,
+          "maxHeadStep": 0.31,
+          "maxHandStep": 5.51
+        },
+        {
+          "title": "@祈愿水环",
+          "seconds": 3.8,
+          "headDegrees": 12.86,
+          "maxHeadStep": 0.9,
+          "maxHandStep": 2.5
+        },
+        {
+          "title": "@细雨成瀑",
+          "seconds": 3.8,
+          "headDegrees": 8.53,
+          "maxHeadStep": 0.63,
+          "maxHandStep": 4.88
+        },
+        {
+          "title": "@潮声回旋",
+          "seconds": 3.8,
+          "headDegrees": 11.02,
+          "maxHeadStep": 0.54,
+          "maxHandStep": 2.31
+        },
+        {
+          "title": "@风中羽翼",
+          "seconds": 3.8,
+          "headDegrees": 12.64,
+          "maxHeadStep": 0.58,
+          "maxHandStep": 3.13
+        },
+        {
+          "title": "@追逐流星",
+          "seconds": 3.8,
+          "headDegrees": 10.24,
+          "maxHeadStep": 1.16,
+          "maxHandStep": 1.51
+        },
+        {
+          "title": "@描画星座",
+          "seconds": 3.8,
+          "headDegrees": 13.45,
+          "maxHeadStep": 0.93,
+          "maxHandStep": 3.03
+        },
+        {
+          "title": "@拆开来信",
+          "seconds": 3.8,
+          "headDegrees": 11.12,
+          "maxHeadStep": 0.82,
+          "maxHandStep": 2.81
+        },
+        {
+          "title": "@轻轻哼歌",
+          "seconds": 3.8,
+          "headDegrees": 10.68,
+          "maxHeadStep": 0.78,
+          "maxHandStep": 4.05
+        },
+        {
+          "title": "@查看旅图",
+          "seconds": 3.8,
+          "headDegrees": 12.8,
+          "maxHeadStep": 0.9,
+          "maxHandStep": 2.12
+        },
+        {
+          "title": "@提灯夜行",
+          "seconds": 3.8,
+          "headDegrees": 14.3,
+          "maxHeadStep": 1.02,
+          "maxHandStep": 2.59
+        },
+        {
+          "title": "@记下见闻",
+          "seconds": 3.8,
+          "headDegrees": 14.16,
+          "maxHeadStep": 1.26,
+          "maxHandStep": 3.38
+        },
+        {
+          "title": "@送出礼物",
+          "seconds": 3.8,
+          "headDegrees": 5.97,
+          "maxHeadStep": 0.4,
+          "maxHandStep": 1.68
+        },
+        {
+          "title": "@分享蛋糕",
+          "seconds": 3.8,
+          "headDegrees": 15.76,
+          "maxHeadStep": 0.57,
+          "maxHandStep": 1.65
+        },
+        {
+          "title": "@采摘草莓",
+          "seconds": 3.8,
+          "headDegrees": 17.74,
+          "maxHeadStep": 0.74,
+          "maxHandStep": 0.85
+        },
+        {
+          "title": "@品尝蜂蜜",
+          "seconds": 3.8,
+          "headDegrees": 14.23,
+          "maxHeadStep": 0.4,
+          "maxHandStep": 4.06
+        },
+        {
+          "title": "@捧一碗热汤",
+          "seconds": 3.8,
+          "headDegrees": 8.59,
+          "maxHeadStep": 0.44,
+          "maxHandStep": 3.97
+        },
+        {
+          "title": "@午后苹果",
+          "seconds": 3.8,
+          "headDegrees": 11.12,
+          "maxHeadStep": 0.81,
+          "maxHandStep": 3.85
+        },
+        {
+          "title": "@烤小饼干",
+          "seconds": 3.8,
+          "headDegrees": 12.29,
+          "maxHeadStep": 0.89,
+          "maxHandStep": 1.02
+        },
+        {
+          "title": "@星囊充盈",
+          "seconds": 3.8,
+          "headDegrees": 16.53,
+          "maxHeadStep": 0.59,
+          "maxHandStep": 5.56
+        },
+        {
+          "title": "@星囊闪耀",
+          "seconds": 3.8,
+          "headDegrees": 14.3,
+          "maxHeadStep": 0.78,
+          "maxHandStep": 2.3
+        },
+        {
+          "title": "@细数星砂",
+          "seconds": 3.8,
+          "headDegrees": 11.75,
+          "maxHeadStep": 1.03,
+          "maxHandStep": 2.83
+        },
+        {
+          "title": "@收好余星",
+          "seconds": 3.8,
+          "headDegrees": 11.67,
+          "maxHeadStep": 0.84,
+          "maxHandStep": 1.59
+        },
+        {
+          "title": "@仅余星火",
+          "seconds": 3.8,
+          "headDegrees": 16.96,
+          "maxHeadStep": 0.61,
+          "maxHandStep": 2.12
+        },
+        {
+          "title": "@星囊见底",
+          "seconds": 3.8,
+          "headDegrees": 17.14,
+          "maxHeadStep": 0.67,
+          "maxHandStep": 1.15
+        }
+      ]
+    },
+    "shorekeeper": {
+      "actions": 96,
+      "base": 9,
+      "system": 39,
+      "samples": 33828,
+      "minimumHeadTravelDeg": 4.8,
+      "minHandYRange": 1.03,
+      "maximumLayerPixels": 5.43,
+      "maximumLayerDegrees": 6.53,
+      "maximumInterruptedLayerPixels": 7.97,
+      "maximumInterruptedLayerDegrees": 6.7,
+      "maximumSingleTickHeadDegrees": 1.2,
+      "maximumSingleTickHandPixels": 5.62,
+      "perAction": [
+        {
+          "title": "静看掌心的蓝蝶",
+          "seconds": 3.65,
+          "headDegrees": 12.89,
+          "maxHeadStep": 0.89,
+          "maxHandStep": 3.27
+        },
+        {
+          "title": "侧耳听蝶翼轻响",
+          "seconds": 3.65,
+          "headDegrees": 15.15,
+          "maxHeadStep": 0.57,
+          "maxHandStep": 5.24
+        },
+        {
+          "title": "回身让蓝色披纱落下",
+          "seconds": 3.05,
+          "headDegrees": 7.88,
+          "maxHeadStep": 0.76,
+          "maxHandStep": 3.69
+        },
+        {
+          "title": "循着一只蓝蝶回望",
+          "seconds": 3.05,
+          "headDegrees": 10.69,
+          "maxHeadStep": 0.63,
+          "maxHandStep": 3.71
+        },
+        {
+          "title": "提起轻纱侧移两步",
+          "seconds": 3.4,
+          "headDegrees": 8.67,
+          "maxHeadStep": 0.71,
+          "maxHandStep": 0.81
+        },
+        {
+          "title": "双手拢纱安静踱步",
+          "seconds": 3.4,
+          "headDegrees": 12.59,
+          "maxHeadStep": 0.99,
+          "maxHandStep": 2.65
+        },
+        {
+          "title": "追着蓝蝶轻盈跃起",
+          "seconds": 3.4,
+          "headDegrees": 6.48,
+          "maxHeadStep": 0.42,
+          "maxHandStep": 5.01
+        },
+        {
+          "title": "托起掌心向你致意",
+          "seconds": 3.1,
+          "headDegrees": 5.85,
+          "maxHeadStep": 0.47,
+          "maxHandStep": 2.15
+        },
+        {
+          "title": "闭眼轻点头回应",
+          "seconds": 3.1,
+          "headDegrees": 9.93,
+          "maxHeadStep": 0.8,
+          "maxHandStep": 2.45
+        },
+        {
+          "title": "从蓝蝶翼后注视你",
+          "seconds": 3.1,
+          "headDegrees": 8.2,
+          "maxHeadStep": 0.78,
+          "maxHandStep": 4.75
+        },
+        {
+          "title": "指尖捧蝶微微一笑",
+          "seconds": 3.3,
+          "headDegrees": 14.38,
+          "maxHeadStep": 0.6,
+          "maxHandStep": 2.42
+        },
+        {
+          "title": "轻轻合掌护住一点光",
+          "seconds": 3.1,
+          "headDegrees": 14.14,
+          "maxHeadStep": 0.6,
+          "maxHandStep": 2.63
+        },
+        {
+          "title": "风起时按稳披纱",
+          "seconds": 2.75,
+          "headDegrees": 12.82,
+          "maxHeadStep": 0.66,
+          "maxHandStep": 2.78
+        },
+        {
+          "title": "轻碰额头后整理头纱",
+          "seconds": 2.85,
+          "headDegrees": 8.93,
+          "maxHeadStep": 0.53,
+          "maxHandStep": 4.95
+        },
+        {
+          "title": "后退一步重新接住蓝蝶",
+          "seconds": 2.85,
+          "headDegrees": 6.36,
+          "maxHeadStep": 0.6,
+          "maxHandStep": 2.66
+        },
+        {
+          "title": "把披纱铺在膝上准备休息",
+          "seconds": 4.6,
+          "headDegrees": 15.38,
+          "maxHeadStep": 0.51,
+          "maxHandStep": 0.68
+        },
+        {
+          "title": "合着双手安静入眠",
+          "seconds": 5.8,
+          "headDegrees": 18.71,
+          "maxHeadStep": 0.62,
+          "maxHandStep": 3.01
+        },
+        {
+          "title": "蓝蝶落肩后缓缓睁眼",
+          "seconds": 4.8,
+          "headDegrees": 5.97,
+          "maxHeadStep": 0.31,
+          "maxHandStep": 3.22
+        },
+        {
+          "title": "托起一点蓝光悄声低语",
+          "seconds": 3.65,
+          "headDegrees": 6.24,
+          "maxHeadStep": 0.5,
+          "maxHandStep": 4.12
+        },
+        {
+          "title": "低头对掌中的蝶轻语",
+          "seconds": 3.65,
+          "headDegrees": 9.06,
+          "maxHeadStep": 0.67,
+          "maxHandStep": 4.11
+        },
+        {
+          "title": "倾身听你慢慢说",
+          "seconds": 3.65,
+          "headDegrees": 15.38,
+          "maxHeadStep": 0.59,
+          "maxHandStep": 5.25
+        },
+        {
+          "title": "抬手梳理一串星点",
+          "seconds": 4.05,
+          "headDegrees": 9.87,
+          "maxHeadStep": 0.68,
+          "maxHandStep": 2.36
+        },
+        {
+          "title": "展开小册记录光点",
+          "seconds": 4.05,
+          "headDegrees": 11.91,
+          "maxHeadStep": 1.11,
+          "maxHandStep": 3.16
+        },
+        {
+          "title": "沿着星图逐点复核",
+          "seconds": 4.05,
+          "headDegrees": 9.93,
+          "maxHeadStep": 0.69,
+          "maxHandStep": 2.31
+        },
+        {
+          "title": "保持掌心朝上等你决定",
+          "seconds": 4.05,
+          "headDegrees": 9.46,
+          "maxHeadStep": 0.64,
+          "maxHandStep": 2.17
+        },
+        {
+          "title": "将沙漏轻放在你手边",
+          "seconds": 4.05,
+          "headDegrees": 14.38,
+          "maxHeadStep": 0.52,
+          "maxHandStep": 1.66
+        },
+        {
+          "title": "把两张星签摊开让你选",
+          "seconds": 4.05,
+          "headDegrees": 4.8,
+          "maxHeadStep": 0.3,
+          "maxHandStep": 1.62
+        },
+        {
+          "title": "放飞蓝蝶为你庆祝",
+          "seconds": 4.05,
+          "headDegrees": 7.29,
+          "maxHeadStep": 0.48,
+          "maxHandStep": 4.43
+        },
+        {
+          "title": "收拢微光安静陪伴",
+          "seconds": 4.05,
+          "headDegrees": 13.47,
+          "maxHeadStep": 0.44,
+          "maxHandStep": 2.21
+        },
+        {
+          "title": "让蓝蝶从指尖起飞",
+          "seconds": 3.9,
+          "headDegrees": 7.4,
+          "maxHeadStep": 0.49,
+          "maxHandStep": 4.81
+        },
+        {
+          "title": "目送蓝蝶落回掌心",
+          "seconds": 3.9,
+          "headDegrees": 14.38,
+          "maxHeadStep": 0.52,
+          "maxHandStep": 2.27
+        },
+        {
+          "title": "以双手护心轻轻欠身",
+          "seconds": 3.9,
+          "headDegrees": 15.15,
+          "maxHeadStep": 0.59,
+          "maxHandStep": 2.1
+        },
+        {
+          "title": "给停在指尖的蝶让出位置",
+          "seconds": 4.1,
+          "headDegrees": 13.83,
+          "maxHeadStep": 0.47,
+          "maxHandStep": 2.19
+        },
+        {
+          "title": "在掌上为蝶搭一个小拱",
+          "seconds": 4.1,
+          "headDegrees": 10.37,
+          "maxHeadStep": 0.69,
+          "maxHandStep": 1.96
+        },
+        {
+          "title": "用一朵小花引蝶转圈",
+          "seconds": 4.1,
+          "headDegrees": 10.74,
+          "maxHeadStep": 0.72,
+          "maxHandStep": 2.57
+        },
+        {
+          "title": "将蓝蝶轻轻送上肩头",
+          "seconds": 4.1,
+          "headDegrees": 13.38,
+          "maxHeadStep": 0.36,
+          "maxHandStep": 4.64
+        },
+        {
+          "title": "侧脸观察蝶翼张合",
+          "seconds": 4.1,
+          "headDegrees": 12.79,
+          "maxHeadStep": 0.78,
+          "maxHandStep": 3.03
+        },
+        {
+          "title": "双手交替让蝶逐指停落",
+          "seconds": 4.1,
+          "headDegrees": 10.85,
+          "maxHeadStep": 0.71,
+          "maxHandStep": 2.68
+        },
+        {
+          "title": "张开披纱为蝶挡风",
+          "seconds": 4.1,
+          "headDegrees": 6.4,
+          "maxHeadStep": 0.33,
+          "maxHandStep": 2.67
+        },
+        {
+          "title": "抬起手臂指引蝶的方向",
+          "seconds": 4.1,
+          "headDegrees": 9.45,
+          "maxHeadStep": 0.32,
+          "maxHandStep": 2.03
+        },
+        {
+          "title": "顺着蝶影在纸上描线",
+          "seconds": 4.1,
+          "headDegrees": 11.37,
+          "maxHeadStep": 0.74,
+          "maxHandStep": 2.82
+        },
+        {
+          "title": "把蝶形书签放入薄册",
+          "seconds": 4.1,
+          "headDegrees": 14.14,
+          "maxHeadStep": 0.5,
+          "maxHandStep": 1.47
+        },
+        {
+          "title": "将小蝶灯挂到丝带上",
+          "seconds": 4.1,
+          "headDegrees": 5.77,
+          "maxHeadStep": 0.4,
+          "maxHandStep": 4.98
+        },
+        {
+          "title": "对着手心轻吹送蝶起飞",
+          "seconds": 4.1,
+          "headDegrees": 5.02,
+          "maxHeadStep": 0.29,
+          "maxHandStep": 3.8
+        },
+        {
+          "title": "用一根细枝接起蝶翼",
+          "seconds": 4.1,
+          "headDegrees": 13.05,
+          "maxHeadStep": 0.46,
+          "maxHandStep": 2.08
+        },
+        {
+          "title": "掌中两道蝶影相遇",
+          "seconds": 4.1,
+          "headDegrees": 10.87,
+          "maxHeadStep": 0.69,
+          "maxHandStep": 1.98
+        },
+        {
+          "title": "沿着盘旋的蝶缓慢转身",
+          "seconds": 4.1,
+          "headDegrees": 7.14,
+          "maxHeadStep": 0.55,
+          "maxHandStep": 2.71
+        },
+        {
+          "title": "回到原处接住归来的蝶",
+          "seconds": 4.1,
+          "headDegrees": 5.88,
+          "maxHeadStep": 0.44,
+          "maxHandStep": 3.99
+        },
+        {
+          "title": "用细笔连接三个星点",
+          "seconds": 4.1,
+          "headDegrees": 11.28,
+          "maxHeadStep": 0.74,
+          "maxHandStep": 2.16
+        },
+        {
+          "title": "展开一张圆形星盘",
+          "seconds": 4.1,
+          "headDegrees": 13.56,
+          "maxHeadStep": 0.48,
+          "maxHandStep": 1.65
+        },
+        {
+          "title": "轻推星盘让刻度转动",
+          "seconds": 4.1,
+          "headDegrees": 11.37,
+          "maxHeadStep": 0.72,
+          "maxHandStep": 2.52
+        },
+        {
+          "title": "把一枚星图压纸石放好",
+          "seconds": 4.1,
+          "headDegrees": 13.63,
+          "maxHeadStep": 0.47,
+          "maxHandStep": 1.64
+        },
+        {
+          "title": "扶住小望远镜细细观察",
+          "seconds": 4.1,
+          "headDegrees": 8.88,
+          "maxHeadStep": 0.38,
+          "maxHandStep": 3.78
+        },
+        {
+          "title": "沿着透明星尺画直线",
+          "seconds": 4.1,
+          "headDegrees": 10.82,
+          "maxHeadStep": 0.72,
+          "maxHandStep": 1.84
+        },
+        {
+          "title": "将星形刻片叠在掌心",
+          "seconds": 4.1,
+          "headDegrees": 11.18,
+          "maxHeadStep": 0.74,
+          "maxHandStep": 2.2
+        },
+        {
+          "title": "在纸上圈出一颗小星",
+          "seconds": 4.1,
+          "headDegrees": 10.87,
+          "maxHeadStep": 0.71,
+          "maxHandStep": 2.3
+        },
+        {
+          "title": "手指沿着纸面螺旋描过",
+          "seconds": 4.1,
+          "headDegrees": 11.31,
+          "maxHeadStep": 0.73,
+          "maxHandStep": 2.68
+        },
+        {
+          "title": "翻开星图里卷起的页角",
+          "seconds": 4.1,
+          "headDegrees": 10.85,
+          "maxHeadStep": 0.72,
+          "maxHandStep": 1.93
+        },
+        {
+          "title": "用软布擦净一颗玻璃星",
+          "seconds": 4.1,
+          "headDegrees": 8.77,
+          "maxHeadStep": 0.86,
+          "maxHandStep": 2.14
+        },
+        {
+          "title": "将散落的星签按序摆好",
+          "seconds": 4.1,
+          "headDegrees": 9.17,
+          "maxHeadStep": 0.92,
+          "maxHandStep": 2.9
+        },
+        {
+          "title": "捻开细绳挂上一枚星坠",
+          "seconds": 4.1,
+          "headDegrees": 5.77,
+          "maxHeadStep": 0.42,
+          "maxHandStep": 4.9
+        },
+        {
+          "title": "抬手调整一圈星环的位置",
+          "seconds": 4.1,
+          "headDegrees": 10.82,
+          "maxHeadStep": 0.72,
+          "maxHandStep": 2.26
+        },
+        {
+          "title": "托起小棱镜看光折出颜色",
+          "seconds": 4.1,
+          "headDegrees": 8.88,
+          "maxHeadStep": 0.38,
+          "maxHandStep": 3.78
+        },
+        {
+          "title": "合上星图将扣带系起",
+          "seconds": 4.1,
+          "headDegrees": 12.96,
+          "maxHeadStep": 0.45,
+          "maxHandStep": 1.53
+        },
+        {
+          "title": "将贝壳轻轻贴近耳边",
+          "seconds": 4.1,
+          "headDegrees": 14.07,
+          "maxHeadStep": 0.49,
+          "maxHandStep": 4.68
+        },
+        {
+          "title": "用指尖点开一圈水纹",
+          "seconds": 4.1,
+          "headDegrees": 14.38,
+          "maxHeadStep": 0.5,
+          "maxHandStep": 1.85
+        },
+        {
+          "title": "端平浅盘观察微小波纹",
+          "seconds": 4.1,
+          "headDegrees": 5.97,
+          "maxHeadStep": 0.44,
+          "maxHandStep": 1.68
+        },
+        {
+          "title": "把小纸船放到水面",
+          "seconds": 4.1,
+          "headDegrees": 14.34,
+          "maxHeadStep": 0.51,
+          "maxHandStep": 0.66
+        },
+        {
+          "title": "从细沙里拾起一枚海蓝石",
+          "seconds": 4.1,
+          "headDegrees": 15,
+          "maxHeadStep": 0.58,
+          "maxHandStep": 0.82
+        },
+        {
+          "title": "用毛刷清理贝壳的纹路",
+          "seconds": 4.1,
+          "headDegrees": 11.18,
+          "maxHeadStep": 0.72,
+          "maxHandStep": 5.24
+        },
+        {
+          "title": "让透明水滴从指尖滑落",
+          "seconds": 4.1,
+          "headDegrees": 7.12,
+          "maxHeadStep": 0.5,
+          "maxHandStep": 4.44
+        },
+        {
+          "title": "握住细柄搅起小漩涡",
+          "seconds": 4.1,
+          "headDegrees": 13.92,
+          "maxHeadStep": 0.83,
+          "maxHandStep": 1.91
+        },
+        {
+          "title": "把蓝色玻璃珠排成潮线",
+          "seconds": 4.1,
+          "headDegrees": 9.36,
+          "maxHeadStep": 0.87,
+          "maxHandStep": 2.98
+        },
+        {
+          "title": "举起浪纹纱巾迎风",
+          "seconds": 4.1,
+          "headDegrees": 6.09,
+          "maxHeadStep": 0.39,
+          "maxHandStep": 4.67
+        },
+        {
+          "title": "在细沙上画一圈弧线",
+          "seconds": 4.1,
+          "headDegrees": 9.87,
+          "maxHeadStep": 0.67,
+          "maxHandStep": 2.14
+        },
+        {
+          "title": "将贝壳放进透明小盒",
+          "seconds": 4.1,
+          "headDegrees": 14.38,
+          "maxHeadStep": 0.52,
+          "maxHandStep": 1.57
+        },
+        {
+          "title": "把瓶口细绳打成绳结",
+          "seconds": 4.1,
+          "headDegrees": 10.82,
+          "maxHeadStep": 0.7,
+          "maxHandStep": 1.92
+        },
+        {
+          "title": "托起蓝碗倒出清水",
+          "seconds": 4.1,
+          "headDegrees": 13.33,
+          "maxHeadStep": 0.48,
+          "maxHandStep": 2.19
+        },
+        {
+          "title": "用小勺轻敲水杯听音",
+          "seconds": 4.1,
+          "headDegrees": 9.49,
+          "maxHeadStep": 0.66,
+          "maxHandStep": 1.55
+        },
+        {
+          "title": "伸手接起漂来的纸船",
+          "seconds": 4.1,
+          "headDegrees": 5.89,
+          "maxHeadStep": 0.42,
+          "maxHandStep": 4.18
+        },
+        {
+          "title": "双手铺开一方白手帕",
+          "seconds": 4.1,
+          "headDegrees": 5.51,
+          "maxHeadStep": 0.38,
+          "maxHandStep": 1.64
+        },
+        {
+          "title": "将柔软披纱围向肩头",
+          "seconds": 4.1,
+          "headDegrees": 15.15,
+          "maxHeadStep": 0.56,
+          "maxHandStep": 0.63
+        },
+        {
+          "title": "为一杯清茶轻掀杯盖",
+          "seconds": 4.1,
+          "headDegrees": 11.33,
+          "maxHeadStep": 0.73,
+          "maxHandStep": 2.13
+        },
+        {
+          "title": "翻过书中一页薄纸",
+          "seconds": 4.1,
+          "headDegrees": 10.82,
+          "maxHeadStep": 0.72,
+          "maxHandStep": 1.89
+        },
+        {
+          "title": "把一封短信折成三折",
+          "seconds": 4.1,
+          "headDegrees": 10.74,
+          "maxHeadStep": 0.72,
+          "maxHandStep": 2.42
+        },
+        {
+          "title": "给蓝色信封系一道丝带",
+          "seconds": 4.1,
+          "headDegrees": 10.87,
+          "maxHeadStep": 0.69,
+          "maxHandStep": 1.96
+        },
+        {
+          "title": "提起玻璃小灯照亮页角",
+          "seconds": 4.1,
+          "headDegrees": 8.47,
+          "maxHeadStep": 0.37,
+          "maxHandStep": 4.64
+        },
+        {
+          "title": "打开一把淡蓝折扇",
+          "seconds": 4.1,
+          "headDegrees": 14.34,
+          "maxHeadStep": 0.49,
+          "maxHandStep": 1.65
+        },
+        {
+          "title": "轻拨小竖琴的一根弦",
+          "seconds": 4.1,
+          "headDegrees": 11.29,
+          "maxHeadStep": 1.07,
+          "maxHandStep": 2.19
+        },
+        {
+          "title": "按下琴键听最后的余音",
+          "seconds": 4.1,
+          "headDegrees": 10.63,
+          "maxHeadStep": 1.2,
+          "maxHandStep": 2.24
+        },
+        {
+          "title": "将矮瓶中的花扶正",
+          "seconds": 4.1,
+          "headDegrees": 5.84,
+          "maxHeadStep": 0.46,
+          "maxHandStep": 1.66
+        },
+        {
+          "title": "把一颗玻璃珠递给你",
+          "seconds": 4.1,
+          "headDegrees": 5.01,
+          "maxHeadStep": 0.31,
+          "maxHandStep": 1.57
+        },
+        {
+          "title": "用小刷掸去书边浮尘",
+          "seconds": 4.1,
+          "headDegrees": 10.39,
+          "maxHeadStep": 0.7,
+          "maxHandStep": 2.09
+        },
+        {
+          "title": "抱起一只蓝色软枕",
+          "seconds": 4.1,
+          "headDegrees": 14.49,
+          "maxHeadStep": 0.5,
+          "maxHandStep": 2.21
+        },
+        {
+          "title": "在掌间护住朦胧灯光",
+          "seconds": 4.1,
+          "headDegrees": 10.3,
+          "maxHeadStep": 0.69,
+          "maxHandStep": 1.97
+        },
+        {
+          "title": "拉好窗纱后轻轻颔首",
+          "seconds": 4.1,
+          "headDegrees": 9.88,
+          "maxHeadStep": 0.63,
+          "maxHandStep": 2.21
+        },
+        {
+          "title": "@idle",
+          "seconds": 5.6,
+          "headDegrees": 6.8,
+          "maxHeadStep": 0.09,
+          "maxHandStep": 0.31
+        },
+        {
+          "title": "@running-right",
+          "seconds": 3.4,
+          "headDegrees": 7.84,
+          "maxHeadStep": 0.91,
+          "maxHandStep": 2.8
+        },
+        {
+          "title": "@running-left",
+          "seconds": 3.4,
+          "headDegrees": 12.08,
+          "maxHeadStep": 0.62,
+          "maxHandStep": 2.77
+        },
+        {
+          "title": "@waving",
+          "seconds": 3.4,
+          "headDegrees": 13.11,
+          "maxHeadStep": 0.74,
+          "maxHandStep": 5.62
+        },
+        {
+          "title": "@jumping",
+          "seconds": 3.4,
+          "headDegrees": 6.37,
+          "maxHeadStep": 0.44,
+          "maxHandStep": 4.92
+        },
+        {
+          "title": "@failed",
+          "seconds": 3.4,
+          "headDegrees": 16.39,
+          "maxHeadStep": 0.71,
+          "maxHandStep": 2.38
+        },
+        {
+          "title": "@waiting",
+          "seconds": 3.4,
+          "headDegrees": 12.38,
+          "maxHeadStep": 0.87,
+          "maxHandStep": 3.42
+        },
+        {
+          "title": "@running",
+          "seconds": 3.4,
+          "headDegrees": 9.61,
+          "maxHeadStep": 1.18,
+          "maxHandStep": 2.43
+        },
+        {
+          "title": "@review",
+          "seconds": 3.4,
+          "headDegrees": 10.87,
+          "maxHeadStep": 0.84,
+          "maxHandStep": 2.25
+        },
+        {
+          "title": "@向你挥手",
+          "seconds": 3.8,
+          "headDegrees": 13.1,
+          "maxHeadStep": 0.67,
+          "maxHandStep": 5
+        },
+        {
+          "title": "@骑士礼",
+          "seconds": 3.8,
+          "headDegrees": 14.64,
+          "maxHeadStep": 0.58,
+          "maxHandStep": 0.56
+        },
+        {
+          "title": "@春日小舞",
+          "seconds": 3.8,
+          "headDegrees": 10.85,
+          "maxHeadStep": 0.78,
+          "maxHandStep": 4
+        },
+        {
+          "title": "@唤起微风",
+          "seconds": 3.8,
+          "headDegrees": 9.78,
+          "maxHeadStep": 0.45,
+          "maxHandStep": 1.77
+        },
+        {
+          "title": "@收集星光",
+          "seconds": 3.8,
+          "headDegrees": 5.92,
+          "maxHeadStep": 0.46,
+          "maxHandStep": 4.52
+        },
+        {
+          "title": "@翻阅手记",
+          "seconds": 3.8,
+          "headDegrees": 10.87,
+          "maxHeadStep": 0.76,
+          "maxHandStep": 1.83
+        },
+        {
+          "title": "@喝下午茶",
+          "seconds": 3.8,
+          "headDegrees": 9.87,
+          "maxHeadStep": 0.58,
+          "maxHandStep": 3.97
+        },
+        {
+          "title": "@开心转圈",
+          "seconds": 3.8,
+          "headDegrees": 9.32,
+          "maxHeadStep": 0.48,
+          "maxHandStep": 2.19
+        },
+        {
+          "title": "@打个盹",
+          "seconds": 3.8,
+          "headDegrees": 18.08,
+          "maxHeadStep": 0.74,
+          "maxHandStep": 3.63
+        },
+        {
+          "title": "@听雨",
+          "seconds": 3.8,
+          "headDegrees": 14.07,
+          "maxHeadStep": 0.53,
+          "maxHandStep": 4.76
+        },
+        {
+          "title": "@初雪",
+          "seconds": 3.8,
+          "headDegrees": 5.72,
+          "maxHeadStep": 0.52,
+          "maxHandStep": 4.29
+        },
+        {
+          "title": "@花瓣起舞",
+          "seconds": 3.8,
+          "headDegrees": 7.84,
+          "maxHeadStep": 0.45,
+          "maxHandStep": 4.41
+        },
+        {
+          "title": "@拾秋叶",
+          "seconds": 3.8,
+          "headDegrees": 15.36,
+          "maxHeadStep": 0.61,
+          "maxHandStep": 0.8
+        },
+        {
+          "title": "@月下守望",
+          "seconds": 3.8,
+          "headDegrees": 12.69,
+          "maxHeadStep": 0.83,
+          "maxHandStep": 3.26
+        },
+        {
+          "title": "@迎接晨光",
+          "seconds": 3.8,
+          "headDegrees": 6.66,
+          "maxHeadStep": 0.26,
+          "maxHandStep": 5.45
+        },
+        {
+          "title": "@祈愿水环",
+          "seconds": 3.8,
+          "headDegrees": 10.87,
+          "maxHeadStep": 0.76,
+          "maxHandStep": 2.4
+        },
+        {
+          "title": "@细雨成瀑",
+          "seconds": 3.8,
+          "headDegrees": 7.21,
+          "maxHeadStep": 0.53,
+          "maxHandStep": 4.83
+        },
+        {
+          "title": "@潮声回旋",
+          "seconds": 3.8,
+          "headDegrees": 9.32,
+          "maxHeadStep": 0.46,
+          "maxHandStep": 2.19
+        },
+        {
+          "title": "@风中羽翼",
+          "seconds": 3.8,
+          "headDegrees": 10.69,
+          "maxHeadStep": 0.49,
+          "maxHandStep": 3.06
+        },
+        {
+          "title": "@追逐流星",
+          "seconds": 3.8,
+          "headDegrees": 8.66,
+          "maxHeadStep": 0.98,
+          "maxHandStep": 1.46
+        },
+        {
+          "title": "@描画星座",
+          "seconds": 3.8,
+          "headDegrees": 11.37,
+          "maxHeadStep": 0.79,
+          "maxHandStep": 2.94
+        },
+        {
+          "title": "@拆开来信",
+          "seconds": 3.8,
+          "headDegrees": 9.4,
+          "maxHeadStep": 0.7,
+          "maxHandStep": 2.73
+        },
+        {
+          "title": "@轻轻哼歌",
+          "seconds": 3.8,
+          "headDegrees": 9.03,
+          "maxHeadStep": 0.66,
+          "maxHandStep": 3.94
+        },
+        {
+          "title": "@查看旅图",
+          "seconds": 3.8,
+          "headDegrees": 10.82,
+          "maxHeadStep": 0.76,
+          "maxHandStep": 2.07
+        },
+        {
+          "title": "@提灯夜行",
+          "seconds": 3.8,
+          "headDegrees": 12.09,
+          "maxHeadStep": 0.86,
+          "maxHandStep": 2.51
+        },
+        {
+          "title": "@记下见闻",
+          "seconds": 3.8,
+          "headDegrees": 11.97,
+          "maxHeadStep": 1.07,
+          "maxHandStep": 3.38
+        },
+        {
+          "title": "@送出礼物",
+          "seconds": 3.8,
+          "headDegrees": 5.05,
+          "maxHeadStep": 0.34,
+          "maxHandStep": 1.77
+        },
+        {
+          "title": "@分享蛋糕",
+          "seconds": 3.8,
+          "headDegrees": 13.32,
+          "maxHeadStep": 0.49,
+          "maxHandStep": 1.62
+        },
+        {
+          "title": "@采摘草莓",
+          "seconds": 3.8,
+          "headDegrees": 15,
+          "maxHeadStep": 0.63,
+          "maxHandStep": 0.82
+        },
+        {
+          "title": "@品尝蜂蜜",
+          "seconds": 3.8,
+          "headDegrees": 12.03,
+          "maxHeadStep": 0.34,
+          "maxHandStep": 4.06
+        },
+        {
+          "title": "@捧一碗热汤",
+          "seconds": 3.8,
+          "headDegrees": 7.26,
+          "maxHeadStep": 0.38,
+          "maxHandStep": 3.96
+        },
+        {
+          "title": "@午后苹果",
+          "seconds": 3.8,
+          "headDegrees": 9.4,
+          "maxHeadStep": 0.68,
+          "maxHandStep": 3.87
+        },
+        {
+          "title": "@烤小饼干",
+          "seconds": 3.8,
+          "headDegrees": 10.39,
+          "maxHeadStep": 0.75,
+          "maxHandStep": 0.94
+        },
+        {
+          "title": "@星囊充盈",
+          "seconds": 3.8,
+          "headDegrees": 13.98,
+          "maxHeadStep": 0.5,
+          "maxHandStep": 5.4
+        },
+        {
+          "title": "@星囊闪耀",
+          "seconds": 3.8,
+          "headDegrees": 12.09,
+          "maxHeadStep": 0.66,
+          "maxHandStep": 2.26
+        },
+        {
+          "title": "@细数星砂",
+          "seconds": 3.8,
+          "headDegrees": 9.93,
+          "maxHeadStep": 0.87,
+          "maxHandStep": 2.8
+        },
+        {
+          "title": "@收好余星",
+          "seconds": 3.8,
+          "headDegrees": 9.87,
+          "maxHeadStep": 0.71,
+          "maxHandStep": 1.53
+        },
+        {
+          "title": "@仅余星火",
+          "seconds": 3.8,
+          "headDegrees": 14.34,
+          "maxHeadStep": 0.52,
+          "maxHandStep": 1.68
+        },
+        {
+          "title": "@星囊见底",
+          "seconds": 3.8,
+          "headDegrees": 14.49,
+          "maxHeadStep": 0.57,
+          "maxHandStep": 1.1
+        }
+      ]
+    },
+    "sigrika": {
+      "actions": 96,
+      "base": 9,
+      "system": 39,
+      "samples": 33837,
+      "minimumHeadTravelDeg": 6.43,
+      "minHandYRange": 1.28,
+      "maximumLayerPixels": 5.41,
+      "maximumLayerDegrees": 7.38,
+      "maximumInterruptedLayerPixels": 8.86,
+      "maximumInterruptedLayerDegrees": 7.53,
+      "maximumSingleTickHeadDegrees": 1.58,
+      "maximumSingleTickHandPixels": 7.31,
+      "perAction": [
+        {
+          "title": "让双辫在肩头轻轻安定",
+          "seconds": 3.65,
+          "headDegrees": 14,
+          "maxHeadStep": 0.52,
+          "maxHandStep": 0.46
+        },
+        {
+          "title": "停下听发绳上的金铃",
+          "seconds": 3.65,
+          "headDegrees": 20.32,
+          "maxHeadStep": 0.77,
+          "maxHandStep": 5.31
+        },
+        {
+          "title": "提起一侧辫子向左转身",
+          "seconds": 3.05,
+          "headDegrees": 10.57,
+          "maxHeadStep": 1.01,
+          "maxHandStep": 3.57
+        },
+        {
+          "title": "回头接住晃来的长辫",
+          "seconds": 3.05,
+          "headDegrees": 15.13,
+          "maxHeadStep": 1.2,
+          "maxHandStep": 7.12
+        },
+        {
+          "title": "踏着小方格侧移两步",
+          "seconds": 3.4,
+          "headDegrees": 11.64,
+          "maxHeadStep": 0.95,
+          "maxHandStep": 0.78
+        },
+        {
+          "title": "抱着符册向前踱步",
+          "seconds": 3.4,
+          "headDegrees": 16.89,
+          "maxHeadStep": 1.32,
+          "maxHandStep": 2.68
+        },
+        {
+          "title": "踮脚跳过一个菱形记号",
+          "seconds": 3.25,
+          "headDegrees": 8.64,
+          "maxHeadStep": 0.59,
+          "maxHandStep": 5.12
+        },
+        {
+          "title": "举起手腕开心挥手",
+          "seconds": 2.95,
+          "headDegrees": 17.35,
+          "maxHeadStep": 1.16,
+          "maxHandStep": 6.44
+        },
+        {
+          "title": "合上符册认真点头",
+          "seconds": 3.1,
+          "headDegrees": 13.32,
+          "maxHeadStep": 1.08,
+          "maxHandStep": 2.44
+        },
+        {
+          "title": "从橙色发辫旁探出脸",
+          "seconds": 3.1,
+          "headDegrees": 11,
+          "maxHeadStep": 1.04,
+          "maxHandStep": 4.79
+        },
+        {
+          "title": "俏皮眨眼抬起食指",
+          "seconds": 2.95,
+          "headDegrees": 9.36,
+          "maxHeadStep": 0.82,
+          "maxHandStep": 6.52
+        },
+        {
+          "title": "双手捧起一颗小小的心",
+          "seconds": 3.3,
+          "headDegrees": 17.62,
+          "maxHeadStep": 0.56,
+          "maxHandStep": 2.58
+        },
+        {
+          "title": "扶稳帽饰抱住晃动的辫子",
+          "seconds": 2.75,
+          "headDegrees": 18.56,
+          "maxHeadStep": 0.91,
+          "maxHandStep": 7.31
+        },
+        {
+          "title": "轻碰额角后拍拍帽沿",
+          "seconds": 2.85,
+          "headDegrees": 11.97,
+          "maxHeadStep": 0.71,
+          "maxHandStep": 4.99
+        },
+        {
+          "title": "踉跄一步接稳符册",
+          "seconds": 2.85,
+          "headDegrees": 8.53,
+          "maxHeadStep": 0.81,
+          "maxHandStep": 2.63
+        },
+        {
+          "title": "摆好符册铺开小毯",
+          "seconds": 4.6,
+          "headDegrees": 20.63,
+          "maxHeadStep": 0.68,
+          "maxHandStep": 0.66
+        },
+        {
+          "title": "枕着软枕安心打盹",
+          "seconds": 5.8,
+          "headDegrees": 25.1,
+          "maxHeadStep": 0.83,
+          "maxHandStep": 3.04
+        },
+        {
+          "title": "醒来拉直胳膊松松双辫",
+          "seconds": 4.6,
+          "headDegrees": 8.82,
+          "maxHeadStep": 0.33,
+          "maxHandStep": 4.46
+        },
+        {
+          "title": "藏在符册后悄声低语",
+          "seconds": 3.65,
+          "headDegrees": 8.38,
+          "maxHeadStep": 0.66,
+          "maxHandStep": 4.12
+        },
+        {
+          "title": "指着掌心绽出小小笑意",
+          "seconds": 3.65,
+          "headDegrees": 12.67,
+          "maxHeadStep": 0.49,
+          "maxHandStep": 2.5
+        },
+        {
+          "title": "伸出空手请你继续讲",
+          "seconds": 3.65,
+          "headDegrees": 7.61,
+          "maxHeadStep": 0.56,
+          "maxHandStep": 1.55
+        },
+        {
+          "title": "指尖抵住下巴推敲符号",
+          "seconds": 4.05,
+          "headDegrees": 22.36,
+          "maxHeadStep": 0.78,
+          "maxHandStep": 3.76
+        },
+        {
+          "title": "翻开符册逐笔临摹",
+          "seconds": 4.05,
+          "headDegrees": 15.98,
+          "maxHeadStep": 1.49,
+          "maxHandStep": 3.28
+        },
+        {
+          "title": "拿对照卡核对最后一笔",
+          "seconds": 4.05,
+          "headDegrees": 12.54,
+          "maxHeadStep": 0.51,
+          "maxHandStep": 3.84
+        },
+        {
+          "title": "举起两枚符片等你选择",
+          "seconds": 4.05,
+          "headDegrees": 6.49,
+          "maxHeadStep": 0.36,
+          "maxHandStep": 1.61
+        },
+        {
+          "title": "轻敲小铃等你回应",
+          "seconds": 4.05,
+          "headDegrees": 12.58,
+          "maxHeadStep": 0.87,
+          "maxHandStep": 1.54
+        },
+        {
+          "title": "把写好的便签递到面前",
+          "seconds": 4.05,
+          "headDegrees": 6.77,
+          "maxHeadStep": 0.43,
+          "maxHandStep": 1.54
+        },
+        {
+          "title": "捧起亮金符印开心庆祝",
+          "seconds": 4.25,
+          "headDegrees": 12.5,
+          "maxHeadStep": 0.55,
+          "maxHandStep": 4.28
+        },
+        {
+          "title": "轻轻抚平画错的符纸",
+          "seconds": 4.25,
+          "headDegrees": 14.52,
+          "maxHeadStep": 0.94,
+          "maxHandStep": 1.7
+        },
+        {
+          "title": "指尖描出一枚金色菱符",
+          "seconds": 3.9,
+          "headDegrees": 17.5,
+          "maxHeadStep": 0.68,
+          "maxHandStep": 2.4
+        },
+        {
+          "title": "把完成的符印捧在心口",
+          "seconds": 4.1,
+          "headDegrees": 20.63,
+          "maxHeadStep": 0.73,
+          "maxHandStep": 2.15
+        },
+        {
+          "title": "按着帽子大方行礼",
+          "seconds": 3.9,
+          "headDegrees": 19.64,
+          "maxHeadStep": 0.77,
+          "maxHandStep": 0.53
+        },
+        {
+          "title": "用食指描出一个小三角",
+          "seconds": 4.1,
+          "headDegrees": 17.88,
+          "maxHeadStep": 0.61,
+          "maxHandStep": 2.22
+        },
+        {
+          "title": "从左到右画两道平行金线",
+          "seconds": 4.1,
+          "headDegrees": 14.52,
+          "maxHeadStep": 0.97,
+          "maxHandStep": 1.98
+        },
+        {
+          "title": "在空中补完菱形最后一笔",
+          "seconds": 4.1,
+          "headDegrees": 17.5,
+          "maxHeadStep": 0.65,
+          "maxHandStep": 2.29
+        },
+        {
+          "title": "双手拼出一枚六角符",
+          "seconds": 4.1,
+          "headDegrees": 18.62,
+          "maxHeadStep": 0.66,
+          "maxHandStep": 2.17
+        },
+        {
+          "title": "将两枚符片对齐叠合",
+          "seconds": 4.1,
+          "headDegrees": 18.96,
+          "maxHeadStep": 0.67,
+          "maxHandStep": 1.94
+        },
+        {
+          "title": "看着掌心符印缓慢旋转",
+          "seconds": 4.1,
+          "headDegrees": 15.2,
+          "maxHeadStep": 0.98,
+          "maxHandStep": 2.34
+        },
+        {
+          "title": "用笔尖圈起缺失的符点",
+          "seconds": 4.1,
+          "headDegrees": 14.52,
+          "maxHeadStep": 0.97,
+          "maxHandStep": 2.5
+        },
+        {
+          "title": "拿橡皮轻擦歪掉的一划",
+          "seconds": 4.1,
+          "headDegrees": 12.3,
+          "maxHeadStep": 1.23,
+          "maxHandStep": 1.95
+        },
+        {
+          "title": "在符纸上按一枚小圆印",
+          "seconds": 4.1,
+          "headDegrees": 22.48,
+          "maxHeadStep": 0.75,
+          "maxHandStep": 1.54
+        },
+        {
+          "title": "托起透明符板对着光",
+          "seconds": 4.1,
+          "headDegrees": 11.36,
+          "maxHeadStep": 0.53,
+          "maxHandStep": 3.79
+        },
+        {
+          "title": "把符线轻轻引到另一只手",
+          "seconds": 4.1,
+          "headDegrees": 14.56,
+          "maxHeadStep": 0.95,
+          "maxHandStep": 2.73
+        },
+        {
+          "title": "将发亮的符印放进小盒",
+          "seconds": 4.1,
+          "headDegrees": 18.06,
+          "maxHeadStep": 0.63,
+          "maxHandStep": 1.66
+        },
+        {
+          "title": "用金色细线连接两枚符片",
+          "seconds": 4.1,
+          "headDegrees": 14.4,
+          "maxHeadStep": 0.94,
+          "maxHandStep": 1.91
+        },
+        {
+          "title": "伸掌让符光沿着指尖散开",
+          "seconds": 4.1,
+          "headDegrees": 9.55,
+          "maxHeadStep": 0.67,
+          "maxHandStep": 4.35
+        },
+        {
+          "title": "把符纸卷好系上紫绳",
+          "seconds": 4.1,
+          "headDegrees": 15.17,
+          "maxHeadStep": 0.98,
+          "maxHandStep": 1.54
+        },
+        {
+          "title": "双手举起刚画完的符卡",
+          "seconds": 4.1,
+          "headDegrees": 8.1,
+          "maxHeadStep": 0.54,
+          "maxHandStep": 4.54
+        },
+        {
+          "title": "给双辫各系一只紫蝴蝶",
+          "seconds": 4.1,
+          "headDegrees": 14.52,
+          "maxHeadStep": 0.95,
+          "maxHandStep": 1.94
+        },
+        {
+          "title": "沿模板剪出纸星星",
+          "seconds": 4.1,
+          "headDegrees": 14.4,
+          "maxHeadStep": 0.96,
+          "maxHandStep": 1.76
+        },
+        {
+          "title": "捏平折纸上的一道折线",
+          "seconds": 4.1,
+          "headDegrees": 14.58,
+          "maxHeadStep": 0.96,
+          "maxHandStep": 1.8
+        },
+        {
+          "title": "拿金色线穿过一颗木珠",
+          "seconds": 4.1,
+          "headDegrees": 19.34,
+          "maxHeadStep": 1.16,
+          "maxHandStep": 1.92
+        },
+        {
+          "title": "把细链挂上小铜铃",
+          "seconds": 4.1,
+          "headDegrees": 7.74,
+          "maxHeadStep": 0.54,
+          "maxHandStep": 4.9
+        },
+        {
+          "title": "拧开一罐紫色颜料",
+          "seconds": 4.1,
+          "headDegrees": 15.13,
+          "maxHeadStep": 0.97,
+          "maxHandStep": 2.34
+        },
+        {
+          "title": "用细画笔蘸一点金粉",
+          "seconds": 4.1,
+          "headDegrees": 13.81,
+          "maxHeadStep": 0.9,
+          "maxHandStep": 1.52
+        },
+        {
+          "title": "将两截彩带编在一起",
+          "seconds": 4.1,
+          "headDegrees": 12.62,
+          "maxHeadStep": 1.06,
+          "maxHandStep": 2.45
+        },
+        {
+          "title": "转小螺丝装好木风车",
+          "seconds": 4.1,
+          "headDegrees": 9.15,
+          "maxHeadStep": 0.48,
+          "maxHandStep": 1.92
+        },
+        {
+          "title": "翻动一册迷你翻页画",
+          "seconds": 4.1,
+          "headDegrees": 14.56,
+          "maxHeadStep": 0.97,
+          "maxHandStep": 1.9
+        },
+        {
+          "title": "把纸花瓣一层层打开",
+          "seconds": 4.1,
+          "headDegrees": 7.43,
+          "maxHeadStep": 0.47,
+          "maxHandStep": 1.6
+        },
+        {
+          "title": "给自制书签打上小孔",
+          "seconds": 4.1,
+          "headDegrees": 17.5,
+          "maxHeadStep": 0.62,
+          "maxHandStep": 2.15
+        },
+        {
+          "title": "转动缠线板收好余线",
+          "seconds": 4.1,
+          "headDegrees": 12.62,
+          "maxHeadStep": 1.03,
+          "maxHandStep": 2.13
+        },
+        {
+          "title": "扶住夹子晾好画纸",
+          "seconds": 4.1,
+          "headDegrees": 18.96,
+          "maxHeadStep": 0.65,
+          "maxHandStep": 1.87
+        },
+        {
+          "title": "用软布擦亮新做的挂件",
+          "seconds": 4.1,
+          "headDegrees": 11.86,
+          "maxHeadStep": 1.12,
+          "maxHandStep": 2.29
+        },
+        {
+          "title": "把完成的小礼物放进掌心",
+          "seconds": 4.1,
+          "headDegrees": 6.73,
+          "maxHeadStep": 0.39,
+          "maxHandStep": 1.54
+        },
+        {
+          "title": "展开小地图沿路线比划",
+          "seconds": 4.1,
+          "headDegrees": 13.25,
+          "maxHeadStep": 0.9,
+          "maxHandStep": 2.2
+        },
+        {
+          "title": "用小罗盘辨认方向",
+          "seconds": 4.1,
+          "headDegrees": 10.95,
+          "maxHeadStep": 0.54,
+          "maxHandStep": 3.78
+        },
+        {
+          "title": "伸长手臂够高处的路标",
+          "seconds": 4.1,
+          "headDegrees": 8.01,
+          "maxHeadStep": 0.53,
+          "maxHandStep": 4.77
+        },
+        {
+          "title": "把小旗插进木质底座",
+          "seconds": 4.1,
+          "headDegrees": 18.55,
+          "maxHeadStep": 0.69,
+          "maxHandStep": 0.56
+        },
+        {
+          "title": "弯腰捡起一枚彩色石子",
+          "seconds": 4.1,
+          "headDegrees": 20.12,
+          "maxHeadStep": 0.78,
+          "maxHandStep": 0.81
+        },
+        {
+          "title": "双手握望远镜向远处看",
+          "seconds": 4.1,
+          "headDegrees": 13.23,
+          "maxHeadStep": 0.49,
+          "maxHandStep": 3.81
+        },
+        {
+          "title": "侧身跨过一块小垫石",
+          "seconds": 4.1,
+          "headDegrees": 11.28,
+          "maxHeadStep": 0.8,
+          "maxHandStep": 0.72
+        },
+        {
+          "title": "拿短绳打出牢靠的绳结",
+          "seconds": 4.1,
+          "headDegrees": 14.51,
+          "maxHeadStep": 0.94,
+          "maxHandStep": 1.94
+        },
+        {
+          "title": "握住纸风标看它转动",
+          "seconds": 4.1,
+          "headDegrees": 15.2,
+          "maxHeadStep": 0.98,
+          "maxHandStep": 2.34
+        },
+        {
+          "title": "将发现记进方格小册",
+          "seconds": 4.1,
+          "headDegrees": 15.82,
+          "maxHeadStep": 1.52,
+          "maxHandStep": 2.75
+        },
+        {
+          "title": "拍拍小背包确认拉链",
+          "seconds": 4.1,
+          "headDegrees": 13.25,
+          "maxHeadStep": 0.9,
+          "maxHandStep": 1.55
+        },
+        {
+          "title": "翻开装着标本的小盒",
+          "seconds": 4.1,
+          "headDegrees": 19.96,
+          "maxHeadStep": 0.69,
+          "maxHandStep": 1.67
+        },
+        {
+          "title": "用软刷扫清石上的细纹",
+          "seconds": 4.1,
+          "headDegrees": 15.17,
+          "maxHeadStep": 0.97,
+          "maxHandStep": 5.17
+        },
+        {
+          "title": "把两块图板拼成完整路线",
+          "seconds": 4.1,
+          "headDegrees": 18.55,
+          "maxHeadStep": 0.65,
+          "maxHandStep": 1.76
+        },
+        {
+          "title": "蹲下端详地上的小芽",
+          "seconds": 4.1,
+          "headDegrees": 20.81,
+          "maxHeadStep": 0.81,
+          "maxHandStep": 0.53
+        },
+        {
+          "title": "收起纸地图招手回家",
+          "seconds": 4.1,
+          "headDegrees": 16.91,
+          "maxHeadStep": 0.82,
+          "maxHandStep": 4.68
+        },
+        {
+          "title": "往透明杯里放两片柑橘",
+          "seconds": 4.1,
+          "headDegrees": 13.91,
+          "maxHeadStep": 0.88,
+          "maxHandStep": 1.61
+        },
+        {
+          "title": "端起温茶轻轻吹凉",
+          "seconds": 4.1,
+          "headDegrees": 10.2,
+          "maxHeadStep": 0.45,
+          "maxHandStep": 3.67
+        },
+        {
+          "title": "把蜂蜜慢慢淋在松饼上",
+          "seconds": 4.1,
+          "headDegrees": 18.55,
+          "maxHeadStep": 0.65,
+          "maxHandStep": 4.93
+        },
+        {
+          "title": "轻转小勺拌匀莓果酱",
+          "seconds": 4.1,
+          "headDegrees": 18.68,
+          "maxHeadStep": 1.12,
+          "maxHandStep": 1.92
+        },
+        {
+          "title": "把紫色糖纸折成小花",
+          "seconds": 4.1,
+          "headDegrees": 14.4,
+          "maxHeadStep": 0.96,
+          "maxHandStep": 2.43
+        },
+        {
+          "title": "拿模具压出菱形饼干",
+          "seconds": 4.1,
+          "headDegrees": 14.58,
+          "maxHeadStep": 0.96,
+          "maxHandStep": 1.5
+        },
+        {
+          "title": "捧着小点心闻一闻",
+          "seconds": 4.3,
+          "headDegrees": 14.52,
+          "maxHeadStep": 0.89,
+          "maxHandStep": 3.53
+        },
+        {
+          "title": "用果叉分出一小块蛋糕",
+          "seconds": 4.1,
+          "headDegrees": 13.93,
+          "maxHeadStep": 0.95,
+          "maxHandStep": 1.81
+        },
+        {
+          "title": "把两块小饼干整齐叠起",
+          "seconds": 4.1,
+          "headDegrees": 15.13,
+          "maxHeadStep": 1.01,
+          "maxHandStep": 1.59
+        },
+        {
+          "title": "在杯边挂上一片金橘",
+          "seconds": 4.1,
+          "headDegrees": 7.89,
+          "maxHeadStep": 0.52,
+          "maxHandStep": 5.02
+        },
+        {
+          "title": "端稳小盘邀请你尝尝",
+          "seconds": 4.1,
+          "headDegrees": 6.43,
+          "maxHeadStep": 0.41,
+          "maxHandStep": 1.59
+        },
+        {
+          "title": "用纸巾擦掉鼻尖的糖粉",
+          "seconds": 4.1,
+          "headDegrees": 13.87,
+          "maxHeadStep": 0.94,
+          "maxHandStep": 2.01
+        },
+        {
+          "title": "轻敲装糖果的金属罐",
+          "seconds": 4.1,
+          "headDegrees": 12.71,
+          "maxHeadStep": 0.89,
+          "maxHandStep": 1.52
+        },
+        {
+          "title": "把茶壶盖上的丝带系好",
+          "seconds": 4.1,
+          "headDegrees": 14.52,
+          "maxHeadStep": 0.95,
+          "maxHandStep": 1.94
+        },
+        {
+          "title": "将一枚硬糖藏进掌心",
+          "seconds": 4.1,
+          "headDegrees": 19.56,
+          "maxHeadStep": 0.71,
+          "maxHandStep": 3.69
+        },
+        {
+          "title": "把最漂亮的那块留给你",
+          "seconds": 4.1,
+          "headDegrees": 18.62,
+          "maxHeadStep": 0.66,
+          "maxHandStep": 1.61
+        },
+        {
+          "title": "@idle",
+          "seconds": 5.6,
+          "headDegrees": 6.8,
+          "maxHeadStep": 0.09,
+          "maxHandStep": 0.31
+        },
+        {
+          "title": "@running-right",
+          "seconds": 3.4,
+          "headDegrees": 10.51,
+          "maxHeadStep": 1.23,
+          "maxHandStep": 2.78
+        },
+        {
+          "title": "@running-left",
+          "seconds": 3.4,
+          "headDegrees": 16.2,
+          "maxHeadStep": 0.83,
+          "maxHandStep": 2.77
+        },
+        {
+          "title": "@waving",
+          "seconds": 3.4,
+          "headDegrees": 17.58,
+          "maxHeadStep": 1,
+          "maxHandStep": 5.52
+        },
+        {
+          "title": "@jumping",
+          "seconds": 3.4,
+          "headDegrees": 8.54,
+          "maxHeadStep": 0.59,
+          "maxHandStep": 4.79
+        },
+        {
+          "title": "@failed",
+          "seconds": 3.4,
+          "headDegrees": 21.99,
+          "maxHeadStep": 0.95,
+          "maxHandStep": 2.39
+        },
+        {
+          "title": "@waiting",
+          "seconds": 3.4,
+          "headDegrees": 16.61,
+          "maxHeadStep": 1.17,
+          "maxHandStep": 3.36
+        },
+        {
+          "title": "@running",
+          "seconds": 3.4,
+          "headDegrees": 12.89,
+          "maxHeadStep": 1.58,
+          "maxHandStep": 2.45
+        },
+        {
+          "title": "@review",
+          "seconds": 3.4,
+          "headDegrees": 14.58,
+          "maxHeadStep": 1.13,
+          "maxHandStep": 2.14
+        },
+        {
+          "title": "@向你挥手",
+          "seconds": 3.8,
+          "headDegrees": 17.58,
+          "maxHeadStep": 0.89,
+          "maxHandStep": 4.91
+        },
+        {
+          "title": "@骑士礼",
+          "seconds": 3.8,
+          "headDegrees": 19.64,
+          "maxHeadStep": 0.78,
+          "maxHandStep": 0.53
+        },
+        {
+          "title": "@春日小舞",
+          "seconds": 3.8,
+          "headDegrees": 14.56,
+          "maxHeadStep": 1.05,
+          "maxHandStep": 4.15
+        },
+        {
+          "title": "@唤起微风",
+          "seconds": 3.8,
+          "headDegrees": 13.12,
+          "maxHeadStep": 0.6,
+          "maxHandStep": 2.02
+        },
+        {
+          "title": "@收集星光",
+          "seconds": 3.8,
+          "headDegrees": 7.94,
+          "maxHeadStep": 0.61,
+          "maxHandStep": 4.4
+        },
+        {
+          "title": "@翻阅手记",
+          "seconds": 3.8,
+          "headDegrees": 14.58,
+          "maxHeadStep": 1.03,
+          "maxHandStep": 1.98
+        },
+        {
+          "title": "@喝下午茶",
+          "seconds": 3.8,
+          "headDegrees": 13.23,
+          "maxHeadStep": 0.78,
+          "maxHandStep": 3.92
+        },
+        {
+          "title": "@开心转圈",
+          "seconds": 3.8,
+          "headDegrees": 12.5,
+          "maxHeadStep": 0.65,
+          "maxHandStep": 2.16
+        },
+        {
+          "title": "@打个盹",
+          "seconds": 3.8,
+          "headDegrees": 24.25,
+          "maxHeadStep": 0.99,
+          "maxHandStep": 3.66
+        },
+        {
+          "title": "@听雨",
+          "seconds": 3.8,
+          "headDegrees": 18.87,
+          "maxHeadStep": 0.72,
+          "maxHandStep": 4.8
+        },
+        {
+          "title": "@初雪",
+          "seconds": 3.8,
+          "headDegrees": 7.67,
+          "maxHeadStep": 0.69,
+          "maxHandStep": 4.16
+        },
+        {
+          "title": "@花瓣起舞",
+          "seconds": 3.8,
+          "headDegrees": 10.51,
+          "maxHeadStep": 0.61,
+          "maxHandStep": 4.29
+        },
+        {
+          "title": "@拾秋叶",
+          "seconds": 3.8,
+          "headDegrees": 20.6,
+          "maxHeadStep": 0.82,
+          "maxHandStep": 0.85
+        },
+        {
+          "title": "@月下守望",
+          "seconds": 3.8,
+          "headDegrees": 17.03,
+          "maxHeadStep": 1.11,
+          "maxHandStep": 3.2
+        },
+        {
+          "title": "@迎接晨光",
+          "seconds": 3.8,
+          "headDegrees": 8.94,
+          "maxHeadStep": 0.35,
+          "maxHandStep": 5.39
+        },
+        {
+          "title": "@祈愿水环",
+          "seconds": 3.8,
+          "headDegrees": 14.58,
+          "maxHeadStep": 1.03,
+          "maxHandStep": 2.5
+        },
+        {
+          "title": "@细雨成瀑",
+          "seconds": 3.8,
+          "headDegrees": 9.68,
+          "maxHeadStep": 0.71,
+          "maxHandStep": 4.73
+        },
+        {
+          "title": "@潮声回旋",
+          "seconds": 3.8,
+          "headDegrees": 12.5,
+          "maxHeadStep": 0.62,
+          "maxHandStep": 2.17
+        },
+        {
+          "title": "@风中羽翼",
+          "seconds": 3.8,
+          "headDegrees": 14.34,
+          "maxHeadStep": 0.66,
+          "maxHandStep": 3.05
+        },
+        {
+          "title": "@追逐流星",
+          "seconds": 3.8,
+          "headDegrees": 11.62,
+          "maxHeadStep": 1.32,
+          "maxHandStep": 1.53
+        },
+        {
+          "title": "@描画星座",
+          "seconds": 3.8,
+          "headDegrees": 15.26,
+          "maxHeadStep": 1.06,
+          "maxHandStep": 2.89
+        },
+        {
+          "title": "@拆开来信",
+          "seconds": 3.8,
+          "headDegrees": 12.61,
+          "maxHeadStep": 0.93,
+          "maxHandStep": 2.77
+        },
+        {
+          "title": "@轻轻哼歌",
+          "seconds": 3.8,
+          "headDegrees": 12.11,
+          "maxHeadStep": 0.88,
+          "maxHandStep": 3.96
+        },
+        {
+          "title": "@查看旅图",
+          "seconds": 3.8,
+          "headDegrees": 14.52,
+          "maxHeadStep": 1.03,
+          "maxHandStep": 2.01
+        },
+        {
+          "title": "@提灯夜行",
+          "seconds": 3.8,
+          "headDegrees": 16.21,
+          "maxHeadStep": 1.16,
+          "maxHandStep": 2.56
+        },
+        {
+          "title": "@记下见闻",
+          "seconds": 3.8,
+          "headDegrees": 16.06,
+          "maxHeadStep": 1.43,
+          "maxHandStep": 3.46
+        },
+        {
+          "title": "@送出礼物",
+          "seconds": 3.8,
+          "headDegrees": 6.77,
+          "maxHeadStep": 0.46,
+          "maxHandStep": 1.54
+        },
+        {
+          "title": "@分享蛋糕",
+          "seconds": 3.8,
+          "headDegrees": 17.87,
+          "maxHeadStep": 0.65,
+          "maxHandStep": 1.61
+        },
+        {
+          "title": "@采摘草莓",
+          "seconds": 3.8,
+          "headDegrees": 20.12,
+          "maxHeadStep": 0.84,
+          "maxHandStep": 0.81
+        },
+        {
+          "title": "@品尝蜂蜜",
+          "seconds": 3.8,
+          "headDegrees": 16.13,
+          "maxHeadStep": 0.46,
+          "maxHandStep": 3.95
+        },
+        {
+          "title": "@捧一碗热汤",
+          "seconds": 3.8,
+          "headDegrees": 9.75,
+          "maxHeadStep": 0.5,
+          "maxHandStep": 3.87
+        },
+        {
+          "title": "@午后苹果",
+          "seconds": 3.8,
+          "headDegrees": 12.61,
+          "maxHeadStep": 0.92,
+          "maxHandStep": 3.74
+        },
+        {
+          "title": "@烤小饼干",
+          "seconds": 3.8,
+          "headDegrees": 13.93,
+          "maxHeadStep": 1.01,
+          "maxHandStep": 0.96
+        },
+        {
+          "title": "@星囊充盈",
+          "seconds": 3.8,
+          "headDegrees": 18.75,
+          "maxHeadStep": 0.67,
+          "maxHandStep": 5.42
+        },
+        {
+          "title": "@星囊闪耀",
+          "seconds": 3.8,
+          "headDegrees": 16.21,
+          "maxHeadStep": 0.89,
+          "maxHandStep": 2.24
+        },
+        {
+          "title": "@细数星砂",
+          "seconds": 3.8,
+          "headDegrees": 13.32,
+          "maxHeadStep": 1.17,
+          "maxHandStep": 2.82
+        },
+        {
+          "title": "@收好余星",
+          "seconds": 3.8,
+          "headDegrees": 13.23,
+          "maxHeadStep": 0.96,
+          "maxHandStep": 1.54
+        },
+        {
+          "title": "@仅余星火",
+          "seconds": 3.8,
+          "headDegrees": 19.23,
+          "maxHeadStep": 0.69,
+          "maxHandStep": 1.69
+        },
+        {
+          "title": "@星囊见底",
+          "seconds": 3.8,
+          "headDegrees": 19.43,
+          "maxHeadStep": 0.76,
+          "maxHandStep": 1.14
+        }
+      ]
+    }
+  },
+  "adjacentOrders": 6282,
+  "sequences": 2094
+}

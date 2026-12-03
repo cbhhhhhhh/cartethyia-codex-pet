@@ -1,0 +1,37 @@
+{
+  "observed_seconds": 151.438,
+  "average_gui_and_broker_cpu_percent": 0.812,
+  "max_combined_rss_MiB": 90.12,
+  "intervals": [
+    {
+      "seconds": 30.315,
+      "cpu_seconds": 0.31,
+      "rss_MiB": 90.12,
+      "visible_pet_windows": 1
+    },
+    {
+      "seconds": 60.624,
+      "cpu_seconds": 0.51,
+      "rss_MiB": 72.92,
+      "visible_pet_windows": 1
+    },
+    {
+      "seconds": 90.737,
+      "cpu_seconds": 0.6,
+      "rss_MiB": 70.52,
+      "visible_pet_windows": 1
+    },
+    {
+      "seconds": 120.857,
+      "cpu_seconds": 0.7,
+      "rss_MiB": 71.44,
+      "visible_pet_windows": 1
+    },
+    {
+      "seconds": 151.438,
+      "cpu_seconds": 1.23,
+      "rss_MiB": 84.73,
+      "visible_pet_windows": 1
+    }
+  ]
+}

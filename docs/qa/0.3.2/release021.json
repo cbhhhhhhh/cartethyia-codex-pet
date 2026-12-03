@@ -1,0 +1,13 @@
+{
+  "absent_codex_pauses_animation" : true,
+  "articulated_entry_keeps_crisp_head" : true,
+  "articulated_exit_to_empty_idle" : true,
+  "attached_inside_window" : true,
+  "budget_bubble_and_animation" : true,
+  "desktop_resumes" : true,
+  "foreign_fullscreen_hidden" : true,
+  "hover_preview_without_chat" : true,
+  "play_transition" : true,
+  "preview_closes" : true,
+  "two_presentations_one_broker" : true
+}
