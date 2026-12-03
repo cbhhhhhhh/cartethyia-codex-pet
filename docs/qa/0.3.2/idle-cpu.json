@@ -1,0 +1,8 @@
+{
+  "method": "aggregate GUI + event broker CPU seconds / wall seconds, unchanged idle snapshot at both ends",
+  "observed_idle_seconds": 961.76,
+  "weighted_mean_percent": 1.737,
+  "p95_30s_percent": 3.326,
+  "max_30s_percent": 5.493,
+  "intervals": 32
+}
