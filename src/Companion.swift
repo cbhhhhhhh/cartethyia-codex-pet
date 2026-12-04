@@ -18,13 +18,10 @@ let codexDirectory = ProcessInfo.processInfo.environment["CODEX_HOME"].map { URL
 let packs = codexDirectory.appendingPathComponent("pets")
 let shippedPacks = Bundle.main.bundleURL.appendingPathComponent("Contents/Resources/pets")
 
-func petDirectory(_ name: String) -> URL {
+func latestPetDirectory(_ name: String) -> URL {
   guard name.range(of:#"^[\w-][\w -]{0,63}$"#,options:.regularExpression) != nil else { return shippedPacks.appendingPathComponent("invalid") }
   let shipped=shippedPacks.appendingPathComponent(name)
   let managed=support.appendingPathComponent("characters/"+name)
-  let classic=shippedPacks.deletingLastPathComponent().appendingPathComponent("legacy-pets/"+name)
-  if FileManager.default.fileExists(atPath:managed.appendingPathComponent("use-classic").path),
-     FileManager.default.fileExists(atPath:classic.appendingPathComponent("character.json").path) {return classic}
   if let d=try? Data(contentsOf:managed.appendingPathComponent("current.json")),
      let record=try? JSONDecoder().decode([String:String].self,from:d), let v=record["version"], let installed=characterVersion(v) {
     let root=managed.appendingPathComponent("versions/"+v)
@@ -34,6 +31,19 @@ func petDirectory(_ name: String) -> URL {
   }
   if FileManager.default.fileExists(atPath:shipped.appendingPathComponent("pet.json").path) {return shipped}
   return packs.appendingPathComponent(name)
+}
+func classicPetDirectory(_ name:String) -> URL {
+  let nested=latestPetDirectory(name).appendingPathComponent("classic")
+  if FileManager.default.fileExists(atPath:nested.appendingPathComponent("character.json").path) {return nested}
+  return shippedPacks.deletingLastPathComponent().appendingPathComponent("legacy-pets/"+name)
+}
+func petDirectory(_ name:String) -> URL {
+  let latest=latestPetDirectory(name)
+  guard name.range(of:#"^[\w-][\w -]{0,63}$"#,options:.regularExpression) != nil,
+        FileManager.default.fileExists(atPath:support.appendingPathComponent("characters/"+name+"/use-classic").path)
+  else {return latest}
+  let classic=classicPetDirectory(name)
+  return FileManager.default.fileExists(atPath:classic.appendingPathComponent("character.json").path) ? classic : latest
 }
 let names = [
   "idle", "running-right", "running-left", "waving", "jumping", "failed", "waiting", "running",
@@ -100,6 +110,7 @@ struct Config: Codable {
   var pendingProviderChoice:Bool?
   var characterSchema:Int? = 1
   var rolePreferences:[String:RolePreferences]?
+  var pendingPackRestore:String?
   var pack = "cartethyia", shortcut = "P"
   var weatherCity: String?, weatherEnabled: Bool?
   var roaming: Bool?, randomActions: Bool?, asleep: Bool?, voiceChat: Bool?, voiceName: String?
@@ -345,9 +356,8 @@ class Sprite: NSView {
     }
   }
   override func draw(_ dirtyRect: NSRect) {
-    if let film {
+    if film != nil {
       NSGraphicsContext.current?.cgContext.clear(dirtyRect)
-      if !film.hasFrame {frames.first?.first?.draw(in:bounds)}
       return
     }
     if clipLayer.superlayer == nil || (motionBook?.plan == nil && displayedClip == nil) { renderFrame() }
@@ -355,7 +365,7 @@ class Sprite: NSView {
   }
   func hit(_ screen: CGPoint) -> Bool {
     guard let w = window, w.frame.contains(screen), let baseMask else { return false }
-    if let film,film.hasFrame {return film.hit(w.convertPoint(fromScreen:screen),in:bounds)}
+    if let film {return film.hit(w.convertPoint(fromScreen:screen),in:bounds)}
     let p = w.convertPoint(fromScreen: screen).applying(lastPoseTransform.inverted())
     let rect = lastPoseRect ?? bounds
     guard rect.contains(p) else { return false }

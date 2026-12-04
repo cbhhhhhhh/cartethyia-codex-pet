@@ -8,12 +8,67 @@ func run(_ seconds:Double) {
   RunLoop.main.run(until:Date(timeIntervalSinceNow:seconds))
 }
 let args=CommandLine.arguments
-let root=petDirectory("cartethyia")
+let roleID=ProcessInfo.processInfo.environment["FILM_TEST_ROLE"] ?? "cartethyia"
+let root=petDirectory(roleID)
 let library=try JSONDecoder().decode(ClipLibrary.self,from:Data(contentsOf:root.appendingPathComponent("pet-plus.json")))
 let idle=library.states!["idle"]!
-let violin=library.clips.first{$0.value.film?.id=="violin"}!.key
+let repertoire=try JSONSerialization.jsonObject(with:Data(contentsOf:root.appendingPathComponent("repertoire.json"))) as! [[String:Any]]
+let shows=repertoire.compactMap { row -> String? in
+  guard let key=row["title"] as? String,let spec=library.clips[key],spec.system != true else{return nil}
+  return key
+}
+func show(_ preferred:String,_ index:Int)->String {
+  if roleID=="cartethyia",let name=library.clips.first(where:{$0.value.film?.id==preferred})?.key {return name}
+  return shows[index]
+}
+let featured=show("violin",0)
+let followup=show("write",1)
+let finalShow=show("spin",2)
+let chaseID=roleID=="cartethyia" ? "car" : "chase"
+
+func auditDirections() {
+  let map=Dictionary(uniqueKeysWithValues:library.clips.compactMap { name,clip -> (Int,String)? in
+    guard let d=clip.film?.gazeIndex else{return nil}
+    return (d,name)
+  })
+  if map.isEmpty {return}
+  require(map.count==16,"direction inventory")
+  var attempts=0, direct=0, worst=0
+  for i in 0..<16 {
+    let a=map[i]!,clip=library.clips[a]!,source=FilmRequest(key:a,mode:.hold)
+    for j in [(i+1)%16,(i+15)%16,(i+8)%16] {
+      let b=map[j]!,target=FilmRequest(key:b,mode:.hold)
+      for f in 0..<clip.frames {
+        var t=FilmTimeline(clips:library.clips,idle:idle)
+        t.request(source);t.present(t.next);t.observe(FilmPosition(request:source,frame:f))
+        t.request(target)
+        var count=0
+        while t.leaving {
+          let end=t.segmentEnd()-1
+          require(end>=t.shown!.frame && end<clip.frames,"invalid glance segment")
+          while t.shown!.frame<end {
+            let pos=t.next
+            require(pos.request==source && pos.frame==t.shown!.frame+1,"missed earlier glance exit")
+            t.present(pos);count+=1
+          }
+          let next=t.next
+          if next.request==target && next.frame>0 {
+            require(clip.film!.gazeJoins?.contains([end,j,next.frame])==true,"unmeasured gaze handoff")
+            direct+=1
+          }
+          t.present(next);count+=1
+          require(count<=clip.frames,"stuck turning")
+        }
+        require(t.shown?.request==target,"wrong destination")
+        attempts+=1;worst=max(worst,count)
+      }
+    }
+  }
+  print("gaze interruptions",attempts,"direct",direct,"longest exit in frames",worst)
+}
 
 func auditJoins() {
+  auditDirections()
   for height:CGFloat in [88,176,288] {
     let box=CGRect(origin:.zero,size:FilmPlayer.windowSize(height,film:true))
     require(FilmPlayer.rect(box)==box,"all four movie edges must be on screen")
@@ -46,7 +101,7 @@ func auditJoins() {
       let req=FilmRequest(key:a,mode:.hold)
       slow.request(req);slow.present(slow.next)
       slow.observe(FilmPosition(request:req,frame:f))
-      slow.request(FilmRequest(key:violin,mode:.once))
+      slow.request(FilmRequest(key:featured,mode:.once))
       var fast=slow,steps=0
       while fast.leaving {
         let end=fast.segmentEnd()-1
@@ -61,7 +116,7 @@ func auditJoins() {
         slow.present(slow.next);fast.present(fast.next);steps+=1
         require(steps<=clip.frames,"interrupt loop")
       }
-      require(fast.shown?.request.key==violin && fast.shown?.frame==0,"missing handoff")
+      require(fast.shown?.request.key==featured && fast.shown?.frame==0,"missing handoff")
     }
     for b in library.clips.keys {
       for f in [0,clip.frames/5,clip.frames/2,clip.frames*4/5,clip.frames-1] {
@@ -119,10 +174,19 @@ func windowTest() {
   window.isOpaque=false;window.backgroundColor = .clear;window.level = .floating
   window.contentView=view;window.setFrameOrigin(CGPoint(x:80,y:100))
   window.orderFrontRegardless()
-  require(view.load("cartethyia"),"load")
+  require(view.load(roleID),"load")
   guard let film=view.film else {fatalError("no movie library")}
+  // Both surfaces must use the movie's neutral entry during decoder startup.
+  for copy in [false,true] {
+    let layer=CALayer()
+    film.draw(layer,bounds:view.bounds,copy:copy)
+    require(layer.contents != nil,"movie entry available before decode")
+    require(layer.frame==FilmPlayer.rect(view.bounds),"entry and movie share registration")
+    require(film.hit(CGPoint(x:96,y:96),in:view.bounds) &&
+            !film.hit(CGPoint(x:1,y:1),in:view.bounds),"transparent entry hit map")
+  }
   film.setVisible(true)
-  let target=FilmRequest(key:violin,mode:.once)
+  let target=FilmRequest(key:featured,mode:.once)
   film.request(target)
   let start=ProcessInfo.processInfo.systemUptime
   var samples=[Double](),last = -1
@@ -138,7 +202,7 @@ func windowTest() {
     if last>0 && film.pose?.request==film.time.idle {break}
   }
   print("window",samples.count,"first",samples.first ?? -1,"last",samples.last ?? -1)
-  require(samples.count==library.clips[violin]!.frames,"incomplete violin")
+  require(samples.count==library.clips[featured]!.frames,"incomplete featured")
   require(film.pose?.request==film.time.idle,"return to idle")
   print("visible",window.isVisible,window.occlusionState.rawValue,"frame",film.pose?.frame ?? -1,"active",film.active,"bounds",view.bounds)
   require(film.hit(CGPoint(x:96,y:112),in:view.bounds),"body hit")
@@ -162,7 +226,7 @@ func benchmark() {
   window.isOpaque=false;window.backgroundColor = .clear;window.level = .floating
   window.contentView=view;window.setFrameOrigin(CGPoint(x:80,y:100))
   window.orderFrontRegardless()
-  require(view.load("cartethyia"),"load")
+  require(view.load(roleID),"load")
   view.film!.setVisible(true)
   run(3)
   func userTime()->Double {
@@ -176,6 +240,7 @@ func benchmark() {
 }
 switch args[1] {
 case "record":recordHandoff(URL(fileURLWithPath:args[2]))
+case "record-gaze":recordHandoff(URL(fileURLWithPath:args[2]),scene:.gaze)
 case "record-work":recordHandoff(URL(fileURLWithPath:args[2]),scene:.work)
 case "record-sleep":recordHandoff(URL(fileURLWithPath:args[2]),scene:.sleep)
 case "travel":try travelCheck(URL(fileURLWithPath:args[2]))

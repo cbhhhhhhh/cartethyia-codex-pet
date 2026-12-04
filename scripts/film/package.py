@@ -42,30 +42,36 @@ def write(path,data):
     path.write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",encoding="utf8")
 
 
-def poster(src, frame, output):
+def poster(src, frame, output, size=192):
     filters=(f"select=eq(n\\,{frame}),split=2[c][a];"
              "[c]crop=640:640:0:0,format=gbrp[p];"
              "[a]crop=640:640:0:640,format=gray[m];"
-             "[p][m]alphamerge,format=gbrap,unpremultiply=inplace=1,scale=192:192:flags=area,format=rgba")
+             f"[p][m]alphamerge,format=gbrap,unpremultiply=inplace=1,scale={size}:{size}:flags=area,format=rgba")
     sp.run(["ffmpeg","-v","error","-y","-i",src,"-filter_complex",filters,"-frames:v","1",output],check=True)
 
 
-def assemble(media,path):
-    original=ROOT/"art/pets/cartethyia"
+def assemble(media, path, *, original=None, cuts=None, shows=None, version="2.0.0",
+             include_classic=False, aliases=None):
+    original = original or ROOT/"art/pets/cartethyia"
+    shows = SHOW if shows is None else shows
+    if include_classic:
+        shutil.copytree(original,path/"classic",ignore=shutil.ignore_patterns(".*"))
     for name in ["pet.json","gallery.json","spritesheet.webp"]:
         shutil.copyfile(original/name,path/name)
     for name in ["portraits","display"]:
         shutil.copytree(original/name,path/name,ignore=shutil.ignore_patterns(".*"))
     for name in ["films","posters"]:
         (path/name).mkdir()
-    cuts=read(ROOT/"characters/film/cartethyia.json")
+    cuts=cuts or read(ROOT/"characters/film/cartethyia.json")
     titles={c["id"]:c["title"] for c in cuts}
     def names(ids):
         return [titles[k] for k in ids.split() if k in titles]
     meta=read(original/"character.json")
-    meta.update(version="2.0.0",motionFormat=2,actionAliases={
-        term:titles[k] for k,(terms,*_) in SHOW.items() if k in titles for term in terms.split()
+    meta.update(version=version,motionFormat=2,actionAliases={
+        term:titles[k] for k,(terms,*_) in shows.items() if k in titles for term in terms.split()
     })
+    if aliases:
+        meta["actionAliases"].update({word:titles[key] for word,key in aliases.items() if key in titles})
     write(path/"character.json",meta)
     entries=[]
     clips={}
@@ -82,15 +88,23 @@ def assemble(media,path):
         n=int(sp.check_output(["ffprobe","-v","error","-select_streams","v:0","-show_entries",
                                "stream=nb_frames","-of","csv=p=0",path/file]))
         image=f"posters/{key}.png"
-        poster(path/file,cut.pop("poster",n//2),path/image)
-        group=GROUP.get(key,"表演")
-        spec=dict(file=file,frames=n,fps=24,group=group,system=key not in SHOW,film=cut,poster=image)
+        # The idle poster doubles as the transparent startup frame while
+        # AVFoundation prepares its first layer. Keep the exact neutral pose.
+        frame=cut.pop("poster",n//2)
+        entry=include_classic and key=="idle"
+        poster(path/file,0 if entry else frame,path/image,512 if entry else 192)
+        group=GROUP.get(key,{"tidy":"日常","chaseleft":"移动"}.get(key,"表演"))
+        if "gazeIndex" in cut:
+            group="动态注视"
+        spec=dict(file=file,frames=n,fps=24,group=group,system=key not in shows,film=cut,poster=image)
         if "travelFrames" in cut:
             spec["travel"]="walk"
         clips[title]=spec
         entries.append(dict(id=key,title=title,group=group,system=spec["system"],master=cut["master"],poster=image))
     write(path/"repertoire.json",entries)
     replacements={"向你挥手":"tap","让蝴蝶落在花上":"butterfly","轻轻挥手":"tap"}
+    if original.name!="cartethyia":
+        replacements.pop("让蝴蝶落在花上")
     book=dict(version=5,clips=clips,states={k:titles[v] for k,v in STATES.items()},
               replacements={k:titles[v] for k,v in replacements.items() if v in titles},
               idle=names("idle"),sleep=names("nap"),bedtime=names("nap"),waking=[])
@@ -98,8 +112,8 @@ def assemble(media,path):
     old=read(original/"behavior.json")
     work={k:dict(clips=[titles[v]],lines=old["work"][k]["lines"]) for k,v in WORK.items()}
     cues={titles[k]:dict(lines=[a,b],pictures=[m+"-0",m+"-1"])
-          for k,(_,a,b,m) in SHOW.items() if k in titles}
-    behavior=dict(version=old["version"],weights=dict(idle=60,turn=10,move=5),idle=names("idle scarf look stretch"),
+          for k,(_,a,b,m) in shows.items() if k in titles}
+    behavior=dict(version=old["version"],weights=dict(idle=60,turn=10,move=5),idle=names("idle scarf tidy look stretch"),
                   turn=names("turn"),moves=names("walk run walkleft runleft"),whisper=names("talk"),click=names("tap"),
                   drag=names("held"),impacts=names("bump"),work=work,cues=cues,
                   categories=[dict(group="表演",weight=1,noMirror=False,actions=list(cues))])

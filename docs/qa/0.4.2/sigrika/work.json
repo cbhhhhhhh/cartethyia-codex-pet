@@ -1,0 +1,64 @@
+[
+  {
+    "action" : "安静呼吸",
+    "frame" : 0,
+    "loop" : false,
+    "seconds" : 0.012427666690200567
+  },
+  {
+    "duringFrame" : 0,
+    "request" : "working",
+    "seconds" : 1.0090675833635032
+  },
+  {
+    "action" : "专心忙一会儿",
+    "frame" : 0,
+    "loop" : false,
+    "seconds" : 1.118056166684255
+  },
+  {
+    "action" : "专心忙一会儿",
+    "frame" : 63,
+    "loop" : true,
+    "seconds" : 6.7700238332618028
+  },
+  {
+    "duringFrame" : 63,
+    "request" : "waiting-for-approval",
+    "seconds" : 6.7700238332618028
+  },
+  {
+    "action" : "等你拿主意",
+    "frame" : 0,
+    "loop" : false,
+    "seconds" : 8.5700242915190756
+  },
+  {
+    "action" : "等你拿主意",
+    "frame" : 65,
+    "loop" : true,
+    "seconds" : 14.305438624927774
+  },
+  {
+    "duringFrame" : 65,
+    "request" : "success",
+    "seconds" : 14.305438624927774
+  },
+  {
+    "action" : "顺利做完啦",
+    "frame" : 0,
+    "loop" : false,
+    "seconds" : 16.213763874955475
+  },
+  {
+    "duringFrame" : 12,
+    "request" : "idle",
+    "seconds" : 16.729721166659147
+  },
+  {
+    "action" : "安静呼吸",
+    "frame" : 0,
+    "loop" : false,
+    "seconds" : 21.397874749964103
+  }
+]

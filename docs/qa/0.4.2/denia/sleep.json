@@ -1,0 +1,36 @@
+[
+  {
+    "action" : "安静呼吸",
+    "frame" : 0,
+    "loop" : false,
+    "seconds" : 0.012349625118076801
+  },
+  {
+    "duringFrame" : 0,
+    "request" : "sleep",
+    "seconds" : 1.009842291707173
+  },
+  {
+    "action" : "打盹与醒来",
+    "frame" : 0,
+    "loop" : false,
+    "seconds" : 1.122032166691497
+  },
+  {
+    "action" : "打盹与醒来",
+    "frame" : 32,
+    "loop" : true,
+    "seconds" : 6.0614663751330227
+  },
+  {
+    "duringFrame" : 32,
+    "request" : "wake",
+    "seconds" : 6.0614663751330227
+  },
+  {
+    "action" : "安静呼吸",
+    "frame" : 0,
+    "loop" : false,
+    "seconds" : 7.4280536251608282
+  }
+]

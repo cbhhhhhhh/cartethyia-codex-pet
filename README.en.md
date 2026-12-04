@@ -15,7 +15,7 @@
 
 ## 📸 Interface preview
 
-<p align="center"><img src="docs/qa/0.4.0/movie-library.png" width="660" alt="Cartethyia in the Mac character library"><br><sub>Preview an action, open a 2K original or switch to the classic edition in the character library.</sub></p>
+<p align="center"><img src="docs/qa/0.4.2/movie-library.png" width="660" alt="Mac character library, previews and version switch"></p>
 
 <table width="100%">
   <tr>
@@ -42,22 +42,32 @@
 
 ## ✨ Features in action
 
-<p align="center"><img src="docs/qa/0.4.0/cartethyia.png" width="900" alt="Cartethyia in the new Mac animations"></p>
+<p align="center"><img src="docs/qa/0.4.2/seven.png" width="1000" alt="A frame from each companion’s performance"></p>
 
-[Watch Cartethyia put away her violin and write in her journal](docs/qa/0.4.0/handoff.mp4) · [Work and approval](docs/qa/0.4.0/work.mp4) · [Sleep and wake](docs/qa/0.4.0/sleep.mp4) · [All 35 clips in 2K](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.4.0/Cartethyia-0.4.0-preview.mp4) · [Seven characters in the previous edition](docs/qa/0.3.2/window-seven.mp4)
+[Seven Mac recordings](docs/qa/0.4.2/README.md) · [Cartethyia follows the pointer](docs/qa/0.4.2/cartethyia/gaze.mp4) · [Phrolova changes actions](docs/qa/0.4.2/phrolova/handoff.mp4) · [Shorekeeper at work](docs/qa/0.4.2/shorekeeper/work.mp4)
 
 | Feature | What you can do |
 | --- | --- |
 | Desktop gestures | Drag slowly to leave Cartethyia in the middle of the screen. Draw a quick circle and release to send her bouncing off an edge. Click through the transparent space around her. |
 | Work updates | Her pose changes as Codex thinks, uses tools, waits for approval and finishes a task. Click a completion bubble to return to its chat. In 0.2.0, a subagent can finish while the main task keeps running. Cartethyia celebrates when the main turn ends. |
-| Character library | Cartethyia and Lily come with the app. Five more characters are available on Mac. Each keeps separate art, settings and chat history. |
+| Character library | Mac includes Cartethyia. Download the other six individually. Each keeps her own performances, art, persona and chat history. Switch between the new and classic animation sets offline. |
 | Chat and idle chatter | Mac starts in reminder-only mode. Enable your Codex account or a compatible API in Settings. Streaming replies, editable personas, interruption and multi-turn memory are scoped to the selected character. |
 | Quiet hours and profiles | Idle chatter is off by default. Set an interval and quiet hours when you enable it. Focus and mute pause it. Each pet profile keeps its own persona and conversation memory. |
 | Quotas and usage | In 0.2.0, **Account quota** shows the remaining allowance and reset time. **Current task usage** breaks out tokens for the main task, its subagents and the companion. Credit and cost figures appear when the official service supplies them. |
 
-**Mac 0.4.0 · Cartethyia in motion**　Try the violin, then request the journal while she is playing. She finishes the gesture before switching. Work and sleep have a sustained middle section. Open the character library to preview or export the transparent 2048 × 2048 movies at 24 fps. Desktop playback defaults to the lighter 512 copy. Choose full resolution under Settings → Actions. Switch to the classic edition in the library to bring back the old repertoire. The shorter pet menu applies to all seven characters. The other six keep their current animations.
+**Mac 0.4.2 · All seven companions follow the pointer.** Move the pointer near a resting character, pause, then move to the other side. Watch her turn, hold her gaze and look away. Each character has 16 animated looks, 12 selectable performances and 23 everyday, interaction and work clips. Cartethyia keeps her 0.4.0 performances. The other six have new full-body animations. Existing chat illustrations carry over.
 
-[Release notes](docs/RELEASE-0.4.0.md) · [Mac verification](docs/QA-0.4.0.md) · [Animation production](scripts/film/README.md)
+| Character and download | Try asking for | Preview |
+| --- | --- | --- |
+| [Cartethyia 2.1.0](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/tag/pack-cartethyia-v2.1.0) | Violin and journal | [2K chapters](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-cartethyia-v2.1.0/cartethyia-2.1.0-preview.mp4) |
+| [Lily 2.0.0](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/tag/pack-lily-v2.0.0) | Lilies and dandelions | [2K chapters](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-lily-v2.0.0/lily-2.0.0-preview.mp4) |
+| [Phrolova 2.0.0](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/tag/pack-phrolova-v2.0.0) | Cello and conducting | [2K chapters](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-phrolova-v2.0.0/phrolova-2.0.0-preview.mp4) |
+| [Phoebe 2.0.0](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/tag/pack-phoebe-v2.0.0) | A prayer and a little bell | [2K chapters](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-phoebe-v2.0.0/phoebe-2.0.0-preview.mp4) |
+| [Denia 2.0.0](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/tag/pack-denia-v2.0.0) | Teddy bear and puzzle cube | [2K chapters](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-denia-v2.0.0/denia-2.0.0-preview.mp4) |
+| [Shorekeeper 2.0.0](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/tag/pack-shorekeeper-v2.0.0) | Nocturne and butterfly | [2K chapters](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-shorekeeper-v2.0.0/shorekeeper-2.0.0-preview.mp4) |
+| [Sigrika 2.0.0](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/tag/pack-sigrika-v2.0.0) | Golden sigil and drum | [2K chapters](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-sigrika-v2.0.0/sigrika-2.0.0-preview.mp4) |
+
+[Release notes](docs/RELEASE-0.4.2.md) · [Mac verification](docs/QA-0.4.2.md) · [Animation production](scripts/film/README.md) · [0.4.0 notes](docs/RELEASE-0.4.0.md)
 
 **macOS 0.3.2**　All 698 selectable actions use articulated artwork. Each arm follows a single illustration from shoulder to fingertip. Collars and capes cover the shoulder as it turns. The knees and feet face forward at rest. A new performance picks up from the current pose, including during a prop change. [Release notes](docs/RELEASE-0.3.2.md) · [Mac acceptance and video](docs/QA-0.3.2.md)
 
@@ -88,7 +98,7 @@ The local **pet-plus** plugin listens for turn, tool and approval events through
 
 | Platform | Current release | OS and architecture | Tested configuration |
 | --- | --- | --- | --- |
-| macOS | **0.4.0** | macOS 27.2 or later on Apple Silicon (M-series) | Apple M4 running macOS 27.2.1 |
+| macOS | **0.4.2** | macOS 27.2 or later on Apple Silicon (M-series) | Apple M4 running macOS 27.2.1 |
 | Windows | **0.3.0** | Windows 10 version 1809 (build 17763) or later, or Windows 11, on x64 | Windows 11 Pro, build 22631, x64 |
 
 Work updates and plugin tools require local Codex with plugin support. Reminder-only mode uses no language model. Chat sends the active character’s persona, recent messages and chosen attachment to the provider you enable.
@@ -98,17 +108,17 @@ Work updates and plugin tools require local Codex with plugin support. Reminder-
 | Platform | Current installer | Checksums |
 | --- | --- | --- |
 | Windows x64 | [Download Windows 0.3.0](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.3.0/Codex-Pet-Plus-0.3.0-Windows-x64-Setup.exe) | [Windows SHA-256](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.3.0/SHA256SUMS-Windows.txt) |
-| Mac · Apple Silicon | [Download Mac 0.4.0 DMG](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.4.0/Codex-Pet-Plus-0.4.0-macOS-arm64.dmg) | [Mac SHA-256](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.4.0/Codex-Pet-Plus-0.4.0-macOS-arm64.dmg.sha256) |
+| Mac · Apple Silicon | [Download Mac 0.4.2 DMG](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.4.2/Codex-Pet-Plus-0.4.2-macOS-arm64.dmg) | [Mac SHA-256](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.4.2/Codex-Pet-Plus-0.4.2-macOS-arm64.dmg.sha256) |
 
-**macOS**　Open the DMG, drag **Codex Pet Plus** to Applications and launch the installed app. For an upgrade, quit the old app and replace the copy in its original location. The welcome window registers the local Codex plugin and lets you choose a character, placement and chat mode. This build is locally signed. [Mac installation and removal](docs/INSTALL-macOS.md) · [0.4.0 acceptance](docs/QA-0.4.0.md)
+**macOS**　Open the DMG, drag **Codex Pet Plus** to Applications and launch the installed app. For an upgrade, quit the old app and replace the copy in its original location. The welcome window registers the local Codex plugin and lets you choose a character, placement and chat mode. This build is locally signed. [Mac installation and removal](docs/INSTALL-macOS.md) · [0.4.2 acceptance](docs/QA-0.4.2.md)
 
 **Windows**　Double-click the EXE to install for your account. Run it over 0.2.2 to keep personas, model choices, chats, memories, shortcuts and to-dos. Choose a character and placement in the welcome window. Open Codex Pet Plus again from Start for settings, or uninstall from **Settings → Apps → Installed apps**. [Windows guide](docs/WINDOWS.md) · [On-device acceptance](docs/QA-WINDOWS-0.3.0.md) · [Settings screenshots](docs/qa/windows-0.3.0/settings/README.md)
 
 **[Go to GitHub Releases](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases)**
 
-**Character downloads**　[Cartethyia 2.0.0](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/tag/pack-cartethyia-v2.0.0) · [Lily 1.2.1](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/tag/pack-lily-v1.2.1) · [Phrolova 1.1.1](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/tag/pack-phrolova-v1.1.1) · [Phoebe 1.1.1](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/tag/pack-phoebe-v1.1.1) · [Denia 1.1.1](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/tag/pack-denia-v1.1.1) · [Shorekeeper 1.1.1](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/tag/pack-shorekeeper-v1.1.1) · [Sigrika 1.1.1](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/tag/pack-sigrika-v1.1.1) · [Pack format / 角色包格式](docs/CHARACTER-PACKS.md)
+**Upgrades and offline use**　Download or update individual packs in the library. If you used the bundled Lily, you can use Cartethyia until you download Lily or import her `.petpack`. Each character keeps her chats and settings. The 2K previews, production files and portable video archives are optional.
 
-The Mac DMG already includes Cartethyia 2.0.0. The Windows download above uses the earlier packs. Keep the Windows app on its existing catalog until its movie player ships. [Windows porting brief](docs/WINDOWS-HANDOFF-0.4.0.md)
+Windows remains at 0.3.0 and uses its existing character catalog. [Windows porting brief](docs/WINDOWS-HANDOFF-0.4.2.md)
 
 ## 🗂️ Project structure
 

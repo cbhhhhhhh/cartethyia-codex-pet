@@ -10,7 +10,18 @@ final class FilmPlayer {
   private(set) var time:FilmTimeline
   private(set) var stamp:Int64=0
   private(set) var segmentID:UInt64=0
-  private(set) var looking:Int?
+  private(set) var stillLook:Int?
+  private let directions:[Int:String]
+  // This is frame zero of the same idle performance. Both windows can show
+  // it during the initial seek without flashing the classic sprite sheet.
+  private let entry:CGImage?
+  private lazy var entryMask=entry.flatMap { SpriteAlpha($0) }
+  private var glanceTimer:Timer?
+  private var cursorDirection:Int?
+  var looking:Int? {
+    guard !directions.isEmpty else {return stillLook}
+    return pose.flatMap{time.clips[$0.request.key]?.film?.gazeIndex}
+  }
   private var wantedLook:Int?
   private var current:FilmDeck?, incoming:FilmDeck?, parked:FilmDeck?
   private var timer:Timer?
@@ -26,6 +37,7 @@ final class FilmPlayer {
   var onEntry: ((String)->Void)?
   var visibleOrStaged:Bool {visible}
   func canPlay(_ key:String) -> Bool {!failed.contains(key) && !failed.contains(time.idle.key)}
+  var tracking:Bool {cursorDirection != nil || stillLook != nil || wantedLook != nil}
   var playingMaster:Bool {current?.full==true}
   var active:Bool {visible && (current != nil || incoming != nil)}
   var hasFrame:Bool {current != nil}
@@ -33,18 +45,32 @@ final class FilmPlayer {
     guard let states=library.states,let idle=states["idle"],library.clips[idle]?.film != nil,
           library.clips.values.allSatisfy({$0.film != nil && $0.fps==24 && (2...720).contains($0.frames)})
     else {return nil}
+    var map=[Int:String]()
+    for (name,spec) in library.clips {
+      guard let direction=spec.film?.gazeIndex else {continue}
+      guard (0..<16).contains(direction),map[direction]==nil,spec.film?.sustain != nil else{return nil}
+      map[direction]=name
+    }
+    guard map.isEmpty || map.count==16 else{return nil}
+    entry=library.clips[idle]?.poster.flatMap { localArt(root,$0) }
+      .flatMap { NSImage(contentsOf:$0)?.cgImage(forProposedRect:nil,context:nil,hints:nil) }
+    directions=map
     self.owner=owner;self.root=root;self.states=states
     time=FilmTimeline(clips:library.clips,idle:idle)
   }
-  deinit {timer?.invalidate()}
+  deinit {timer?.invalidate();glanceTimer?.invalidate()}
   func setVisible(_ show:Bool) {
     guard visible != show else{return}
     visible=show
     timer?.invalidate();timer=nil
     if !show {
+      glanceTimer?.invalidate();glanceTimer=nil;cursorDirection=nil
       if let current {time.observe(current.position)}
+      if time.clips[time.wanted.key]?.film?.gazeIndex != nil {
+        time.request(time.idle);time.resumeAtRequestedEntry()
+      }
       current?.stop();current=nil;discardIncoming();parked?.stop();parked=nil
-      looking=nil;wantedLook=nil;lastFrame = -1;restingUntil=0
+      stillLook=nil;wantedLook=nil;lastFrame = -1;restingUntil=0
       return
     }
     guard canPlay(time.wanted.key) else{return}
@@ -52,8 +78,12 @@ final class FilmPlayer {
     service()
   }
   func request(_ req:FilmRequest) {
+    glanceTimer?.invalidate();glanceTimer=nil;cursorDirection=nil
+    change(req)
+  }
+  private func change(_ req:FilmRequest) {
     guard !failed.contains(req.key) else{return}
-    wantedLook=nil;looking=nil;restingUntil=0
+    wantedLook=nil;stillLook=nil;restingUntil=0
     if let current {time.observe(current.position)}
     time.request(req)
     if time.shown==nil || !visible {
@@ -64,10 +94,28 @@ final class FilmPlayer {
     service()
   }
   func look(_ direction:Int?) {
+    if !directions.isEmpty {
+      guard visible, direction != cursorDirection else {return}
+      cursorDirection=direction
+      glanceTimer?.invalidate()
+      // Coalesce sectors crossed on the way to the target. Never let a
+      // delayed pointer event displace a task, a drag or an on-demand show.
+      let update={ [weak self] in
+        guard let self, self.cursorDirection==direction else{return}
+        let wanted=self.time.wanted
+        guard wanted==self.time.idle || self.time.clips[wanted.key]?.film?.gazeIndex != nil else{return}
+        let target=direction.flatMap{self.directions[$0]}.map{FilmRequest(key:$0,mode:.hold)} ?? self.time.idle
+        if target != wanted {self.change(target)}
+      }
+      if direction==nil {update();return}
+      let t=Timer(timeInterval:0.065,repeats:false){_ in update()}
+      glanceTimer=t;RunLoop.main.add(t,forMode:.common)
+      return
+    }
     guard wantedLook != direction else{return}
     wantedLook=direction
-    if looking != nil {
-      looking=direction;paint()
+    if stillLook != nil {
+      stillLook=direction;paint()
       if direction==nil {restingUntil=0;planSpan();service()}
     } else if visible {service()}
   }
@@ -106,7 +154,7 @@ final class FilmPlayer {
     current.end=limit
     current.player.currentItem?.forwardPlaybackEndTime=FilmDeck.at(limit)
     stoppedAtEnd=current.seconds*24>=Double(limit)-0.01
-    if !stoppedAtEnd && looking==nil {current.player.playImmediately(atRate:Float(speed))}
+    if !stoppedAtEnd && stillLook==nil {current.player.playImmediately(atRate:Float(speed))}
     lastClock=clock;lastFrame=current.frame
     syncStamp()
     // A new request may supersede a prefetched loop.
@@ -154,14 +202,14 @@ final class FilmPlayer {
   }
   private func service() {
     timer?.invalidate();timer=nil
-    guard visible,looking==nil else{return}
+    guard visible,stillLook==nil else{return}
     if let deck=current {
       let pos=deck.position
       time.observe(pos)
       if deck.player.status == .failed || deck.player.currentItem?.status == .failed {fail(pos.request.key);return}
       let rests=time.clips[time.idle.key]?.film?.restFrames ?? [0]
       if let wantedLook,time.wanted==time.idle,pos.request==time.idle,rests.contains(pos.frame) {
-        deck.player.pause();looking=wantedLook;paint();return
+        deck.player.pause();stillLook=wantedLook;paint();return
       }
       if resting {
         if clock<restingUntil {later(restingUntil-clock);return}
@@ -195,12 +243,13 @@ final class FilmPlayer {
     }
   }
   private func fail(_ key:String) {
+    glanceTimer?.invalidate();glanceTimer=nil;cursorDirection=nil
     failed.insert(key)
     owner?.host?.s.health="动画「"+key+"」读取失败，请在角色库检查角色包或切回经典版。"
     timer?.invalidate();current?.stop();current=nil;discardIncoming();parked?.stop();parked=nil
     time.request(time.idle);time.resumeAtRequestedEntry();onEntry=nil
     if !failed.contains(time.idle.key) {prepare(time.next);later(0.016)}
-    owner?.filmFinished();owner?.needsDisplay=true
+    paint();owner?.filmFinished();owner?.needsDisplay=true
   }
   func paint() {
     guard let owner else{return}
@@ -227,24 +276,30 @@ final class FilmPlayer {
     layer.removeAnimation(forKey:"frames");layer.setAffineTransform(.identity)
     layer.frame=bounds;layer.contentsRect=CGRect(x:0,y:0,width:1,height:1)
     layer.contentsGravity = .resize
-    if let looking,let owner,owner.gazeImages.indices.contains(looking) {
+    if let stillLook,let owner,owner.gazeImages.indices.contains(stillLook) {
       layer.frame=Self.gazeRect(bounds)
-      layer.contents=owner.gazeImages[looking].cgImage(forProposedRect:nil,context:nil,hints:nil)
+      layer.contents=owner.gazeImages[stillLook].cgImage(forProposedRect:nil,context:nil,hints:nil)
+    } else if current==nil,let entry {
+      layer.frame=Self.rect(bounds)
+      layer.contents=entry
     } else {layer.contents=nil}
-    current?.display(in:layer,rect:Self.rect(bounds),copy:copy,visible:looking==nil)
+    current?.display(in:layer,rect:Self.rect(bounds),copy:copy,visible:stillLook==nil)
     incoming?.display(in:layer,rect:Self.rect(bounds),copy:copy,visible:false)
   }
   func hit(_ p:CGPoint,in bounds:CGRect) -> Bool {
-    if let looking,let mask=owner?.baseMask {
+    if let stillLook,let mask=owner?.baseMask {
       let gaze=Self.gazeRect(bounds)
       guard gaze.contains(p) else{return false}
       let x=min(191,max(0,Int((p.x-gaze.minX)/gaze.width*192)))
       let y=min(207,max(0,Int((gaze.maxY-p.y)/gaze.height*208)))
-      return mask.contains(x:(looking%8)*192+x,y:(9+looking/8)*208+y)
+      return mask.contains(x:(stillLook%8)*192+x,y:(9+stillLook/8)*208+y)
     }
     let rect=Self.rect(bounds)
     let u=(p.x-rect.minX)/rect.width
-    return current?.contains(pose?.request.flipped==true ? 1-u : u,(rect.maxY-p.y)/rect.height) ?? false
+    let v=(rect.maxY-p.y)/rect.height
+    if let current {return current.contains(pose?.request.flipped==true ? 1-u : u,v)}
+    guard let entry,(0..<1).contains(u),(0..<1).contains(v) else{return false}
+    return entryMask?.contains(x:Int(u*CGFloat(entry.width)),y:Int(v*CGFloat(entry.height))) ?? false
   }
 }
 

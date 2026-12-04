@@ -10,6 +10,10 @@ struct FilmCut: Decodable {
   let restFrames: [Int]?
   let exits: [[Int]]?
   let travelFrames: [Int]?
+  let gazeIndex: Int?
+  // Optional measured matches between neighboring directions. Each row
+  // gives the outgoing frame, destination sector and incoming frame.
+  let gazeJoins: [[Int]]?
   let facesRight: Bool?
   let opposite: String?
   // Choreographed ground distance, in thousandths of the configured pet height.
@@ -65,12 +69,35 @@ struct FilmTimeline {
     if shown?.request == target && target.mode == .hold { playingGeneration=generation }
   }
   var leaving: Bool { shown != nil && generation != playingGeneration }
-  var rate: Double { leaving ? 1.20 : 1 }
+  var rate: Double {
+    guard leaving else {return 1}
+    // A glance is short. Finish its recorded return promptly when the
+    // pointer moves, without speeding up the actual held expression.
+    if let key=shown?.request.key,clips[key]?.film?.gazeIndex != nil {return 2.0}
+    return 1.20
+  }
+  // Allow a few more original frames if they lead straight into a nearby
+  // glance. Otherwise use the normal return to the empty-handed pose.
+  private func glanceJoin(_ now:FilmPosition, _ cut:FilmCut) -> [Int]? {
+    guard leaving, now.request.mode == .hold, wanted.mode == .hold,
+          let source=cut.gazeIndex, let target=clips[wanted.key],
+          let direction=target.film?.gazeIndex, let matches=cut.gazeJoins,
+          [1,15].contains(abs(source-direction)) else {return nil}
+    let nextExit=cut.exits?.first(where:{$0[0]>=now.frame})?[0] ?? (clips[now.request.key]?.frames ?? 0)
+    return matches.first { row in
+      row.count==3 && row[0]>=now.frame && row[0]<=nextExit+4 && row[0]<(clips[now.request.key]?.frames ?? 0) &&
+      row[1]==direction && row[2]>0 && row[2]<target.frames
+    }
+  }
   var next: FilmPosition {
     let start=FilmPosition(request:wanted,frame:0)
     guard let now=shown, let clip=clips[now.request.key], let cut=clip.film else { return start }
     let f=now.frame+1
     if leaving {
+      if let match=glanceJoin(now,cut) {
+        if match[0]==now.frame {return FilmPosition(request:wanted,frame:match[2])}
+        return FilmPosition(request:now.request,frame:f)
+      }
       if let pair=cut.exits?.first(where:{$0.count==2 && $0[0]==now.frame && $0[1]>now.frame && $0[1]<clip.frames}) {
         return FilmPosition(request:now.request,frame:pair[1])
       }
@@ -84,7 +111,7 @@ struct FilmTimeline {
   // The clock advances only after the decoder has delivered the next frame.
   // A late read keeps the last image on screen, including at a loop boundary.
   mutating func present(_ pos:FilmPosition) {
-    if pos.frame==0 {
+    if pos.frame==0 || (pos.request==wanted && pos.request != shown?.request) {
       if !leaving && shown?.request.mode == .once && pos.request == idle {
         generation += 1; wanted=idle
       }
@@ -98,6 +125,9 @@ struct FilmTimeline {
   func segmentEnd() -> Int {
     guard let now=shown,let clip=clips[now.request.key] else{return 0}
     if leaving {
+      if let cut=clip.film, let match=glanceJoin(now,cut), match[0]<clip.frames {
+        return match[0]+1
+      }
       return min(clip.frames,(clip.film?.exits?.filter{$0[0]>=now.frame}.map{$0[0]}.min() ?? (clip.frames-1))+1)
     }
     if now.request.mode == .hold,let range=clip.film?.sustain,now.frame<range[1] {return range[1]}

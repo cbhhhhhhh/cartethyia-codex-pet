@@ -532,14 +532,19 @@ async function poll() {
       await img.decode();
       heightRows = img.height / 208;
       pet.style.backgroundSize = "800% " + heightRows * 100 + "%";
-      pet.style.backgroundImage = "url(" + url + ")";
       if (atlas) URL.revokeObjectURL(atlas);
       atlas = url;
       clips = await (await api("clips")).json();
       motionStage?.dispose();motionStage=null;
       filmStage?.dispose();filmStage=null;
-      if(Object.values(clips).some(c=>c.film))filmStage=new PetStageFilm(pet,api,clips,atlas);
-      else motionStage=await PetStageMotion.load(pet,api);
+      if(Object.values(clips).some(c=>c.film)){
+        // Wait for the first decoded movie frame before displaying this role.
+        pet.style.backgroundImage="none";
+        filmStage=new PetStageFilm(pet,api,clips,atlas);
+      } else {
+        pet.style.backgroundImage="url("+atlas+")";
+        motionStage=await PetStageMotion.load(pet,api);
+      }
       pack = state.pack;
       clipName = "";
     }

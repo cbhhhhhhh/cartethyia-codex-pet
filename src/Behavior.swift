@@ -138,6 +138,7 @@ extension Host {
   func idleMovie(_ film:FilmPlayer,roll:Double) {
     nextIdleAction=uptime+Double.random(in:5...10)
     neutralAfterEvent=false
+    guard !film.tracking else {return}
     if film.time.wanted != film.time.idle {sprite.pose("idle")}
     guard s.config.randomActions ?? true, !s.talking, !overPet, !showingWork,
           bubble?.isVisible != true, !s.config.focus, let plan=sprite.behavior else {return}

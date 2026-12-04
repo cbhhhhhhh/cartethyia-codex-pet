@@ -1,0 +1,36 @@
+[
+  {
+    "action" : "发梢随呼吸",
+    "frame" : 0,
+    "loop" : false,
+    "seconds" : 0.012801541713997722
+  },
+  {
+    "duringFrame" : 0,
+    "request" : "sleep",
+    "seconds" : 1.0089296251535416
+  },
+  {
+    "action" : "抱着围巾合上眼",
+    "frame" : 0,
+    "loop" : false,
+    "seconds" : 1.1180531666614115
+  },
+  {
+    "action" : "抱着围巾合上眼",
+    "frame" : 113,
+    "loop" : true,
+    "seconds" : 8.3529719167854637
+  },
+  {
+    "duringFrame" : 113,
+    "request" : "wake",
+    "seconds" : 8.3529719167854637
+  },
+  {
+    "action" : "发梢随呼吸",
+    "frame" : 0,
+    "loop" : false,
+    "seconds" : 10.272850875044242
+  }
+]

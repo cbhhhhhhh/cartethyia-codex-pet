@@ -89,7 +89,9 @@ def validate(path, book):
     require(set(states.values()) <= clips.keys())
     require(set(book.get("replacements",{}).values()) <= clips.keys())
     used = set()
+    links = []
     posters = set()
+    directions = set()
     for title, spec in clips.items():
         cut = spec["film"]
         name = cut["id"]
@@ -120,6 +122,22 @@ def validate(path, book):
             if field in cut:
                 v = cut[field]
                 require(pair(v) and 0 <= v[0] < v[1] <= n)
+        if "gazeIndex" in cut:
+            index = cut["gazeIndex"]
+            require(type(index) is int and 0 <= index < 16 and index not in directions, "注视方向无效或重复")
+            require(spec.get("system") is True and "sustain" in cut and "travelFrames" not in cut,
+                    "注视动画需要独立持续片段")
+            directions.add(index)
+        matches = cut.get("gazeJoins", [])
+        require(isinstance(matches, list) and len(matches) <= 2*n)
+        if matches:
+            require("gazeIndex" in cut)
+            require(all(isinstance(row,list) and len(row)==3 and all(type(x) is int for x in row)
+                        for row in matches))
+            require(matches == sorted(matches) and len({(a,b) for a,b,_ in matches}) == len(matches))
+            for frame, direction, dest in matches:
+                require(0 <= frame < n and abs(direction-cut["gazeIndex"]) in (1,15))
+                links.append((direction,dest))
         joins = cut.get("exits", [])
         require(len(joins) <= n and all(pair(v) and 0 <= v[0] < v[1] < n for v in joins))
         require(len({v[0] for v in joins}) == len(joins))
@@ -139,4 +157,8 @@ def validate(path, book):
         require(type(cut.get("restFrames", [])) is list)
         require(all(type(i) is int and 0 <= i < n for i in cut.get("restFrames", [])))
     require(used == {p.relative_to(path).as_posix() for p in path.rglob("*") if p.suffix in (".mov",".mp4",".mask")})
+    require(not directions or directions == set(range(16)), "动态注视需要完整的十六个方向")
+    spans = {s["film"]["gazeIndex"]:s["film"]["sustain"] for s in clips.values()
+             if "gazeIndex" in s["film"]}
+    require(all(d in spans and 0 < f < spans[d][1] for d,f in links), "相邻注视衔接帧无效")
     return posters

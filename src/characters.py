@@ -18,7 +18,7 @@ HERE = Path(__file__).resolve().parent
 REPO = "cbhhhhhhh/cartethyia-codex-pet"
 # Old applications keep using the v1 catalog. Windows remains on the
 # compatible track until its player understands the movie manifest.
-CATALOG = "index.json" if os.name == "nt" else "index-film.json"
+CATALOG = "index.json" if os.name == "nt" else "index-042.json"
 INDEX = f"https://raw.githubusercontent.com/{REPO}/main/characters/{CATALOG}"
 ID = re.compile(r"[a-z0-9][a-z0-9_-]{0,63}")
 VERSION = re.compile(r"(?:0|[1-9]\d{0,5})(?:\.(?:0|[1-9]\d{0,5})){2}")
@@ -75,13 +75,10 @@ def base_path(role):
     return support() / "characters" / role_id(role)
 
 
-def root(role, *, honor_classic=True):
+def latest_root(role):
     local_role(role)
     shipped = bundled() / role
     slot = support() / "characters" / role
-    classic = bundled().parent / "legacy-pets" / role
-    if honor_classic and (slot/"use-classic").is_file() and (classic/META).is_file():
-        return classic
     try:
         active = read(slot / "current.json")["version"]
         newer = version(active)
@@ -95,11 +92,30 @@ def root(role, *, honor_classic=True):
     return Path(os.getenv("CODEX_HOME", Path.home()/".codex")) / "pets" / role
 
 
+def classic_root(role, latest):
+    # Downloadable packs carry the exact classic edition for offline switching.
+    # Keep the separate layout readable for upgrades and developer builds.
+    nested = latest / "classic"
+    if (nested / META).is_file():
+        return nested
+    return bundled().parent / "legacy-pets" / role
+
+
+def root(role, *, honor_classic=True):
+    current = latest_root(role)
+    if honor_classic and (support()/"characters"/role/"use-classic").is_file():
+        classic = classic_root(role, current)
+        if (classic / META).is_file():
+            return classic
+    return current
+
+
 def select_edition(role, classic):
     slot = base_path(role)
-    legacy = bundled().parent/"legacy-pets"/role
-    if not (legacy/META).is_file() or not (bundled()/role/META).is_file():
-        raise ValueError("这个角色没有随应用提供的经典版")
+    current = latest_root(role)
+    legacy = classic_root(role, current)
+    if not (legacy/META).is_file() or not (current/META).is_file():
+        raise ValueError("此角色包未提供经典版")
     marker = slot/"use-classic"
     if classic:
         slot.mkdir(parents=True, exist_ok=True, mode=0o700)
@@ -249,6 +265,14 @@ def validate(path):
     book = read(path/"pet-plus.json")
     clips = book["clips"]
     movie = m.get("motionFormat") == 2
+    classic = path / "classic"
+    if classic.exists():
+        if not movie or classic.is_symlink() or (classic / "classic").exists():
+            raise ValueError("经典版只能随视频角色包提供一层")
+        previous = validate(classic)
+        if (previous["id"] != m["id"] or previous.get("motionFormat") == 2
+                or version(previous["version"]) >= version(m["version"])):
+            raise ValueError("经典版与当前角色或版本不匹配")
     if movie:
         if os.name == "nt":
             raise ValueError("此版本的 Windows 播放器不支持视频角色包")
@@ -435,7 +459,7 @@ def profile_folder(profile, role, legacy_role="cartethyia"):
 
 
 def remote_index():
-    with urlopen(Request(INDEX,headers={"User-Agent":"CodexPetPlus/0.4.0"}),timeout=20) as response:
+    with urlopen(Request(INDEX,headers={"User-Agent":"CodexPetPlus/0.4.2"}),timeout=20) as response:
         data = json.loads(response.read(256*1024))
     return data["characters"]
 
@@ -443,7 +467,7 @@ def remote_index():
 def update(role, apply):
     role_id(role)
     marker = base_path(role)/"use-classic"
-    if marker.is_file() and (bundled().parent/"legacy-pets"/role/META).is_file():
+    if marker.is_file() and (classic_root(role, latest_root(role))/META).is_file():
         raise ValueError("当前为经典版，请先在角色库切回新版，再检查更新")
     entry = next((m for m in remote_index() if m["id"] == role),None)
     if not entry:
@@ -459,11 +483,21 @@ def update(role, apply):
         return dict(current=current,available=v,updated=False)
     with tempfile.TemporaryDirectory() as td:
         p = Path(td)/"update.petpack"
-        with urlopen(Request(expected,headers={"User-Agent":"CodexPetPlus/0.4.0"}),timeout=60) as src,p.open("wb") as dst:
+        with urlopen(Request(expected,headers={"User-Agent":"CodexPetPlus/0.4.2"}),timeout=60) as src,p.open("wb") as dst:
+            progress = os.getenv("PET_PLUS_PROGRESS") == "1"
+            size = getattr(src, "headers", {}).get("Content-Length", "")
+            total = int(size) if size.isdecimal() else 0
+            tick = 0
             while chunk := src.read(1024*1024):
                 if dst.tell()+len(chunk)>MAX_BYTES:
                     raise ValueError("下载超过角色包大小限制")
                 dst.write(chunk)
+                if progress and dst.tell() >= tick:
+                    size = f" / {total/1048576:.0f}" if total else ""
+                    print(f"PROGRESS 已下载 {dst.tell()/1048576:.0f}{size} MiB", flush=True)
+                    tick = dst.tell() + 2*1024*1024
+        if progress:
+            print("PROGRESS 正在核对校验值和角色文件…", flush=True)
         if digest(p)!=entry["sha256"]:
             raise ValueError("下载的角色包校验失败")
         install(p,entry)

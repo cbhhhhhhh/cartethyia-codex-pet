@@ -1,0 +1,36 @@
+[
+  {
+    "action" : "安静呼吸",
+    "frame" : 0,
+    "loop" : false,
+    "seconds" : 0.012685291701927781
+  },
+  {
+    "duringFrame" : 0,
+    "request" : "双手祈愿",
+    "seconds" : 1.0088132915552706
+  },
+  {
+    "action" : "双手祈愿",
+    "frame" : 0,
+    "loop" : false,
+    "seconds" : 1.1164518750738353
+  },
+  {
+    "duringFrame" : 79,
+    "request" : "掰开热面包",
+    "seconds" : 4.4300332916900516
+  },
+  {
+    "action" : "掰开热面包",
+    "frame" : 0,
+    "loop" : false,
+    "seconds" : 7.1772804583888501
+  },
+  {
+    "action" : "安静呼吸",
+    "frame" : 0,
+    "loop" : false,
+    "seconds" : 13.057255499996245
+  }
+]

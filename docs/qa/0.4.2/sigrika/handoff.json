@@ -1,0 +1,36 @@
+[
+  {
+    "action" : "安静呼吸",
+    "frame" : 0,
+    "loop" : false,
+    "seconds" : 0.012590083293616772
+  },
+  {
+    "duringFrame" : 0,
+    "request" : "画一枚金色符印",
+    "seconds" : 1.0098801250569522
+  },
+  {
+    "action" : "画一枚金色符印",
+    "frame" : 0,
+    "loop" : false,
+    "seconds" : 1.116474375128746
+  },
+  {
+    "duringFrame" : 62,
+    "request" : "盖上一枚木章",
+    "seconds" : 3.7085750834085047
+  },
+  {
+    "action" : "盖上一枚木章",
+    "frame" : 0,
+    "loop" : false,
+    "seconds" : 5.2926997917238623
+  },
+  {
+    "action" : "安静呼吸",
+    "frame" : 0,
+    "loop" : false,
+    "seconds" : 11.185739625012502
+  }
+]

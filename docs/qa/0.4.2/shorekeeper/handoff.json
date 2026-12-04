@@ -1,0 +1,36 @@
+[
+  {
+    "action" : "安静呼吸",
+    "frame" : 0,
+    "loop" : false,
+    "seconds" : 0.012126124929636717
+  },
+  {
+    "duringFrame" : 0,
+    "request" : "弹一段轻柔的小夜曲",
+    "seconds" : 1.0093119582161307
+  },
+  {
+    "action" : "弹一段轻柔的小夜曲",
+    "frame" : 0,
+    "loop" : false,
+    "seconds" : 1.1164865416940302
+  },
+  {
+    "duringFrame" : 79,
+    "request" : "让蓝蝶停在指尖",
+    "seconds" : 4.4283440832514316
+  },
+  {
+    "action" : "让蓝蝶停在指尖",
+    "frame" : 0,
+    "loop" : false,
+    "seconds" : 7.1773969165515155
+  },
+  {
+    "action" : "安静呼吸",
+    "frame" : 0,
+    "loop" : false,
+    "seconds" : 13.76545162498951
+  }
+]

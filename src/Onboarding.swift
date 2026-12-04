@@ -24,8 +24,10 @@ struct Onboarding:View {
     VStack(alignment:.leading,spacing:16) {
       if form.step==1 {
       Text("让谁来陪你工作？").font(.title.bold())
+      Text("卡提随应用安装。进入角色库可按需下载其他六位伙伴。").font(.callout)
+      ScrollView(.horizontal,showsIndicators:false) {
       HStack(spacing:12){
-        ForEach(["cartethyia","lily"],id:\.self){id in
+        ForEach(host.s.packList,id:\.self){id in
           let info=CharacterInfo.read(id)
           Button {form.role=id} label:{
             HStack{
@@ -38,6 +40,7 @@ struct Onboarding:View {
           }.accessibilityLabel("选择"+info.name)
         }
       }
+      }.frame(height:68)
       Picker("摆放位置",selection:$form.placement){
         Text("桌面").tag("desktop");Text("Codex 窗口").tag("codex");Text("两处显示").tag("both");Text("暂时隐藏").tag("off")
       }

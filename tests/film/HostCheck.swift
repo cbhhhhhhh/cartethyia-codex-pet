@@ -27,12 +27,13 @@ func hostCheck(_ out:URL) throws {
   let app=NSApplication.shared
   app.setActivationPolicy(.accessory)
   let h=Host()
+  h.s.config.select(roleID)
   h.s.config.randomActions=false;h.s.config.muted=true;h.s.config.notifications=false
   h.sprite.host=h;h.overlay.contentView=h.sprite
   h.overlay.level = .floating;h.overlay.isOpaque=false;h.overlay.backgroundColor = .clear
   h.overlay.setFrame(CGRect(x:90,y:120,width:208,height:208),display:true)
   h.overlay.orderFrontRegardless()
-  require(h.sprite.load("cartethyia"),"load movie role")
+  require(h.sprite.load(roleID),"load movie role")
   guard let player=h.sprite.film,let policy=h.sprite.behavior else {fatalError("missing movie behavior")}
   player.setVisible(true)
   var results=[String:Bool]()
@@ -58,20 +59,32 @@ func hostCheck(_ out:URL) throws {
   check("show posters",items.count==library.clips.values.filter{$0.system != true}.count && items.allSatisfy{$0.image != nil})
   check("retired mapping fallback",h.sprite.effectiveMapping("clip:已下架",state:"working")==standardMap["working"])
   for i in 0..<16 {
-    player.look(i);wait("gaze "+String(i)){player.looking==i}
+    let angle=Double(i)*Double.pi/8
+    let box=h.overlay.frame
+    h.sprite.look(toward:CGPoint(x:box.midX+sin(angle)*box.width,y:box.midY+cos(angle)*box.width))
+    wait("gaze "+String(i)){player.looking==i}
+    if let clip=player.pose.flatMap({library.clips[$0.request.key]}),let range=clip.film?.sustain {
+      wait("animated gaze "+String(i)){player.stillLook==nil && frame()>=range[0] && frame()<range[1]}
+      capture(h.overlay,out.appendingPathComponent("gaze-\(i).png"))
+      if i==0 {
+        let before=player.segmentID
+        wait("gaze loops in place"){player.segmentID>before && player.looking==i}
+      }
+    }
   }
   capture(h.overlay,out.appendingPathComponent("gaze.png"))
-  player.look(nil)
-  check("manual violin",h.performClip(violin,speak:false))
-  wait("violin in progress"){id()=="violin" && frame()>=35}
+  // A queued pointer change must yield to a direct request.
+  player.look(3)
+  check("manual featured",h.performClip(featured,speak:false))
+  wait("featured in progress"){player.pose?.request.key==featured && frame()>=35}
   h.s.config.placement="both"
   h.applyPlacement(mode:"both",codex:CGRect(x:330,y:300,width:700,height:500),fullscreen:false)
   run(0.25)
   capture(h.overlay,out.appendingPathComponent("desktop.png"))
   capture(h.windowPet,out.appendingPathComponent("attached.png"))
-  _=h.performClip(key("bow"),speak:false)
-  _=h.performClip(key("spin"),speak:false)
-  wait("newest request wins after recovery"){id()=="spin" && frame()>4}
+  _=h.performClip(followup,speak:false)
+  _=h.performClip(finalShow,speak:false)
+  wait("newest request wins after recovery"){player.pose?.request.key==finalShow && frame()>4}
   check("recent menu",h.petMenu().item(withTitle:"点播动作")?.submenu?.item(withTitle:"最近点播") != nil)
   wait("manual returns to idle"){id()=="idle" && h.sprite.activeClip==nil}
   h.applyPlacement(mode:"desktop",codex:nil,fullscreen:false)
@@ -111,13 +124,13 @@ func hostCheck(_ out:URL) throws {
   h.impact(1600)
   wait("impact"){id()=="bump" && frame()>5}
   h.s.config.fullResolution=true
-  _=h.performClip(violin,speak:false)
-  wait("full resolution enabled"){id()=="violin" && frame()>24 && player.playingMaster}
+  _=h.performClip(featured,speak:false)
+  wait("full resolution enabled"){player.pose?.request.key==featured && frame()>24 && player.playingMaster}
   capture(h.overlay,out.appendingPathComponent("master.png"))
   h.overlay.orderOut(nil);h.timers(false)
   check("hidden stops decoding",!player.active)
-  check("legacy role loads",h.sprite.load("lily") && h.sprite.motionBook != nil && h.sprite.film==nil)
-  check("movie reload",h.sprite.load("cartethyia") && h.sprite.film != nil)
+  check("legacy role loads",h.sprite.load("classic-sample") && h.sprite.motionBook != nil && h.sprite.film==nil)
+  check("movie reload",h.sprite.load(roleID) && h.sprite.film != nil)
   let data=try JSONSerialization.data(withJSONObject:results,options:[.prettyPrinted,.sortedKeys])
   try data.write(to:out.appendingPathComponent("host.json"))
   print("native interactions",results.count)

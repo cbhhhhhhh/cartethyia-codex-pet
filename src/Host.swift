@@ -93,6 +93,9 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
       s.config.select(s.profile)
     }
     s.config.migrateWords()
+    let installed=s.packList
+    let restore=s.config.recoverMissingPack(installed:installed,catalog:CharacterInfo.catalog.map(\.id))
+    if let pending=s.config.pendingPackRestore {libraryControls.selected=pending}
     overlay.title = s.character.nameEN + " Companion"
     overlay.isOpaque = false
     overlay.backgroundColor = .clear
@@ -161,7 +164,9 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
       forName: NSApplication.didChangeScreenParametersNotification, object: nil, queue: .main
     ) { [weak self] _ in self?.settle() }
     // Finder/Launchpad opens the controls even on a cold launch. Auxiliary profiles start quietly.
-    if s.profile=="main" && !setupComplete {showWizard()} else if CommandLine.arguments.count == 1 { settings() }
+    if s.profile=="main" && !setupComplete {showWizard()}
+    else if restore {openLibrary()}
+    else if CommandLine.arguments.count == 1 {settings()}
   }
   func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows: Bool) -> Bool {
     if setupComplete {settings()} else {showWizard()}
@@ -191,7 +196,7 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
         let current=film?.pose?.request
         let action = current.map { "clip:" + $0.key } ?? self.sprite.activeClip.map { "clip:" + $0.key } ?? names[self.sprite.row]
         let stamp = film?.stamp ?? self.sprite.motionBook?.plan?.wallStartMilliseconds ?? self.sprite.activeClip?.wallStartMilliseconds ?? 0
-        let gaze = film == nil ? self.sprite.motionGaze ?? -1 : film?.looking ?? -1
+        let gaze = film == nil ? self.sprite.motionGaze ?? -1 : film?.stillLook ?? -1
         let pending=film?.time.wanted.key ?? ""
         let identity=action+"|"+String(gaze)+"|"+pending+"|"+String(film?.resting ?? false)
         if pose != self.lastStagePose || identity != self.lastStageAction || stamp != self.lastStageClipStart {

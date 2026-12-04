@@ -1,0 +1,36 @@
+[
+  {
+    "action" : "发梢随呼吸",
+    "frame" : 0,
+    "loop" : false,
+    "seconds" : 0.012383416760712862
+  },
+  {
+    "duringFrame" : 0,
+    "request" : "拉一段小提琴",
+    "seconds" : 1.0095144999213517
+  },
+  {
+    "action" : "拉一段小提琴",
+    "frame" : 0,
+    "loop" : false,
+    "seconds" : 1.1162258749827743
+  },
+  {
+    "duringFrame" : 83,
+    "request" : "写下旅途一笔",
+    "seconds" : 4.5972512499429286
+  },
+  {
+    "action" : "写下旅途一笔",
+    "frame" : 0,
+    "loop" : false,
+    "seconds" : 8.9409172916784883
+  },
+  {
+    "action" : "发梢随呼吸",
+    "frame" : 0,
+    "loop" : false,
+    "seconds" : 17.664732833392918
+  }
+]

@@ -1,10 +1,20 @@
 # Character packs · 角色包
 
+## 七位角色 · macOS 0.4.2
+
+Mac 随附卡提 2.1.0。莉莉、弗洛洛、菲比、达妮娅、守岸人和西格莉卡均为 2.0.0，可在角色库下载或导入。每个包包含新版及经典版。切换只改变播放素材，角色 ID 和用户数据保持不变。旧版单独安装的角色保留到用户主动更新。
+
+The [0.4.2 catalog](../characters/index-042.json) pins all seven independent releases. Each pack contains a complete animation set and an offline `classic/` edition. Only Cartethyia ships in the DMG. Lily users upgrading from a bundled copy can restore their selection by downloading or importing her pack. Keep earlier catalogs unchanged for clients that use older players.
+
+Each new edition has 35 body films including 12 selectable performances, plus 16 animated gaze films. In a film entry, `gazeIndex` runs clockwise from 0 at the top. `sustain` uses an exclusive end. Each optional `gazeJoins` row specifies an outgoing frame, a neighboring direction and a matching incoming frame. Fall back to the recorded exit when no match applies. Older movies can use static gaze sprites. Desktop, web and portable tracks share frame indices.
+
+[Production and rebuild instructions](../scripts/film/README.md) · [Release records, cut lists and designs](../characters/film/editions/) · [Upgrade and rollback](INSTALL-macOS.md)
+
 ## Cartethyia 2.0.0 · macOS 0.4.0
 
-Mac 安装包已内置这一版。打开角色库，选择卡提即可查看全部影片、导出透明原片或切换经典动画。切换版本沿用本机角色 ID，保留对话、人设和动作映射。较早客户端与尚未适配的 Windows 继续使用原目录。手动导入前请确认播放器支持该包。
+0.4.0 的 Mac 安装包内置卡提 2.0.0。打开角色库，选择卡提即可查看全部影片、导出透明原片或切换经典动画。切换版本沿用本机角色 ID，保留对话、人设和动作映射。较早客户端与尚未适配的 Windows 继续使用原目录。手动导入前请确认播放器支持该包。
 
-The new Mac app reads `characters/index-film.json`. Earlier clients continue to read `characters/index.json`. Keep the two catalogs separate when publishing. Match the version, release tag, archive filename, byte digest and embedded manifest. In a source checkout, place the verified archive under `dist/characters` to build offline with an already cached Python runtime. Otherwise the build fetches the pinned archive on demand.
+The 0.4.0 Mac app reads `characters/index-film.json`. Earlier clients continue to read `characters/index.json`. Keep the two catalogs separate when publishing. Match the version, release tag, archive filename, byte digest and embedded manifest. In a source checkout, place the verified archive under `dist/characters` to build offline with an already cached Python runtime. Otherwise the build fetches the pinned archive on demand.
 
 | 文件 | 用途 |
 | --- | --- |

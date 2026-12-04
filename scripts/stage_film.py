@@ -13,7 +13,7 @@ import characters
 
 
 def stage(destination):
-    index = json.loads((ROOT/"characters/index-film.json").read_text(encoding="utf-8"))
+    index = json.loads((ROOT/"characters/index-042.json").read_text(encoding="utf-8"))
     item = next(x for x in index["characters"] if x["id"] == "cartethyia")
     v = item["version"]
     characters.version(v)

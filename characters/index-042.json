@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "characters": [
+    {
+      "id": "cartethyia",
+      "version": "2.1.0",
+      "sha256": "b35ac8f21bd3b1d484ec9d71b6c74072c6404e079f865a0c39603aede95e0336",
+      "name": "卡提希娅",
+      "bytes": 806849225,
+      "url": "https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-cartethyia-v2.1.0/cartethyia-2.1.0.petpack"
+    },
+    {
+      "id": "lily",
+      "version": "2.0.0",
+      "sha256": "4b09c39a377eda0222040432d038dd9112f3f4b2ec5811ed5e975d2a6fe7484b",
+      "name": "莉莉",
+      "bytes": 1015674875,
+      "url": "https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-lily-v2.0.0/lily-2.0.0.petpack"
+    },
+    {
+      "id": "phrolova",
+      "version": "2.0.0",
+      "sha256": "121105a6b3a934c8b13b1d8db1239e3e67ee0e6309616aca771ca15525182c01",
+      "name": "弗洛洛",
+      "bytes": 1014497601,
+      "url": "https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-phrolova-v2.0.0/phrolova-2.0.0.petpack"
+    },
+    {
+      "id": "phoebe",
+      "version": "2.0.0",
+      "sha256": "4e29797e9478c6556c72c748f4d731b07eae00fcab2e34a7316969d257cf7e6a",
+      "name": "菲比",
+      "bytes": 948795681,
+      "url": "https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-phoebe-v2.0.0/phoebe-2.0.0.petpack"
+    },
+    {
+      "id": "denia",
+      "version": "2.0.0",
+      "sha256": "2391a9108623850372017689c93b449038189bbc8ed6d429db0a14eb392c90d8",
+      "name": "达妮娅",
+      "bytes": 1048192281,
+      "url": "https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-denia-v2.0.0/denia-2.0.0.petpack"
+    },
+    {
+      "id": "shorekeeper",
+      "version": "2.0.0",
+      "sha256": "86eeec9dfa86ae37059a7726f60b3d187e6dddd84d0ba101042eb97be41dc4a5",
+      "name": "守岸人",
+      "bytes": 771399634,
+      "url": "https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-shorekeeper-v2.0.0/shorekeeper-2.0.0.petpack"
+    },
+    {
+      "id": "sigrika",
+      "version": "2.0.0",
+      "sha256": "c41381df6ea0c8fc27993b9197efe05a7a38894b51f251c088f29dc0f9126fb0",
+      "name": "西格莉卡",
+      "bytes": 1088368218,
+      "url": "https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-sigrika-v2.0.0/sigrika-2.0.0.petpack"
+    }
+  ]
+}

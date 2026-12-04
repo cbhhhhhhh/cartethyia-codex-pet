@@ -1,0 +1,36 @@
+[
+  {
+    "action" : "安静呼吸",
+    "frame" : 0,
+    "loop" : false,
+    "seconds" : 0.014024875126779079
+  },
+  {
+    "duringFrame" : 0,
+    "request" : "指挥一小节",
+    "seconds" : 1.0096122499089688
+  },
+  {
+    "action" : "指挥一小节",
+    "frame" : 0,
+    "loop" : false,
+    "seconds" : 1.1161751667968929
+  },
+  {
+    "duringFrame" : 79,
+    "request" : "拉一段大提琴",
+    "seconds" : 4.4287970834411681
+  },
+  {
+    "action" : "拉一段大提琴",
+    "frame" : 0,
+    "loop" : false,
+    "seconds" : 7.1774254166521132
+  },
+  {
+    "action" : "安静呼吸",
+    "frame" : 0,
+    "loop" : false,
+    "seconds" : 18.360777749912813
+  }
+]

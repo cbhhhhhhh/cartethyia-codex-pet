@@ -7,13 +7,14 @@ func travelCheck(_ destination:URL) throws {
   app.setActivationPolicy(.accessory)
   let h=Host(),w=h.overlay
   let area=NSScreen.main!.visibleFrame
+  h.s.config.select(roleID)
   h.s.config.placement="desktop";h.s.config.lockScreen=true
   h.s.config.muted=true;h.s.config.randomActions=false;h.s.config.snap=false
   w.contentView=h.sprite;h.sprite.host=h
   w.isOpaque=false;w.backgroundColor = .clear;w.ignoresMouseEvents=true
   w.setFrame(CGRect(x:area.midX-60,y:area.midY,width:130,height:130),display:true)
   w.orderFrontRegardless()
-  require(h.sprite.load("cartethyia"),"load for travel")
+  require(h.sprite.load(roleID),"load for travel")
   let player=h.sprite.film!
   player.setVisible(true)
   var results=[String:Double]()
@@ -30,7 +31,7 @@ func travelCheck(_ destination:URL) throws {
   let mid=CGPoint(x:area.midX-60,y:area.midY)
   h.place(mid);h.settle();run(0.35)
   require(abs(w.frame.minY-mid.y)<1,"parked in midair")
-  for (name,expected,sign) in [("walk","walk",1.0),("walk","walkleft",-1.0),("car","carleft",-1.0),("runleft","run",1.0)] {
+  for (name,expected,sign) in [("walk","walk",1.0),("walk","walkleft",-1.0),(chaseID,chaseID+"left",-1.0),("runleft","run",1.0)] {
     h.place(CGPoint(x:sign>0 ? area.minX+4 : area.maxX-w.frame.width-4,y:mid.y))
     let origin=w.frame.minX
     require(h.performClip(key(name),speak:false),"request travel")

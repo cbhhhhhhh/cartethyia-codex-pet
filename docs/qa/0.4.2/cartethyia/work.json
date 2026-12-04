@@ -1,0 +1,64 @@
+[
+  {
+    "action" : "发梢随呼吸",
+    "frame" : 0,
+    "loop" : false,
+    "seconds" : 0.012041749898344278
+  },
+  {
+    "duringFrame" : 0,
+    "request" : "working",
+    "seconds" : 1.0095909165684134
+  },
+  {
+    "action" : "认真敲动按键",
+    "frame" : 0,
+    "loop" : false,
+    "seconds" : 1.1163799166679382
+  },
+  {
+    "action" : "认真敲动按键",
+    "frame" : 144,
+    "loop" : true,
+    "seconds" : 10.852642166661099
+  },
+  {
+    "duringFrame" : 144,
+    "request" : "waiting-for-approval",
+    "seconds" : 10.852642166661099
+  },
+  {
+    "action" : "等你点头",
+    "frame" : 0,
+    "loop" : false,
+    "seconds" : 12.757937625050545
+  },
+  {
+    "action" : "等你点头",
+    "frame" : 89,
+    "loop" : true,
+    "seconds" : 20.197042166721076
+  },
+  {
+    "duringFrame" : 89,
+    "request" : "success",
+    "seconds" : 20.197042166721076
+  },
+  {
+    "action" : "见到你开心一跳",
+    "frame" : 0,
+    "loop" : false,
+    "seconds" : 22.441643374972045
+  },
+  {
+    "duringFrame" : 12,
+    "request" : "idle",
+    "seconds" : 22.958027166547254
+  },
+  {
+    "action" : "发梢随呼吸",
+    "frame" : 0,
+    "loop" : false,
+    "seconds" : 27.624810375040397
+  }
+]

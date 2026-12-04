@@ -93,7 +93,7 @@ extension Sprite {
       dist > f.width * 0.52 && dist < f.height * 2.6
       ? (Int((atan2(dx, dy) * 8 / Double.pi).rounded()) + 16) % 16 : nil
     if let film {
-      if next != motionGaze {film.look(next);motionGaze=next}
+      film.look(next);motionGaze=next
       return
     }
     if let book=motionBook,next != motionGaze,host.uptime-lastMotionLook>0.14 {

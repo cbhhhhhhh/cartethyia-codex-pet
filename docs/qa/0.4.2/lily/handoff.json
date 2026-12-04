@@ -1,0 +1,36 @@
+[
+  {
+    "action" : "安静呼吸",
+    "frame" : 0,
+    "loop" : false,
+    "seconds" : 0.0128583749756217
+  },
+  {
+    "duringFrame" : 0,
+    "request" : "闻一闻调好的花香",
+    "seconds" : 1.0092282914556563
+  },
+  {
+    "action" : "闻一闻调好的花香",
+    "frame" : 0,
+    "loop" : false,
+    "seconds" : 1.1168735832907259
+  },
+  {
+    "duringFrame" : 70,
+    "request" : "低头闻百合",
+    "seconds" : 4.0456776665523648
+  },
+  {
+    "action" : "低头闻百合",
+    "frame" : 0,
+    "loop" : false,
+    "seconds" : 6.5168971666134894
+  },
+  {
+    "action" : "安静呼吸",
+    "frame" : 0,
+    "loop" : false,
+    "seconds" : 12.409242708235979
+  }
+]

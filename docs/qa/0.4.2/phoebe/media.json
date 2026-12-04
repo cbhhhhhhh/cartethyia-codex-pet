@@ -1,0 +1,1124 @@
+{
+  "id": "phoebe",
+  "version": "2.0.0",
+  "classic": "1.1.1",
+  "frames": 7411,
+  "films": 51,
+  "shows": 12,
+  "gaze": 16,
+  "graphs": 123,
+  "neighboringLinks": 11,
+  "files": {
+    "phoebe-2.0.0.petpack": {
+      "bytes": 948795681,
+      "sha256": "4e29797e9478c6556c72c748f4d731b07eae00fcab2e34a7316969d257cf7e6a"
+    },
+    "phoebe-2.0.0-production.zip": {
+      "bytes": 325443090,
+      "sha256": "2cfb5e0f488ff6919e972b0c54b7519ace39f971adac6b44ac91cd84c8f5e7fd"
+    },
+    "phoebe-2.0.0-portable-2k.zip": {
+      "bytes": 928981975,
+      "sha256": "d2dcb905cb899541da9030f54ba57811d8dbad7f75002c40645e3e7fc2ce2c78"
+    },
+    "phoebe-2.0.0-preview.mp4": {
+      "bytes": 483109371,
+      "sha256": "a71871c9aa48b9088904232d192ce61adf7e65d8ef786b9278cd487667ee55e2"
+    }
+  },
+  "clips": {
+    "prayer": {
+      "title": "双手祈愿",
+      "frames": 158,
+      "duplicateFrames": [],
+      "bodyBox": [
+        121,
+        76,
+        509,
+        542
+      ],
+      "footRange": [
+        541,
+        542
+      ],
+      "sourceEdgeContact": [],
+      "end": 0.9791,
+      "maxExit": 1.2159,
+      "peak": 90,
+      "step": 3.9455,
+      "digest": "79fc0679c7d93e701d5850ccc83f40ac64dcf027ac54009e9239299e3a7b451a"
+    },
+    "bun": {
+      "title": "掰开热面包",
+      "frames": 141,
+      "duplicateFrames": [],
+      "bodyBox": [
+        121,
+        93,
+        513,
+        593
+      ],
+      "footRange": [
+        541,
+        593
+      ],
+      "sourceEdgeContact": [],
+      "end": 0.9592,
+      "maxExit": 2.7714,
+      "peak": 10,
+      "step": 3.6469,
+      "digest": "f321c7189356e0cb522a4f2c57f42eccab88cf3d60edd5327ba1bf52411408c0"
+    },
+    "bell": {
+      "title": "摇响小金铃",
+      "frames": 141,
+      "duplicateFrames": [],
+      "bodyBox": [
+        121,
+        95,
+        515,
+        542
+      ],
+      "footRange": [
+        542,
+        542
+      ],
+      "sourceEdgeContact": [],
+      "end": 1.0857,
+      "maxExit": 1.0857,
+      "peak": 98,
+      "step": 4.8822,
+      "digest": "c45e3218d0b1ec09f5fb8ff672e65a5ea4062e8352832b088db990a37a0c794b"
+    },
+    "feather": {
+      "title": "接住一片羽毛",
+      "frames": 158,
+      "duplicateFrames": [],
+      "bodyBox": [
+        81,
+        84,
+        521,
+        542
+      ],
+      "footRange": [
+        541,
+        542
+      ],
+      "sourceEdgeContact": [],
+      "end": 1.09,
+      "maxExit": 1.09,
+      "peak": 122,
+      "step": 3.4146,
+      "digest": "584ab0de39b6501b7cee18381abffdd0041b99be52c25307a3d1c982ae577378"
+    },
+    "umbrella": {
+      "title": "撑开小阳伞",
+      "frames": 141,
+      "duplicateFrames": [],
+      "bodyBox": [
+        40,
+        88,
+        536,
+        542
+      ],
+      "footRange": [
+        541,
+        542
+      ],
+      "sourceEdgeContact": [],
+      "end": 1.0559,
+      "maxExit": 2.8193,
+      "peak": 100,
+      "step": 5.0145,
+      "digest": "1c83d237131c3a9f75f101edfef3fb995fa06235cb5142c9ebbdc1fd92db0556"
+    },
+    "biscuits": {
+      "title": "打开饼干罐",
+      "frames": 158,
+      "duplicateFrames": [],
+      "bodyBox": [
+        118,
+        74,
+        507,
+        542
+      ],
+      "footRange": [
+        541,
+        542
+      ],
+      "sourceEdgeContact": [],
+      "end": 1.105,
+      "maxExit": 1.105,
+      "peak": 126,
+      "step": 5.367,
+      "digest": "1ab163de001865ae1aa76b30cb4f33d638acdcba38a9e0e395bbc9aead69acee"
+    },
+    "map": {
+      "title": "展开旅行地图",
+      "frames": 158,
+      "duplicateFrames": [],
+      "bodyBox": [
+        122,
+        75,
+        512,
+        542
+      ],
+      "footRange": [
+        541,
+        542
+      ],
+      "sourceEdgeContact": [],
+      "end": 1.0753,
+      "maxExit": 2.8141,
+      "peak": 94,
+      "step": 5.7865,
+      "digest": "80211b02fc588a86b7d5f38bed5337a010b676e0d200209de9ebd070e13e627f"
+    },
+    "hat": {
+      "title": "帽子差点飞走",
+      "frames": 158,
+      "duplicateFrames": [],
+      "bodyBox": [
+        120,
+        93,
+        522,
+        542
+      ],
+      "footRange": [
+        542,
+        542
+      ],
+      "sourceEdgeContact": [],
+      "end": 0.9459,
+      "maxExit": 1.7409,
+      "peak": 50,
+      "step": 7.6384,
+      "digest": "c166310f7c9056f1acc76dd7349b05ea4ab0e4cc6e37aab36c56bfea413d23ea"
+    },
+    "light": {
+      "title": "托起一束暖光",
+      "frames": 158,
+      "duplicateFrames": [],
+      "bodyBox": [
+        128,
+        47,
+        505,
+        542
+      ],
+      "footRange": [
+        542,
+        542
+      ],
+      "sourceEdgeContact": [],
+      "end": 0.9968,
+      "maxExit": 0.9968,
+      "peak": 68,
+      "step": 2.8035,
+      "digest": "41f32cce65672380bdc70c2756105ebfeb3d9518a7604fa8f638e42d6da4a611"
+    },
+    "post": {
+      "title": "递给你一张明信片",
+      "frames": 158,
+      "duplicateFrames": [],
+      "bodyBox": [
+        122,
+        83,
+        518,
+        542
+      ],
+      "footRange": [
+        541,
+        542
+      ],
+      "sourceEdgeContact": [],
+      "end": 1.0624,
+      "maxExit": 3.3168,
+      "peak": 22,
+      "step": 6.5296,
+      "digest": "e760222ea2efde3010504f384edccf35e4173db946818507608e460a8e9611d6"
+    },
+    "skip": {
+      "title": "踮脚转个圈",
+      "frames": 158,
+      "duplicateFrames": [],
+      "bodyBox": [
+        92,
+        73,
+        555,
+        543
+      ],
+      "footRange": [
+        540,
+        543
+      ],
+      "sourceEdgeContact": [],
+      "end": 1.0426,
+      "maxExit": 1.0426,
+      "peak": 114,
+      "step": 14.4471,
+      "digest": "a741b2fcde833a273cf3e436ff2af017cc068d1789a7dcda5fcd2461e6dd04ea"
+    },
+    "chase": {
+      "title": "陪小白雀蹦跑",
+      "frames": 175,
+      "duplicateFrames": [],
+      "bodyBox": [
+        61,
+        76,
+        510,
+        547
+      ],
+      "footRange": [
+        531,
+        547
+      ],
+      "sourceEdgeContact": [],
+      "end": 1.1181,
+      "maxExit": 1.1181,
+      "peak": 90,
+      "step": 12.2721,
+      "digest": "7cc2c6d5a148caaab3d5f2772334d46da847621c3b6a9a6c14a36444d76e055c"
+    },
+    "idle": {
+      "title": "安静呼吸",
+      "frames": 141,
+      "duplicateFrames": [],
+      "bodyBox": [
+        124,
+        86,
+        505,
+        542
+      ],
+      "footRange": [
+        542,
+        542
+      ],
+      "sourceEdgeContact": [],
+      "end": 0.9955,
+      "maxExit": 2.7279,
+      "peak": 48,
+      "step": 1.9874,
+      "digest": "8656a3c590d3b208e499226ed3904633012f93e7e06e3d0cfb5e85e81bdba270"
+    },
+    "tidy": {
+      "title": "整理一下衣饰",
+      "frames": 141,
+      "duplicateFrames": [],
+      "bodyBox": [
+        121,
+        96,
+        516,
+        542
+      ],
+      "footRange": [
+        541,
+        542
+      ],
+      "sourceEdgeContact": [],
+      "end": 0.9796,
+      "maxExit": 1.4187,
+      "peak": 22,
+      "step": 6.8213,
+      "digest": "077af3fed3ca9bec18a8537fc906f90f5b7be34f61922315d02e6d2e74d0d2ef"
+    },
+    "look": {
+      "title": "听见一点动静",
+      "frames": 124,
+      "duplicateFrames": [],
+      "bodyBox": [
+        105,
+        91,
+        520,
+        542
+      ],
+      "footRange": [
+        542,
+        542
+      ],
+      "sourceEdgeContact": [],
+      "end": 1.1867,
+      "maxExit": 1.1867,
+      "peak": 34,
+      "step": 4.346,
+      "digest": "e2b31bd6f3c89c39e037e1101ea94d4700fb96677c25b88eacd3420fe9b33272"
+    },
+    "stretch": {
+      "title": "舒展一下肩膀",
+      "frames": 141,
+      "duplicateFrames": [],
+      "bodyBox": [
+        124,
+        87,
+        511,
+        542
+      ],
+      "footRange": [
+        542,
+        542
+      ],
+      "sourceEdgeContact": [],
+      "end": 1.0637,
+      "maxExit": 1.0637,
+      "peak": 22,
+      "step": 4.2554,
+      "digest": "766068111587556b4957d193851a5d994612f11df5afd77cd262ff1763411e48"
+    },
+    "think": {
+      "title": "想一想",
+      "frames": 230,
+      "duplicateFrames": [],
+      "bodyBox": [
+        118,
+        91,
+        493,
+        545
+      ],
+      "footRange": [
+        541,
+        545
+      ],
+      "sourceEdgeContact": [],
+      "loop": 1.1779,
+      "end": 1.0736,
+      "maxExit": 3.169,
+      "peak": 14,
+      "step": 4.7631,
+      "digest": "57d158bce424b5a2030900c27b1918550aaf13632913a95555258e82cbcf5be7"
+    },
+    "work": {
+      "title": "专心忙一会儿",
+      "frames": 264,
+      "duplicateFrames": [],
+      "bodyBox": [
+        126,
+        82,
+        500,
+        546
+      ],
+      "footRange": [
+        541,
+        546
+      ],
+      "sourceEdgeContact": [],
+      "loop": 1.472,
+      "end": 0.9518,
+      "maxExit": 2.9093,
+      "peak": 14,
+      "step": 4.9094,
+      "digest": "1826665bf9bb88cb31aaf2c3331a8f4a1414bb94715e7444eeb0199bb2ad9d70"
+    },
+    "wait": {
+      "title": "等你拿主意",
+      "frames": 230,
+      "duplicateFrames": [],
+      "bodyBox": [
+        118,
+        85,
+        516,
+        542
+      ],
+      "footRange": [
+        542,
+        542
+      ],
+      "sourceEdgeContact": [],
+      "loop": 1.3844,
+      "end": 1.0196,
+      "maxExit": 3.0438,
+      "peak": 34,
+      "step": 4.576,
+      "digest": "4a574d3d56159f0d3c17d33309fb9a74ef68d59303805f987456f9742de64791"
+    },
+    "review": {
+      "title": "仔细核对一遍",
+      "frames": 230,
+      "duplicateFrames": [],
+      "bodyBox": [
+        122,
+        72,
+        515,
+        542
+      ],
+      "footRange": [
+        542,
+        542
+      ],
+      "sourceEdgeContact": [],
+      "loop": 1.6163,
+      "end": 0.941,
+      "maxExit": 3.1355,
+      "peak": 190,
+      "step": 3.6041,
+      "digest": "82f8dab04861f0add01495bef8928606d1337d5afe5ecf6499f2a50475f778df"
+    },
+    "success": {
+      "title": "顺利做完啦",
+      "frames": 124,
+      "duplicateFrames": [],
+      "bodyBox": [
+        119,
+        79,
+        523,
+        543
+      ],
+      "footRange": [
+        535,
+        543
+      ],
+      "sourceEdgeContact": [],
+      "end": 1.0716,
+      "maxExit": 2.462,
+      "peak": 10,
+      "step": 11.1643,
+      "digest": "ac62578a16cd8651b5eddb738acc5dbd130c2533c48fe8a043c2e3ef71647655"
+    },
+    "error": {
+      "title": "没关系，再试一次",
+      "frames": 141,
+      "duplicateFrames": [],
+      "bodyBox": [
+        122,
+        75,
+        525,
+        542
+      ],
+      "footRange": [
+        541,
+        542
+      ],
+      "sourceEdgeContact": [],
+      "end": 1.0106,
+      "maxExit": 2.1341,
+      "peak": 18,
+      "step": 8.4593,
+      "digest": "66041c5a97c9a5070d57fda8170a62a9ae403f1437c9aa5536e54c9599d35616"
+    },
+    "tap": {
+      "title": "向你挥挥手",
+      "frames": 107,
+      "duplicateFrames": [],
+      "bodyBox": [
+        117,
+        88,
+        518,
+        543
+      ],
+      "footRange": [
+        541,
+        543
+      ],
+      "sourceEdgeContact": [],
+      "end": 1.013,
+      "maxExit": 3.0027,
+      "peak": 14,
+      "step": 4.221,
+      "digest": "11329af09bcfc37c0f6d9e759188e23467704b09fd4fbaa7e4aba0bb81eb7061"
+    },
+    "listen": {
+      "title": "听你慢慢说",
+      "frames": 141,
+      "duplicateFrames": [],
+      "bodyBox": [
+        125,
+        90,
+        502,
+        542
+      ],
+      "footRange": [
+        542,
+        542
+      ],
+      "sourceEdgeContact": [],
+      "end": 1.1833,
+      "maxExit": 2.8286,
+      "peak": 22,
+      "step": 3.2069,
+      "digest": "511cdfdd0d0b9e822ab6f97ad595e5aa40aacfd2f01b5fd74def1f4e472d1e73"
+    },
+    "talk": {
+      "title": "说两句悄悄话",
+      "frames": 141,
+      "duplicateFrames": [],
+      "bodyBox": [
+        117,
+        85,
+        517,
+        542
+      ],
+      "footRange": [
+        542,
+        542
+      ],
+      "sourceEdgeContact": [],
+      "end": 1.1169,
+      "maxExit": 1.1169,
+      "peak": 74,
+      "step": 5.7928,
+      "digest": "51fb3f4bbe756af361e7fdd292da5200cfdbe6c7518250bf070c9ee9adc18b57"
+    },
+    "held": {
+      "title": "被轻轻拎起",
+      "frames": 196,
+      "duplicateFrames": [],
+      "bodyBox": [
+        125,
+        51,
+        512,
+        543
+      ],
+      "footRange": [
+        499,
+        543
+      ],
+      "sourceEdgeContact": [],
+      "loop": 2.8457,
+      "end": 1.0757,
+      "maxExit": 1.4119,
+      "peak": 172,
+      "step": 13.4898,
+      "digest": "94bce57fa0b5e707b443189ad3706bda54d444a9cd328df294256e48ee8483b1"
+    },
+    "land": {
+      "title": "轻巧落稳",
+      "frames": 73,
+      "duplicateFrames": [],
+      "bodyBox": [
+        125,
+        89,
+        506,
+        543
+      ],
+      "footRange": [
+        542,
+        543
+      ],
+      "sourceEdgeContact": [],
+      "end": 1.0663,
+      "maxExit": 2.5304,
+      "peak": 36,
+      "step": 5.7248,
+      "digest": "d37055470e33c29d743045127b679edfff7d295e85314d5063cc8dc1f6720eec"
+    },
+    "bump": {
+      "title": "哎呀，碰了一下",
+      "frames": 90,
+      "duplicateFrames": [],
+      "bodyBox": [
+        117,
+        93,
+        522,
+        542
+      ],
+      "footRange": [
+        542,
+        542
+      ],
+      "sourceEdgeContact": [],
+      "end": 0.9942,
+      "maxExit": 3.0712,
+      "peak": 26,
+      "step": 6.9001,
+      "digest": "f0966d16da713585d0597d3b257a9891e68aeadfa6227f6bfa556dadf1a99762"
+    },
+    "turn": {
+      "title": "转身看看",
+      "frames": 124,
+      "duplicateFrames": [],
+      "bodyBox": [
+        126,
+        86,
+        516,
+        543
+      ],
+      "footRange": [
+        540,
+        543
+      ],
+      "sourceEdgeContact": [],
+      "end": 1.023,
+      "maxExit": 2.0823,
+      "peak": 48,
+      "step": 7.3613,
+      "digest": "7c3946116a131abe14e8ed4893062eabe87bd9d889127f167363ff55b6099434"
+    },
+    "nap": {
+      "title": "打盹与醒来",
+      "frames": 158,
+      "duplicateFrames": [],
+      "bodyBox": [
+        116,
+        79,
+        513,
+        542
+      ],
+      "footRange": [
+        541,
+        542
+      ],
+      "sourceEdgeContact": [],
+      "loop": 1.5072,
+      "end": 0.9153,
+      "maxExit": 2.0687,
+      "peak": 15,
+      "step": 3.9799,
+      "digest": "219b91224581b111c23292572900367cb02891b29b3ff152fed622cdd386df97"
+    },
+    "walk": {
+      "title": "向右散步",
+      "frames": 141,
+      "duplicateFrames": [],
+      "bodyBox": [
+        90,
+        91,
+        497,
+        546
+      ],
+      "footRange": [
+        540,
+        546
+      ],
+      "sourceEdgeContact": [],
+      "end": 1.1075,
+      "maxExit": 2.5813,
+      "peak": 12,
+      "step": 7.9166,
+      "digest": "ca9262ba63b559d186193c3a8aad51de403ead073ddefb8c80c45b3466e488c6"
+    },
+    "walkleft": {
+      "title": "向左散步",
+      "frames": 141,
+      "duplicateFrames": [],
+      "bodyBox": [
+        130,
+        84,
+        515,
+        543
+      ],
+      "footRange": [
+        540,
+        543
+      ],
+      "sourceEdgeContact": [],
+      "end": 1.2551,
+      "maxExit": 1.727,
+      "peak": 130,
+      "step": 7.8291,
+      "digest": "81e7748b43e6aee4a26a21cdb7b479b2583a48527ae176468263e860bca91585"
+    },
+    "run": {
+      "title": "向右小跑",
+      "frames": 124,
+      "duplicateFrames": [],
+      "bodyBox": [
+        90,
+        71,
+        494,
+        546
+      ],
+      "footRange": [
+        530,
+        546
+      ],
+      "sourceEdgeContact": [],
+      "end": 1.1648,
+      "maxExit": 2.0071,
+      "peak": 110,
+      "step": 10.879,
+      "digest": "ab94e977ed4215fcf7b6a33de967fc0cff563c620a6d8149207d6a3b111477a2"
+    },
+    "runleft": {
+      "title": "向左小跑",
+      "frames": 124,
+      "duplicateFrames": [],
+      "bodyBox": [
+        130,
+        85,
+        538,
+        544
+      ],
+      "footRange": [
+        521,
+        544
+      ],
+      "sourceEdgeContact": [],
+      "end": 0.9999,
+      "maxExit": 0.9999,
+      "peak": 76,
+      "step": 13.1393,
+      "digest": "c064de54776607d9efaea7d6f383efda993a197b00a9b491418aa836ba032326"
+    },
+    "chaseleft": {
+      "title": "向左陪小白雀蹦跑",
+      "frames": 175,
+      "duplicateFrames": [],
+      "bodyBox": [
+        70,
+        74,
+        590,
+        545
+      ],
+      "footRange": [
+        524,
+        545
+      ],
+      "sourceEdgeContact": [],
+      "end": 1.0068,
+      "maxExit": 1.0068,
+      "peak": 88,
+      "step": 14.6087,
+      "digest": "af9de66181d1e409be33b93fdaf530af750cc6b1be4a878690020baf53a157aa"
+    },
+    "gaze00": {
+      "title": "注视正上方",
+      "frames": 128,
+      "duplicateFrames": [],
+      "bodyBox": [
+        130,
+        89,
+        509,
+        542
+      ],
+      "footRange": [
+        541,
+        542
+      ],
+      "sourceEdgeContact": [],
+      "loop": 1.0724,
+      "end": 1.2757,
+      "maxExit": 2.7184,
+      "peak": 10,
+      "step": 3.0869,
+      "digest": "4eadadcb894a0636ee403bea9afc2e86d5dbce606587d96b4ce95648b35d7821"
+    },
+    "gaze01": {
+      "title": "注视上方略偏右",
+      "frames": 128,
+      "duplicateFrames": [],
+      "bodyBox": [
+        126,
+        84,
+        490,
+        543
+      ],
+      "footRange": [
+        542,
+        543
+      ],
+      "sourceEdgeContact": [],
+      "loop": 1.0031,
+      "end": 1.1812,
+      "maxExit": 2.8662,
+      "peak": 10,
+      "step": 2.7385,
+      "digest": "65d053791e2eeedc1da50aaf914af1652962315338314507b7dbb31c72ed79eb"
+    },
+    "gaze02": {
+      "title": "注视右上方四十五度",
+      "frames": 128,
+      "duplicateFrames": [],
+      "bodyBox": [
+        117,
+        83,
+        495,
+        543
+      ],
+      "footRange": [
+        542,
+        543
+      ],
+      "sourceEdgeContact": [],
+      "loop": 1.2646,
+      "end": 1.4513,
+      "maxExit": 2.5027,
+      "peak": 10,
+      "step": 3.9696,
+      "digest": "4692f97402524dda07d96ed8b02fbfd42a2c6d2d5384d1ae15ea8af3e0cf3e33"
+    },
+    "gaze03": {
+      "title": "注视右边略偏上",
+      "frames": 128,
+      "duplicateFrames": [],
+      "bodyBox": [
+        118,
+        95,
+        490,
+        543
+      ],
+      "footRange": [
+        542,
+        543
+      ],
+      "sourceEdgeContact": [],
+      "loop": 1.337,
+      "end": 1.2801,
+      "maxExit": 3.2458,
+      "peak": 10,
+      "step": 4.231,
+      "digest": "840b6d97aadab9ce3572ea82253bf1b2da6c74dbcaa3c3bce68272f812b379a6"
+    },
+    "gaze04": {
+      "title": "注视正右方",
+      "frames": 128,
+      "duplicateFrames": [],
+      "bodyBox": [
+        109,
+        88,
+        490,
+        542
+      ],
+      "footRange": [
+        542,
+        542
+      ],
+      "sourceEdgeContact": [],
+      "loop": 1.1075,
+      "end": 1.3732,
+      "maxExit": 2.5545,
+      "peak": 10,
+      "step": 4.498,
+      "digest": "d244968224f9fbfb1f31782252f157450cd4d5703aa281374c14bc67352171a3"
+    },
+    "gaze05": {
+      "title": "注视右边略偏下",
+      "frames": 128,
+      "duplicateFrames": [],
+      "bodyBox": [
+        120,
+        89,
+        498,
+        542
+      ],
+      "footRange": [
+        541,
+        542
+      ],
+      "sourceEdgeContact": [],
+      "loop": 1.2914,
+      "end": 1.4593,
+      "maxExit": 2.5176,
+      "peak": 10,
+      "step": 4.015,
+      "digest": "4353ed78bff8e01d06f941bd87f68daacd9e9997d5b73f2a740dbc9e6437b9e9"
+    },
+    "gaze06": {
+      "title": "注视右下方四十五度",
+      "frames": 128,
+      "duplicateFrames": [],
+      "bodyBox": [
+        109,
+        92,
+        516,
+        543
+      ],
+      "footRange": [
+        542,
+        543
+      ],
+      "sourceEdgeContact": [],
+      "loop": 1.5816,
+      "end": 1.2695,
+      "maxExit": 3.0858,
+      "peak": 118,
+      "step": 6.1376,
+      "digest": "6d9f87033542f7ec0181c22a76690f3695c73570948dfc4886156a8ec1880950"
+    },
+    "gaze07": {
+      "title": "注视下方略偏右",
+      "frames": 128,
+      "duplicateFrames": [],
+      "bodyBox": [
+        109,
+        85,
+        505,
+        542
+      ],
+      "footRange": [
+        542,
+        542
+      ],
+      "sourceEdgeContact": [],
+      "loop": 1.2899,
+      "end": 1.4832,
+      "maxExit": 2.5237,
+      "peak": 122,
+      "step": 5.0295,
+      "digest": "1b04ac5bafe32ec8cca483a859cd1b9cbf452f6c18e902264d9e7f2f4161471c"
+    },
+    "gaze08": {
+      "title": "注视正下方",
+      "frames": 128,
+      "duplicateFrames": [],
+      "bodyBox": [
+        127,
+        85,
+        504,
+        542
+      ],
+      "footRange": [
+        542,
+        542
+      ],
+      "sourceEdgeContact": [],
+      "loop": 0.9648,
+      "end": 1.1577,
+      "maxExit": 2.5631,
+      "peak": 114,
+      "step": 5.7917,
+      "digest": "dbbd36970bace5358c6a63f7d124120687305c61ac4358238fcb499035ab8ef1"
+    },
+    "gaze09": {
+      "title": "注视下方略偏左",
+      "frames": 128,
+      "duplicateFrames": [],
+      "bodyBox": [
+        131,
+        92,
+        513,
+        546
+      ],
+      "footRange": [
+        542,
+        546
+      ],
+      "sourceEdgeContact": [],
+      "loop": 0.9351,
+      "end": 1.1065,
+      "maxExit": 2.5379,
+      "peak": 10,
+      "step": 4.4595,
+      "digest": "b643516c640f529caae18c75b221234763d723c3477d73bca5395337b374eedf"
+    },
+    "gaze10": {
+      "title": "注视左下方四十五度",
+      "frames": 128,
+      "duplicateFrames": [],
+      "bodyBox": [
+        122,
+        78,
+        517,
+        542
+      ],
+      "footRange": [
+        541,
+        542
+      ],
+      "sourceEdgeContact": [],
+      "loop": 1.3298,
+      "end": 1.2886,
+      "maxExit": 2.7343,
+      "peak": 8,
+      "step": 4.9731,
+      "digest": "1b9b60c2d5e3c0b2ff7f13595b9794005457343e819864994e6221528f59d283"
+    },
+    "gaze11": {
+      "title": "注视左边略偏下",
+      "frames": 128,
+      "duplicateFrames": [],
+      "bodyBox": [
+        130,
+        95,
+        509,
+        545
+      ],
+      "footRange": [
+        541,
+        545
+      ],
+      "sourceEdgeContact": [],
+      "loop": 1.0308,
+      "end": 1.1672,
+      "maxExit": 3.193,
+      "peak": 10,
+      "step": 4.1413,
+      "digest": "d3638fb453750302d8a380d164d59f8cb3ebd2df5eed82690a7fe6605052f82a"
+    },
+    "gaze12": {
+      "title": "注视正左方",
+      "frames": 128,
+      "duplicateFrames": [],
+      "bodyBox": [
+        131,
+        96,
+        527,
+        544
+      ],
+      "footRange": [
+        541,
+        544
+      ],
+      "sourceEdgeContact": [],
+      "loop": 0.9463,
+      "end": 1.0758,
+      "maxExit": 2.6694,
+      "peak": 12,
+      "step": 2.9414,
+      "digest": "6f025068ba2d54ec3060f39df94250537cf0d191b8f7d64bbd2adf927a0b70ee"
+    },
+    "gaze13": {
+      "title": "注视左边略偏上",
+      "frames": 128,
+      "duplicateFrames": [],
+      "bodyBox": [
+        130,
+        91,
+        527,
+        543
+      ],
+      "footRange": [
+        542,
+        543
+      ],
+      "sourceEdgeContact": [],
+      "loop": 0.9768,
+      "end": 1.2329,
+      "maxExit": 2.4512,
+      "peak": 8,
+      "step": 3.395,
+      "digest": "b9f933843cdcf86f4d4ff7c6cef33ac75bbc47affe63f89394e77319d8e58861"
+    },
+    "gaze14": {
+      "title": "注视左上方四十五度",
+      "frames": 128,
+      "duplicateFrames": [],
+      "bodyBox": [
+        131,
+        89,
+        531,
+        542
+      ],
+      "footRange": [
+        541,
+        542
+      ],
+      "sourceEdgeContact": [],
+      "loop": 1.2564,
+      "end": 1.0803,
+      "maxExit": 3.1522,
+      "peak": 114,
+      "step": 3.8969,
+      "digest": "ef7b1d023967d59a12321031a51f4a4aebe3a77ec9940efdad48a7ca8c525af5"
+    },
+    "gaze15": {
+      "title": "注视上方略偏左",
+      "frames": 128,
+      "duplicateFrames": [],
+      "bodyBox": [
+        127,
+        89,
+        503,
+        542
+      ],
+      "footRange": [
+        542,
+        542
+      ],
+      "sourceEdgeContact": [],
+      "loop": 1.2186,
+      "end": 1.2071,
+      "maxExit": 3.2914,
+      "peak": 10,
+      "step": 2.3182,
+      "digest": "d650874719a5848320c4e2fc31dfc77e6dd7285672dfe2d82f6d47465de4a8d5"
+    }
+  }
+}

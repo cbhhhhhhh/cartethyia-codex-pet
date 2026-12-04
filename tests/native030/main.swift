@@ -25,15 +25,11 @@ func wait(_ message:String,seconds:Double = 18,_ predicate:()->Bool){
   while Date() < deadline {if predicate(){check(true,message);return};spin(0.05)}
   check(false,message)
 }
+// Capture only our test window. NSView snapshots omit the player layer
+// and can leave dark text on a transparent background.
 func capture(_ window:NSWindow?,_ name:String) {
-  guard let view=window?.contentView,let rep=view.bitmapImageRepForCachingDisplay(in:view.bounds) else{return}
-  view.cacheDisplay(in:view.bounds,to:rep)
-  try? rep.representation(using:.png,properties:[:])?.write(to:evidence.appendingPathComponent(name))
-}
-// Capture only the isolated library. The movie is in an AVPlayerLayer,
- // which NSView.cacheDisplay cannot include.
-func captureLibrary() {
-  guard let w=host.libraryWindow else{return}
+  guard let w=window else{fatalError("Missing test window " + name)}
+  let file=evidence.appendingPathComponent(name)
   var finished=false
   Task { @MainActor in
     defer {finished=true}
@@ -43,10 +39,10 @@ func captureLibrary() {
       cfg.width=Int(w.frame.width)*2;cfg.height=Int(w.frame.height)*2
       cfg.showsCursor=false;cfg.ignoreShadowsSingleWindow=true;cfg.includeChildWindows=false
       let img=try await SCScreenshotManager.captureImage(contentFilter:SCContentFilter(desktopIndependentWindow:own),configuration:cfg)
-      try NSBitmapImageRep(cgImage:img).representation(using:.png,properties:[:])!.write(to:evidence.appendingPathComponent("movie-library.png"))
+      try NSBitmapImageRep(cgImage:img).representation(using:.png,properties:[:])!.write(to:file)
     } catch {print(error)}
   }
-  wait("capture movie library"){finished && FileManager.default.fileExists(atPath:evidence.appendingPathComponent("movie-library.png").path)}
+  wait("capture "+name){finished && FileManager.default.fileExists(atPath:file.path)}
 }
 host.applicationDidFinishLaunching(Notification(name:NSApplication.didFinishLaunchingNotification))
 wait("welcome visible"){host.wizardWindow?.isVisible==true}
@@ -69,18 +65,42 @@ host.settingsWindow?.orderOut(nil)
 host.openLibrary()
 wait("character library visible"){host.libraryWindow?.isVisible==true}
 let catalogIDs=Set(CharacterInfo.catalog.map{$0.id})
-check(catalogIDs==Set(["phrolova","phoebe","denia","shorekeeper","sigrika"]),"five offline catalog entries")
-check(host.s.packList.filter{catalogIDs.contains($0)}.isEmpty,"fresh DMG contains only the two bundled characters")
+check(catalogIDs==Set(["lily","phrolova","phoebe","denia","shorekeeper","sigrika"]),"six offline catalog entries")
+check(host.s.packList.filter{catalogIDs.contains($0)}.isEmpty,"fresh DMG contains only Cartethyia")
 host.libraryControls.selected="phrolova"
 spin(0.35)
 capture(host.libraryWindow,"download-library.png")
+let publicDownloads = env["PET_PLUS_QA_PUBLIC_DOWNLOADS"] == "1"
+func install(_ info:CharacterInfo) {
+  let library=CharacterLibrary(state:host.s,host:host,controls:host.libraryControls)
+  if publicDownloads {
+    library.manage("download",info.id)
+  } else {
+    let folder=env["PET_PLUS_STAGED_PACKS"] ?? FileManager.default.currentDirectoryPath+"/dist/characters"
+    let pack=URL(fileURLWithPath:folder).appendingPathComponent(info.id+"-"+info.version+".petpack")
+    library.manage("import",pack.path)
+  }
+  wait(info.id+" installed through the native library",seconds:600){!host.libraryControls.busy && host.s.packList.contains(info.id)}
+}
+// Simulate the saved selection on an offline upgrade. The separate DMG
+// upgrade test covers recovery from a real 0.4.0 configuration on disk.
+host.s.config.pendingPackRestore="lily"
+host.libraryControls.selected="lily"
+spin(0.35)
+capture(host.libraryWindow,"restore-library.png")
+install(CharacterInfo.catalog.first{$0.id=="lily"}!)
+wait("library resumes Lily immediately after import or download"){
+  host.s.config.pendingPackRestore==nil && host.currentPack=="lily" && host.s.pictures.count==10
+}
+host.chooseCharacter("cartethyia")
+wait("Cartethyia remains available after restoring Lily"){host.currentPack=="cartethyia" && host.s.pairs.first?.user=="old-cart"}
 host.libraryControls.selected="lily"
 spin(0.45)
 capture(host.libraryWindow,"library.png")
 let before=host.s.config.pack, token=host.roleToken, prev=host.sprite.activeClip?.key
 let preview=Sprite(frame:NSRect(x:0,y:0,width:156,height:169))
-check(preview.load("lily") && preview.playClip("轻闻指间的百合",loop:true),"Lily preview decodes real action")
-check((preview.motionBook?.plan?.first.count ?? 0)>=100 && before==host.s.config.pack && token==host.roleToken && host.sprite.activeClip?.key==prev,"preview leaves displayed character alone")
+check(preview.load("lily") && preview.playClip("低头闻百合",loop:true),"Lily preview decodes real action")
+check(preview.film != nil && before==host.s.config.pack && token==host.roleToken && host.sprite.activeClip?.key==prev,"preview leaves displayed character alone")
 host.chooseCharacter("lily")
 wait("library switch selects Lily and loads ten pictures"){host.currentPack=="lily" && host.s.pictures.count==10}
 check(host.s.pairs.isEmpty && host.s.config.persona.contains("调香师"),"Lily begins with her own persona and empty memory")
@@ -99,17 +119,20 @@ check(persisted.persona=="旧档专属人设" && persisted.rounds==10,"independe
 for id in ["cartethyia","lily"] {
   host.chooseCharacter(id)
   wait(id+" chosen"){host.currentPack==id && host.s.pictures.count==10}
+  let savedUser=host.s.pairs.first?.user, savedPersona=host.s.config.persona
   let movie=host.sprite.film != nil
+  check(movie,id+" movie edition loaded")
   let library=CharacterLibrary(state:host.s,host:host,controls:host.libraryControls)
   if movie {
     host.libraryControls.selected=id
-    host.libraryControls.action="拉一段小提琴"
-    check(host.sprite.clipLibrary?.clips.count==35 && host.sprite.gazeImages.count==16,"film inventory")
+
+    host.libraryControls.action=id=="cartethyia" ? "拉一段小提琴" : "低头闻百合"
+    check(host.sprite.clipLibrary?.clips.count==51 && host.sprite.gazeImages.count==16,"film inventory")
     check(host.sprite.clipLibrary?.clips.values.filter{$0.system != true}.count==12,"curated on-demand repertoire")
-    spin(3.3);captureLibrary()
+    spin(3.3);capture(host.libraryWindow,id=="lily" ? "movie-library.png" : "cartethyia-library.png")
     library.manage("classic",id)
     wait("classic edition live switch"){!host.libraryControls.busy && host.sprite.motionBook != nil && host.sprite.film==nil}
-    wait("classic keeps chat and persona"){host.s.pairs.first?.user=="old-cart" && host.s.config.persona=="旧档专属人设"}
+    wait("classic keeps chat and persona"){host.s.pairs.first?.user==savedUser && host.s.config.persona==savedPersona}
   }
   let files=host.sprite.clipLibrary?.clips.keys.sorted() ?? []
   check(files.count==109 && host.sprite.gazeImages.count==16 && host.sprite.frames.count==9,id+" base, gaze, and action counts")
@@ -130,26 +153,22 @@ for id in ["cartethyia","lily"] {
   if movie {
     library.manage("latest",id)
     wait("return to movie edition"){!host.libraryControls.busy && host.sprite.film != nil}
-    wait("movie edition restores same history"){host.s.pairs.first?.user=="old-cart" && host.s.config.persona=="旧档专属人设" && host.s.pictures.count==10}
+    wait("movie edition restores same history"){host.s.pairs.first?.user==savedUser && host.s.config.persona==savedPersona && host.s.pictures.count==10}
   }
 }
-let publicDownloads = env["PET_PLUS_QA_PUBLIC_DOWNLOADS"] == "1"
-if publicDownloads || env["PET_PLUS_STAGED_PACKS"] != nil {
+do {
   let library=CharacterLibrary(state:host.s,host:host,controls:host.libraryControls)
-  for info in CharacterInfo.catalog {
-    if publicDownloads {
-      library.manage("download",info.id)
-      wait(info.id+" downloaded through the native library",seconds:120){!host.libraryControls.busy && host.s.packList.contains(info.id)}
-    } else if let folder=env["PET_PLUS_STAGED_PACKS"] {
-      let pack=URL(fileURLWithPath:folder).appendingPathComponent(info.id+"-"+info.version+".petpack")
-      library.manage("import",pack.path)
-      wait(info.id+" imported through the native library"){!host.libraryControls.busy && host.s.packList.contains(info.id)}
-    }
+  for info in CharacterInfo.catalog where info.id != "lily" {
+    install(info)
     let previous=host.s.config.pack
     check(previous != info.id,info.id+" installed without replacing active character")
     host.chooseCharacter(info.id)
     wait(info.id+" selected with twelve local illustrations"){host.currentPack==info.id && host.s.pictures.count==12}
     check(host.s.config.persona==info.persona && host.s.pairs.isEmpty && host.s.roleFolder.lastPathComponent==info.id,info.id+" isolated persona and history")
+    check(host.sprite.film != nil && host.sprite.clipLibrary?.clips.count==51,info.id+" full movie edition")
+    check(host.sprite.clipLibrary?.clips.values.compactMap{$0.film?.gazeIndex}.sorted()==Array(0..<16),info.id+" animated gaze")
+    library.manage("classic",info.id)
+    wait(info.id+" classic edition"){!host.libraryControls.busy && host.sprite.motionBook != nil}
     let actions=host.sprite.clipLibrary?.clips.keys.sorted() ?? []
     check(actions.count==96 && host.sprite.frames.count==9 && host.sprite.gazeImages.count==16,info.id+" native inventory")
     var rendered=0
@@ -165,6 +184,8 @@ if publicDownloads || env["PET_PLUS_STAGED_PACKS"] != nil {
     }
     check(rendered==actions.count,info.id+" every point-play action decodes and comes to rest")
     check(recoverable==actions.count,info.id+" every action retains full-resolution painted layers across three sample times")
+    library.manage("latest",info.id)
+    wait(info.id+" movie edition restored"){!host.libraryControls.busy && host.sprite.film != nil}
     if publicDownloads {
       library.manage("check",info.id)
       wait(info.id+" public update check finished",seconds:45){!host.libraryControls.busy}

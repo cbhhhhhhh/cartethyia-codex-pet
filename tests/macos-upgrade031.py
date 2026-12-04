@@ -76,6 +76,8 @@ if __name__ == "__main__":
     parser.add_argument("old", type=Path)
     parser.add_argument("dmg", type=Path)
     parser.add_argument("report", type=Path)
+    parser.add_argument("--lily-pack", type=Path,
+                        help="Lily archive for the first launch after she becomes optional")
     parser.add_argument("--previous-version", default="0.3.0")
     parser.add_argument("--new-version", default="0.3.1")
     args = parser.parse_args()
@@ -123,25 +125,26 @@ if __name__ == "__main__":
                 },
             ),
         )
-        for role in ("lily", "cartethyia"):
-            put(
-                profile / "characters" / role / "history.json",
-                [dict(user=role, assistant="private " + role)],
-            )
-            put(
-                profile / "characters" / role / "memory.json",
-                [dict(user="test " + role)],
-            )
+        # A saved profile has stable message IDs and a context derived from
+        # its own archive. Use more turns than either limit so losing history
+        # or accidentally reusing the other character's context fails the test.
+        expected = {}
+        for role, limit in (("lily", 7), ("cartethyia", 4)):
+            pairs = [
+                dict(user=f"{role} {i}", assistant=f"private {role} reply {i}", id=f"{role}-{i}")
+                for i in range(11)
+            ]
+            for name, rows in (("history.json", pairs), ("memory.json", pairs[-limit:])):
+                path = Path("characters") / role / name
+                put(profile / path, rows)
+                expected[path] = (profile / path).read_bytes()
         put(support / "onboarding-v3.json", {})
         check(version(args.old) == args.previous_version, "original "+args.previous_version+" bundle")
         copy(args.old, app)
         run(app / "Contents/Resources/configure-app.sh", env=env)
         check(launch(app, env), "original GUI and broker run")
-        expected = {
-            p.relative_to(profile): p.read_bytes()
-            for p in profile.glob("characters/*/*.json")
-            if p.name in ("history.json", "memory.json")
-        }
+        check(all((profile / n).read_bytes() == b for n, b in expected.items()),
+              "original app preserves both archives and their bounded contexts")
         run(
             "hdiutil",
             "attach",
@@ -161,15 +164,12 @@ if __name__ == "__main__":
             )
             run("codesign", "--verify", "--deep", "--strict", source)
             check(True, "DMG signature verification")
-            check(
-                {p.name for p in (resources / "pets").iterdir() if p.is_dir()}
-                == {"cartethyia", "lily"},
-                "only two full packs in DMG",
-            )
-            check(
-                len(read(resources / "character-catalog/roles.json")) == 5,
-                "offline catalog lists five optional downloads",
-            )
+            bundled = {p.name for p in (resources / "pets").iterdir() if p.is_dir()}
+            expect = {"cartethyia"} if args.lily_pack else {"cartethyia", "lily"}
+            check(bundled == expect, "bundled characters match installation layout")
+            cards = {c["id"] for c in read(resources / "character-catalog/roles.json")}
+            check(cards == {"lily", "denia", "phoebe", "phrolova", "sigrika", "shorekeeper"} - expect,
+                  "offline catalog lists all optional downloads")
             for variant, label in [
                 (source, "upgrade"),
                 (args.old, "rollback"),
@@ -179,6 +179,19 @@ if __name__ == "__main__":
                 run(app / "Contents/Resources/configure-app.sh", env=env)
                 check(launch(app, env), label + " GUI and local broker run")
                 cfg = read(profile / "config.json")
+                if label == "upgrade" and args.lily_pack:
+                    check(cfg["pack"] == "cartethyia" and cfg["pendingPackRestore"] == "lily"
+                          and cfg["persona"] == "QA cart persona"
+                          and cfg["rolePreferences"]["lily"]["persona"] == "QA lily persona",
+                          "missing optional Lily preserved during offline first launch")
+                    check(all((profile / n).read_bytes() == b for n, b in expected.items()),
+                          "temporary switch never merges histories")
+                    tools = app / "Contents/Resources"
+                    run(tools / "pet-python", "-B", tools / "characters.py",
+                        "import", args.lily_pack.resolve(), env=env)
+                    check(launch(app, env), "relaunch after importing Lily")
+                    cfg = read(profile / "config.json")
+                    check(not cfg.get("pendingPackRestore"), "restored role clears pending marker")
                 check(
                     cfg["pack"] == "lily"
                     and cfg["persona"] == "QA lily persona"

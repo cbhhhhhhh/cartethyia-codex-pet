@@ -1,0 +1,36 @@
+[
+  {
+    "action" : "安静呼吸",
+    "frame" : 0,
+    "loop" : false,
+    "seconds" : 0.012517958413809538
+  },
+  {
+    "duringFrame" : 0,
+    "request" : "抱抱毛绒熊",
+    "seconds" : 1.0093809582758695
+  },
+  {
+    "action" : "抱抱毛绒熊",
+    "frame" : 0,
+    "loop" : false,
+    "seconds" : 1.1166714583523571
+  },
+  {
+    "duringFrame" : 79,
+    "request" : "打一个大哈欠",
+    "seconds" : 4.4281877500470728
+  },
+  {
+    "action" : "打一个大哈欠",
+    "frame" : 0,
+    "loop" : false,
+    "seconds" : 7.1658466667868197
+  },
+  {
+    "action" : "安静呼吸",
+    "frame" : 0,
+    "loop" : false,
+    "seconds" : 13.765841125044972
+  }
+]

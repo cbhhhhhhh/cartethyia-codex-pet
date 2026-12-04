@@ -9,10 +9,10 @@ mkdir -p "$app"/{MacOS,Resources}
 swiftc -target arm64-apple-macos27.2 -O -swift-version 5 src/*.swift -o "$app/MacOS/Companion"
 swiftc -target arm64-apple-macos27.2 -O scripts/pet-place.swift -o "$app/MacOS/pet-place"
 clang -target arm64-apple-macos27.2 -Os -fobjc-arc -Wno-incompatible-pointer-types -framework Foundation src/hook.m -o "$app/MacOS/pet-hook"
-python3 -B scripts/stage_pet.py "$app/Resources/legacy-pets/cartethyia" cartethyia
-python3 -B scripts/stage_pet.py "$app/Resources/pets/lily" lily
 python3 -B scripts/stage_film.py "$app/Resources/pets/cartethyia"
-cp -R characters/catalog "$app/Resources/character-catalog"
+mkdir "$app/Resources/character-catalog"
+cp characters/catalog/*.webp "$app/Resources/character-catalog/"
+cp characters/film/editions/catalog.json "$app/Resources/character-catalog/roles.json"
 cp art/Cartethyia.icns "$app/Resources/"
 cp LICENSE NOTICE "$app/Resources/"
 source scripts/python-runtime.sh
@@ -29,7 +29,7 @@ cp src/web/{index.html,stage.js,stage.css,phrases.js,motion.js,motion-stage.js,f
 python3 - "$app/Info.plist" <<'PY'
 import plistlib,sys
 with open(sys.argv[1],'wb') as f:
- plistlib.dump(dict(CFBundleIdentifier='local.cartethyia.petplus',CFBundleName='Codex Pet Plus',CFBundleExecutable='Companion',CFBundlePackageType='APPL',CFBundleShortVersionString='0.4.0',CFBundleVersion='14',LSMinimumSystemVersion='27.2',CFBundleInfoDictionaryVersion='6.0',CFBundleDisplayName='Codex Pet Plus',CFBundleIconFile='Cartethyia.icns',CFBundleIconName='Cartethyia',NSMicrophoneUsageDescription='按住话筒时在本机识别语音。',NSSpeechRecognitionUsageDescription='将语音在本机转换为对话草稿。',LSUIElement=True,NSHighResolutionCapable=True),f)
+ plistlib.dump(dict(CFBundleIdentifier='local.cartethyia.petplus',CFBundleName='Codex Pet Plus',CFBundleExecutable='Companion',CFBundlePackageType='APPL',CFBundleShortVersionString='0.4.2',CFBundleVersion='16',LSMinimumSystemVersion='27.2',CFBundleInfoDictionaryVersion='6.0',CFBundleDisplayName='Codex Pet Plus',CFBundleIconFile='Cartethyia.icns',CFBundleIconName='Cartethyia',NSMicrophoneUsageDescription='按住话筒时在本机识别语音。',NSSpeechRecognitionUsageDescription='将语音在本机转换为对话草稿。',LSUIElement=True,NSHighResolutionCapable=True),f)
 PY
 codesign --force --sign - "$stage/Codex Pet Plus.app"
 codesign --verify --deep --strict "$stage/Codex Pet Plus.app"
