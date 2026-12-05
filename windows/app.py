@@ -37,6 +37,7 @@ from pet import FLAGS, Pet, ROWS
 from state import VALID_ID, allow_whisper
 from transport import name, send
 from weather import Weather
+from webstage import WebStage
 
 
 class Hotkeys(QAbstractNativeEventFilter):
@@ -165,6 +166,8 @@ class Companion(QObject):
         self.finished.connect(self.answer)
         self.registrationDone.connect(self.registration_finished)
         self.weatherReady.connect(self.weather_ready)
+        self.web=WebStage(self)
+        self.pet.filmError.connect(lambda message:self.offer("notice",message,2,9))
         self.tick=QTimer(self,interval=2000)
         self.tick.timeout.connect(self.periodic)
         self.tick.start()
@@ -579,7 +582,8 @@ class Companion(QObject):
 
     def perform(self,title,with_cue=True):
         self.pet.play(title)
-        self.interaction.update(clip=title,kind="action")
+        recent=[title]+[k for k in self.interaction.get("recent",[]) if k!=title]
+        self.interaction.update(clip=title,kind="action",recent=recent[:3])
         write(self.role_folder/"interaction.json",self.interaction)
         started=self.pet.started
         def cue():
@@ -597,7 +601,15 @@ class Companion(QObject):
                     self.speak(line)
 
         if with_cue:
-            QTimer.singleShot(660,cue)
+            if self.pet.film:
+                requested=self.pet.film.timeline.wanted.key
+                ident=self.pet.clips[requested]["film"]["id"]
+                def entry(key,n):
+                    if self.pet.started!=started or key==ident and n==0:
+                        self.pet.filmFrame.disconnect(entry)
+                        if self.pet.started==started:QTimer.singleShot(660,cue)
+                self.pet.filmFrame.connect(entry)
+            else:QTimer.singleShot(660,cue)
 
     def cancel_chat(self,visible=True):
         if self.cancel is not None:
@@ -646,35 +658,55 @@ class Companion(QObject):
 
     def fill_menu(self,menu):
         menu.clear()
-        menu.addAction("对话",self.compose)
-        menu.addAction("碎碎念",lambda:self.chat("",None,True,mode="manual"))
-        menu.addAction("角色库…",self.open_library)
-        if self.config["chatSource"]=="off":
-            menu.addAction("选择聊天方式…",lambda:self.open_settings(3))
-        actions=menu.addMenu("点播动作")
-        for r in ROWS:
-            actions.addAction(r,lambda checked=False,r=r:self.pet.play(r))
-        groups={}
-        for key,spec in self.pet.clips.items():
-            group=spec.get("group","角色包")
-            if group not in groups:
-                groups[group]=actions.addMenu(group)
-            groups[group].addAction(key,lambda checked=False,k=key:self.perform(k))
-        pictures = PictureMenu(menu)
-        menu.addMenu(pictures)
-        for pic in gallery(self.role_folder,self.config["pack"]).values():
-            action = pictures.addAction(QIcon(pic["file"]), pic["title"],
-                lambda checked=False,k=pic["id"]:self.chat("",None,True,picture=k))
-            action.setData(pic["file"])
-        for title,fn in [("工作详情",self.work_details),("当前任务用量",self.show_usage),("待办事项",self.todos),("聊天记录",self.history_window),("账户额度",self.show_quota),("设置",self.open_settings)]:
-            menu.addAction(title,fn)
-        if self.config.get("weatherEnabled"):
-            menu.addAction("查询城市天气",self.manual_weather)
-        menu.addAction("新建独立伙伴窗口",self.new_profile)
-        if self.profile=="main": menu.addAction("首次设置…",self.open_wizard)
+        asleep=bool(self.config.get("asleep"))
+        menu.addAction("和"+self.character["shortName"]+"说话" if self.config.get("chat") and self.config["chatSource"]!="off" else "选择聊天方式…",self.compose).setEnabled(not asleep)
+        whisper=menu.addAction("说句碎碎念",lambda:self.chat("",None,True,mode="manual"))
+        try:route(self.config,True);whisper.setEnabled(not asleep)
+        except ValueError:whisper.setEnabled(False)
+        menu.addAction("聊天记录",self.history_window)
         menu.addSeparator()
-        for title,fn in [("叫醒"+self.character["shortName"] if self.config.get("asleep") else "睡觉",self.sleep_toggle),("收起" if self.config.get("placement")!="off" else "唤醒",self.toggle),("取消静音" if self.config["muted"] else "静音",self.mute),("退出",QApplication.quit)]:
-            menu.addAction(title,fn)
+        actions=menu.addMenu("点播动作");actions.setEnabled(not asleep)
+        playable=sorted(k for k,s in self.pet.clips.items() if not s.get("system"))
+        def entry(sub,k):
+            poster=self.pet.clips[k].get("poster")
+            icon=QIcon(str(self.pet.cliproot/poster)) if poster else QIcon()
+            sub.addAction(icon,k,lambda checked=False,key=k:self.perform(key))
+        if playable:
+            actions.addAction("随机表演",lambda:self.perform(random.choice(playable)))
+            recent=[k for k in self.interaction.get("recent",[]) if k in playable][:3]
+            if recent:
+                section=actions.addMenu("最近点播")
+                for k in recent:entry(section,k)
+            actions.addSeparator()
+            groups={}
+            for k in playable:
+                group=self.pet.clips[k].get("group","")
+                if len(playable)>16 and group and group not in groups:groups[group]=actions.addMenu(group)
+                entry(groups.get(group,actions),k)
+            actions.addSeparator();actions.addAction("预览全部动作…",self.open_library)
+        else:
+            for r in ROWS:actions.addAction(r,lambda checked=False,r=r:self.pet.play(r))
+        pictures=PictureMenu(menu);menu.addMenu(pictures)
+        pictures.addAction("可用于对话或碎碎念" if self.config.get("chatImages") or self.config.get("whisperImages") else "手动点选配图").setEnabled(False)
+        for pic in gallery(self.role_folder,self.config["pack"]).values():
+            action=pictures.addAction(QIcon(pic["file"]),pic["title"],lambda checked=False,k=pic["id"]:self.chat("",None,True,picture=k))
+            action.setData(pic["file"])
+        menu.addAction("叫醒"+self.character["shortName"] if asleep else "睡觉",self.sleep_toggle)
+        menu.addAction("角色库…",self.open_library)
+        menu.addSeparator()
+        menu.addAction("待办事项",self.todos).setEnabled(not asleep)
+        work=menu.addMenu("工作信息")
+        for title,fn in (("工作详情",self.work_details),("账户额度",self.show_quota),("当前任务用量",self.show_usage)):
+            work.addAction(title,fn).setEnabled(not asleep)
+        menu.addAction("查询天气",self.manual_weather).setEnabled(not asleep)
+        if getattr(self,"web",None) and self.web.server and self.web.menus:
+            extra=menu.addMenu("更多")
+            for m in self.web.menus:extra.addAction(m["label"],lambda checked=False,i=m["id"]:self.web.server.click(i))
+        menu.addSeparator()
+        menu.addAction("设置…",self.open_settings)
+        if menu is self.traymenu:
+            menu.addSeparator()
+            for title,fn in (("收起" if self.config.get("placement")!="off" else "唤醒",self.toggle),("取消静音" if self.config.get("muted") else "静音",self.mute),("退出",QApplication.quit)):menu.addAction(title,fn)
 
     def jump(self,thread):
         if thread and VALID_ID.fullmatch(thread):
@@ -756,6 +788,7 @@ class Companion(QObject):
         self.pet.last_image=self.pet.fading=self.pet.drawn_key=None
         self.pet.last_random=""
         self.pet.resume(False)
+        if getattr(self,"web",None):self.web.role_changed()
         self.work_key=self.caption_key=None
         self.present_stage(self.work.last)
         self.tray.setToolTip(self.character["name"]+" · "+self.profile)
@@ -801,7 +834,7 @@ class Companion(QObject):
                 import service
                 service.lifecycle()
                 write(DATA/"connection.json",{"ok":True})
-                write(DATA/"onboarding-v3.json",{"version":"0.3.0"})
+                write(DATA/"onboarding-v3.json",{"version":"0.4.2"})
                 self.registrationDone.emit(api)
             except Exception as exc:
                 write(DATA/"connection.json",{"ok":False,"message":str(exc)})
@@ -855,6 +888,11 @@ class Companion(QObject):
             self.work.track_cost=bool(value)
         if key in ("persona","blockedWords","avoidWeather","avoidPlaces") and self.cancel:
             self.cancel_chat()
+        if key in ("fullResolution","size") and self.pet.film:
+            self.pet.film.configure(max(32,round(self.config["size"]*192/208*self.pet.devicePixelRatioF())),self.config.get("fullResolution",False))
+            if key=="fullResolution" and value and not self.pet.film.high:
+                self.open_library()
+                self.library.feedback.setText("当前保持标准画质。点击获取 2K 高清影片，校验成功后自动切换。")
         if key=="size":
             self.pet.set_size(value)
             self.pet.host_rect=self.copy.host_rect=None
@@ -890,6 +928,15 @@ class Companion(QObject):
             self.config.update(x=surface.x(),y=surface.y())
         write(self.cfgfile,self.config)
 
+    def reload_profile(self):
+        values=roles.load_profile(self.cfgfile)
+        self.config.update(values)
+        self.select_role(values["pack"],reload=True)
+        self.apply_placement();self.keys.bind()
+
+    def center_pet(self):
+        area=self.pet.bounds();self.pet.move(area.center()-self.pet.rect().center());self.save_position()
+
     def recover(self):
         if self.config.get("placement")=="off": self.toggle()
         area=self.pet.bounds(QCursor.pos())
@@ -904,6 +951,10 @@ class Companion(QObject):
         self.setting("asleep",sleeping)
         self.cancel_chat(False)
         self.card.close_card()
+        if self.pet.film:
+            self.pet.resume(False)
+            if not sleeping and Rules(self.config).allows("我醒啦。"):self.offer("reply","我醒啦。",2,4)
+            return
         key=self.pet.pick(self.pet.library.get("bedtime" if sleeping else "waking"))
         if key: self.pet.play(key,"bedtime" if sleeping else "waking")
         else: self.pet.resume()
@@ -919,6 +970,9 @@ class Companion(QObject):
     def shutdown(self):
         if getattr(self,"closing",False): return
         self.closing=True
+        self.web.close()
+        if self.pet.film:self.pet.film.close()
+        if self.library:self.library.close()
         self.server.newConnection.disconnect(self.connections)
         for sock in list(self.sockets):
             if isValid(sock):
@@ -951,7 +1005,7 @@ def main():
     sys.excepthook=lambda typ,value,tb:logging.error("GUI exception",exc_info=(typ,value,tb))
     app=QApplication(sys.argv)
     app.setApplicationName("Codex Pet Plus")
-    app.setApplicationVersion("0.3.0")
+    app.setApplicationVersion("0.4.2")
     app.setQuitOnLastWindowClosed(False)
     app.setWindowIcon(QIcon(str(ROOT/"art/cartethyia.ico")))
     font=ROOT/"art/fonts/LXGWWenKai-Regular.ttf"

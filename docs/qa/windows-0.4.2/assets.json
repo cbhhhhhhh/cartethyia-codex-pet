@@ -1,0 +1,83 @@
+{
+  "roles": [
+    {
+      "id": "cartethyia",
+      "version": "2.1.0",
+      "tracks": 51,
+      "selectable": 12,
+      "gaze": 16,
+      "frames": 7972,
+      "petpack": "b35ac8f21bd3b1d484ec9d71b6c74072c6404e079f865a0c39603aede95e0336",
+      "portable": "e7adac34d7b1d70f5a05fef9a868e55a658308a3fd06188ab1a4d2912affcef5",
+      "masterAndPortableVerified": 51
+    },
+    {
+      "id": "lily",
+      "version": "2.0.0",
+      "tracks": 51,
+      "selectable": 12,
+      "gaze": 16,
+      "frames": 7411,
+      "petpack": "4b09c39a377eda0222040432d038dd9112f3f4b2ec5811ed5e975d2a6fe7484b",
+      "portable": "c2c1bb15277bc0c60c90b9536606c96e229cad8243c35e702b7d4204b8b71af6",
+      "masterAndPortableVerified": 51
+    },
+    {
+      "id": "phrolova",
+      "version": "2.0.0",
+      "tracks": 51,
+      "selectable": 12,
+      "gaze": 16,
+      "frames": 7453,
+      "petpack": "121105a6b3a934c8b13b1d8db1239e3e67ee0e6309616aca771ca15525182c01",
+      "portable": "4dcce185be7bf2a833585022888f0a4228ab9cc0c9bece19d2867f5e16b255e5",
+      "masterAndPortableVerified": 51
+    },
+    {
+      "id": "phoebe",
+      "version": "2.0.0",
+      "tracks": 51,
+      "selectable": 12,
+      "gaze": 16,
+      "frames": 7411,
+      "petpack": "4e29797e9478c6556c72c748f4d731b07eae00fcab2e34a7316969d257cf7e6a",
+      "portable": "d2dcb905cb899541da9030f54ba57811d8dbad7f75002c40645e3e7fc2ce2c78",
+      "masterAndPortableVerified": 51
+    },
+    {
+      "id": "denia",
+      "version": "2.0.0",
+      "tracks": 51,
+      "selectable": 12,
+      "gaze": 16,
+      "frames": 7343,
+      "petpack": "2391a9108623850372017689c93b449038189bbc8ed6d429db0a14eb392c90d8",
+      "portable": "0ae2039d0fe5087c2650988bff4f400f35b1d39483ee6327bfcf7c27d7fa48e1",
+      "masterAndPortableVerified": 51
+    },
+    {
+      "id": "shorekeeper",
+      "version": "2.0.0",
+      "tracks": 51,
+      "selectable": 12,
+      "gaze": 16,
+      "frames": 7411,
+      "petpack": "86eeec9dfa86ae37059a7726f60b3d187e6dddd84d0ba101042eb97be41dc4a5",
+      "portable": "2facd9c7279c60d428fbcd216c6811754b73cd88b13cbc0322ada20e23169277",
+      "masterAndPortableVerified": 51
+    },
+    {
+      "id": "sigrika",
+      "version": "2.0.0",
+      "tracks": 51,
+      "selectable": 12,
+      "gaze": 16,
+      "frames": 7398,
+      "petpack": "c41381df6ea0c8fc27993b9197efe05a7a38894b51f251c088f29dc0f9126fb0",
+      "portable": "c9ae74b7167b6167846a78c614c4929de93c67035f649866989f188517dc2c64",
+      "masterAndPortableVerified": 51
+    }
+  ],
+  "tracks": 357,
+  "frames": 52399
+}

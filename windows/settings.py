@@ -41,7 +41,7 @@ class Settings(QDialog):
         self.model_rows = {}
         self.model_sequence = 0
         self.voices_loaded = False
-        for title in ("桌面","运动","聊天","模型","环境","声音与提醒","动作"):
+        for title in ("桌面","运动","聊天","模型","环境","声音与提醒","动作","高级"):
             outer = QWidget()
             self.tabs.addTab(outer, title)
             column = QVBoxLayout(outer)
@@ -78,6 +78,7 @@ class Settings(QDialog):
         self.check("hideFullscreen","其他应用全屏时隐藏桌面桌宠")
         self.number("budgetUsd","每日任务估算警戒线（美元）",0,100000,.1)
         self.form.addRow(self.button("移到鼠标所在屏幕",owner.recover))
+        self.form.addRow(self.button("回到屏幕中间",owner.center_pet),self.button("唤醒或收起桌宠",owner.toggle))
         options = list(dict.fromkeys(("P","K","J",owner.config["shortcut"])))
         self.choice("shortcut","唤醒快捷键",[(f"Ctrl+Alt+{x}",x) for x in options])
         for k,t in (("snap","屏幕边缘吸附"),("automaticQuota","额度跨档时提示"),("trackCost","在回合起止读取账户估算用量"),
@@ -155,6 +156,17 @@ class Settings(QDialog):
             combo.currentIndexChanged.connect(lambda i,k=key,c=combo: owner.mapping(k,c.currentData()) if i>=0 else None)
             self.form.addRow(title, combo)
             self.mapping_fields[key] = combo
+        self.hd_toggle=self.check("fullResolution","桌面始终播放 2K 高清影片")
+        self.hd_note=self.note("高清轨道按需下载。旧映射缺少对应动作时使用状态默认动画，切回经典版保留原选择。")
+        self.form=self.forms["高级"]
+        from PySide6.QtGui import QDesktopServices
+        from PySide6.QtCore import QUrl
+        self.form.addRow(self.button("打开 Codex",lambda:QDesktopServices.openUrl(QUrl("codex://"))))
+        self.form.addRow(self.button("浏览器舞台与本地接口",lambda:owner.web.open()))
+        self.form.addRow(self.button("关闭本地接口并撤销访问",lambda:owner.web.close()))
+        self.form.addRow(self.button("重载配置",owner.reload_profile))
+        self.form.addRow(self.button("重新运行初次向导…",owner.open_wizard))
+        self.form.addRow(self.button("新建独立伙伴窗口",owner.new_profile))
         self.model_result.connect(self.receive_models)
         self.voice_result.connect(self.receive_voices)
         self.tabs.currentChanged.connect(self.open_tab)
@@ -245,6 +257,8 @@ class Settings(QDialog):
 
     def refresh(self, role_changed=False):
         cfg = self.owner.config
+        self.fields["fullResolution"].setVisible(bool(self.owner.pet.film))
+        self.hd_note.setVisible(bool(self.owner.pet.film))
         self.library.setText("角色库 · " + self.owner.character["name"])
         for key,w in self.fields.items():
             value = cfg.get(key)

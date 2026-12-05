@@ -16,9 +16,8 @@ import zipfile
 
 HERE = Path(__file__).resolve().parent
 REPO = "cbhhhhhhh/cartethyia-codex-pet"
-# Old applications keep using the v1 catalog. Windows remains on the
-# compatible track until its player understands the movie manifest.
-CATALOG = "index.json" if os.name == "nt" else "index-042.json"
+# Frozen historical indexes remain available to earlier installed clients.
+CATALOG = "index-042.json"
 INDEX = f"https://raw.githubusercontent.com/{REPO}/main/characters/{CATALOG}"
 ID = re.compile(r"[a-z0-9][a-z0-9_-]{0,63}")
 VERSION = re.compile(r"(?:0|[1-9]\d{0,5})(?:\.(?:0|[1-9]\d{0,5})){2}")
@@ -274,8 +273,6 @@ def validate(path):
                 or version(previous["version"]) >= version(m["version"])):
             raise ValueError("经典版与当前角色或版本不匹配")
     if movie:
-        if os.name == "nt":
-            raise ValueError("此版本的 Windows 播放器不支持视频角色包")
         import film_pack
         required.update(film_pack.validate(path, book))
     elif any(p.suffix in (".mp4", ".mov", ".mask") for p in path.rglob("*")):
@@ -464,7 +461,7 @@ def remote_index():
     return data["characters"]
 
 
-def update(role, apply):
+def update(role, apply, notify=None):
     role_id(role)
     marker = base_path(role)/"use-classic"
     if marker.is_file() and (classic_root(role, latest_root(role))/META).is_file():
@@ -492,10 +489,12 @@ def update(role, apply):
                 if dst.tell()+len(chunk)>MAX_BYTES:
                     raise ValueError("下载超过角色包大小限制")
                 dst.write(chunk)
+                if notify: notify(dst.tell(),total)
                 if progress and dst.tell() >= tick:
                     size = f" / {total/1048576:.0f}" if total else ""
                     print(f"PROGRESS 已下载 {dst.tell()/1048576:.0f}{size} MiB", flush=True)
                     tick = dst.tell() + 2*1024*1024
+        if notify: notify(0,0)
         if progress:
             print("PROGRESS 正在核对校验值和角色文件…", flush=True)
         if digest(p)!=entry["sha256"]:

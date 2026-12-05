@@ -6,11 +6,18 @@ import random
 import time
 from collections import deque
 from pathlib import Path
-from PySide6.QtCore import QPoint, Qt, QTimer, Signal
+from PySide6.QtCore import QPoint, QRect, Qt, QTimer, Signal
 from PySide6.QtGui import QCursor, QGuiApplication, QPainter, QPixmap, QTransform
 from PySide6.QtWidgets import QWidget
 from common import CLIPS, read
 from characters import root as role_root
+from film import Film
+from film_timeline import distance as film_distance
+
+
+def film_rect(widget):
+    side=min(widget.width(),widget.height())
+    return QRect((widget.width()-side)//2,widget.height()-side,side,side)
 
 ROWS = ["idle","running-right","running-left","waving","jumping","failed","waiting","running","review"]
 COUNTS = [6,8,8,4,5,8,6,6,6]
@@ -33,6 +40,9 @@ class MotionSurface(QWidget):
         self.setMouseTracking(True)
         self.config = config
         self.host_rect = None
+        self.click_timer=QTimer(self,singleShot=True)
+        self.click_timer.timeout.connect(self.clicked.emit)
+        self.double_menu=False
         self.samples = deque()
         self.drag = self.travel = self.velocity = None
         self.physics = QTimer(self, interval=16, timerType=Qt.PreciseTimer)
@@ -73,8 +83,10 @@ class MotionSurface(QWidget):
             self.grabMouse()
 
     def mouseDoubleClickEvent(self,event):
+        self.click_timer.stop()
         self.mousePressEvent(event)
         self.reverse = True
+        self.double_menu=True
 
     def mouseMoveEvent(self,event):
         if self.drag is None:
@@ -98,8 +110,14 @@ class MotionSurface(QWidget):
         self.releaseMouse()
         self.drag = None
         if not self.moved:
-            self.clicked.emit()
+            if self.double_menu:
+                self.double_menu=False
+                self.menuAt.emit(event.globalPosition().toPoint())
+            else:
+                from PySide6.QtWidgets import QApplication
+                self.click_timer.start(QApplication.doubleClickInterval())
             return
+        self.double_menu=False
         self.released.emit()
         now = time.monotonic()
         last, end = self.samples[-1]
@@ -127,6 +145,21 @@ class MotionSurface(QWidget):
         self.arena = self.bounds()
         self.last = now
         self.physics.start()
+
+    def nativeEvent(self,event_type,message):
+        import ctypes
+        from ctypes import wintypes
+        msg=wintypes.MSG.from_address(int(message))
+        if msg.message==0x84:
+            film=getattr(self,"film",None) or getattr(getattr(getattr(self,"owner",None),"pet",None),"film",None)
+            if film:
+                pos=wintypes.POINT(ctypes.c_short(msg.lParam&0xffff).value,ctypes.c_short((msg.lParam>>16)&0xffff).value)
+                ctypes.windll.user32.ScreenToClient(msg.hWnd,ctypes.byref(pos))
+                dpr=self.devicePixelRatioF()
+                box=film_rect(self)
+                if not film.hit((pos.x/dpr-box.x())/max(1,box.width()),(pos.y/dpr-box.y())/max(1,box.height())):
+                    return True,-1
+        return super().nativeEvent(event_type,message)
 
     def travel_bounds(self, launch_screen=None):
         if self.host_rect is not None:
@@ -182,6 +215,8 @@ class MotionSurface(QWidget):
 class Pet(MotionSurface):
     painted = Signal(str)
     rendered = Signal(QPixmap)
+    filmError = Signal(str)
+    filmFrame = Signal(str,int)
     def __init__(self, config):
         super().__init__(config)
         self.setWindowTitle("Cartethyia")
@@ -208,9 +243,12 @@ class Pet(MotionSurface):
         self.purpose = self.last_random = ""
         self.stage = "idle"
         self.next_idle = time.monotonic()+2.7
+        self.film=None
+        self.film_travel=self.pending_travel=None
+        self.next_show=0
         self.load_pack()
         self.set_size(config["size"])
-        self.frame = QTimer(self, interval=125)
+        self.frame = QTimer(self, interval=20 if self.film else 125,timerType=Qt.PreciseTimer)
         self.frame.timeout.connect(self.advance)
         self.frame.start()
         self.move(config["x"],config["y"])
@@ -219,6 +257,29 @@ class Pet(MotionSurface):
     def load_pack(self):
         key = self.config["pack"]
         base = role_root(key)
+        if self.film:self.film.close()
+        self.rig=None
+        self.film=None
+        self.film_travel=self.pending_travel=None
+        self.cliproot=base
+        self.library=read(base/"pet-plus.json",{})
+        self.clips=self.library.get("clips",{})
+        self.idle_clips=self.library.get("idle",[])
+        self.behavior=read(base/"behavior.json",{})
+        self.action=self.purpose=""
+        self.travel=None
+        if self.clips and all(v.get("film") and v.get("fps")==24 for v in self.clips.values()):
+            self.film=Film(base,self.library,max(32,round(self.config["size"]*192/208*self.devicePixelRatioF())),self.config.get("fullResolution",False))
+            self.film_error=""
+            self.sheet=QPixmap()
+            self.cached=("",None)
+            self.tiles=None
+            self.tiles_cache={}
+            if self.isVisible():self.film.set_visible(True)
+            return
+        if (base/"motion/rig.json").is_file():
+            from rig import Rig
+            self.rig=Rig(base)
         meta = read(base/"pet.json", {})
         sheet = base/Path(meta.get("spritesheetPath","spritesheet.webp")).name
         self.sheet = QPixmap(str(sheet))
@@ -254,8 +315,16 @@ class Pet(MotionSurface):
         return timeline[int(max(0,elapsed)*spec.get("fps",8)) % len(timeline)]
 
     def image(self):
+        if self.film:return self.film.image
         action = self.action or self.config["mapping"].get(self.stage,"idle")
         action = action.removeprefix("clip:")
+        if self.rig:
+            gaze=-1
+            if self.stage=="idle" and not self.action and not self.config.get("asleep"):
+                offset=QCursor.pos()-self.frameGeometry().center()
+                if self.width()*.52<math.hypot(offset.x(),offset.y())<self.height()*2.6:
+                    gaze=round(math.atan2(offset.x(),-offset.y())*8/math.pi)%16
+            return self.rig.frame(action if action in self.clips else "@"+action,not self.action or self.purpose in ("work","drag","sleep"),self.started,gaze,time.monotonic(),self.size())
         if action in self.clips:
             spec = self.clips[action]
             if self.cached[0] != action:
@@ -315,6 +384,20 @@ class Pet(MotionSurface):
     def idle_step(self):
         if not self.config.get("randomActions") or self.held_surface is not None or self.drag is not None or self.physics.isActive():
             return
+        if self.film:
+            if self.underMouse() or self.film.direction is not None or self.config.get("focus") or self.state!="idle" or self.config.get("asleep"):return
+            roll=random.random()
+            if roll<.60:return
+            if roll<.85:kind,pool="idle",[k for k in self.behavior.get("idle",[])+self.behavior.get("turn",[]) if k!=self.film.timeline.idle.key]
+            elif roll<.95:
+                if time.monotonic()<self.next_show:return
+                kind,pool="action",[k for k,v in self.clips.items() if not v.get("system") and not v["film"].get("travelFrames")]
+                self.next_show=time.monotonic()+180
+            elif self.config.get("roaming"):kind,pool="move",self.behavior.get("moves",[])
+            else:return
+            key=self.pick(pool,self.last_random)
+            if key:self.last_random=key;self.play(key,kind)
+            return
         kind,pool=self.next_pool(random.random(),random.random(),not self.config.get("roaming"))
         if kind=="move" and self.travel_bounds().width()-self.width()<=12:
             kind,pool=self.next_pool(.99,random.random(),True)
@@ -334,6 +417,14 @@ class Pet(MotionSurface):
         self.action=self.purpose=""
         self.travel=None
         self.mirrored=False
+        if self.film:
+            self.film_travel=None
+            if self.config.get("asleep"):self.play(self.film.states.get("sleep",self.film.timeline.idle.key),"sleep")
+            elif self.stage!="idle":self.work_pose(previous)
+            else:self.film.request(self.film.timeline.idle.key,"hold")
+            self.next_idle=time.monotonic()+random.uniform(5,10)
+            self.frame.setInterval(20)
+            self.update();return
         self.frame.setInterval(125)
         if self.config.get("asleep"):
             key=self.pick(self.library.get("sleep"))
@@ -351,15 +442,47 @@ class Pet(MotionSurface):
         mapped=self.config["mapping"].get(self.stage,"idle")
         pool=self.behavior.get("work",{}).get(self.stage,{}).get("clips",[]) if mapped==defaults.get(self.stage) else []
         key=self.pick(pool, previous) or mapped
+        if self.film and key.removeprefix('clip:') not in self.clips and key not in self.film.states:
+            key=self.pick(self.behavior.get('work',{}).get(self.stage,{}).get('clips',[])) or defaults.get(self.stage,'idle')
         self.play(key,"terminal" if self.stage in ("success","error") else "work")
 
     def paintEvent(self, event):
+        if self.film:
+            f=self.film
+            old=f.timeline.shown
+            frame=f.present(time.monotonic())
+            painter=QPainter(self)
+            painter.setRenderHint(QPainter.SmoothPixmapTransform)
+            painter.drawPixmap(film_rect(self),frame)
+            painter.end()
+            self.last_image=frame
+            self.rendered.emit(frame)
+            pos=f.timeline.shown
+            if pos and pos!=old:
+                self.filmFrame.emit(self.clips[pos.request.key]["film"]["id"],pos.frame)
+                if self.pending_travel and self.pending_travel[0]==pos.request.key and pos.frame==0:
+                    name,span=self.pending_travel;self.film_travel=(name,self.pos(),span)
+                    self.facing_right=span>0;self.pending_travel=None
+                elif self.film_travel and self.film_travel[0]!=pos.request.key:self.film_travel=None
+                travel=self.film_travel
+                if travel and travel[0]==pos.request.key and self.drag is None and self.state=="idle":
+                    self.move(travel[1]+QPoint(round(travel[2]*film_distance(self.clips[travel[0]]["film"],pos.frame)),0))
+                if old and old.request.mode=="once" and pos.request==f.timeline.idle and self.action:
+                    if self.film_travel:self.settled.emit()
+                    self.action=self.purpose=""
+                    self.film_travel=None
+                    if self.stage not in ("idle","success","error") or self.config.get("asleep"):
+                        QTimer.singleShot(0,lambda:self.resume(False))
+            if self.state!=self.last_painted:
+                self.last_painted=self.state
+                self.painted.emit(self.state)
+            return
         painter = QPainter(self)
         painter.setRenderHint(QPainter.SmoothPixmapTransform)
         key=self.action or self.config["mapping"].get(self.stage,"idle")
         frame=self.image()
         now=time.monotonic()
-        if key!=self.drawn_key:
+        if key!=self.drawn_key and not self.rig:
             self.fading=self.last_image
             self.blend_start=now
             self.drawn_key=key
@@ -390,6 +513,35 @@ class Pet(MotionSurface):
 
     def play(self, action, purpose="manual"):
         action = action.removeprefix("clip:")
+        if self.film:
+            f=self.film
+            name=f.states.get(action,action)
+            if name not in self.clips:
+                name=self.pick(self.behavior.get("work",{}).get(self.stage,{}).get("clips",[])) or f.timeline.idle.key
+            cut=self.clips[name]["film"]
+            self.pending_travel=None
+            if cut.get("travelFrames") and (purpose=="manual" or self.config.get("roaming")) and self.state=="idle" and self.drag is None:
+                area=self.travel_bounds()
+                left,right=self.x()-area.left(),area.right()+1-self.width()-self.x()
+                other=f.ids.get(cut.get("opposite","")) or cut.get("opposite","")
+                natural=cut.get("facesRight",False)
+                scale=film_rect(self).height()/1.044
+                length=lambda c:(c.get("stride") or [[0,660]])[-1][1]*scale/1000
+                alternate=self.clips.get(other,{}).get("film",cut)
+                fits_right=right>=length(cut if natural else alternate)
+                fits_left=left>=length(alternate if natural else cut)
+                if purpose!="manual" and not (fits_right or fits_left):return
+                rightward=fits_right if fits_right!=fits_left else (natural if purpose=="manual" else self.facing_right) if fits_left else right>left
+                if rightward!=cut.get("facesRight",True) and other in self.clips:
+                    name=other;cut=self.clips[name]["film"]
+                travel=length(cut)
+                self.pending_travel=(name,max(0,min(travel,right if rightward else left))*(1 if rightward else -1))
+            self.action,self.purpose=name,purpose
+            self.started=time.monotonic()
+            self.until=self.started+self.clips[name]["frames"]/24
+            f.request(name,"hold" if purpose in ("work","sleep","drag") else "once")
+            self.frame.setInterval(12)
+            self.update();return
         self.action, self.purpose = action, purpose
         self.started = time.monotonic()
         self.mirrored = self.facing_right and purpose in ("idle","turn","move","action")
@@ -404,11 +556,32 @@ class Pet(MotionSurface):
             distance = min(70 if spec["travel"] == "float" else 126, right if direction > 0 else left)
             self.physics.stop()
             self.travel = (self.pos(), spec["travel"], direction*max(0,distance), min(44,self.y()-area.top()))
-        self.frame.setInterval(33 if self.travel else round(1000/max(1,spec.get("fps",8))))
+        self.frame.setInterval(33 if self.travel or self.rig else round(1000/max(1,spec.get("fps",8))))
         self.update()
 
     def advance(self):
         now = time.monotonic()
+        if self.film:
+            f=self.film
+            f.set_visible(self.isVisible())
+            if not f.visible:return
+            direction=None
+            if self.stage=="idle" and not self.action and not (self.held_surface or self.physics.isActive() or self.config.get("asleep")):
+                offset=QCursor.pos()-self.frameGeometry().center()
+                d=math.hypot(offset.x(),offset.y())
+                if self.width()*.52<d<self.height()*2.6:direction=int(math.floor(math.atan2(offset.x(),-offset.y())*8/math.pi+.5))%16
+            if f.timeline.shown:f.look(direction,now)
+            if not self.action and self.stage=="idle" and now>=self.next_idle:
+                self.next_idle=now+random.uniform(5,10)
+                self.idle_step()
+            if f.prepare(now):self.repaint()
+            if f.error and f.error!=self.film_error:
+                self.film_error=f.error
+                self.filmError.emit(f.error)
+            wait=65 if f.rest>now else max(3,min(35,round((f.deadline-time.monotonic())*1000)))
+            if not f.decks and f.failed:wait=250
+            self.frame.setInterval(wait)
+            return
         if self.travel:
             start, motion, span, rise = self.travel
             if self.state == "idle" and self.drag is None:
@@ -437,6 +610,7 @@ class Pet(MotionSurface):
         self.update()
 
     def hideEvent(self,event):
+        if self.film:self.film.set_visible(False)
         self.blend_timer.stop()
         self.fading=None
         super().hideEvent(event)

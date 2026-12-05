@@ -107,7 +107,7 @@ class LocalStage:
                     pack = stage.read().get("pack", "cartethyia")
                     try:
                         pool = role_root(pack).resolve()
-                        spec = json.loads((pool/"pet-plus.json").read_text())["clips"][name]
+                        spec = json.loads((pool/"pet-plus.json").read_text(encoding="utf8"))["clips"][name]
                         file = (pool/spec["file"]).resolve()
                         size = file.stat().st_size
                         if ("film" not in spec or pool not in file.parents or file.suffix != ".mp4"
@@ -221,7 +221,7 @@ class LocalStage:
                                 pass
                             return self.answer(404, {})
                         try:
-                            clips = json.loads((pool / "pet-plus.json").read_text())[
+                            clips = json.loads((pool / "pet-plus.json").read_text(encoding="utf8"))[
                                 "clips"
                             ]
                         except (OSError, ValueError, KeyError):
@@ -261,7 +261,7 @@ class LocalStage:
                         if directory.parent != root.parent.resolve():
                             return self.answer(404, {})
                         try:
-                            meta = json.loads((directory / "pet.json").read_text())
+                            meta = json.loads((directory / "pet.json").read_text(encoding="utf8"))
                             sheet = (directory / meta["spritesheetPath"]).resolve()
                             if (
                                 sheet.parent != directory
@@ -281,7 +281,7 @@ class LocalStage:
                         return self.answer(200, items(folder.parent.parent))
                     if path == "/v1/history":
                         try:
-                            history = json.loads((stage.folder / "history.json").read_text())
+                            history = json.loads((stage.folder / "history.json").read_text(encoding="utf8"))
                         except (OSError, ValueError):
                             history = []
                         return self.answer(200, history)
@@ -292,7 +292,7 @@ class LocalStage:
                         )
                     if path == "/v1/config":
                         try:
-                            config = json.loads((folder / "config.json").read_text())
+                            config = json.loads((folder / "config.json").read_text(encoding="utf8"))
                         except (OSError, ValueError):
                             config = {}
                         config.pop("rolePreferences",None)

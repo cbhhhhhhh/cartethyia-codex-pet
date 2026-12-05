@@ -44,6 +44,12 @@ with tempfile.TemporaryDirectory(prefix="cart-idle-") as d:
     env = dict(os.environ, LOCALAPPDATA=d, CODEX_HOME=str(home))
     data = folder / "CartethyiaPet"
     profile = "qa-visible-idle"
+    duration_s=int(sys.argv[3]) if len(sys.argv)>3 else 150
+    sample_s=30 if duration_s>=3600 else 5
+    from qa_session import desktop_status
+    cfg=data/"profiles"/profile/"config.json"
+    cfg.parent.mkdir(parents=True,exist_ok=True)
+    cfg.write_text(json.dumps(dict(randomActions=False,whispers=False,chat=False,notifications=False,placement="desktop",hideFullscreen=False,x=70,y=70)),encoding="utf8")
     launched_at = time.monotonic()
     subprocess.run([app / "Cartethyia.exe", "--profile", profile, "--background"], env=env, check=True)
     lock = data / ("instance-" + profile + ".lock")
@@ -64,8 +70,10 @@ with tempfile.TemporaryDirectory(prefix="cart-idle-") as d:
         broker=wait(lambda:next((child for child in p.children() if any(Path(a).name=="event_broker.py" for a in child.cmdline())),None))
         samples = []
         start = time.monotonic()
-        for n in range(31):
-            time.sleep(max(0, start + 5 * n - time.monotonic()))
+        born=p.create_time();broker_born=broker.create_time()
+        for n in range((duration_s+sample_s-1)//sample_s+1):
+            time.sleep(max(0, start + min(duration_s,sample_s*n) - time.monotonic()))
+            assert p.create_time()==born and broker.create_time()==broker_born and p.is_running() and broker.is_running()
             cpu = p.cpu_times()
             bc=broker.cpu_times()
             v = json.loads(status.read_bytes())
@@ -75,13 +83,14 @@ with tempfile.TemporaryDirectory(prefix="cart-idle-") as d:
                     cpu=cpu.user + cpu.system,
                     rss_mib=round(p.memory_info().rss / 1048576, 2),
                     broker_cpu=bc.user+bc.system,broker_rss_mib=round(broker.memory_info().rss/1048576,2),
-                    state=v["state"],
+                    state=v["state"],visible=any(title=="Cartethyia" for _,title in windows(pid)),
+                    locked=desktop_status()["locked"],decoder_count=sum(c.name().lower()=="filmdecode.exe" for c in p.children() if c.is_running()),
                 )
             )
         duration = samples[-1]["elapsed"] - samples[0]["elapsed"]
         measured = 100 * (samples[-1]["cpu"] - samples[0]["cpu"]) / duration
         result = dict(
-            default_visible=True,
+            default_visible=True,all_visible=all(s["visible"] for s in samples),peak_gui_broker_mib=max(s["rss_mib"]+s["broker_rss_mib"] for s in samples),
             startup_to_visible_and_ready_s=round(first_window_s, 3),
             startup_peak_working_set_mib=round(cold_peak_mib, 2),
             same_pid_after_three_launches=True,
@@ -96,7 +105,7 @@ with tempfile.TemporaryDirectory(prefix="cart-idle-") as d:
         )
         out.write_text(json.dumps(result, indent=2), encoding="utf8")
         print(json.dumps({k: v for k, v in result.items() if k != "samples"}))
-        assert result["all_idle"] and measured < 2 and result["rss_peak_mib"] * 1048576 < 200_000_000
+        assert result["all_idle"] and result["all_visible"] and duration>=duration_s and measured+result["broker_cpu_percent"]<2 and result["peak_gui_broker_mib"]<200
     finally:
         subprocess.run(
             [app / "runtime/python.exe", "-X", "utf8", "-B", app / "windows/service.py", "shutdown"],

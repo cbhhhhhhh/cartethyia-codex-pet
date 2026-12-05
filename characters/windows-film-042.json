@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "characters": [
+    {
+      "id": "cartethyia",
+      "version": "2.1.0",
+      "bytes": 802523116,
+      "sha256": "e7adac34d7b1d70f5a05fef9a868e55a658308a3fd06188ab1a4d2912affcef5",
+      "url": "https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-cartethyia-v2.1.0/cartethyia-2.1.0-portable-2k.zip"
+    },
+    {
+      "id": "lily",
+      "version": "2.0.0",
+      "bytes": 1021885963,
+      "sha256": "c2c1bb15277bc0c60c90b9536606c96e229cad8243c35e702b7d4204b8b71af6",
+      "url": "https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-lily-v2.0.0/lily-2.0.0-portable-2k.zip"
+    },
+    {
+      "id": "phrolova",
+      "version": "2.0.0",
+      "bytes": 1006717377,
+      "sha256": "4dcce185be7bf2a833585022888f0a4228ab9cc0c9bece19d2867f5e16b255e5",
+      "url": "https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-phrolova-v2.0.0/phrolova-2.0.0-portable-2k.zip"
+    },
+    {
+      "id": "phoebe",
+      "version": "2.0.0",
+      "bytes": 928981975,
+      "sha256": "d2dcb905cb899541da9030f54ba57811d8dbad7f75002c40645e3e7fc2ce2c78",
+      "url": "https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-phoebe-v2.0.0/phoebe-2.0.0-portable-2k.zip"
+    },
+    {
+      "id": "denia",
+      "version": "2.0.0",
+      "bytes": 1021273722,
+      "sha256": "0ae2039d0fe5087c2650988bff4f400f35b1d39483ee6327bfcf7c27d7fa48e1",
+      "url": "https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-denia-v2.0.0/denia-2.0.0-portable-2k.zip"
+    },
+    {
+      "id": "shorekeeper",
+      "version": "2.0.0",
+      "bytes": 741618356,
+      "sha256": "2facd9c7279c60d428fbcd216c6811754b73cd88b13cbc0322ada20e23169277",
+      "url": "https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-shorekeeper-v2.0.0/shorekeeper-2.0.0-portable-2k.zip"
+    },
+    {
+      "id": "sigrika",
+      "version": "2.0.0",
+      "bytes": 1036881419,
+      "sha256": "c9ae74b7167b6167846a78c614c4929de93c67035f649866989f188517dc2c64",
+      "url": "https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-sigrika-v2.0.0/sigrika-2.0.0-portable-2k.zip"
+    }
+  ]
+}

@@ -110,5 +110,6 @@ class CompanionCopy(MotionSurface):
         if not self.picture.isNull():
             painter=QPainter(self)
             painter.setRenderHint(QPainter.SmoothPixmapTransform)
-            painter.drawPixmap(self.rect(),self.picture)
+            from pet import film_rect
+            painter.drawPixmap(film_rect(self) if self.owner.pet.film else self.rect(),self.picture)
             painter.end()

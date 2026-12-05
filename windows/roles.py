@@ -36,6 +36,10 @@ def available():
     return ids
 
 
+def catalog():
+    return {e["id"]:e for e in read(ROOT/"characters/index-042.json",{}).get("characters",[])}
+
+
 def defaults():
     return read(ROOT / "examples/config.json", {})
 
@@ -65,8 +69,16 @@ def load_profile(path):
     values["mapping"] = {**base["mapping"], **(cfg.get("mapping") or {})}
     values.setdefault("lastPlacement", values["placement"] if values["placement"] != "off" else "desktop")
     values.setdefault("legacyHistoryRole", values["pack"])
-    if values["pack"] not in available():
-        values["pack"] = "cartethyia"
+    installed=available()
+    pending=values.get("pendingPackRestore")
+    if pending in installed:
+        select(values,pending)
+        values.pop("pendingPackRestore",None)
+    elif values["pack"] not in installed and "cartethyia" in installed:
+        previous=values["pack"]
+        select(values,"cartethyia")
+        if previous in catalog():values["pendingPackRestore"]=previous
+    values.setdefault("fullResolution",False)
     if saved and values != saved:
         write(path, values)
     return values
@@ -78,7 +90,8 @@ def select(cfg, role):
     if role not in available():
         raise ValueError("找不到选中的角色")
     saved = cfg.setdefault("rolePreferences", {})
-    saved[cfg["pack"]] = {k: deepcopy(cfg[k]) for k in ROLE_KEYS}
+    saved[cfg["pack"]] = {k: deepcopy(cfg.get(k)) for k in ROLE_KEYS if k in cfg}
+    cfg.pop("pendingPackRestore",None)
     fresh = defaults()
     fresh["persona"] = info(role)["persona"]
     cfg.update({k: deepcopy(saved.get(role, {}).get(k, fresh[k])) for k in ROLE_KEYS})

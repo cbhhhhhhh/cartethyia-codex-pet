@@ -1,7 +1,7 @@
 [Setup]
 AppId={{4B5A08E3-1FB6-40AC-B847-3F96BDBA4CF2}
 AppName=Codex Pet Plus
-AppVersion=0.3.0
+AppVersion=0.4.2
 AppPublisher=Cartethyia Codex Pet
 DefaultDirName={localappdata}\Programs\CartethyiaPet
 DefaultGroupName=Codex Pet Plus
@@ -9,10 +9,10 @@ PrivilegesRequired=lowest
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 MinVersion=10.0.17763
-VersionInfoVersion=0.3.0.0
-VersionInfoProductVersion=0.3.0.0
+VersionInfoVersion=0.4.2.0
+VersionInfoProductVersion=0.4.2.0
 OutputDir=..\dist
-OutputBaseFilename=Codex-Pet-Plus-0.3.0-Windows-x64-Setup
+OutputBaseFilename=Codex-Pet-Plus-0.4.2-Windows-x64-Setup
 SetupIconFile=..\art\cartethyia.ico
 UninstallDisplayIcon={app}\Cartethyia.exe
 Compression=lzma2/fast
@@ -22,9 +22,10 @@ DisableProgramGroupPage=yes
 CloseApplications=no
 UninstallLogMode=append
 [Files]
-Source: "..\.build\windows-app-0.3.0\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs; Excludes: "runtime\*,__pycache__\*,*.pyc"
+Source: "..\.build\windows-app-0.4.2\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs; Excludes: "runtime\*,__pycache__\*,*.pyc"
 #include "..\.build\runtime-files.iss"
 [InstallDelete]
+#include "..\.build\retired-files.iss"
 Type: files; Name: "{app}\windows\model_store.py"
 Type: files; Name: "{app}\src\chat.py"
 [Icons]
@@ -61,6 +62,13 @@ begin
   Result := not FileExists(Dest);
   if not Result then
     Result := CompareText(GetSHA256OfFile(Dest), Digest) <> 0;
+end;
+
+function OldBundledFile(const RelativeName, Digest: String): Boolean;
+var Dest: String;
+begin
+  Dest := ExpandConstant('{app}\') + RelativeName;
+  Result := FileExists(Dest) and (CompareText(GetSHA256OfFile(Dest), Digest) = 0);
 end;
 
 procedure StopProjectMCP();

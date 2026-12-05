@@ -390,7 +390,7 @@ function partGeometry(role,pose){
      upper.show=clamp((skin.size[1]-kneeAnchor+leg.paintLength+3)/skin.size[1]);
      place("shin"+side,leg.knee,leg.shin);
      const front=clamp(j[25+side]);
-     if(front>.00002)footwear.push({...items[items.length-1],key:"frontShin"+side,show:front});
+     if(front>.00002)footwear.push(Object.assign({},items[items.length-1],{key:"frontShin"+side,show:front}));
      place("foot"+side,leg.ankle,0);
      footwear.push(items.pop());
    }else{
@@ -485,7 +485,7 @@ class Motion {
        const close=ramp(u,.06,.74);
        const base=[old.x,old.y],shift=old.slot>=0?sub(anchor(this.role,pose.j,old.slot),anchor(this.role,s.from.j,old.slot)):[-4*close,9*close];
        const pos=add(base,shift);
-       target.push({...old,x:pos[0],y:pos[1],a:old.a+close*(old.slot===1?11:-11),show:old.show*(1-ramp(u,.19,.72))});
+       target.push(Object.assign({},old,{x:pos[0],y:pos[1],a:old.a+close*(old.slot===1?11:-11),show:old.show*(1-ramp(u,.19,.72))}));
      }
    }
    for(const n of target){if(!source.some(o=>o.id===n.id&&o.k===n.k))n.show*=ramp(u,source.length?.44:0,1);}
