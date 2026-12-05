@@ -105,9 +105,9 @@ class MoviePack(unittest.TestCase):
         self.assertEqual(legacy,modern)
 
     def test_built_pack(self):
-        path=ROOT/".build/Codex Pet Plus.app/Contents/Resources/pets/cartethyia"
+        path=Path(os.getenv("PET_PLUS_TEST_FILM", ROOT/".build/Codex Pet Plus.app/Contents/Resources/pets/cartethyia"))
         if not (path/"films").is_dir():
-            self.skipTest("Run after building the Mac app")
+            self.skipTest("Build an app or supply its installed movie pack")
         self.assertEqual(characters.validate(path)["motionFormat"],2)
         book=characters.read(path/"pet-plus.json")
         states=book["states"]

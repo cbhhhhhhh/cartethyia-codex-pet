@@ -37,16 +37,31 @@ with tempfile.TemporaryDirectory() as tmp:
         player=l.preview.player
         if player and player.timeline.shown and player.timeline.shown.request.key==k and player.timeline.shown.frame>=35:break
     assert player.timeline.shown and player.timeline.shown.frame>=35
-    grab(l,"movie-library")
+    grab(l,"cart-violin" if len(sys.argv)>3 else "movie-library")
     for i in range(l.list.count()):
         l.list.setCurrentRow(i);qa.processEvents()
         if not l.local:
             assert l.description.text().strip() and not l.list.item(i).icon().isNull()
             assert not l.preview.pixmap().isNull() and l.title.text().strip()
-    l.list.setCurrentRow(next(i for i in range(l.list.count()) if l.list.item(i).data(Qt.UserRole)=="lily"))
+    l.list.setCurrentRow(next(i for i in range(l.list.count()) if l.list.item(i).data(Qt.UserRole)=="phrolova"))
     grab(l,"download-library")
+    l.list.setCurrentRow(next(i for i in range(l.list.count()) if l.list.item(i).data(Qt.UserRole)=="lily"))
+    grab(l,"lily-offline")
     o.config["pendingPackRestore"]="lily";l.refresh("lily")
-    grab(l,"restore-library");l.hide()
+    grab(l,"restore-library")
+    if len(sys.argv)>3:
+        import characters
+        characters.install(Path(sys.argv[3]).resolve())
+        o.select_role("lily");l.refresh("lily")
+        k=o.pet.film.ids["lily"];l.actions.setCurrentText(k)
+        end=time.monotonic()+8
+        while time.monotonic()<end:
+            qa.processEvents();time.sleep(.008)
+            player=l.preview.player
+            if player and player.timeline.shown and player.timeline.shown.request.key==k and player.timeline.shown.frame>=35:break
+        assert player.timeline.shown and player.timeline.shown.frame>=35
+        grab(l,"movie-library")
+    l.hide()
     m=QMenu();o.fill_menu(m);m.popup(QPoint(150,150));grab(m,"menu");m.hide()
     (out/"windows.json").write_text(json.dumps(images,indent=2)+"\n",encoding="utf8")
     for w in qa.topLevelWidgets():w.hide()
