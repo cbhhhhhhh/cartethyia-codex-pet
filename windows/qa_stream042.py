@@ -49,7 +49,7 @@ try:
     attachment.write_bytes((o.pet.cliproot/"posters/idle.png").read_bytes())
     before=(a/"history.json").read_bytes()
     o.chat("SLOW_ALPHA",str(attachment))
-    spin(partial.is_set)
+    spin(lambda:partial.is_set() and "ALPHA_PARTIAL" in o.partial and o.card.mode=="stream" and "ALPHA_PARTIAL" in o.card.body.text())
     o.select_role("lily");o.config["persona"]="BETA_PERSONA";o.config["blockedWords"]=""
     assert not o.partial and not o.card.isVisible() and not o.pending and "ALPHA" not in o.card.body.text()
     b=o.role_folder
@@ -73,7 +73,7 @@ try:
     o.select_role("cartethyia");assert o.pet.state=="working"
     event(root,turn,"end","root");o.work.refresh()
     assert (root,turn) in o.work.reducer.closed
-    result=dict(route="loopback synthetic SSE",partialResponseReceived=True,staleAlphaDismissed=True,noCrossRoleAttachment=True,independentMemory=True,personaIsolation=True,requests=len(calls),controlledChildCompletionWhileSwitching=True)
+    result=dict(route="loopback synthetic SSE",partialResponseReceived=True,partialInVisibleBubbleBeforeSwitch=True,staleAlphaDismissed=True,noCrossRoleAttachment=True,independentMemory=True,personaIsolation=True,requests=len(calls),controlledChildCompletionWhileSwitching=True)
     out.parent.mkdir(parents=True,exist_ok=True);out.write_text(json.dumps(result,indent=2),encoding="utf8")
     print(json.dumps(result))
 finally:

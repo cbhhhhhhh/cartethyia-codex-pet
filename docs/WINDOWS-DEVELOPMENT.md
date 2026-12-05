@@ -1,5 +1,34 @@
 # Windows 构建与接口
 
+## Windows 0.4.2
+
+Windows 0.4.2 直接使用 `characters/index-042.json` 里的七份发行角色包。安装脚本只展开卡提希娅 2.1.0。其他六位的离线卡片来自 `characters/catalog`。历史目录 `characters/index.json` 仍供早期客户端使用。Windows 高清目录 `characters/windows-film-042.json` 记录各角色附加压缩包的版本、大小、下载地址和 SHA-256。
+
+### 构建
+
+在 x64 Windows 上使用 Python 3.13、Git、Inno Setup 6 和系统自带的 .NET Framework x64 C# 编译器。构建程序下载并校验固定版本的嵌入式 Python、PySide6 和字体。可以将已下载的角色包放到单独的缓存目录并设置 `PET_PLUS_BUILD_CACHE`。命中缓存仍需通过 SHA-256。
+
+```powershell
+python -X utf8 -B windows/build.py
+Get-FileHash .\dist\Codex-Pet-Plus-0.4.2-Windows-x64-Setup.exe -Algorithm SHA256
+```
+
+构建会生成安装器和同名 `.exe.sha256`。安装目录的 `windows-build.json` 提供源码提交和构建时的改动标记。请在测试程序退出后再重建同一个 `.build/windows-app-0.4.2` 暂存目录，Windows 会锁住仍在执行的 EXE。
+
+### 实现与依赖
+
+- `FilmDecode.cs` 调用 Windows Media Foundation，将 H.264 解成 NV12，再按 BT.709 有限范围合成预乘 BGRA。媒体时间戳按 24 fps 校验。解码在按需启动的进程内运行。显示缓存保存在临时文件中，Windows 在最后一个句柄关闭时删除文件。安装包不分发 FFmpeg 或 Apple 编解码器。FFmpeg 仅供开发机录制和独立颜色对照使用。
+- `film_timeline.py` 与 `film.py` 分开处理动作选择和解码。实际送达绘制窗口的帧决定遮罩、水平位移与舞台进度。加载时先显示该角色的空手海报。窗口收起后释放解码工作，主动打开浏览器舞台时可继续为舞台提供帧。
+- 经典角色使用 Qt 的 QJSEngine 执行应用随附的 `phrases.js` 和 `motion.js`，以 QPainter 绘制角色包中的纹理。角色包的 JSON 作为数据传入。Qt QML 与其余 Qt 组件均动态链接，沿用已有的 PySide6 / Qt LGPL 许可及源码入口。用户导入的角色包不能提供脚本。
+- `film_assets.py` 验证高清外层压缩包以及每条轨道的名称、尺寸、帧数、视频哈希和透明 MOV 母片哈希。高清预览使用 2048 × 4096 的双区源。导出功能直接复制角色包内的透明 MOV。
+- `movie_library.py`、`roles.py` 和 `webstage.py` 分别负责角色库、旧莉莉恢复和已授权本地舞台。GUI 和事件服务仍使用当前用户的命名管道，账户用量及聊天调用不向发布用日志写入用户内容。
+
+### 复验
+
+以已安装的 `runtime/python.exe` 运行 PySide6 界面测试，以带有 psutil、Pillow、NumPy、pywin32 的开发机 Python 运行安装和测量脚本。使用独立的 LOCALAPPDATA、CODEX_HOME 和 PET_PLUS_HOME 进行破坏性测试。不得在日常档案上试卸载。`qa_upgrade042.py --isolated-only` 试验前会备份同用户开始菜单和卸载登记，试验后复原。下载缓存可由 `PET_PLUS_QA_ASSETS` 指定。
+
+`qa_film_assets.py` 核对两种资源，`qa_film_decode.py` 在原生解码器上完整解码。`qa_film_windows.py` 按 Mac 实录的请求时序录制指定角色窗口，`qa_film_compare.py` 按动作进入时刻并排取样。`qa_stream042.py` 使用隔离的回环流式服务。`qa_family.py`、`qa_goal_turn.py`、`qa_transitions030.py`、`qa_soak.py` 和 `qa_idle.py` 分开核验真实 Codex、受控事件、安装实例和静置性能。实测结果与实体显示器的限制见 [Windows 0.4.2 验收记录](QA-WINDOWS-0.4.2.md)。
+
 Windows 0.3.0 使用 PySide6、Win32 分层窗口、当前用户命名管道与 Inno Setup。角色素材来自卡提和莉莉各自的 1.0.0 Release。macOS 使用原有 AppKit 和 Swift 构建脚本。
 
 ## 在开发机生成安装包

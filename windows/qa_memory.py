@@ -89,6 +89,11 @@ def say(owner, text, surface=None, image=None):
             QApplication.sendEvent(surface, press)
             release=QMouseEvent(QEvent.MouseButtonRelease,QPointF(point),QPointF(surface.mapToGlobal(point)),Qt.LeftButton,Qt.NoButton,Qt.NoModifier)
             QApplication.sendEvent(surface, release)
+            # One press is deferred until the system double-click interval has expired.
+            deadline=time.monotonic()+QApplication.doubleClickInterval()/1000+1.
+            while time.monotonic()<deadline and (owner.card_pet is not surface or owner.card.mode!="input"):
+                q.processEvents()
+                time.sleep(.005)
         assert owner.card_pet is surface and owner.card.mode == "input"
         owner.card.input.setText(text)
         owner.card.input.returnPressed.emit()
@@ -178,7 +183,7 @@ try:
         submenu = next(a.menu() for a in actions if a.text() == "配图")
         portraits = {v["title"]: v for v in gallery(b.role_folder, b.config["pack"]).values()}
         selected = set()
-        for action in submenu.actions():
+        for action in (item for item in submenu.actions() if item.data()):
             before = len(http.contexts)
             portrait = portraits[action.text()]
             action.trigger()

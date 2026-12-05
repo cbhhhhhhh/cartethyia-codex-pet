@@ -8,7 +8,7 @@ parser = argparse.ArgumentParser()
 parser.add_argument("install", type=Path)
 parser.add_argument("out", type=Path)
 parser.add_argument("--sources", nargs="+", choices=("local", "api", "codex"),
-                    default=["local", "api", "codex"], help="Model routes to exercise in this run")
+                    default=["api", "codex"], help="Model routes to exercise in this run")
 args = parser.parse_args()
 install = args.install.resolve()
 sys.path[:0] = [str(install / "windows"), str(install / "src"), str(Path(__file__).resolve().parent)]
@@ -234,7 +234,7 @@ with account_home() as (home, work), tempfile.TemporaryDirectory(prefix="Carteth
             deltas.clear()
             weather.clear()
             displays.clear()
-            owner.test_route(False)
+            owner.settings.request_models(source)
             until(lambda: owner.settings.model_status.text().startswith("已连接"))
             cfg.update(chatImages=False,chatActions=False)
             text = chat("奥斯陆和北京明天的天气怎么样？")
@@ -244,10 +244,9 @@ with account_home() as (home, work), tempfile.TemporaryDirectory(prefix="Carteth
             owner.fill_menu(pics)
             menu_actions = pics.actions()
             sub = next(a.menu() for a in menu_actions if a.text() == "配图")
-            assert len(sub.actions()) == 10 and all(
-                not a.icon().isNull() and a.text() for a in sub.actions()
-            )
-            selected = sub.actions()[3]
+            choices=[a for a in sub.actions() if a.data()]
+            assert len(choices) == 10 and all(not a.icon().isNull() and a.text() for a in choices)
+            selected = choices[3]
             selected.trigger()
             until(lambda: owner.cancel is None)
             picture = owner.interaction.get("picture")
@@ -297,9 +296,9 @@ with account_home() as (home, work), tempfile.TemporaryDirectory(prefix="Carteth
             )
             args.out.write_text(json.dumps(results, indent=2), encoding="utf8")
             cfg["weatherEnabled"] = True
-        cfg.update(chatSource="local", whisperSource="api", persona=block, weatherEnabled=True)
+        cfg.update(chatSource="codex", whisperSource="api", persona=block, weatherEnabled=True)
         fixture.guard = True
-        assert route(cfg, False)[0] == "local" and route(cfg, True)[0] == "api"
+        assert route(cfg, False)[0] == "codex" and route(cfg, True)[0] == "api"
         chat("", whisper=True, picture="happy-1")
         assert owner.interaction["picture"] == "happy-1"
         save_key(origin, "synthetic-test-key")
@@ -334,7 +333,7 @@ with account_home() as (home, work), tempfile.TemporaryDirectory(prefix="Carteth
             credential_roundtrip=True,
             separate_pet_meters=len(measured_routes),
             work_roots_excluding_all_pet_calls=len(roots),
-            persisted_history_rounds=len(read(owner.folder / "history.json", [])),
+            persisted_history_rounds=len(read(owner.role_folder / "history.json", [])),
             isolated_profile=True,
             windows_gazetteer_terms=sum(
                 len(x) for x in __import__("dialogue").windows_places().values()

@@ -32,8 +32,8 @@ with tempfile.TemporaryDirectory(prefix="cartethyia-policy-") as tmp:
     a.save_history()
     b.save_history()
     assert (
-        read(a.folder / "memory.json", [])[0]["id"] == "a"
-        and read(b.folder / "memory.json", [])[0]["id"] == "b"
+        read(a.role_folder / "memory.json", [])[0]["id"] == "a"
+        and read(b.role_folder / "memory.json", [])[0]["id"] == "b"
     )
     pack = CODEX / "pets/QA-Pack"
     pack.mkdir(parents=True)
@@ -52,6 +52,14 @@ with tempfile.TemporaryDirectory(prefix="cartethyia-policy-") as tmp:
     a.work.timer.stop()
     a.pet.hide()
     results = {"independent_histories": True, "independent_personas": True, "custom_pack_loaded": True}
+    # Observe the actual scheduler. A synthetic local response keeps this
+    # five-minute timing test independent of any account, model and network.
+    seen=[]
+    def synthetic(prompt,image,whisper=False,picture="",mode=""):
+        assert whisper and mode=="whisper"
+        seen.append(time.monotonic())
+        b.offer("reply","一只纸船漂过。",3,12)
+    b.chat=synthetic
     b.setting("whispers", True)
     b.setting("minutes", 5)
     b.setting("muted", True)
@@ -77,8 +85,9 @@ with tempfile.TemporaryDirectory(prefix="cartethyia-policy-") as tmp:
     assert not b.card.isVisible()
     b.setting("quietEnd", now)
     pump(3)
-    assert b.card.mode == "notice" and b.card.isVisible()
-    results["real_whisper_after_seconds"] = round(time.monotonic() - begin, 2)
+    assert b.card.mode == "reply" and b.card.isVisible() and len(seen)==1
+    results["real_scheduler_seconds_until_whisper"] = round(seen[0] - begin, 2)
+    results["scheduler_response_fixture"] = "synthetic local callback"
     results["muted_focus_quiet_suppression"] = True
     b.card.close_card()
     reminders.add(

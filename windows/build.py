@@ -108,8 +108,18 @@ for entry in index["characters"]:
         raise ValueError("Role payload differs: "+entry["id"])
 for f in ("index-042.json","windows-film-042.json"):
     copy(ROOT/"characters"/f,STAGE/"characters"/f)
-for f in (ROOT/"characters/catalog").iterdir():
-    if f.is_file():copy(f,STAGE/"characters/catalog"/f.name)
+# Match the released Mac app. The historical roles.json omits Lily, who
+# used to ship with both installers. Keep the old catalog intact for 0.3.0.
+film_catalog = ROOT/"characters/film/editions/catalog.json"
+cards = json.loads(film_catalog.read_bytes())
+if {card["id"] for card in cards} != {entry["id"] for entry in index["characters"] if entry["id"]!="cartethyia"}:
+    raise ValueError("The movie catalog must describe every optional companion")
+for card in cards:
+    cover = ROOT/"characters/catalog"/card["cover"]
+    if cover.name != card["cover"] or not card.get("nameEN") or not card.get("description"):
+        raise ValueError("Missing movie catalog preview for "+card["id"])
+    copy(cover,STAGE/"characters/catalog"/cover.name)
+copy(film_catalog,STAGE/"characters/catalog/roles.json")
 for f in (ROOT/"src/web").iterdir():
     if f.is_file():copy(f,STAGE/"src/web"/f.name)
 font=checked("LXGWWenKai-Regular.ttf",
