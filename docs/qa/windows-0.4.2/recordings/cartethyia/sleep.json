@@ -1,0 +1,66 @@
+{
+  "summary": {
+    "role": "cartethyia",
+    "scenario": "sleep",
+    "drawnFrames": 228,
+    "videoFrames": 258,
+    "seconds": 10.741,
+    "intervalMedianMs": 41,
+    "intervalP95Ms": 45,
+    "expectedActions": 2,
+    "seenExpected": 2,
+    "error": ""
+  },
+  "events": [
+    {
+      "action": "发梢随呼吸",
+      "frame": 0,
+      "seconds": 0.12
+    },
+    {
+      "request": "sleep",
+      "duringFrame": 0,
+      "seconds": 1.011
+    },
+    {
+      "action": "发梢随呼吸",
+      "frame": 140,
+      "seconds": 1.04
+    },
+    {
+      "action": "抱着围巾合上眼",
+      "frame": 0,
+      "seconds": 1.149
+    },
+    {
+      "action": "抱着围巾合上眼",
+      "frame": 113,
+      "seconds": 8.343
+    },
+    {
+      "request": "wake",
+      "duringFrame": 113,
+      "seconds": 8.361
+    },
+    {
+      "action": "抱着围巾合上眼",
+      "frame": 173,
+      "seconds": 8.453
+    },
+    {
+      "action": "抱着围巾合上眼",
+      "frame": 206,
+      "seconds": 9.426
+    },
+    {
+      "action": "抱着围巾合上眼",
+      "frame": 242,
+      "seconds": 10.121
+    },
+    {
+      "action": "发梢随呼吸",
+      "frame": 0,
+      "seconds": 10.155
+    }
+  ]
+}

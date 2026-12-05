@@ -1,0 +1,111 @@
+{
+  "summary": {
+    "role": "phrolova",
+    "scenario": "work",
+    "drawnFrames": 503,
+    "videoFrames": 511,
+    "seconds": 21.308,
+    "intervalMedianMs": 41,
+    "intervalP95Ms": 44,
+    "expectedActions": 4,
+    "seenExpected": 4,
+    "error": ""
+  },
+  "events": [
+    {
+      "action": "安静呼吸",
+      "frame": 0,
+      "seconds": 0.102
+    },
+    {
+      "request": "working",
+      "duringFrame": 0,
+      "seconds": 1.011
+    },
+    {
+      "action": "安静呼吸",
+      "frame": 140,
+      "seconds": 1.033
+    },
+    {
+      "action": "专心忙一会儿",
+      "frame": 0,
+      "seconds": 1.116
+    },
+    {
+      "action": "专心忙一会儿",
+      "frame": 68,
+      "seconds": 6.937
+    },
+    {
+      "request": "waiting-for-approval",
+      "duringFrame": 69,
+      "seconds": 6.981
+    },
+    {
+      "action": "专心忙一会儿",
+      "frame": 141,
+      "seconds": 7.053
+    },
+    {
+      "action": "专心忙一会儿",
+      "frame": 156,
+      "seconds": 7.403
+    },
+    {
+      "action": "专心忙一会儿",
+      "frame": 171,
+      "seconds": 7.749
+    },
+    {
+      "action": "专心忙一会儿",
+      "frame": 211,
+      "seconds": 8.964
+    },
+    {
+      "action": "等你拿主意",
+      "frame": 0,
+      "seconds": 9.033
+    },
+    {
+      "request": "success",
+      "duringFrame": 118,
+      "seconds": 13.971
+    },
+    {
+      "action": "等你拿主意",
+      "frame": 138,
+      "seconds": 14.407
+    },
+    {
+      "action": "等你拿主意",
+      "frame": 178,
+      "seconds": 14.511
+    },
+    {
+      "action": "等你拿主意",
+      "frame": 216,
+      "seconds": 15.657
+    },
+    {
+      "action": "等你拿主意",
+      "frame": 226,
+      "seconds": 15.831
+    },
+    {
+      "action": "顺利做完啦",
+      "frame": 0,
+      "seconds": 15.971
+    },
+    {
+      "request": "idle",
+      "duringFrame": 11,
+      "seconds": 16.43
+    },
+    {
+      "action": "安静呼吸",
+      "frame": 0,
+      "seconds": 21.23
+    }
+  ]
+}

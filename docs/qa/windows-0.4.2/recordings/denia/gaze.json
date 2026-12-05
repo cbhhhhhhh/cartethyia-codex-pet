@@ -1,0 +1,441 @@
+{
+  "summary": {
+    "role": "denia",
+    "scenario": "gaze",
+    "drawnFrames": 811,
+    "videoFrames": 659,
+    "seconds": 27.44,
+    "intervalMedianMs": 40,
+    "intervalP95Ms": 44,
+    "expectedActions": 17,
+    "seenExpected": 17,
+    "error": ""
+  },
+  "events": [
+    {
+      "action": "安静呼吸",
+      "frame": 0,
+      "seconds": 0.143
+    },
+    {
+      "request": "sector 0",
+      "duringFrame": 0,
+      "seconds": 0.805
+    },
+    {
+      "action": "安静呼吸",
+      "frame": 140,
+      "seconds": 0.937
+    },
+    {
+      "action": "注视正上方",
+      "frame": 0,
+      "seconds": 1.077
+    },
+    {
+      "request": "sector 1",
+      "duringFrame": 25,
+      "seconds": 2.125
+    },
+    {
+      "action": "注视正上方",
+      "frame": 96,
+      "seconds": 2.233
+    },
+    {
+      "action": "注视正上方",
+      "frame": 102,
+      "seconds": 2.249
+    },
+    {
+      "action": "注视正上方",
+      "frame": 123,
+      "seconds": 2.586
+    },
+    {
+      "action": "注视上方略偏右",
+      "frame": 0,
+      "seconds": 2.687
+    },
+    {
+      "request": "sector 2",
+      "duringFrame": 26,
+      "seconds": 3.807
+    },
+    {
+      "action": "注视上方略偏右",
+      "frame": 99,
+      "seconds": 5.254
+    },
+    {
+      "action": "注视上方略偏右",
+      "frame": 105,
+      "seconds": 5.273
+    },
+    {
+      "action": "注视上方略偏右",
+      "frame": 124,
+      "seconds": 5.569
+    },
+    {
+      "action": "注视右上方四十五度",
+      "frame": 0,
+      "seconds": 5.649
+    },
+    {
+      "request": "sector 3",
+      "duringFrame": 24,
+      "seconds": 6.655
+    },
+    {
+      "action": "注视右上方四十五度",
+      "frame": 96,
+      "seconds": 6.797
+    },
+    {
+      "action": "注视右上方四十五度",
+      "frame": 103,
+      "seconds": 6.836
+    },
+    {
+      "action": "注视右上方四十五度",
+      "frame": 109,
+      "seconds": 6.858
+    },
+    {
+      "action": "注视右上方四十五度",
+      "frame": 115,
+      "seconds": 6.881
+    },
+    {
+      "action": "注视右边略偏上",
+      "frame": 0,
+      "seconds": 7.155
+    },
+    {
+      "request": "sector 4",
+      "duringFrame": 23,
+      "seconds": 8.11
+    },
+    {
+      "action": "注视右边略偏上",
+      "frame": 95,
+      "seconds": 8.277
+    },
+    {
+      "action": "注视右边略偏上",
+      "frame": 102,
+      "seconds": 8.317
+    },
+    {
+      "action": "注视正右方",
+      "frame": 5,
+      "seconds": 8.693
+    },
+    {
+      "request": "sector 5",
+      "duringFrame": 24,
+      "seconds": 9.49
+    },
+    {
+      "action": "注视正右方",
+      "frame": 96,
+      "seconds": 9.636
+    },
+    {
+      "action": "注视正右方",
+      "frame": 105,
+      "seconds": 9.656
+    },
+    {
+      "action": "注视正右方",
+      "frame": 127,
+      "seconds": 9.927
+    },
+    {
+      "action": "注视右边略偏下",
+      "frame": 0,
+      "seconds": 9.95
+    },
+    {
+      "request": "sector 6",
+      "duringFrame": 23,
+      "seconds": 10.915
+    },
+    {
+      "action": "注视右边略偏下",
+      "frame": 95,
+      "seconds": 11.073
+    },
+    {
+      "action": "注视右边略偏下",
+      "frame": 102,
+      "seconds": 11.116
+    },
+    {
+      "action": "注视右边略偏下",
+      "frame": 108,
+      "seconds": 11.136
+    },
+    {
+      "action": "注视右边略偏下",
+      "frame": 127,
+      "seconds": 11.365
+    },
+    {
+      "action": "注视右下方四十五度",
+      "frame": 0,
+      "seconds": 11.386
+    },
+    {
+      "request": "sector 7",
+      "duringFrame": 24,
+      "seconds": 12.4
+    },
+    {
+      "action": "注视右下方四十五度",
+      "frame": 97,
+      "seconds": 12.533
+    },
+    {
+      "action": "注视右下方四十五度",
+      "frame": 105,
+      "seconds": 12.599
+    },
+    {
+      "action": "注视右下方四十五度",
+      "frame": 127,
+      "seconds": 12.929
+    },
+    {
+      "action": "注视下方略偏右",
+      "frame": 0,
+      "seconds": 12.95
+    },
+    {
+      "request": "sector 8",
+      "duringFrame": 24,
+      "seconds": 13.961
+    },
+    {
+      "action": "注视下方略偏右",
+      "frame": 97,
+      "seconds": 14.099
+    },
+    {
+      "action": "注视下方略偏右",
+      "frame": 104,
+      "seconds": 14.143
+    },
+    {
+      "action": "注视下方略偏右",
+      "frame": 110,
+      "seconds": 14.161
+    },
+    {
+      "action": "注视正下方",
+      "frame": 0,
+      "seconds": 14.542
+    },
+    {
+      "request": "sector 9",
+      "duringFrame": 24,
+      "seconds": 15.549
+    },
+    {
+      "action": "注视正下方",
+      "frame": 96,
+      "seconds": 15.684
+    },
+    {
+      "action": "注视正下方",
+      "frame": 102,
+      "seconds": 15.704
+    },
+    {
+      "action": "注视正下方",
+      "frame": 127,
+      "seconds": 16.103
+    },
+    {
+      "action": "注视下方略偏左",
+      "frame": 0,
+      "seconds": 16.123
+    },
+    {
+      "request": "sector 10",
+      "duringFrame": 24,
+      "seconds": 17.125
+    },
+    {
+      "action": "注视下方略偏左",
+      "frame": 97,
+      "seconds": 17.275
+    },
+    {
+      "action": "注视下方略偏左",
+      "frame": 104,
+      "seconds": 17.315
+    },
+    {
+      "action": "注视下方略偏左",
+      "frame": 127,
+      "seconds": 17.671
+    },
+    {
+      "action": "注视左下方四十五度",
+      "frame": 0,
+      "seconds": 17.69
+    },
+    {
+      "request": "sector 11",
+      "duringFrame": 24,
+      "seconds": 18.7
+    },
+    {
+      "action": "注视左下方四十五度",
+      "frame": 97,
+      "seconds": 18.835
+    },
+    {
+      "action": "注视左下方四十五度",
+      "frame": 105,
+      "seconds": 18.897
+    },
+    {
+      "action": "注视左下方四十五度",
+      "frame": 124,
+      "seconds": 19.188
+    },
+    {
+      "action": "注视左边略偏下",
+      "frame": 0,
+      "seconds": 19.274
+    },
+    {
+      "request": "sector 12",
+      "duringFrame": 24,
+      "seconds": 20.276
+    },
+    {
+      "action": "注视左边略偏下",
+      "frame": 96,
+      "seconds": 20.422
+    },
+    {
+      "action": "注视左边略偏下",
+      "frame": 107,
+      "seconds": 20.438
+    },
+    {
+      "action": "注视左边略偏下",
+      "frame": 127,
+      "seconds": 20.754
+    },
+    {
+      "action": "注视正左方",
+      "frame": 0,
+      "seconds": 20.78
+    },
+    {
+      "request": "sector 13",
+      "duringFrame": 25,
+      "seconds": 21.82
+    },
+    {
+      "action": "注视正左方",
+      "frame": 97,
+      "seconds": 21.948
+    },
+    {
+      "action": "注视正左方",
+      "frame": 103,
+      "seconds": 21.963
+    },
+    {
+      "action": "注视正左方",
+      "frame": 109,
+      "seconds": 21.983
+    },
+    {
+      "action": "注视正左方",
+      "frame": 117,
+      "seconds": 22.047
+    },
+    {
+      "action": "注视左边略偏上",
+      "frame": 0,
+      "seconds": 22.277
+    },
+    {
+      "request": "sector 14",
+      "duringFrame": 28,
+      "seconds": 23.454
+    },
+    {
+      "action": "注视左边略偏上",
+      "frame": 96,
+      "seconds": 23.58
+    },
+    {
+      "action": "注视左边略偏上",
+      "frame": 106,
+      "seconds": 23.597
+    },
+    {
+      "action": "注视左上方四十五度",
+      "frame": 5,
+      "seconds": 23.934
+    },
+    {
+      "request": "sector 15",
+      "duringFrame": 27,
+      "seconds": 24.85
+    },
+    {
+      "action": "注视左上方四十五度",
+      "frame": 96,
+      "seconds": 24.996
+    },
+    {
+      "action": "注视左上方四十五度",
+      "frame": 105,
+      "seconds": 25.016
+    },
+    {
+      "action": "注视左上方四十五度",
+      "frame": 127,
+      "seconds": 25.287
+    },
+    {
+      "action": "注视上方略偏左",
+      "frame": 0,
+      "seconds": 25.311
+    },
+    {
+      "request": "release",
+      "duringFrame": 26,
+      "seconds": 26.424
+    },
+    {
+      "action": "注视上方略偏左",
+      "frame": 96,
+      "seconds": 26.453
+    },
+    {
+      "action": "注视上方略偏左",
+      "frame": 102,
+      "seconds": 26.477
+    },
+    {
+      "action": "注视上方略偏左",
+      "frame": 108,
+      "seconds": 26.494
+    },
+    {
+      "action": "安静呼吸",
+      "frame": 0,
+      "seconds": 26.912
+    }
+  ]
+}

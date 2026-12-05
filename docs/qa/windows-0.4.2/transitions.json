@@ -1,0 +1,69 @@
+{
+  "success": {
+    "status": "completed",
+    "onset_ms": 60,
+    "terminal_ms": 105,
+    "idle_ms": 688,
+    "painted": [
+      "thinking",
+      "working",
+      "thinking",
+      "review",
+      "success",
+      "idle"
+    ],
+    "hook_events": [
+      "start",
+      "tool",
+      "result"
+    ],
+    "end_reference": "rollout"
+  },
+  "interrupt": {
+    "status": "interrupted",
+    "onset_ms": 47,
+    "terminal_ms": 41,
+    "idle_ms": 41,
+    "painted": [
+      "thinking",
+      "idle"
+    ],
+    "hook_events": [],
+    "end_reference": "rollout"
+  },
+  "failure": {
+    "status": "failed",
+    "onset_ms": 93,
+    "terminal_ms": 56,
+    "idle_ms": 592,
+    "painted": [
+      "thinking",
+      "error",
+      "idle"
+    ],
+    "hook_events": [
+      "start"
+    ],
+    "end_reference": "rollout"
+  },
+  "approval": {
+    "status": "completed",
+    "onset_ms": 81,
+    "terminal_ms": 44,
+    "idle_ms": 643,
+    "painted": [
+      "thinking",
+      "working",
+      "waiting-for-approval",
+      "success",
+      "idle"
+    ],
+    "hook_events": [
+      "start",
+      "tool",
+      "approval"
+    ],
+    "end_reference": "rollout",
+    "approval_ms": 599
+  }
+}

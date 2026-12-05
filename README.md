@@ -50,12 +50,12 @@
 | --- | --- |
 | 桌面互动 | 慢拖，把卡提放在屏幕中间；按住她快速画圈再松手，看她飞向屏幕边缘并反弹。角色周围的透明区域可以点穿。 |
 | 工作播报 | 思考、使用工具、等待审批和任务结束各有对应动作。点完成气泡可以回到关联的 Codex 会话。0.2.0 会等主回合结束再庆祝，子智能体完成时主任务仍可继续。 |
-| 角色库、动作与配图 | Mac 内置卡提，另外六位可按需下载。每位伙伴各有点播动作、配图、人设和聊天记录，下载后可离线切换新版和经典版。 |
-| 聊天与碎碎念 | Mac 新装默认仅工作提醒。在设置中选择 Codex 账户或兼容 API 后可以流式聊天、打断回复。人设与记忆按角色保存。 |
+| 角色库、动作与配图 | Mac 和 Windows 均内置卡提，另外六位可按需下载。每位伙伴各有点播动作、配图、人设和聊天记录，下载后可离线切换新版和经典版。 |
+| 聊天与碎碎念 | 两端新装均默认仅工作提醒。在设置中选择 Codex 账户或兼容 API 后可以流式聊天、打断回复。人设与记忆按角色保存。 |
 | 安静陪伴 | 碎碎念默认关闭。开启后可以设定间隔和安静时段，专注或静音时会暂停。不同宠物档案各自保存人设和记忆。 |
 | 额度与用量 | 0.2.0 的「账户额度」显示剩余比例和重置时间。「当前任务用量」可分别查看主任务、子会话及桌宠自己的 token，积分与金额以官方接口实际返回的数据为准。 |
 
-**Mac 0.4.2 · 七位伙伴都会循着鼠标看过来**　试着慢慢把鼠标移到她身边，停一会儿，再移到另一侧。她会转头、停留，再把目光移开。每人有 16 段注视、12 段专属点播和 23 段日常、互动与工作动画。卡提沿用 0.4.0 的整身表演，其余六位这次全部重制。原有对话插画保留。
+**Mac / Windows 0.4.2 · 七位伙伴都会循着鼠标看过来**　试着慢慢把鼠标移到她身边，停一会儿，再移到另一侧。她会转头、停留，再把目光移开。每人有 16 段注视、12 段专属点播和 23 段日常、互动与工作动画。卡提沿用 0.4.0 的整身表演，其余六位这次全部重制。原有对话插画保留。
 
 | 角色与下载 | 试试点播 | 预览 |
 | --- | --- | --- |
@@ -67,7 +67,7 @@
 | [守岸人 2.0.0](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/tag/pack-shorekeeper-v2.0.0) | 弹小夜曲、指尖停蝶 | [2K 分章演示](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-shorekeeper-v2.0.0/shorekeeper-2.0.0-preview.mp4) |
 | [西格莉卡 2.0.0](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/tag/pack-sigrika-v2.0.0) | 画符印、敲小鼓 | [2K 分章演示](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-sigrika-v2.0.0/sigrika-2.0.0-preview.mp4) |
 
-[本版说明](docs/RELEASE-0.4.2.md) · [Mac 验收](docs/QA-0.4.2.md) · [动画制作](scripts/film/README.md) · [0.4.0 更新](docs/RELEASE-0.4.0.md)
+[本版说明](docs/RELEASE-0.4.2.md) · [Mac 验收](docs/QA-0.4.2.md) · [Windows 验收](docs/QA-WINDOWS-0.4.2.md) · [动画制作](scripts/film/README.md) · [0.4.0 更新](docs/RELEASE-0.4.0.md)
 
 **macOS 0.3.2**　七位角色的 698 段点播可以从空手起势、收好道具回到待机，或在半途接另一段。每只手臂从肩口到指尖使用连续原画，衣领自然盖住肩口，站姿双脚朝前，抬脚时由另一条腿支撑。卡提拉琴保留 7.05 秒的节奏。[版本说明](docs/RELEASE-0.3.2.md) · [Mac 验收与动作演示](docs/QA-0.3.2.md)
 
@@ -99,7 +99,7 @@
 | 平台 | 当前发行版 | 系统与架构 | 已验证环境 |
 | --- | --- | --- | --- |
 | macOS | **0.4.2** | macOS 27.2 或更新版本，Apple Silicon（M 系列芯片） | Apple M4，macOS 27.2.1 |
-| Windows | **0.3.0** | Windows 10 1809（17763）及以上、Windows 11，x64 | Windows 11 专业版，版本 22631，x64 |
+| Windows | **0.4.2** | Windows 10 1809（17763）及以上、Windows 11，x64 | Windows 11 专业版，版本 22631，x64 |
 
 工作提醒与插件工具需要本机 Codex 支持本地插件。仅工作提醒无需语言模型。开启聊天后，所选通道会收到当前角色的人设、近期消息与主动添加的附件。
 
@@ -107,18 +107,18 @@
 
 | 系统 | 当前安装包 | 校验文件 |
 | --- | --- | --- |
-| Windows x64 | [下载 Windows 0.3.0 安装包](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.3.0/Codex-Pet-Plus-0.3.0-Windows-x64-Setup.exe) | [Windows SHA-256](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.3.0/SHA256SUMS-Windows.txt) |
+| Windows x64 | [下载 Windows 0.4.2 安装包](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.4.2/Codex-Pet-Plus-0.4.2-Windows-x64-Setup.exe) | [Windows SHA-256](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.4.2/Codex-Pet-Plus-0.4.2-Windows-x64-Setup.exe.sha256) |
 | Mac · Apple Silicon | [下载 Mac 0.4.2 DMG](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.4.2/Codex-Pet-Plus-0.4.2-macOS-arm64.dmg) | [Mac SHA-256](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.4.2/Codex-Pet-Plus-0.4.2-macOS-arm64.dmg.sha256) |
 
 **macOS**　打开 DMG，把 **Codex Pet Plus** 拖入「应用程序」，从那里启动。升级时先退出桌宠，替换原位置的 App。首次向导负责连接本机 Codex，并让你选择角色、摆放位置和聊天方式。本版采用本地签名。[Mac 安装与卸载](docs/INSTALL-macOS.md) · [0.4.2 验收](docs/QA-0.4.2.md)
 
-**Windows**　双击 EXE 安装到当前账户。从 0.2.2 直接覆盖升级会保留人设、模型设置、聊天、记忆、快捷键和待办。首次设置中可选择角色和显示位置。从开始菜单再次打开 Codex Pet Plus 可进入七页设置。卸载入口在 Windows「设置 → 应用 → 安装的应用」。[Windows 使用手册](docs/WINDOWS.md) · [Windows 真机验收](docs/QA-WINDOWS-0.3.0.md) · [Windows 设置截图](docs/qa/windows-0.3.0/settings/README.md)
+**Windows**　核对 SHA-256 后双击 EXE，以同一账户覆盖安装 0.3.0。升级保留人设、模型设置、聊天、记忆、快捷键和待办。安装器未签名，Windows N 版需要 Media Feature Pack。开始菜单再次打开应用会显示设置。卸载入口位于「设置 → 应用 → 安装的应用」。[Windows 安装、回退与卸载](docs/WINDOWS.md) · [Windows 真机验收](docs/QA-WINDOWS-0.4.2.md)
 
 **[前往 GitHub Releases](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases)**
 
 **升级与离线使用**　从「角色库」下载或更新单个角色。若原来使用随应用安装的莉莉，升级后会提示单独下载，下载前可以先用卡提。导入对应的 `.petpack` 也可以恢复莉莉。原有聊天和设置按角色保留。2K 演示、制作包和跨平台视频包均为可选下载。
 
-Windows 目前提供 0.3.0，请沿用该版本的角色目录。[Windows 同步说明](docs/WINDOWS-HANDOFF-0.4.2.md)
+Windows 在角色库提供标准画质和可选的 2K 下载。两种画质都由系统 H.264 解码器播放，原始透明 MOV 可单独保存。[七位角色的 Windows 实录与 Mac 对照](docs/qa/windows-0.4.2/README.md)
 
 ## 🗂️ 项目结构
 

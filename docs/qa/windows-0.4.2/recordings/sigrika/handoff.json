@@ -1,0 +1,71 @@
+{
+  "summary": {
+    "role": "sigrika",
+    "scenario": "handoff",
+    "drawnFrames": 393,
+    "videoFrames": 412,
+    "seconds": 17.145,
+    "intervalMedianMs": 41,
+    "intervalP95Ms": 44,
+    "expectedActions": 3,
+    "seenExpected": 3,
+    "error": ""
+  },
+  "events": [
+    {
+      "action": "安静呼吸",
+      "frame": 0,
+      "seconds": 0.101
+    },
+    {
+      "request": "画一枚金色符印",
+      "duringFrame": 0,
+      "seconds": 1.011
+    },
+    {
+      "action": "安静呼吸",
+      "frame": 140,
+      "seconds": 1.047
+    },
+    {
+      "action": "画一枚金色符印",
+      "frame": 0,
+      "seconds": 1.109
+    },
+    {
+      "request": "盖上一枚木章",
+      "duringFrame": 62,
+      "seconds": 3.711
+    },
+    {
+      "action": "画一枚金色符印",
+      "frame": 123,
+      "seconds": 5.181
+    },
+    {
+      "action": "盖上一枚木章",
+      "frame": 0,
+      "seconds": 5.216
+    },
+    {
+      "action": "安静呼吸",
+      "frame": 0,
+      "seconds": 11.091
+    },
+    {
+      "action": "安静呼吸",
+      "frame": 140,
+      "seconds": 11.164
+    },
+    {
+      "action": "舒展一下肩膀",
+      "frame": 0,
+      "seconds": 11.281
+    },
+    {
+      "action": "安静呼吸",
+      "frame": 0,
+      "seconds": 17.131
+    }
+  ]
+}

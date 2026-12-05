@@ -1,0 +1,56 @@
+{
+  "summary": {
+    "role": "cartethyia",
+    "scenario": "handoff",
+    "drawnFrames": 419,
+    "videoFrames": 435,
+    "seconds": 18.135,
+    "intervalMedianMs": 41,
+    "intervalP95Ms": 44,
+    "expectedActions": 3,
+    "seenExpected": 3,
+    "error": ""
+  },
+  "events": [
+    {
+      "action": "发梢随呼吸",
+      "frame": 0,
+      "seconds": 0.156
+    },
+    {
+      "request": "拉一段小提琴",
+      "duringFrame": 0,
+      "seconds": 1.019
+    },
+    {
+      "action": "发梢随呼吸",
+      "frame": 140,
+      "seconds": 1.042
+    },
+    {
+      "action": "拉一段小提琴",
+      "frame": 0,
+      "seconds": 1.216
+    },
+    {
+      "request": "写下旅途一笔",
+      "duringFrame": 82,
+      "seconds": 4.619
+    },
+    {
+      "action": "拉一段小提琴",
+      "frame": 141,
+      "seconds": 5.425
+    },
+    {
+      "action": "写下旅途一笔",
+      "frame": 0,
+      "seconds": 8.967
+    },
+    {
+      "action": "发梢随呼吸",
+      "frame": 0,
+      "seconds": 17.672
+    }
+  ]
+}

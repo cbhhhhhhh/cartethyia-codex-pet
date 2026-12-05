@@ -1,0 +1,139 @@
+{
+  "decoderSHA256": "96bd11ddef9b6269971a4903db932e000507e400c0f19c6bdceeb4b7668d7299",
+  "roles": [
+    {
+      "id": "cartethyia",
+      "tracks": 102,
+      "decoded": 15944,
+      "standard": {
+        "alphaMean": 0.009,
+        "edgeRGBMean": 2.751,
+        "colorMean": 0.348,
+        "zeroOutside": true,
+        "premultiplied": true
+      },
+      "portable": {
+        "alphaMean": 0.005,
+        "edgeRGBMean": 1.621,
+        "colorMean": 0.267,
+        "zeroOutside": true,
+        "premultiplied": true
+      }
+    },
+    {
+      "id": "denia",
+      "tracks": 102,
+      "decoded": 14686,
+      "standard": {
+        "alphaMean": 0.018,
+        "edgeRGBMean": 2.431,
+        "colorMean": 0.426,
+        "zeroOutside": true,
+        "premultiplied": true
+      },
+      "portable": {
+        "alphaMean": 0.013,
+        "edgeRGBMean": 1.43,
+        "colorMean": 0.301,
+        "zeroOutside": true,
+        "premultiplied": true
+      }
+    },
+    {
+      "id": "lily",
+      "tracks": 102,
+      "decoded": 14822,
+      "standard": {
+        "alphaMean": 0.012,
+        "edgeRGBMean": 2.059,
+        "colorMean": 0.388,
+        "zeroOutside": true,
+        "premultiplied": true
+      },
+      "portable": {
+        "alphaMean": 0.007,
+        "edgeRGBMean": 1.4,
+        "colorMean": 0.304,
+        "zeroOutside": true,
+        "premultiplied": true
+      }
+    },
+    {
+      "id": "phoebe",
+      "tracks": 102,
+      "decoded": 14822,
+      "standard": {
+        "alphaMean": 0.015,
+        "edgeRGBMean": 3.105,
+        "colorMean": 0.513,
+        "zeroOutside": true,
+        "premultiplied": true
+      },
+      "portable": {
+        "alphaMean": 0.009,
+        "edgeRGBMean": 1.681,
+        "colorMean": 0.343,
+        "zeroOutside": true,
+        "premultiplied": true
+      }
+    },
+    {
+      "id": "phrolova",
+      "tracks": 102,
+      "decoded": 14906,
+      "standard": {
+        "alphaMean": 0.02,
+        "edgeRGBMean": 2.587,
+        "colorMean": 0.476,
+        "zeroOutside": true,
+        "premultiplied": true
+      },
+      "portable": {
+        "alphaMean": 0.015,
+        "edgeRGBMean": 1.508,
+        "colorMean": 0.327,
+        "zeroOutside": true,
+        "premultiplied": true
+      }
+    },
+    {
+      "id": "shorekeeper",
+      "tracks": 102,
+      "decoded": 14822,
+      "standard": {
+        "alphaMean": 0.016,
+        "edgeRGBMean": 2.283,
+        "colorMean": 0.328,
+        "zeroOutside": true,
+        "premultiplied": true
+      },
+      "portable": {
+        "alphaMean": 0.009,
+        "edgeRGBMean": 1.362,
+        "colorMean": 0.223,
+        "zeroOutside": true,
+        "premultiplied": true
+      }
+    },
+    {
+      "id": "sigrika",
+      "tracks": 102,
+      "decoded": 14796,
+      "standard": {
+        "alphaMean": 0.019,
+        "edgeRGBMean": 3.417,
+        "colorMean": 0.513,
+        "zeroOutside": true,
+        "premultiplied": true
+      },
+      "portable": {
+        "alphaMean": 0.011,
+        "edgeRGBMean": 1.778,
+        "colorMean": 0.329,
+        "zeroOutside": true,
+        "premultiplied": true
+      }
+    }
+  ],
+  "duration": 751.14
+}

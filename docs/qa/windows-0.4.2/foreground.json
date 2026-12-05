@@ -1,0 +1,35 @@
+{
+  "session": {
+    "session": 1,
+    "locked": false,
+    "active": true,
+    "foreground_available": true
+  },
+  "native_codex_windows": 1,
+  "monitor": "G52E",
+  "device_pixel_ratio": 1.25,
+  "real_window_visible_counts": [
+    1,
+    1,
+    2
+  ],
+  "codex_window_logical_size": [
+    1196,
+    768
+  ],
+  "cursor_drag": {
+    "real_attached_slow_park": true,
+    "independent_desktop_position": true,
+    "real_circle_rebounded": true,
+    "span": 1063
+  },
+  "shared_draft_history_and_work": true,
+  "ordinary_maximize_visible": true,
+  "foreground_switch": true,
+  "codex_minimize_restore": true,
+  "external_native_fullscreen_enter_exit": true,
+  "fullscreen_preference_live": true,
+  "real_right_click": true,
+  "real_cursor_hover_leave_cycles": 2,
+  "hover_chat_starts": 0
+}

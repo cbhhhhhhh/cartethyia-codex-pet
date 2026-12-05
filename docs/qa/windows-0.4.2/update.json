@@ -1,0 +1,15 @@
+{
+  "concurrent_import_processes": 2,
+  "duplicate_import": true,
+  "public_roles_checked": 1,
+  "cancelPreservedOldVersion": true,
+  "simulatedDiskFullPreservedOldVersion": true,
+  "preview_kept_active_role": true,
+  "explicit_update_checks_downloads": 0,
+  "explicit_update_downloads": 1,
+  "test_update_provider": "in-memory public-index fixture",
+  "active_role_after_update": "paper-test",
+  "memory_and_persona_retained": true,
+  "bundled_roles_unmodified": true,
+  "downgrade_conflict_tamper_rejected": true
+}

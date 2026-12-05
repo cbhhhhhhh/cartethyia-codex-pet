@@ -1,0 +1,27 @@
+{
+  "api": {
+    "real_work_active": true,
+    "work_task_provider": "local Responses fixture",
+    "guarded_bubble_history_voice": true,
+    "guarded_utterances": 4,
+    "blocked_stream_leaks": 0,
+    "plain_text_default": true,
+    "selected_picture": "happy-1",
+    "picture_replay": true,
+    "action_replay": true,
+    "interrupted_after_delta": true,
+    "model_connection": true
+  },
+  "shared": {
+    "transient_model_failures": [],
+    "gallery_thumbnails": 10,
+    "independent_sources": true,
+    "cue_checked": true,
+    "credential_roundtrip": true,
+    "separate_pet_meters": 2,
+    "work_roots_excluding_all_pet_calls": 1,
+    "persisted_history_rounds": 5,
+    "isolated_profile": true,
+    "windows_gazetteer_terms": 17485
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "slow_drop_middle": [
+    1196,
+    600,
+    1362,
+    780
+  ],
+  "delivery": "physical desktop cursor and Windows mouse input",
+  "circle": {
+    "physical_pixel_span": 2357,
+    "rebound": true
+  },
+  "shake": {
+    "physical_pixel_span": 2357,
+    "rebound": true
+  }
+}

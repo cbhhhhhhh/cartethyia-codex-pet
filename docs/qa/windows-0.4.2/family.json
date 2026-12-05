@@ -1,0 +1,42 @@
+{
+  "model": "gpt-6.2-sol",
+  "reasoning": "ultra",
+  "service_tier": "priority",
+  "roots_completed": 2,
+  "switched_during_main": true,
+  "active_character": "lily",
+  "children_completed": 2,
+  "inherited_records_skipped": 39,
+  "root_shell_after_children": true,
+  "child_notices": 0,
+  "root_notices": 1,
+  "independent_notices": 1,
+  "child_bubbles": 0,
+  "root_bubbles": 1,
+  "independent_bubbles": 1,
+  "root_tokens": 104764,
+  "root_source": 104764,
+  "child_tokens": [
+    13615,
+    13678
+  ],
+  "child_source": [
+    13615,
+    13678
+  ],
+  "family_tokens": 132057,
+  "family_source": 132057,
+  "priced_samples": 10,
+  "family_observed_samples": 10,
+  "api_equivalent_usd": 0.030514,
+  "independent_api_equivalent_usd": 0.003825,
+  "independent_tokens": 12715,
+  "independent_source": 12715,
+  "official_root_token_match": true,
+  "active_root_painted_during_overlap": true,
+  "displayed_roots": 2,
+  "event_sources": [
+    "history",
+    "jsonl"
+  ]
+}

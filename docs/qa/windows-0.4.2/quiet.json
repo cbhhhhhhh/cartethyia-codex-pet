@@ -1,0 +1,9 @@
+{
+  "independent_histories": true,
+  "independent_personas": true,
+  "custom_pack_loaded": true,
+  "real_scheduler_seconds_until_whisper": 309.8,
+  "scheduler_response_fixture": "synthetic local callback",
+  "muted_focus_quiet_suppression": true,
+  "due_notification": true
+}

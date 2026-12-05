@@ -1,0 +1,12 @@
+{
+  "total": 66,
+  "passed": 61,
+  "skipped": 5,
+  "reasons": [
+    "skipped 'Darwin vnode monitor'",
+    "skipped 'Mac broker uses Unix datagrams; Windows uses per-user named pipes'",
+    "skipped 'The macOS broker uses Unix datagrams; windows/qa_ownership.py covers the Windows client.'",
+    "skipped 'This case drives the POSIX broker; windows/qa_stream042.py drives the installed Windows GUI and HTTP stream.'"
+  ],
+  "exitCode": 0
+}

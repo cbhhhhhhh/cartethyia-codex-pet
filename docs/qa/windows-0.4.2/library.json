@@ -1,0 +1,21 @@
+{
+  "checks": {
+    "tabs": [
+      "桌面",
+      "运动",
+      "聊天",
+      "模型",
+      "环境",
+      "声音与提醒",
+      "动作",
+      "高级"
+    ],
+    "manual": 12,
+    "catalog": 7,
+    "stage": true,
+    "nativeFilm": true,
+    "classicRig": true,
+    "restoreFilm": true
+  },
+  "errors": []
+}

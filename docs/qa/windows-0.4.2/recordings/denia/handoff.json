@@ -1,0 +1,51 @@
+{
+  "summary": {
+    "role": "denia",
+    "scenario": "handoff",
+    "drawnFrames": 319,
+    "videoFrames": 342,
+    "seconds": 14.232,
+    "intervalMedianMs": 41,
+    "intervalP95Ms": 43,
+    "expectedActions": 3,
+    "seenExpected": 3,
+    "error": ""
+  },
+  "events": [
+    {
+      "action": "安静呼吸",
+      "frame": 0,
+      "seconds": 0.149
+    },
+    {
+      "request": "抱抱毛绒熊",
+      "duringFrame": 0,
+      "seconds": 1.01
+    },
+    {
+      "action": "安静呼吸",
+      "frame": 140,
+      "seconds": 1.03
+    },
+    {
+      "action": "抱抱毛绒熊",
+      "frame": 0,
+      "seconds": 1.1
+    },
+    {
+      "request": "打一个大哈欠",
+      "duringFrame": 80,
+      "seconds": 4.431
+    },
+    {
+      "action": "打一个大哈欠",
+      "frame": 0,
+      "seconds": 7.136
+    },
+    {
+      "action": "安静呼吸",
+      "frame": 0,
+      "seconds": 13.717
+    }
+  ]
+}

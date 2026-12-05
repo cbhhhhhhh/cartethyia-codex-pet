@@ -1,0 +1,51 @@
+[
+  {
+    "role": "cartethyia",
+    "poses": 79,
+    "visibleLayers": 1101,
+    "maxError": 5e-05,
+    "actions": 157
+  },
+  {
+    "role": "lily",
+    "poses": 44,
+    "visibleLayers": 591,
+    "maxError": 5e-05,
+    "actions": 157
+  },
+  {
+    "role": "phrolova",
+    "poses": 44,
+    "visibleLayers": 591,
+    "maxError": 5e-05,
+    "actions": 144
+  },
+  {
+    "role": "phoebe",
+    "poses": 44,
+    "visibleLayers": 591,
+    "maxError": 5e-05,
+    "actions": 144
+  },
+  {
+    "role": "denia",
+    "poses": 44,
+    "visibleLayers": 593,
+    "maxError": 5e-05,
+    "actions": 144
+  },
+  {
+    "role": "shorekeeper",
+    "poses": 44,
+    "visibleLayers": 591,
+    "maxError": 5e-05,
+    "actions": 144
+  },
+  {
+    "role": "sigrika",
+    "poses": 44,
+    "visibleLayers": 591,
+    "maxError": 5e-05,
+    "actions": 144
+  }
+]

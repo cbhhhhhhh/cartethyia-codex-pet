@@ -1,0 +1,106 @@
+{
+  "summary": {
+    "role": "sigrika",
+    "scenario": "work",
+    "drawnFrames": 507,
+    "videoFrames": 525,
+    "seconds": 21.871,
+    "intervalMedianMs": 41,
+    "intervalP95Ms": 44,
+    "expectedActions": 4,
+    "seenExpected": 4,
+    "error": ""
+  },
+  "events": [
+    {
+      "action": "安静呼吸",
+      "frame": 0,
+      "seconds": 0.095
+    },
+    {
+      "request": "working",
+      "duringFrame": 0,
+      "seconds": 1.012
+    },
+    {
+      "action": "安静呼吸",
+      "frame": 140,
+      "seconds": 1.032
+    },
+    {
+      "action": "专心忙一会儿",
+      "frame": 0,
+      "seconds": 1.114
+    },
+    {
+      "action": "专心忙一会儿",
+      "frame": 63,
+      "seconds": 6.724
+    },
+    {
+      "request": "waiting-for-approval",
+      "duringFrame": 64,
+      "seconds": 6.772
+    },
+    {
+      "action": "专心忙一会儿",
+      "frame": 134,
+      "seconds": 6.842
+    },
+    {
+      "action": "专心忙一会儿",
+      "frame": 166,
+      "seconds": 7.085
+    },
+    {
+      "action": "专心忙一会儿",
+      "frame": 211,
+      "seconds": 8.474
+    },
+    {
+      "action": "等你拿主意",
+      "frame": 0,
+      "seconds": 8.545
+    },
+    {
+      "action": "等你拿主意",
+      "frame": 65,
+      "seconds": 14.252
+    },
+    {
+      "request": "success",
+      "duringFrame": 66,
+      "seconds": 14.317
+    },
+    {
+      "action": "等你拿主意",
+      "frame": 138,
+      "seconds": 14.474
+    },
+    {
+      "action": "等你拿主意",
+      "frame": 178,
+      "seconds": 14.578
+    },
+    {
+      "action": "等你拿主意",
+      "frame": 221,
+      "seconds": 15.898
+    },
+    {
+      "action": "顺利做完啦",
+      "frame": 0,
+      "seconds": 16.213
+    },
+    {
+      "request": "idle",
+      "duringFrame": 12,
+      "seconds": 16.732
+    },
+    {
+      "action": "安静呼吸",
+      "frame": 0,
+      "seconds": 21.479
+    }
+  ]
+}

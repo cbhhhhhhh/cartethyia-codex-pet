@@ -1,0 +1,19 @@
+{
+  "real_named_pipe": true,
+  "rewritten_fork_timestamps": true,
+  "sqlite_inherited_rows_ignored": true,
+  "child_stop_ignored": true,
+  "completed_plan_no_notice": true,
+  "late_tool_and_duplicate_end_ignored": true,
+  "active_root_preferred": true,
+  "notifications_queued_and_drained": true,
+  "obsolete_notice_cancelled": true,
+  "selected_notice_routes_to_its_thread_uri": true,
+  "timeout_to_idle": true,
+  "quiet_mute_focus": true,
+  "quota_window_format": true,
+  "switchable_task_usage": true,
+  "official_shape_fixture_microcredit_delta": 0.3,
+  "true_zero_preserved": true,
+  "unknown_fields_marked": true
+}

@@ -1,0 +1,66 @@
+{
+  "summary": {
+    "role": "phrolova",
+    "scenario": "handoff",
+    "drawnFrames": 589,
+    "videoFrames": 600,
+    "seconds": 24.99,
+    "intervalMedianMs": 41,
+    "intervalP95Ms": 44,
+    "expectedActions": 3,
+    "seenExpected": 3,
+    "error": ""
+  },
+  "events": [
+    {
+      "action": "安静呼吸",
+      "frame": 0,
+      "seconds": 0.115
+    },
+    {
+      "request": "指挥一小节",
+      "duringFrame": 0,
+      "seconds": 1.01
+    },
+    {
+      "action": "安静呼吸",
+      "frame": 140,
+      "seconds": 1.04
+    },
+    {
+      "action": "指挥一小节",
+      "frame": 0,
+      "seconds": 1.107
+    },
+    {
+      "request": "拉一段大提琴",
+      "duringFrame": 80,
+      "seconds": 4.43
+    },
+    {
+      "action": "拉一段大提琴",
+      "frame": 0,
+      "seconds": 7.158
+    },
+    {
+      "action": "安静呼吸",
+      "frame": 0,
+      "seconds": 18.307
+    },
+    {
+      "action": "安静呼吸",
+      "frame": 140,
+      "seconds": 18.373
+    },
+    {
+      "action": "指挥一小节",
+      "frame": 0,
+      "seconds": 18.399
+    },
+    {
+      "action": "安静呼吸",
+      "frame": 0,
+      "seconds": 24.981
+    }
+  ]
+}

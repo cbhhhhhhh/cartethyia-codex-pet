@@ -1,0 +1,27 @@
+{
+  "startState": {
+    "session": 1,
+    "locked": false,
+    "active": true,
+    "foreground_available": true
+  },
+  "endState": {
+    "session": 1,
+    "locked": false,
+    "active": true,
+    "foreground_available": true
+  },
+  "results": {
+    "motion": 0,
+    "foreground": 0,
+    "display": 0,
+    "keys": 0
+  },
+  "build": {
+    "version": "0.4.2",
+    "commit": "2f06d79b98dd27f507f8579a3bafd071e260d1c7",
+    "modified": false
+  },
+  "start": "2026-12-05T10:54:48+08:00",
+  "end": "2026-12-05T10:56:55+08:00"
+}

@@ -50,12 +50,12 @@
 | --- | --- |
 | Desktop gestures | Drag slowly to leave Cartethyia in the middle of the screen. Draw a quick circle and release to send her bouncing off an edge. Click through the transparent space around her. |
 | Work updates | Her pose changes as Codex thinks, uses tools, waits for approval and finishes a task. Click a completion bubble to return to its chat. In 0.2.0, a subagent can finish while the main task keeps running. Cartethyia celebrates when the main turn ends. |
-| Character library | Mac includes Cartethyia. Download the other six individually. Each keeps her own performances, art, persona and chat history. Switch between the new and classic animation sets offline. |
-| Chat and idle chatter | Mac starts in reminder-only mode. Enable your Codex account or a compatible API in Settings. Streaming replies, editable personas, interruption and multi-turn memory are scoped to the selected character. |
+| Character library | Both installers include Cartethyia. Download the other six individually. Each keeps her own performances, art, persona and chat history. Switch between the new and classic animation sets offline. |
+| Chat and idle chatter | Both platforms start in reminder-only mode. Enable your Codex account or a compatible API in Settings. Streaming replies, editable personas, interruption and multi-turn memory are scoped to the selected character. |
 | Quiet hours and profiles | Idle chatter is off by default. Set an interval and quiet hours when you enable it. Focus and mute pause it. Each pet profile keeps its own persona and conversation memory. |
 | Quotas and usage | In 0.2.0, **Account quota** shows the remaining allowance and reset time. **Current task usage** breaks out tokens for the main task, its subagents and the companion. Credit and cost figures appear when the official service supplies them. |
 
-**Mac 0.4.2 · All seven companions follow the pointer.** Move the pointer near a resting character, pause, then move to the other side. Watch her turn, hold her gaze and look away. Each character has 16 animated looks, 12 selectable performances and 23 everyday, interaction and work clips. Cartethyia keeps her 0.4.0 performances. The other six have new full-body animations. Existing chat illustrations carry over.
+**Mac / Windows 0.4.2 · All seven companions follow the pointer.** Move the pointer near a resting character, pause, then move to the other side. Watch her turn, hold her gaze and look away. Each character has 16 animated looks, 12 selectable performances and 23 everyday, interaction and work clips. Cartethyia keeps her 0.4.0 performances. The other six have new full-body animations. Existing chat illustrations carry over.
 
 | Character and download | Try asking for | Preview |
 | --- | --- | --- |
@@ -67,7 +67,7 @@
 | [Shorekeeper 2.0.0](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/tag/pack-shorekeeper-v2.0.0) | Nocturne and butterfly | [2K chapters](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-shorekeeper-v2.0.0/shorekeeper-2.0.0-preview.mp4) |
 | [Sigrika 2.0.0](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/tag/pack-sigrika-v2.0.0) | Golden sigil and drum | [2K chapters](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-sigrika-v2.0.0/sigrika-2.0.0-preview.mp4) |
 
-[Release notes](docs/RELEASE-0.4.2.md) · [Mac verification](docs/QA-0.4.2.md) · [Animation production](scripts/film/README.md) · [0.4.0 notes](docs/RELEASE-0.4.0.md)
+[Release notes](docs/RELEASE-0.4.2.md) · [Mac verification](docs/QA-0.4.2.md) · [Windows verification](docs/QA-WINDOWS-0.4.2.md) · [Animation production](scripts/film/README.md) · [0.4.0 notes](docs/RELEASE-0.4.0.md)
 
 **macOS 0.3.2**　All 698 selectable actions use articulated artwork. Each arm follows a single illustration from shoulder to fingertip. Collars and capes cover the shoulder as it turns. The knees and feet face forward at rest. A new performance picks up from the current pose, including during a prop change. [Release notes](docs/RELEASE-0.3.2.md) · [Mac acceptance and video](docs/QA-0.3.2.md)
 
@@ -99,7 +99,7 @@ The local **pet-plus** plugin listens for turn, tool and approval events through
 | Platform | Current release | OS and architecture | Tested configuration |
 | --- | --- | --- | --- |
 | macOS | **0.4.2** | macOS 27.2 or later on Apple Silicon (M-series) | Apple M4 running macOS 27.2.1 |
-| Windows | **0.3.0** | Windows 10 version 1809 (build 17763) or later, or Windows 11, on x64 | Windows 11 Pro, build 22631, x64 |
+| Windows | **0.4.2** | Windows 10 version 1809 (build 17763) or later, or Windows 11, on x64 | Windows 11 Pro, build 22631, x64 |
 
 Work updates and plugin tools require local Codex with plugin support. Reminder-only mode uses no language model. Chat sends the active character’s persona, recent messages and chosen attachment to the provider you enable.
 
@@ -107,18 +107,18 @@ Work updates and plugin tools require local Codex with plugin support. Reminder-
 
 | Platform | Current installer | Checksums |
 | --- | --- | --- |
-| Windows x64 | [Download Windows 0.3.0](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.3.0/Codex-Pet-Plus-0.3.0-Windows-x64-Setup.exe) | [Windows SHA-256](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.3.0/SHA256SUMS-Windows.txt) |
+| Windows x64 | [Download Windows 0.4.2](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.4.2/Codex-Pet-Plus-0.4.2-Windows-x64-Setup.exe) | [Windows SHA-256](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.4.2/Codex-Pet-Plus-0.4.2-Windows-x64-Setup.exe.sha256) |
 | Mac · Apple Silicon | [Download Mac 0.4.2 DMG](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.4.2/Codex-Pet-Plus-0.4.2-macOS-arm64.dmg) | [Mac SHA-256](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.4.2/Codex-Pet-Plus-0.4.2-macOS-arm64.dmg.sha256) |
 
 **macOS**　Open the DMG, drag **Codex Pet Plus** to Applications and launch the installed app. For an upgrade, quit the old app and replace the copy in its original location. The welcome window registers the local Codex plugin and lets you choose a character, placement and chat mode. This build is locally signed. [Mac installation and removal](docs/INSTALL-macOS.md) · [0.4.2 acceptance](docs/QA-0.4.2.md)
 
-**Windows**　Double-click the EXE to install for your account. Run it over 0.2.2 to keep personas, model choices, chats, memories, shortcuts and to-dos. Choose a character and placement in the welcome window. Open Codex Pet Plus again from Start for settings, or uninstall from **Settings → Apps → Installed apps**. [Windows guide](docs/WINDOWS.md) · [On-device acceptance](docs/QA-WINDOWS-0.3.0.md) · [Settings screenshots](docs/qa/windows-0.3.0/settings/README.md)
+**Windows**　Verify the SHA-256 and double-click the unsigned EXE. Install over 0.3.0 under the same Windows account to keep personas, model settings, conversations, memories, shortcuts and reminders. Windows N editions need the Media Feature Pack. Open the app again from Start to reach Settings. Uninstall from **Settings → Apps → Installed apps**. [Installation, rollback and removal](docs/WINDOWS.md) · [Windows on-device verification](docs/QA-WINDOWS-0.4.2.md)
 
 **[Go to GitHub Releases](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases)**
 
 **Upgrades and offline use**　Download or update individual packs in the library. If you used the bundled Lily, you can use Cartethyia until you download Lily or import her `.petpack`. Each character keeps her chats and settings. The 2K previews, production files and portable video archives are optional.
 
-Windows remains at 0.3.0 and uses its existing character catalog. [Windows porting brief](docs/WINDOWS-HANDOFF-0.4.2.md)
+The Windows library offers standard playback and optional 2K downloads through the system H.264 decoder. You can also save the original transparent MOV. [Watch all seven Windows companions alongside the Mac references](docs/qa/windows-0.4.2/README.md)
 
 ## 🗂️ Project structure
 

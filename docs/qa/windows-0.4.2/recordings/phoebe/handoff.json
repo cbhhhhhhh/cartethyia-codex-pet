@@ -1,0 +1,51 @@
+{
+  "summary": {
+    "role": "phoebe",
+    "scenario": "handoff",
+    "drawnFrames": 302,
+    "videoFrames": 325,
+    "seconds": 13.517,
+    "intervalMedianMs": 41,
+    "intervalP95Ms": 44,
+    "expectedActions": 3,
+    "seenExpected": 3,
+    "error": ""
+  },
+  "events": [
+    {
+      "action": "安静呼吸",
+      "frame": 0,
+      "seconds": 0.121
+    },
+    {
+      "request": "双手祈愿",
+      "duringFrame": 0,
+      "seconds": 1.013
+    },
+    {
+      "action": "安静呼吸",
+      "frame": 140,
+      "seconds": 1.031
+    },
+    {
+      "action": "双手祈愿",
+      "frame": 0,
+      "seconds": 1.105
+    },
+    {
+      "request": "掰开热面包",
+      "duringFrame": 80,
+      "seconds": 4.433
+    },
+    {
+      "action": "掰开热面包",
+      "frame": 0,
+      "seconds": 7.14
+    },
+    {
+      "action": "安静呼吸",
+      "frame": 0,
+      "seconds": 13.015
+    }
+  ]
+}

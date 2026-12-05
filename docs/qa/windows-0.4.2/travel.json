@@ -1,0 +1,114 @@
+[
+  {
+    "role": "cartethyia",
+    "edge": false,
+    "clip": "walk",
+    "drawnFramesObserved": 145,
+    "displacementPhysicalPixels": 364,
+    "maxErrorPhysicalPixels": 0.5
+  },
+  {
+    "role": "cartethyia",
+    "edge": true,
+    "clip": "walkleft",
+    "drawnFramesObserved": 153,
+    "displacementPhysicalPixels": -663,
+    "maxErrorPhysicalPixels": 0.75
+  },
+  {
+    "role": "lily",
+    "edge": false,
+    "clip": "walk",
+    "drawnFramesObserved": 139,
+    "displacementPhysicalPixels": 507,
+    "maxErrorPhysicalPixels": 0.5
+  },
+  {
+    "role": "lily",
+    "edge": true,
+    "clip": "walkleft",
+    "drawnFramesObserved": 126,
+    "displacementPhysicalPixels": -403,
+    "maxErrorPhysicalPixels": 0.75
+  },
+  {
+    "role": "phrolova",
+    "edge": false,
+    "clip": "walk",
+    "drawnFramesObserved": 127,
+    "displacementPhysicalPixels": 374,
+    "maxErrorPhysicalPixels": 0.5
+  },
+  {
+    "role": "phrolova",
+    "edge": true,
+    "clip": "walkleft",
+    "drawnFramesObserved": 125,
+    "displacementPhysicalPixels": -343,
+    "maxErrorPhysicalPixels": 0.75
+  },
+  {
+    "role": "phoebe",
+    "edge": false,
+    "clip": "walk",
+    "drawnFramesObserved": 134,
+    "displacementPhysicalPixels": 335,
+    "maxErrorPhysicalPixels": 0.5
+  },
+  {
+    "role": "phoebe",
+    "edge": true,
+    "clip": "walkleft",
+    "drawnFramesObserved": 129,
+    "displacementPhysicalPixels": -397,
+    "maxErrorPhysicalPixels": 0.75
+  },
+  {
+    "role": "denia",
+    "edge": false,
+    "clip": "walk",
+    "drawnFramesObserved": 124,
+    "displacementPhysicalPixels": 376,
+    "maxErrorPhysicalPixels": 0.5
+  },
+  {
+    "role": "denia",
+    "edge": true,
+    "clip": "walkleft",
+    "drawnFramesObserved": 126,
+    "displacementPhysicalPixels": -340,
+    "maxErrorPhysicalPixels": 0.75
+  },
+  {
+    "role": "shorekeeper",
+    "edge": false,
+    "clip": "walk",
+    "drawnFramesObserved": 135,
+    "displacementPhysicalPixels": 242,
+    "maxErrorPhysicalPixels": 0.5
+  },
+  {
+    "role": "shorekeeper",
+    "edge": true,
+    "clip": "walkleft",
+    "drawnFramesObserved": 122,
+    "displacementPhysicalPixels": -422,
+    "maxErrorPhysicalPixels": 0.75
+  },
+  {
+    "role": "sigrika",
+    "edge": false,
+    "clip": "walk",
+    "drawnFramesObserved": 137,
+    "displacementPhysicalPixels": 362,
+    "maxErrorPhysicalPixels": 0.5
+  },
+  {
+    "role": "sigrika",
+    "edge": true,
+    "clip": "walkleft",
+    "drawnFramesObserved": 136,
+    "displacementPhysicalPixels": -408,
+    "maxErrorPhysicalPixels": 0.75
+  }
+]

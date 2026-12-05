@@ -1,0 +1,14 @@
+[
+  {
+    "name": "Codex-Pet-Plus-0.4.2-macOS-arm64.dmg",
+    "sha256": "fa739980a94cb068f599185c82c444792b0b41d7f13658ba537ed95503a82779",
+    "bytes": 838024194,
+    "url": "https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.4.2/Codex-Pet-Plus-0.4.2-macOS-arm64.dmg"
+  },
+  {
+    "name": "Codex-Pet-Plus-0.4.2-macOS-arm64.dmg.sha256",
+    "sha256": "be79e41122a731bfe8aadc858387963b42285569c0e112ed7b9456fc9988fb76",
+    "bytes": 103,
+    "url": "https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.4.2/Codex-Pet-Plus-0.4.2-macOS-arm64.dmg.sha256"
+  }
+]

@@ -1,0 +1,106 @@
+{
+  "summary": {
+    "role": "denia",
+    "scenario": "work",
+    "drawnFrames": 500,
+    "videoFrames": 511,
+    "seconds": 21.285,
+    "intervalMedianMs": 41,
+    "intervalP95Ms": 44,
+    "expectedActions": 4,
+    "seenExpected": 4,
+    "error": ""
+  },
+  "events": [
+    {
+      "action": "安静呼吸",
+      "frame": 0,
+      "seconds": 0.109
+    },
+    {
+      "request": "working",
+      "duringFrame": 0,
+      "seconds": 1.01
+    },
+    {
+      "action": "安静呼吸",
+      "frame": 140,
+      "seconds": 1.032
+    },
+    {
+      "action": "专心忙一会儿",
+      "frame": 0,
+      "seconds": 1.089
+    },
+    {
+      "action": "专心忙一会儿",
+      "frame": 42,
+      "seconds": 5.824
+    },
+    {
+      "request": "waiting-for-approval",
+      "duringFrame": 43,
+      "seconds": 5.901
+    },
+    {
+      "action": "专心忙一会儿",
+      "frame": 115,
+      "seconds": 5.98
+    },
+    {
+      "action": "专心忙一会儿",
+      "frame": 141,
+      "seconds": 6.015
+    },
+    {
+      "action": "专心忙一会儿",
+      "frame": 173,
+      "seconds": 6.188
+    },
+    {
+      "action": "专心忙一会儿",
+      "frame": 206,
+      "seconds": 7.159
+    },
+    {
+      "action": "等你拿主意",
+      "frame": 0,
+      "seconds": 7.403
+    },
+    {
+      "action": "等你拿主意",
+      "frame": 56,
+      "seconds": 12.737
+    },
+    {
+      "request": "success",
+      "duringFrame": 59,
+      "seconds": 12.89
+    },
+    {
+      "action": "等你拿主意",
+      "frame": 127,
+      "seconds": 12.94
+    },
+    {
+      "action": "等你拿主意",
+      "frame": 226,
+      "seconds": 16.203
+    },
+    {
+      "action": "顺利做完啦",
+      "frame": 0,
+      "seconds": 16.367
+    },
+    {
+      "request": "idle",
+      "duringFrame": 12,
+      "seconds": 16.851
+    },
+    {
+      "action": "安静呼吸",
+      "frame": 0,
+      "seconds": 20.9
+    }
+  ]
+}

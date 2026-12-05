@@ -1,0 +1,13 @@
+{
+  "seconds": 90.233,
+  "unlockedAndBodyHWNDUnderPointEverySample": true,
+  "samples": 76,
+  "pids": [
+    5248,
+    50656
+  ],
+  "combinedCPUPercentOneCore": 0.052,
+  "combinedPeakMiB": 157.13,
+  "display": "physical",
+  "finished": "2026-12-05T10:59:15+08:00"
+}

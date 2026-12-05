@@ -1,0 +1,19 @@
+[
+  {
+    "pid": 62644,
+    "live_numeric_controls": 12,
+    "immediate_height": true,
+    "weather_only_on_explicit_permitted_request": true,
+    "cached_weather": true,
+    "system_notification_toggle": true,
+    "simulated_notice_delivery": true,
+    "voice_channels": true,
+    "mute_bidirectional": true
+  },
+  {
+    "pid": 56788,
+    "cold_restart": true,
+    "role_preferences_restored": true,
+    "profile_preferences_restored": true
+  }
+]

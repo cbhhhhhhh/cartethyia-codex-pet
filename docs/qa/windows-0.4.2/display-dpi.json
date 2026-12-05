@@ -1,0 +1,65 @@
+{
+  "original_percent": 125,
+  "restored_percent": 125,
+  "physical_display": true,
+  "unlocked": true,
+  "measurements": {
+    "100": {
+      "qt_device_ratio": 1.0,
+      "os_hwnd_dpi": 96,
+      "monitor": "G52E",
+      "logical_size": [
+        133,
+        144
+      ],
+      "physical_window": [
+        133,
+        144
+      ],
+      "hit_body": true,
+      "transparent_underlay": true,
+      "owner_edges": true,
+      "nativeFilmSide": 133,
+      "actualActionFrame": 3,
+      "scale_origin": "Windows Settings display scale on the attached physical monitor"
+    },
+    "150": {
+      "qt_device_ratio": 1.5,
+      "os_hwnd_dpi": 144,
+      "monitor": "G52E",
+      "logical_size": [
+        133,
+        144
+      ],
+      "physical_window": [
+        200,
+        216
+      ],
+      "hit_body": true,
+      "transparent_underlay": true,
+      "owner_edges": true,
+      "nativeFilmSide": 199,
+      "actualActionFrame": 3,
+      "scale_origin": "Windows Settings display scale on the attached physical monitor"
+    },
+    "200": {
+      "qt_device_ratio": 2.0,
+      "os_hwnd_dpi": 192,
+      "monitor": "G52E",
+      "logical_size": [
+        133,
+        144
+      ],
+      "physical_window": [
+        266,
+        288
+      ],
+      "hit_body": true,
+      "transparent_underlay": true,
+      "owner_edges": true,
+      "nativeFilmSide": 266,
+      "actualActionFrame": 3,
+      "scale_origin": "Windows Settings display scale on the attached physical monitor"
+    }
+  }
+}

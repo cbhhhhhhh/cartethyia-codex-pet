@@ -1,0 +1,29 @@
+{
+  "monitor": "G52E",
+  "input": "controlled initial velocities, native layered HWND, real timer",
+  "edges": {
+    "left": {
+      "contact": true,
+      "velocityReversed": true,
+      "sampledPhysicalSpan": 303
+    },
+    "right": {
+      "contact": true,
+      "velocityReversed": true,
+      "sampledPhysicalSpan": 308
+    },
+    "top": {
+      "contact": true,
+      "velocityReversed": true,
+      "sampledPhysicalSpan": 415
+    },
+    "bottom": {
+      "contact": true,
+      "velocityReversed": true,
+      "sampledPhysicalSpan": 191
+    }
+  },
+  "landedAndSettled": true,
+  "edgeSnap": true,
+  "midairPark": true
+}

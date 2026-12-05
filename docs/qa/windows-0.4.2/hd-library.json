@@ -1,0 +1,13 @@
+{
+  "sevenRoles": true,
+  "private2KPreview": true,
+  "sourceIs2048Stacked": true,
+  "masterExportSHA256": "fdb17c65db9e1dfaef7142599787cb2315535856aa6c6e86aad80ff03aec0db1",
+  "desktopHD": true,
+  "returnStandard": true,
+  "recentThree": true,
+  "pendingLilyPreferencesRetained": true,
+  "explicitStayOnCartethyia": true,
+  "offlineFallback": true,
+  "brokenArchivePreservesInstall": true
+}

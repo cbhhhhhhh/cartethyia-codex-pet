@@ -2,7 +2,7 @@
 
 ## Windows 0.4.2
 
-Windows 0.4.2 直接使用 `characters/index-042.json` 里的七份发行角色包。安装脚本只展开卡提希娅 2.1.0。其他六位的离线卡片来自 `characters/catalog`。历史目录 `characters/index.json` 仍供早期客户端使用。Windows 高清目录 `characters/windows-film-042.json` 记录各角色附加压缩包的版本、大小、下载地址和 SHA-256。
+Windows 0.4.2 直接使用 `characters/index-042.json` 里的七份发行角色包。安装脚本只展开卡提希娅 2.1.0。六张离线卡片的说明取自 Mac 发行脚本使用的 `characters/film/editions/catalog.json`，封面来自 `characters/catalog/*.webp`。旧 `characters/catalog/roles.json` 只有五位，不可作为本版离线目录。历史目录 `characters/index.json` 仍供早期客户端使用。Windows 高清目录 `characters/windows-film-042.json` 记录各角色附加压缩包的版本、大小、下载地址和 SHA-256。
 
 ### 构建
 
@@ -14,6 +14,28 @@ Get-FileHash .\dist\Codex-Pet-Plus-0.4.2-Windows-x64-Setup.exe -Algorithm SHA256
 ```
 
 构建会生成安装器和同名 `.exe.sha256`。安装目录的 `windows-build.json` 提供源码提交和构建时的改动标记。请在测试程序退出后再重建同一个 `.build/windows-app-0.4.2` 暂存目录，Windows 会锁住仍在执行的 EXE。
+
+### 复核最终安装目录
+
+[本次真机报告](QA-WINDOWS-0.4.2.md)包含每个场景的实测结果。可用系统 Python 和已安装的嵌入式 Python 分别运行采样与原生 Qt 测试。模型连接测试使用合成提问，兼容 API 可用本机测试服务。
+
+```powershell
+$app = Join-Path $env:LOCALAPPDATA 'Programs\CartethyiaPet'
+$rt = Join-Path $app 'runtime\python.exe'
+$qa = Join-Path $PWD '.build\qa-042'
+$assets = Join-Path $qa 'downloads'
+$roles = Join-Path $qa 'isolated-roles'
+New-Item -ItemType Directory -Force $qa | Out-Null
+# 将七份公开 .petpack 和与之配套的 portable-2k ZIP 放入 $assets
+python -X utf8 -B windows/qa_film_assets.py --assets $assets --home $roles --output "$qa/assets.json"
+& $rt -X utf8 -B windows/qa_stream042.py $app $roles "$qa/stream.json"
+& $rt -X utf8 -B windows/qa_screens042.py $app "$qa/screens" "$assets/lily-2.0.0.petpack"
+python -X utf8 -B windows/qa_film_decode.py $app $roles "$qa/decoder.json"
+& $rt -X utf8 -B windows/qa_film_windows.py $app $roles "$qa/recordings"
+python -X utf8 -B windows/qa_film_compare.py "$qa/recordings" "$qa/comparisons"
+```
+
+`qa_upgrade042.py --isolated-only` 需要 `dist` 中的已发行 0.3.0、待验收的 0.4.2 安装程序，以及指向上述角色下载目录的 `PET_PLUS_QA_ASSETS`。复测工作中切换到莉莉时，为测试进程设置 `PET_PLUS_HOME` 指向上述隔离角色目录。日常桌宠沿用自己的资料位置。系统缩放复测另需测试用的 pywinauto，先确认屏幕解锁，测试结束读取原缩放验证已恢复。测试依赖和录屏工具不进入安装器。
 
 ### 实现与依赖
 

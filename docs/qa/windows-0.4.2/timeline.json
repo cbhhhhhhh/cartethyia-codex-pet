@@ -1,0 +1,10 @@
+{
+  "tracks": 357,
+  "sustainBoundaries": 154,
+  "matchedExits": 3547,
+  "directGazeJoins": 83,
+  "strideCurves": 42,
+  "withdrawnHold": true,
+  "oneShotReplay": true,
+  "latestRequestWins": true
+}

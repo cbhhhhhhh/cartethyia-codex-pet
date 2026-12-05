@@ -1,0 +1,51 @@
+{
+  "summary": {
+    "role": "shorekeeper",
+    "scenario": "handoff",
+    "drawnFrames": 319,
+    "videoFrames": 342,
+    "seconds": 14.235,
+    "intervalMedianMs": 41,
+    "intervalP95Ms": 44,
+    "expectedActions": 3,
+    "seenExpected": 3,
+    "error": ""
+  },
+  "events": [
+    {
+      "action": "安静呼吸",
+      "frame": 0,
+      "seconds": 0.111
+    },
+    {
+      "request": "弹一段轻柔的小夜曲",
+      "duringFrame": 0,
+      "seconds": 1.012
+    },
+    {
+      "action": "安静呼吸",
+      "frame": 140,
+      "seconds": 1.032
+    },
+    {
+      "action": "弹一段轻柔的小夜曲",
+      "frame": 0,
+      "seconds": 1.097
+    },
+    {
+      "request": "让蓝蝶停在指尖",
+      "duringFrame": 80,
+      "seconds": 4.433
+    },
+    {
+      "action": "让蓝蝶停在指尖",
+      "frame": 0,
+      "seconds": 7.131
+    },
+    {
+      "action": "安静呼吸",
+      "frame": 0,
+      "seconds": 13.715
+    }
+  ]
+}

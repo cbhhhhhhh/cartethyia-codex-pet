@@ -1,0 +1,28 @@
+{
+  "chat": {
+    "attempts": [
+      {
+        "elapsed_s": 8.38,
+        "ok": true
+      }
+    ],
+    "guarded_reply": true,
+    "independent_meter": true
+  },
+  "whisper": {
+    "attempts": [
+      {
+        "elapsed_s": 8.27,
+        "ok": true
+      }
+    ],
+    "guarded_reply": true,
+    "independent_meter": true
+  },
+  "model": "gpt-6.2-sol",
+  "whisper_model": "gpt-6.2-sol",
+  "whisper_source": "inherit",
+  "marked_companion_threads": 2,
+  "work_roots": 0,
+  "persisted_chat_rounds": 1
+}

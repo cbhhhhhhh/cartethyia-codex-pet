@@ -1,0 +1,92 @@
+[
+  {
+    "widget": "settings-1",
+    "logicalWidth": 594,
+    "logicalHeight": 566,
+    "DPR": 1.25
+  },
+  {
+    "widget": "settings-2",
+    "logicalWidth": 594,
+    "logicalHeight": 566,
+    "DPR": 1.25
+  },
+  {
+    "widget": "settings-3",
+    "logicalWidth": 594,
+    "logicalHeight": 566,
+    "DPR": 1.25
+  },
+  {
+    "widget": "settings-4",
+    "logicalWidth": 594,
+    "logicalHeight": 566,
+    "DPR": 1.25
+  },
+  {
+    "widget": "settings-5",
+    "logicalWidth": 594,
+    "logicalHeight": 566,
+    "DPR": 1.25
+  },
+  {
+    "widget": "settings-6",
+    "logicalWidth": 594,
+    "logicalHeight": 566,
+    "DPR": 1.25
+  },
+  {
+    "widget": "settings-7",
+    "logicalWidth": 594,
+    "logicalHeight": 566,
+    "DPR": 1.25
+  },
+  {
+    "widget": "settings-8",
+    "logicalWidth": 594,
+    "logicalHeight": 566,
+    "DPR": 1.25
+  },
+  {
+    "widget": "welcome",
+    "logicalWidth": 500,
+    "logicalHeight": 360,
+    "DPR": 1.25
+  },
+  {
+    "widget": "cart-violin",
+    "logicalWidth": 660,
+    "logicalHeight": 485,
+    "DPR": 1.25
+  },
+  {
+    "widget": "download-library",
+    "logicalWidth": 660,
+    "logicalHeight": 485,
+    "DPR": 1.25
+  },
+  {
+    "widget": "lily-offline",
+    "logicalWidth": 660,
+    "logicalHeight": 485,
+    "DPR": 1.25
+  },
+  {
+    "widget": "restore-library",
+    "logicalWidth": 660,
+    "logicalHeight": 485,
+    "DPR": 1.25
+  },
+  {
+    "widget": "movie-library",
+    "logicalWidth": 660,
+    "logicalHeight": 485,
+    "DPR": 1.25
+  },
+  {
+    "widget": "menu",
+    "logicalWidth": 143,
+    "logicalHeight": 277,
+    "DPR": 1.25
+  }
+]

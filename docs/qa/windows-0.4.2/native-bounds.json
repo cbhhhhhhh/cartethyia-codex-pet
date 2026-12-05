@@ -1,0 +1,11 @@
+{
+  "desktop_locked": true,
+  "external_window": true,
+  "normal_fullscreen_restored": [
+    false,
+    false,
+    true,
+    false
+  ],
+  "foreground_target_required": false
+}

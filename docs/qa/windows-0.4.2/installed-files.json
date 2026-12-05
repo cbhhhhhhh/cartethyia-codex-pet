@@ -1,0 +1,17 @@
+{
+  "offlineCatalogCardsAndCovers": 6,
+  "version": {
+    "version": "0.4.2",
+    "commit": "2f06d79b98dd27f507f8579a3bafd071e260d1c7",
+    "modified": false
+  },
+  "installerSHA256": "cb5188db736b4b78eb04e02831e3e058b2faad4203fa06c029dd25f63fc7a58a",
+  "decoderSHA256": "96bd11ddef9b6269971a4903db932e000507e400c0f19c6bdceeb4b7668d7299",
+  "bundled": [
+    "cartethyia"
+  ],
+  "installedFiles": 553,
+  "roleCatalogEntries": 7,
+  "portableCatalogEntries": 7,
+  "allInstalledDigestsMatchPublicPetpack": true
+}

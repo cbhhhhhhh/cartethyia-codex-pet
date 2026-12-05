@@ -1,0 +1,97 @@
+{
+  "start": "2026-12-05T10:33:37+08:00",
+  "end": "2026-12-05T11:33:37+08:00",
+  "pid": 70500,
+  "created": "2026-12-05T10:33:36.535413+08:00",
+  "gui_image": "runtime/pythonw.exe",
+  "gui_sha256": "960d4e036ac0d01a5a092ad0f7ac192b821e4e70ccecfe0cb443967bf8e22897",
+  "installer_sha256": "cb5188db736b4b78eb04e02831e3e058b2faad4203fa06c029dd25f63fc7a58a",
+  "build": {
+    "version": "0.4.2",
+    "commit": "2f06d79b98dd27f507f8579a3bafd071e260d1c7",
+    "modified": false
+  },
+  "largest_sample_gap_s": 30.002,
+  "monitored_seconds": 3600.0,
+  "samples": 121,
+  "exceptions": [],
+  "gui_cpu_percent_one_core": 0.074,
+  "gui_cpu_interval_peak_percent": 0.573,
+  "idle_intervals": 54,
+  "idle_cpu_percent": 0.051,
+  "gui_rss_peak_mib": 128.5,
+  "gui_rss_median_mib": 105.83,
+  "gui_rss_initial_mib": 122.32,
+  "gui_rss_final_mib": 108.19,
+  "gui_rss_change_mib": -14.13,
+  "process_tree_rss_sampled_peak_mib": 270.83,
+  "locked_samples": 39,
+  "probes": [
+    {
+      "minute": 0,
+      "elapsed_s": 0.01,
+      "latency_s": 7.49,
+      "ok": true,
+      "attempts": [
+        {
+          "duration_s": 7.49,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "minute": 15,
+      "elapsed_s": 900.02,
+      "latency_s": 6.73,
+      "ok": true,
+      "attempts": [
+        {
+          "duration_s": 6.73,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "minute": 30,
+      "elapsed_s": 1800.02,
+      "latency_s": 7.67,
+      "ok": true,
+      "attempts": [
+        {
+          "duration_s": 7.67,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "minute": 45,
+      "elapsed_s": 2700.02,
+      "latency_s": 8.87,
+      "ok": true,
+      "attempts": [
+        {
+          "duration_s": 8.87,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "minute": 60,
+      "elapsed_s": 3600.02,
+      "latency_s": 7.68,
+      "ok": true,
+      "attempts": [
+        {
+          "duration_s": 7.68,
+          "ok": true
+        }
+      ]
+    }
+  ],
+  "broker_pid": 54816,
+  "broker_created": "2026-12-05T10:33:36.998097+08:00",
+  "broker_cpu_percent_one_core": 0.013,
+  "broker_rss_initial_mib": 46.06,
+  "broker_rss_final_mib": 33.59,
+  "broker_rss_peak_mib": 46.06
+}
