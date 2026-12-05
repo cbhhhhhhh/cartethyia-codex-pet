@@ -47,6 +47,9 @@ with tempfile.TemporaryDirectory(prefix="pet-visible-proof-") as tmp:
             if not unlocked() or not uncovered():
                 points.clear();time.sleep(.6);continue
             assert (g.create_time(),b.create_time())==origin
+            if not (cfg.parent/"status.json").is_file():
+                if time.monotonic()>deadline:raise TimeoutError("Installed idle GUI did not publish its heartbeat")
+                time.sleep(.12);continue
             info=json.loads((cfg.parent/"status.json").read_bytes())
             assert info["state"]=="idle"
             times=[sum(p.cpu_times()[:2]) for p in (g,b)]

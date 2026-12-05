@@ -43,9 +43,13 @@ def run_native(pid, actual_cursor=False):
                                            input_point=(x0,y0), hit_class=G.GetClassName(G.WindowFromPoint((x0,y0))))
             path = [(x + offset[0], y + offset[1]) for x, y in path]
             A.SetCursorPos(path[0])
+            time.sleep(.09)
             assert G.WindowFromPoint(path[0]) == h, "The physical cursor must hit the pet"
             A.mouse_event(C.MOUSEEVENTF_LEFTDOWN, 0, 0, 0, 0)
             try:
+                # Let the target receive the native down and establish its grab
+                # before sending any movement, especially on first display.
+                time.sleep(.12)
                 for point in path[1:]:
                     A.SetCursorPos(point)
                     time.sleep(.012)

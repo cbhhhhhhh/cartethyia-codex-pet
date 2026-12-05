@@ -373,7 +373,8 @@ def exercise(area):
         QApplication.sendEvent(owner.copy, event)
         event=QMouseEvent(QEvent.MouseButtonRelease,QPointF(point),QPointF(owner.copy.mapToGlobal(point)),Qt.LeftButton,Qt.NoButton,Qt.NoModifier)
         QApplication.sendEvent(owner.copy,event)
-        assert owner.card is shared and owner.card_pet is owner.copy and owner.card.input.text() == "Synthetic shared draft"
+        wait(lambda: owner.card_pet is owner.copy and owner.card.mode=="input", "Attached single click did not open the shared draft after the double-click interval")
+        assert owner.card is shared and owner.card.input.text() == "Synthetic shared draft"
         assert owner.copy.owner.work is owner.work and owner.copy.owner.history is owner.history
         owner.card.close_card()
         result["shared_draft_history_and_work"] = True

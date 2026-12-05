@@ -52,14 +52,29 @@ with tempfile.TemporaryDirectory(prefix="cart-dpi-") as folder:
         assert abs(w-pet.width()*ratio)<=2 and abs(h-pet.height()*ratio)<=2
         assert at(W.POINT(rect.left+1,rect.top+1))==sink,"Transparent corner intercepted HWND hit"
         assert at(W.POINT((rect.left+rect.right)//2,(rect.top+rect.bottom)//2))==hwnd,"Body was not hittable"
-        assert pet.image().width()==384
-        pet.play("提裙行骑士礼")
-        assert pet.image().width()==288
+        if getattr(pet,"film",None):
+            key=pet.film.ids["bow"]
+            pet.play(key)
+            end=time.monotonic()+8
+            while time.monotonic()<end:
+                qt.processEvents()
+                pet.grab()
+                shown=pet.film.timeline.shown
+                if shown and shown.request.key==key and shown.frame>=3:break
+                time.sleep(.01)
+            assert shown and shown.request.key==key and shown.frame>=3
+            assert pet.film.image.width()==pet.film.side and abs(pet.film.side-w)<=2
+            media=dict(nativeFilmSide=pet.film.side,actualActionFrame=shown.frame)
+        else:
+            assert pet.image().width()==384
+            pet.play("提裙行骑士礼")
+            assert pet.image().width()==288
+            media=dict(hd_tile_width=384,clip_cell_width=288)
         area=QRect(35,30,600,410);pet.host_rect=area
         for pt in (area.topLeft()-pet.rect().center(),area.bottomRight()):
             pet.move(pt);pet.constrain();assert area.contains(pet.geometry())
         report=dict(qt_device_ratio=ratio,os_hwnd_dpi=native_dpi,monitor=pet.screen().name(),logical_size=[pet.width(),pet.height()],
-                    physical_window=[w,h],hit_body=True,transparent_underlay=True,hd_tile_width=384,clip_cell_width=288,owner_edges=True,
+                    physical_window=[w,h],hit_body=True,transparent_underlay=True,owner_edges=True,**media,
                     scale_origin="native monitor DPI multiplied by per-process Qt scale")
         if "--native" in sys.argv[4:]:
             assert native_dpi == round(96 * ratio) and not os.environ.get("QT_SCALE_FACTOR")
