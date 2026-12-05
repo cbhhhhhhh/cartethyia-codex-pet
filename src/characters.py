@@ -504,6 +504,9 @@ def update(role, apply, notify=None):
 
 
 if __name__=="__main__":
+    if os.name=="nt":
+        sys.stdout.reconfigure(encoding="utf-8")
+        sys.stderr.reconfigure(encoding="utf-8")
     parser=argparse.ArgumentParser()
     parser.add_argument("operation",choices=["import","check","update","export","classic","latest"])
     parser.add_argument("value")

@@ -5,7 +5,7 @@ import path from "node:path";
 import { tmpdir } from "node:os";
 const root = await mkdtemp(path.join(tmpdir(), "pet-web-"));
 const run = spawn(
-  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+  process.env.PET_TEST_CHROME || (process.platform==="win32" ? path.join(process.env.ProgramFiles,"Google","Chrome","Application","chrome.exe") : "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"),
   [
     "--headless",
     "--no-first-run",
@@ -20,7 +20,7 @@ const run = spawn(
     "--user-data-dir=" + root,
     "about:blank",
   ],
-  { stdio: "ignore" },
+  { stdio: "ignore", windowsHide: true },
 );
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 try {

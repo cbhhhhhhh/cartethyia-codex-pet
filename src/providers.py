@@ -21,7 +21,7 @@ from state import VALID_ID
 
 
 @contextlib.contextmanager
-def server(cwd=None, isolate=False):
+def server(cwd=None, isolate=False, track=None):
     options = []
     if isolate:
         for feature in ("plugins", "apps", "shell_tool", "unified_exec", "multi_agent"):
@@ -41,7 +41,8 @@ def server(cwd=None, isolate=False):
                 options += ["-c", "mcp_servers." + name + ".enabled=false"]
     rpc = Rpc(options, cwd)
     try:
-        rpc.call("initialize", {"clientInfo": {"name": "cartethyia_companion", "version": "0.3.0"},
+        if track: track(rpc)
+        rpc.call("initialize", {"clientInfo": {"name": "cartethyia_companion", "version": "0.4.2" if os.name=="nt" else "0.3.0"},
                                 "capabilities": {"experimentalApi": True}})
         rpc.send({"method": "initialized", "params": {}})
         yield rpc
@@ -49,8 +50,8 @@ def server(cwd=None, isolate=False):
         rpc.close()
 
 
-def account(method, **params):
-    with server() as rpc:
+def account(method, *, track=None, **params):
+    with server(track=track) as rpc:
         return rpc.call(method, params)
 
 

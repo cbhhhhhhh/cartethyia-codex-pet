@@ -17,16 +17,16 @@ class Deck:
         self.side=side
         self.length=side*side*4
         self.frames=frames
-        self.tmp=tempfile.TemporaryDirectory(prefix="pet-film-")
-        self.path=Path(self.tmp.name)/"frames"
-        writer=self.path.open("wb",buffering=0)
-        self.file=self.path.open("rb",buffering=0)
+        # Separate seek positions, shared delete access. Windows removes the
+        # cache when the final handle closes, including abrupt GUI exits.
+        writer=tempfile.NamedTemporaryFile(prefix="pet-film-",suffix=".bgra",buffering=0,delete=True)
+        self.file=os.fdopen(os.open(writer.name,os.O_RDONLY|os.O_BINARY|os.O_TEMPORARY),"rb",buffering=0)
         self.error=tempfile.TemporaryFile()
         try:
             self.child=subprocess.Popen([str(decoder),str(path.resolve()),str(side)],stdout=writer,stderr=self.error,
                     stdin=subprocess.DEVNULL,creationflags=subprocess.CREATE_NO_WINDOW)
         except BaseException:
-            self.file.close();self.error.close();writer.close();self.tmp.cleanup();raise
+            self.file.close();self.error.close();writer.close();raise
         finally:
             writer.close()
         self.born=time.monotonic()
@@ -56,7 +56,6 @@ class Deck:
             self.child.wait(timeout=5)
         self.file.close()
         self.error.close()
-        self.tmp.cleanup()
 
 class Film:
     def __init__(self,base,library,side=160,high=False,decoder=None,preview=False):

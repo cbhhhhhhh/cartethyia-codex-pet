@@ -34,6 +34,9 @@ class Work(QObject):
         self.seen = OrderedDict()
         self.pending = deque(maxlen=2048)
         self.requests = set()
+        self.account_workers={}
+        self.worker_guard=threading.Lock()
+        self.stopping=False
         self.pending_ends = {}
         self.track_cost = False
         self.audit = os.environ.get("CARTETHYIA_QA_LOG")
@@ -55,23 +58,32 @@ class Work(QObject):
 
     def official(self, operation, thread="", turn="", phase=""):
         key = (operation, thread, turn, phase)
-        if key in self.requests or len(self.requests) >= 8:
+        if self.stopping or key in self.requests or len(self.requests) >= 8:
             return
         self.requests.add(key)
+        def track(rpc):
+            with self.worker_guard:
+                if self.stopping:
+                    rpc.proc.terminate();raise RuntimeError("桌宠已退出")
+                self.account_workers[threading.current_thread()]=rpc
         def fetch():
             result = None
             try:
                 if operation == "quota":
-                    result = quota_view(account("account/rateLimits/read"))
+                    result = quota_view(account("account/rateLimits/read",track=track))
                 elif operation == "goal":
-                    goal = account("thread/goal/get",threadId=thread).get("goal")
+                    goal = account("thread/goal/get",threadId=thread,track=track).get("goal")
                     result = (True, {k:goal.get(k) for k in ("status","updatedAt")} if goal else None)
                 else:
-                    result = account("account/usage/read", threadId=thread).get("threadUsage")
+                    result = account("account/usage/read",threadId=thread,track=track).get("threadUsage")
             except (OSError, ValueError, RuntimeError, TimeoutError):
                 pass
-            self.officialResult.emit(key, result)
-        threading.Thread(target=fetch, daemon=True).start()
+            finally:
+                with self.worker_guard:self.account_workers.pop(threading.current_thread(),None)
+            if not self.stopping:self.officialResult.emit(key,result)
+        thread=threading.Thread(target=fetch,daemon=True)
+        with self.worker_guard:self.account_workers[thread]=None
+        thread.start()
 
     def received(self, key, result):
         self.requests.discard(key)
@@ -229,6 +241,14 @@ class Work(QObject):
 
     def close(self):
         self.timer.stop()
+        with self.worker_guard:
+            self.stopping=True
+            workers=list(self.account_workers.items())
+        for thread,rpc in workers:
+            if rpc is not None and rpc.proc.poll() is None:
+                try:rpc.proc.terminate()
+                except OSError:pass
+        for thread,_ in workers:thread.join(4)
         if self.rollouts:
             self.rollouts.close()
         for connection in ((self.history.db,self.history.meta_db) if self.history else ()):

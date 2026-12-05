@@ -8,12 +8,12 @@ import tempfile
 import time
 
 root=Path(__file__).resolve().parents[2]
-sys.path.insert(0,str(root/"src"))
+sys.path.insert(0,os.environ.get("PET_TEST_RESOURCES",str(root/"src")))
 import local_api
 
 role=Path(sys.argv[1]).resolve()
-info=json.loads((role/"character.json").read_text())
-book=json.loads((role/"pet-plus.json").read_text())
+info=json.loads((role/"character.json").read_text(encoding="utf8"))
+book=json.loads((role/"pet-plus.json").read_text(encoding="utf8"))
 looks={spec["film"]["gazeIndex"]:key for key,spec in book["clips"].items() if "gazeIndex" in spec.get("film",{})}
 local_api.role_root=lambda name: role
 with tempfile.TemporaryDirectory() as d:

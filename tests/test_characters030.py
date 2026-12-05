@@ -143,6 +143,7 @@ class Packs(unittest.TestCase):
         self.assertEqual(route({"chatSource":"api","apiModel":"a","whisperSource":"codex","whisperCodexModel":"b"},True),("codex","b"))
 
 class ConversationIsolation(unittest.TestCase):
+    @unittest.skipIf(os.name=="nt", "This case drives the POSIX broker; windows/qa_stream042.py drives the installed Windows GUI and HTTP stream.")
     def test_switch_during_stream_then_return(self):
         calls=[];started=threading.Event();release=threading.Event()
         class Endpoint(BaseHTTPRequestHandler):

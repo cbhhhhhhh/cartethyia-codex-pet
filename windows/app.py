@@ -582,8 +582,8 @@ class Companion(QObject):
 
     def perform(self,title,with_cue=True):
         self.pet.play(title)
-        recent=[title]+[k for k in self.interaction.get("recent",[]) if k!=title]
-        self.interaction.update(clip=title,kind="action",recent=recent[:3])
+        recent=[title]+[k for k in self.interaction.get("recentPerformances",[]) if k!=title]
+        self.interaction.update(clip=title,kind="action",recentPerformances=recent[:3])
         write(self.role_folder/"interaction.json",self.interaction)
         started=self.pet.started
         def cue():
@@ -673,7 +673,7 @@ class Companion(QObject):
             sub.addAction(icon,k,lambda checked=False,key=k:self.perform(key))
         if playable:
             actions.addAction("随机表演",lambda:self.perform(random.choice(playable)))
-            recent=[k for k in self.interaction.get("recent",[]) if k in playable][:3]
+            recent=[k for k in self.interaction.get("recentPerformances",[]) if k in playable][:3]
             if recent:
                 section=actions.addMenu("最近点播")
                 for k in recent:entry(section,k)
@@ -970,6 +970,9 @@ class Companion(QObject):
     def shutdown(self):
         if getattr(self,"closing",False): return
         self.closing=True
+        self.tick.stop();self.placement_timer.stop();self.pet.frame.stop()
+        self.pet.physics.stop();self.copy.physics.stop()
+        self.pet.hide();self.copy.hide()
         self.web.close()
         if self.pet.film:self.pet.film.close()
         if self.library:self.library.close()
