@@ -1,0 +1,12 @@
+{
+  "start_menu_target": true,
+  "start_menu_icon": true,
+  "windows_codex_uri_registered": true,
+  "sapi_voice": "Microsoft Huihui Desktop - Chinese (Simplified)",
+  "sapi_wav_bytes": 115968,
+  "stdio_tools_tested": [
+    "pet_complete",
+    "pet_remind",
+    "pet_status"
+  ]
+}

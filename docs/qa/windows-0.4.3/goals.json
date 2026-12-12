@@ -1,0 +1,21 @@
+{
+  "real": {
+    "codex_model_provider": "local Responses fixture",
+    "tools_concurrently_pending": 2,
+    "working_after_first_result": true,
+    "official_goal": "active",
+    "observed_ending": "interim",
+    "intermediate_success_notices": 0
+  },
+  "controlled_notices": {
+    "active": [],
+    "complete": [
+      "success"
+    ],
+    "blocked": [
+      "error"
+    ],
+    "paused": [],
+    "unavailable": []
+  }
+}

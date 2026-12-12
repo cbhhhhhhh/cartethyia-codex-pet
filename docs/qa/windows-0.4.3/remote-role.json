@@ -1,0 +1,10 @@
+{
+  "role": "phrolova",
+  "version": "2.1.0",
+  "pausedBytes": 262144,
+  "downloadedBytes": 225666166,
+  "sha256": "e2e541eaaf3d478a292ad5eeaa12ca617e8eb86b3742a204166de42300e79647",
+  "probe": true,
+  "clips": 51,
+  "networkRetries": 0
+}

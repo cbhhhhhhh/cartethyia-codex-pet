@@ -1,0 +1,51 @@
+{
+  "summary": {
+    "role": "sigrika",
+    "scenario": "sleep",
+    "drawnFrames": 208,
+    "videoFrames": 239,
+    "seconds": 9.942,
+    "intervalMedianMs": 41,
+    "intervalP95Ms": 45,
+    "expectedActions": 2,
+    "seenExpected": 2,
+    "error": ""
+  },
+  "events": [
+    {
+      "action": "安静呼吸",
+      "frame": 0,
+      "seconds": 0.269
+    },
+    {
+      "request": "sleep",
+      "duringFrame": 0,
+      "seconds": 1.018
+    },
+    {
+      "action": "安静呼吸",
+      "frame": 140,
+      "seconds": 1.057
+    },
+    {
+      "action": "打盹与醒来",
+      "frame": 0,
+      "seconds": 1.313
+    },
+    {
+      "request": "wake",
+      "duringFrame": 151,
+      "seconds": 7.619
+    },
+    {
+      "action": "打盹与醒来",
+      "frame": 187,
+      "seconds": 7.979
+    },
+    {
+      "action": "安静呼吸",
+      "frame": 0,
+      "seconds": 9.474
+    }
+  ]
+}

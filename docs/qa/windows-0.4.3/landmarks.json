@@ -1,0 +1,394 @@
+[
+  {
+    "role": "cartethyia",
+    "case": "handoff",
+    "action": "拉一段小提琴",
+    "system": "Mac",
+    "seconds": 1.783
+  },
+  {
+    "role": "cartethyia",
+    "case": "handoff",
+    "action": "拉一段小提琴",
+    "system": "Windows",
+    "seconds": 1.909
+  },
+  {
+    "role": "cartethyia",
+    "case": "work",
+    "action": "等你点头",
+    "system": "Mac",
+    "seconds": 13.425
+  },
+  {
+    "role": "cartethyia",
+    "case": "work",
+    "action": "等你点头",
+    "system": "Windows",
+    "seconds": 13.285
+  },
+  {
+    "role": "cartethyia",
+    "case": "sleep",
+    "action": "抱着围巾合上眼",
+    "system": "Mac",
+    "seconds": 1.785
+  },
+  {
+    "role": "cartethyia",
+    "case": "sleep",
+    "action": "抱着围巾合上眼",
+    "system": "Windows",
+    "seconds": 1.828
+  },
+  {
+    "role": "cartethyia",
+    "case": "gaze",
+    "action": "注视正右方",
+    "system": "Mac",
+    "seconds": 8.78
+  },
+  {
+    "role": "cartethyia",
+    "case": "gaze",
+    "action": "注视正右方",
+    "system": "Windows",
+    "seconds": 8.664
+  },
+  {
+    "role": "lily",
+    "case": "handoff",
+    "action": "闻一闻调好的花香",
+    "system": "Mac",
+    "seconds": 1.784
+  },
+  {
+    "role": "lily",
+    "case": "handoff",
+    "action": "闻一闻调好的花香",
+    "system": "Windows",
+    "seconds": 1.838
+  },
+  {
+    "role": "lily",
+    "case": "work",
+    "action": "等你拿主意",
+    "system": "Mac",
+    "seconds": 10.077
+  },
+  {
+    "role": "lily",
+    "case": "work",
+    "action": "等你拿主意",
+    "system": "Windows",
+    "seconds": 9.963
+  },
+  {
+    "role": "lily",
+    "case": "sleep",
+    "action": "打盹与醒来",
+    "system": "Mac",
+    "seconds": 1.789
+  },
+  {
+    "role": "lily",
+    "case": "sleep",
+    "action": "打盹与醒来",
+    "system": "Windows",
+    "seconds": 1.817
+  },
+  {
+    "role": "lily",
+    "case": "gaze",
+    "action": "注视正右方",
+    "system": "Mac",
+    "seconds": 8.707
+  },
+  {
+    "role": "lily",
+    "case": "gaze",
+    "action": "注视正右方",
+    "system": "Windows",
+    "seconds": 9.2
+  },
+  {
+    "role": "phrolova",
+    "case": "handoff",
+    "action": "指挥一小节",
+    "system": "Mac",
+    "seconds": 1.783
+  },
+  {
+    "role": "phrolova",
+    "case": "handoff",
+    "action": "指挥一小节",
+    "system": "Windows",
+    "seconds": 1.814
+  },
+  {
+    "role": "phrolova",
+    "case": "work",
+    "action": "等你拿主意",
+    "system": "Mac",
+    "seconds": 8.818
+  },
+  {
+    "role": "phrolova",
+    "case": "work",
+    "action": "等你拿主意",
+    "system": "Windows",
+    "seconds": 8.721
+  },
+  {
+    "role": "phrolova",
+    "case": "sleep",
+    "action": "打盹与醒来",
+    "system": "Mac",
+    "seconds": 1.788
+  },
+  {
+    "role": "phrolova",
+    "case": "sleep",
+    "action": "打盹与醒来",
+    "system": "Windows",
+    "seconds": 1.821
+  },
+  {
+    "role": "phrolova",
+    "case": "gaze",
+    "action": "注视正右方",
+    "system": "Mac",
+    "seconds": 8.112
+  },
+  {
+    "role": "phrolova",
+    "case": "gaze",
+    "action": "注视正右方",
+    "system": "Windows",
+    "seconds": 8.083
+  },
+  {
+    "role": "phoebe",
+    "case": "handoff",
+    "action": "双手祈愿",
+    "system": "Mac",
+    "seconds": 1.783
+  },
+  {
+    "role": "phoebe",
+    "case": "handoff",
+    "action": "双手祈愿",
+    "system": "Windows",
+    "seconds": 1.849
+  },
+  {
+    "role": "phoebe",
+    "case": "work",
+    "action": "等你拿主意",
+    "system": "Mac",
+    "seconds": 10.376
+  },
+  {
+    "role": "phoebe",
+    "case": "work",
+    "action": "等你拿主意",
+    "system": "Windows",
+    "seconds": 10.29
+  },
+  {
+    "role": "phoebe",
+    "case": "sleep",
+    "action": "打盹与醒来",
+    "system": "Mac",
+    "seconds": 1.796
+  },
+  {
+    "role": "phoebe",
+    "case": "sleep",
+    "action": "打盹与醒来",
+    "system": "Windows",
+    "seconds": 1.995
+  },
+  {
+    "role": "phoebe",
+    "case": "gaze",
+    "action": "注视正右方",
+    "system": "Mac",
+    "seconds": 8.66
+  },
+  {
+    "role": "phoebe",
+    "case": "gaze",
+    "action": "注视正右方",
+    "system": "Windows",
+    "seconds": 8.581
+  },
+  {
+    "role": "denia",
+    "case": "handoff",
+    "action": "抱抱毛绒熊",
+    "system": "Mac",
+    "seconds": 1.783
+  },
+  {
+    "role": "denia",
+    "case": "handoff",
+    "action": "抱抱毛绒熊",
+    "system": "Windows",
+    "seconds": 1.869
+  },
+  {
+    "role": "denia",
+    "case": "work",
+    "action": "等你拿主意",
+    "system": "Mac",
+    "seconds": 8.193
+  },
+  {
+    "role": "denia",
+    "case": "work",
+    "action": "等你拿主意",
+    "system": "Windows",
+    "seconds": 8.104
+  },
+  {
+    "role": "denia",
+    "case": "sleep",
+    "action": "打盹与醒来",
+    "system": "Mac",
+    "seconds": 1.789
+  },
+  {
+    "role": "denia",
+    "case": "sleep",
+    "action": "打盹与醒来",
+    "system": "Windows",
+    "seconds": 1.903
+  },
+  {
+    "role": "denia",
+    "case": "gaze",
+    "action": "注视正右方",
+    "system": "Mac",
+    "seconds": 8.447
+  },
+  {
+    "role": "denia",
+    "case": "gaze",
+    "action": "注视正右方",
+    "system": "Windows",
+    "seconds": 9.383
+  },
+  {
+    "role": "shorekeeper",
+    "case": "handoff",
+    "action": "弹一段轻柔的小夜曲",
+    "system": "Mac",
+    "seconds": 1.783
+  },
+  {
+    "role": "shorekeeper",
+    "case": "handoff",
+    "action": "弹一段轻柔的小夜曲",
+    "system": "Windows",
+    "seconds": 1.862
+  },
+  {
+    "role": "shorekeeper",
+    "case": "work",
+    "action": "等你拿主意",
+    "system": "Mac",
+    "seconds": 9.753
+  },
+  {
+    "role": "shorekeeper",
+    "case": "work",
+    "action": "等你拿主意",
+    "system": "Windows",
+    "seconds": 9.624
+  },
+  {
+    "role": "shorekeeper",
+    "case": "sleep",
+    "action": "打盹与醒来",
+    "system": "Mac",
+    "seconds": 1.796
+  },
+  {
+    "role": "shorekeeper",
+    "case": "sleep",
+    "action": "打盹与醒来",
+    "system": "Windows",
+    "seconds": 1.835
+  },
+  {
+    "role": "shorekeeper",
+    "case": "gaze",
+    "action": "注视正右方",
+    "system": "Mac",
+    "seconds": 8.553
+  },
+  {
+    "role": "shorekeeper",
+    "case": "gaze",
+    "action": "注视正右方",
+    "system": "Windows",
+    "seconds": 8.976
+  },
+  {
+    "role": "sigrika",
+    "case": "handoff",
+    "action": "画一枚金色符印",
+    "system": "Mac",
+    "seconds": 1.783
+  },
+  {
+    "role": "sigrika",
+    "case": "handoff",
+    "action": "画一枚金色符印",
+    "system": "Windows",
+    "seconds": 1.787
+  },
+  {
+    "role": "sigrika",
+    "case": "work",
+    "action": "等你拿主意",
+    "system": "Mac",
+    "seconds": 9.237
+  },
+  {
+    "role": "sigrika",
+    "case": "work",
+    "action": "等你拿主意",
+    "system": "Windows",
+    "seconds": 9.135
+  },
+  {
+    "role": "sigrika",
+    "case": "sleep",
+    "action": "打盹与醒来",
+    "system": "Mac",
+    "seconds": 1.795
+  },
+  {
+    "role": "sigrika",
+    "case": "sleep",
+    "action": "打盹与醒来",
+    "system": "Windows",
+    "seconds": 1.98
+  },
+  {
+    "role": "sigrika",
+    "case": "gaze",
+    "action": "注视正右方",
+    "system": "Mac",
+    "seconds": 8.467
+  },
+  {
+    "role": "sigrika",
+    "case": "gaze",
+    "action": "注视正右方",
+    "system": "Windows",
+    "seconds": 8.448
+  }
+]

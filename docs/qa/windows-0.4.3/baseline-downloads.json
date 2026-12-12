@@ -1,0 +1,26 @@
+[
+  {
+    "url": "https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.4.3/Codex-Pet-Plus-0.4.3-macOS-arm64.dmg",
+    "file": "Codex-Pet-Plus-0.4.3-macOS-arm64.dmg",
+    "bytes": 108190453,
+    "sha256": "ed8af83bcb7ed3f3753001baedb03d44cbd24e0dd287fdda8b1c9bbae5eefe2f"
+  },
+  {
+    "url": "https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.4.3/Codex-Pet-Plus-0.4.3-macOS-arm64.dmg.sha256",
+    "file": "Codex-Pet-Plus-0.4.3-macOS-arm64.dmg.sha256",
+    "bytes": 103,
+    "sha256": "fc676119bd562f2d9b2deb6c574220b3658f48eabd59a2f0ba1da211ed953343"
+  },
+  {
+    "url": "https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.4.2/Codex-Pet-Plus-0.4.2-Windows-x64-Setup.exe",
+    "file": "Codex-Pet-Plus-0.4.2-Windows-x64-Setup.exe",
+    "bytes": 856945782,
+    "sha256": "cb5188db736b4b78eb04e02831e3e058b2faad4203fa06c029dd25f63fc7a58a"
+  },
+  {
+    "url": "https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.4.2/Codex-Pet-Plus-0.4.2-Windows-x64-Setup.exe.sha256",
+    "file": "Codex-Pet-Plus-0.4.2-Windows-x64-Setup.exe.sha256",
+    "bytes": 110,
+    "sha256": "97448e46d8ec606b427fbc6d7337a7d1d13952cec038d4e60f4b2b19373536fa"
+  }
+]

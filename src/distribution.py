@@ -152,10 +152,14 @@ def download(a, report=progress, opener=urlopen):
     # left by a cancelled or interrupted job before a new transfer begins.
     flag.unlink(missing_ok=True)
 
+    dst = None
+
     def control():
         if flag.exists():
             cancel = flag.read_text().strip() == "cancel"
             if cancel:
+                if dst is not None and not dst.closed:
+                    dst.close()
                 p.unlink(missing_ok=True)
             flag.unlink(missing_ok=True)
             raise ValueError("已取消下载" if cancel else "已暂停，点继续即可恢复")

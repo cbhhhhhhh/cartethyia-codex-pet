@@ -1,0 +1,17 @@
+{
+  "unmarked_chat_remains_text_only": true,
+  "clicked_gallery_items_with_matching_description_and_whisper_model": 10,
+  "tray_icon_visible": true,
+  "process_restart": true,
+  "dual_surfaces_shared_http_context_and_history": true,
+  "placement_source_for_chat_test": "fixture",
+  "settings_and_last_action_reloaded": true,
+  "default_context_rounds": 10,
+  "exact_context_after_restart": true,
+  "history_dialog_confirmed": true,
+  "cleared_history_memory_and_replay": true,
+  "other_profile_preserved": true,
+  "other_character_attachment_and_memory_preserved": true,
+  "cancel_clear_preserved_history": true,
+  "confirmed_clear_removed_owned_attachment": true
+}

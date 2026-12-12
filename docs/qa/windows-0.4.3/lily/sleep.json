@@ -1,0 +1,66 @@
+{
+  "summary": {
+    "role": "lily",
+    "scenario": "sleep",
+    "drawnFrames": 160,
+    "videoFrames": 192,
+    "seconds": 7.994,
+    "intervalMedianMs": 41,
+    "intervalP95Ms": 44,
+    "expectedActions": 2,
+    "seenExpected": 2,
+    "error": ""
+  },
+  "events": [
+    {
+      "action": "安静呼吸",
+      "frame": 0,
+      "seconds": 0.17
+    },
+    {
+      "request": "sleep",
+      "duringFrame": 0,
+      "seconds": 1.01
+    },
+    {
+      "action": "安静呼吸",
+      "frame": 140,
+      "seconds": 1.04
+    },
+    {
+      "action": "打盹与醒来",
+      "frame": 0,
+      "seconds": 1.15
+    },
+    {
+      "action": "打盹与醒来",
+      "frame": 41,
+      "seconds": 6.218
+    },
+    {
+      "request": "wake",
+      "duringFrame": 41,
+      "seconds": 6.23
+    },
+    {
+      "action": "打盹与醒来",
+      "frame": 82,
+      "seconds": 6.262
+    },
+    {
+      "action": "打盹与醒来",
+      "frame": 121,
+      "seconds": 6.329
+    },
+    {
+      "action": "打盹与醒来",
+      "frame": 156,
+      "seconds": 7.372
+    },
+    {
+      "action": "安静呼吸",
+      "frame": 0,
+      "seconds": 7.44
+    }
+  ]
+}

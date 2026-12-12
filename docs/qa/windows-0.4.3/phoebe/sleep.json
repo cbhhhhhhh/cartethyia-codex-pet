@@ -1,0 +1,56 @@
+{
+  "summary": {
+    "role": "phoebe",
+    "scenario": "sleep",
+    "drawnFrames": 150,
+    "videoFrames": 185,
+    "seconds": 7.698,
+    "intervalMedianMs": 41,
+    "intervalP95Ms": 44,
+    "expectedActions": 2,
+    "seenExpected": 2,
+    "error": ""
+  },
+  "events": [
+    {
+      "action": "安静呼吸",
+      "frame": 0,
+      "seconds": 0.158
+    },
+    {
+      "request": "sleep",
+      "duringFrame": 0,
+      "seconds": 1.012
+    },
+    {
+      "action": "安静呼吸",
+      "frame": 140,
+      "seconds": 1.043
+    },
+    {
+      "action": "打盹与醒来",
+      "frame": 0,
+      "seconds": 1.328
+    },
+    {
+      "request": "wake",
+      "duringFrame": 111,
+      "seconds": 5.978
+    },
+    {
+      "action": "打盹与醒来",
+      "frame": 146,
+      "seconds": 6.999
+    },
+    {
+      "action": "打盹与醒来",
+      "frame": 157,
+      "seconds": 7.172
+    },
+    {
+      "action": "安静呼吸",
+      "frame": 0,
+      "seconds": 7.207
+    }
+  ]
+}

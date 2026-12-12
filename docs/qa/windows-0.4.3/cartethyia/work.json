@@ -1,0 +1,106 @@
+{
+  "summary": {
+    "role": "cartethyia",
+    "scenario": "work",
+    "drawnFrames": 647,
+    "videoFrames": 675,
+    "seconds": 28.101,
+    "intervalMedianMs": 41,
+    "intervalP95Ms": 45,
+    "expectedActions": 4,
+    "seenExpected": 4,
+    "error": ""
+  },
+  "events": [
+    {
+      "action": "发梢随呼吸",
+      "frame": 0,
+      "seconds": 0.162
+    },
+    {
+      "request": "working",
+      "duringFrame": 0,
+      "seconds": 1.013
+    },
+    {
+      "action": "发梢随呼吸",
+      "frame": 140,
+      "seconds": 1.045
+    },
+    {
+      "action": "认真敲动按键",
+      "frame": 0,
+      "seconds": 1.436
+    },
+    {
+      "request": "waiting-for-approval",
+      "duringFrame": 226,
+      "seconds": 10.854
+    },
+    {
+      "action": "认真敲动按键",
+      "frame": 236,
+      "seconds": 11.017
+    },
+    {
+      "action": "认真敲动按键",
+      "frame": 246,
+      "seconds": 11.194
+    },
+    {
+      "action": "认真敲动按键",
+      "frame": 286,
+      "seconds": 12.411
+    },
+    {
+      "action": "认真敲动按键",
+      "frame": 297,
+      "seconds": 12.58
+    },
+    {
+      "action": "等你点头",
+      "frame": 0,
+      "seconds": 12.618
+    },
+    {
+      "action": "等你点头",
+      "frame": 89,
+      "seconds": 20.032
+    },
+    {
+      "request": "success",
+      "duringFrame": 92,
+      "seconds": 20.198
+    },
+    {
+      "action": "等你点头",
+      "frame": 179,
+      "seconds": 20.32
+    },
+    {
+      "action": "等你点头",
+      "frame": 236,
+      "seconds": 22.122
+    },
+    {
+      "action": "等你点头",
+      "frame": 246,
+      "seconds": 22.297
+    },
+    {
+      "action": "见到你开心一跳",
+      "frame": 0,
+      "seconds": 22.334
+    },
+    {
+      "request": "idle",
+      "duringFrame": 15,
+      "seconds": 22.973
+    },
+    {
+      "action": "发梢随呼吸",
+      "frame": 0,
+      "seconds": 27.641
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "request": "item/commandExecution/requestApproval",
+  "waiting": true,
+  "waitingFromApprovalMessageMs": 606.99,
+  "errorNotices": 1,
+  "provider": "local Responses, no account",
+  "turns": [
+    "completed",
+    "failed"
+  ],
+  "temporaryPluginHooks": 7,
+  "actualApprovalHook": true
+}

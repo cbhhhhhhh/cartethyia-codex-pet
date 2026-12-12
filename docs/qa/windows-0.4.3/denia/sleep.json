@@ -1,0 +1,51 @@
+{
+  "summary": {
+    "role": "denia",
+    "scenario": "sleep",
+    "drawnFrames": 155,
+    "videoFrames": 190,
+    "seconds": 7.892,
+    "intervalMedianMs": 41,
+    "intervalP95Ms": 43,
+    "expectedActions": 2,
+    "seenExpected": 2,
+    "error": ""
+  },
+  "events": [
+    {
+      "action": "安静呼吸",
+      "frame": 0,
+      "seconds": 0.12
+    },
+    {
+      "request": "sleep",
+      "duringFrame": 0,
+      "seconds": 1.01
+    },
+    {
+      "action": "安静呼吸",
+      "frame": 140,
+      "seconds": 1.041
+    },
+    {
+      "action": "打盹与醒来",
+      "frame": 0,
+      "seconds": 1.236
+    },
+    {
+      "request": "wake",
+      "duringFrame": 116,
+      "seconds": 6.065
+    },
+    {
+      "action": "打盹与醒来",
+      "frame": 157,
+      "seconds": 7.276
+    },
+    {
+      "action": "安静呼吸",
+      "frame": 0,
+      "seconds": 7.313
+    }
+  ]
+}

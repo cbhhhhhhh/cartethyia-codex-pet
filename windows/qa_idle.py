@@ -72,7 +72,7 @@ with tempfile.TemporaryDirectory(prefix="cart-idle-") as d:
         start = time.monotonic()
         born=p.create_time();broker_born=broker.create_time()
         for n in range((duration_s+sample_s-1)//sample_s+1):
-            time.sleep(max(0, start + min(duration_s,sample_s*n) - time.monotonic()))
+            time.sleep(max(0, start + min(duration_s+.2,sample_s*n+(.2 if n and sample_s*n>=duration_s else 0)) - time.monotonic()))
             assert p.create_time()==born and broker.create_time()==broker_born and p.is_running() and broker.is_running()
             cpu = p.cpu_times()
             bc=broker.cpu_times()

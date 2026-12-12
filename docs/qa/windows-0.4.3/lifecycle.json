@@ -1,0 +1,59 @@
+{
+  "fresh_0_4_3": {
+    "wizard": true,
+    "offline_default": true,
+    "explicit_registration": true,
+    "single_instance": true
+  },
+  "legacy_migration": {
+    "classic": true,
+    "existing_portable": true,
+    "external_roles": 2
+  },
+  "04-upgrade": {
+    "version": "0.4.3",
+    "one_instance": true,
+    "distinct_history_and_memory_preserved": true,
+    "custom_role": true,
+    "todos": true,
+    "model_and_settings": true
+  },
+  "05-repeat": {
+    "version": "0.4.3",
+    "one_instance": true,
+    "distinct_history_and_memory_preserved": true,
+    "custom_role": true,
+    "todos": true,
+    "model_and_settings": true
+  },
+  "06-rollback": {
+    "version": "0.4.2",
+    "one_instance": true,
+    "distinct_history_and_memory_preserved": true,
+    "custom_role": true,
+    "todos": true,
+    "model_and_settings": true
+  },
+  "07-reupgrade": {
+    "version": "0.4.3",
+    "one_instance": true,
+    "distinct_history_and_memory_preserved": true,
+    "custom_role": true,
+    "todos": true,
+    "model_and_settings": true
+  },
+  "restored_lily": {
+    "pack": true,
+    "persona": true,
+    "prior_mapping": true,
+    "history_and_context_digests": 4
+  },
+  "uninstall_preserved_later_config": true,
+  "daily_start_links_preserved": true,
+  "shortcut_repairs_after_fixture": 0,
+  "desktop_locked_before": true,
+  "desktop_locked_after": true,
+  "daily_registration_restored": true,
+  "daily_instance_continuous": true,
+  "installer_sha256": "229c59fa80d66bebd0e88bc91cf51e1dd30fa3b35e016ed9a32221a140c35e11"
+}

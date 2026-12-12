@@ -11,7 +11,7 @@ from collections import deque
 
 from PySide6.QtCore import QCoreApplication, QObject, QTimer
 from PySide6.QtNetwork import QLocalServer
-from common import CODEX, DATA
+from common import CODEX, DATA, read, write
 from events import History, Rollouts
 from state import VALID_ID
 from transport import name
@@ -40,6 +40,8 @@ class Broker(QObject):
         self.timer.start()
         QCoreApplication.instance().aboutToQuit.connect(self.close)
         self.profile = profile
+        self.health_file = DATA/"profiles"/profile/"events-health.json"
+        self.health = read(self.health_file,{})
 
     def connect_clients(self):
         while self.server.hasPendingConnections():
@@ -91,6 +93,16 @@ class Broker(QObject):
                     if now < deadline:
                         self.pending.append((deadline, event))
                 elif origin.get("role") != "pet":
+                    wall = int(time.time())
+                    old = dict(self.health)
+                    self.health["event"] = wall
+                    if event.get("source") == "hook":
+                        self.health["hook"] = wall
+                        if event.get("kind") in ("approval","permission","PermissionRequest"):
+                            self.health["approval"] = wall
+                    if old != self.health:
+                        try: write(self.health_file, self.health)
+                        except OSError: pass
                     batch.extend(json.dumps({"event": event, "origin": origin}).encode() + b"\n")
             if batch:
                 self.gui.write(bytes(batch))

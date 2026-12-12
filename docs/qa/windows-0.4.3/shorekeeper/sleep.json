@@ -1,0 +1,66 @@
+{
+  "summary": {
+    "role": "shorekeeper",
+    "scenario": "sleep",
+    "drawnFrames": 159,
+    "videoFrames": 193,
+    "seconds": 8.016,
+    "intervalMedianMs": 41,
+    "intervalP95Ms": 43,
+    "expectedActions": 2,
+    "seenExpected": 2,
+    "error": ""
+  },
+  "events": [
+    {
+      "action": "安静呼吸",
+      "frame": 0,
+      "seconds": 0.145
+    },
+    {
+      "request": "sleep",
+      "duringFrame": 0,
+      "seconds": 1.017
+    },
+    {
+      "action": "安静呼吸",
+      "frame": 140,
+      "seconds": 1.049
+    },
+    {
+      "action": "打盹与醒来",
+      "frame": 0,
+      "seconds": 1.168
+    },
+    {
+      "action": "打盹与醒来",
+      "frame": 33,
+      "seconds": 6.07
+    },
+    {
+      "request": "wake",
+      "duringFrame": 33,
+      "seconds": 6.083
+    },
+    {
+      "action": "打盹与醒来",
+      "frame": 75,
+      "seconds": 6.112
+    },
+    {
+      "action": "打盹与醒来",
+      "frame": 117,
+      "seconds": 6.149
+    },
+    {
+      "action": "打盹与醒来",
+      "frame": 151,
+      "seconds": 7.153
+    },
+    {
+      "action": "安静呼吸",
+      "frame": 0,
+      "seconds": 7.396
+    }
+  ]
+}

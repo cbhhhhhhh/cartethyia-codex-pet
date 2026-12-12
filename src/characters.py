@@ -74,6 +74,9 @@ def base_path(role):
     return support() / "characters" / role_id(role)
 
 
+unavailable = set()
+
+
 def latest_root(role):
     local_role(role)
     shipped = bundled() / role
@@ -82,15 +85,19 @@ def latest_root(role):
         active = read(slot / "current.json")["version"]
         newer = version(active)
         candidate = slot / "versions" / active
-        if (candidate / META).is_file():
+        if role not in unavailable and (candidate / META).is_file():
             bundled_version = version(read(shipped / META)["version"]) if (shipped / META).is_file() else ()
-            if newer > bundled_version or (newer == bundled_version and not (HERE/"index-043.json").is_file()):
+            if newer > bundled_version or (newer == bundled_version and not split_player()):
                 return candidate
     except (OSError, ValueError, KeyError, TypeError):
         pass
     if (shipped / "pet.json").is_file():
         return shipped
     return Path(os.getenv("CODEX_HOME", Path.home()/".codex")) / "pets" / role
+
+
+def split_player():
+    return (HERE/"index-043.json").is_file() or (os.name == "nt" and (HERE.parent/"windows-build.json").is_file() and (HERE.parent/"windows/windows-rsa.pub").is_file())
 
 
 def classic_root(role, latest):
@@ -104,7 +111,7 @@ def classic_root(role, latest):
 
 def root(role, *, honor_classic=True):
     current = latest_root(role)
-    if honor_classic and not (HERE/"index-043.json").exists() and (support()/"characters"/role/"use-classic").is_file():
+    if honor_classic and not split_player() and (support()/"characters"/role/"use-classic").is_file():
         classic = classic_root(role, current)
         if (classic / META).is_file():
             return classic
@@ -518,7 +525,13 @@ if __name__=="__main__":
     parser.add_argument("output",nargs="?")
     args=parser.parse_args()
     try:
-        if args.operation=="import":
+        if os.name=="nt" and split_player() and args.operation!="export":
+            import win_store
+            if args.operation!="import":
+                raise ValueError("请在角色库中管理现行 Windows 资源")
+            with win_store.locked():
+                result=metadata(root(win_store.import_file(Path(args.value))))
+        elif args.operation=="import":
             result=install(Path(args.value))
         elif args.operation in ("classic","latest"):
             result=select_edition(args.value,args.operation=="classic")

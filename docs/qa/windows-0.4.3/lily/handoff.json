@@ -1,0 +1,51 @@
+{
+  "summary": {
+    "role": "lily",
+    "scenario": "handoff",
+    "drawnFrames": 285,
+    "videoFrames": 309,
+    "seconds": 12.874,
+    "intervalMedianMs": 41,
+    "intervalP95Ms": 44,
+    "expectedActions": 3,
+    "seenExpected": 3,
+    "error": ""
+  },
+  "events": [
+    {
+      "action": "安静呼吸",
+      "frame": 0,
+      "seconds": 0.256
+    },
+    {
+      "request": "闻一闻调好的花香",
+      "duringFrame": 0,
+      "seconds": 1.016
+    },
+    {
+      "action": "安静呼吸",
+      "frame": 140,
+      "seconds": 1.038
+    },
+    {
+      "action": "闻一闻调好的花香",
+      "frame": 0,
+      "seconds": 1.171
+    },
+    {
+      "request": "低头闻百合",
+      "duringFrame": 69,
+      "seconds": 4.061
+    },
+    {
+      "action": "低头闻百合",
+      "frame": 0,
+      "seconds": 6.54
+    },
+    {
+      "action": "安静呼吸",
+      "frame": 0,
+      "seconds": 12.416
+    }
+  ]
+}
