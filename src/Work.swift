@@ -130,11 +130,9 @@ extension Host {
   var privacy: Bool { desk.meeting || displayLocked || displayAsleep || inactiveSession }
   func deskPulse() {
     if let end = desk.until, end <= Date() { endMeeting() }
-    let idle =
-      [CGEventType.mouseMoved, .leftMouseDown, .keyDown, .scrollWheel, .leftMouseDragged].map {
-        CGEventSource.secondsSinceLastEventType(.combinedSessionState, eventType: $0)
-      }.min() ?? 0
-    let away = privacy || idle >= 180
+    let away = privacy || [CGEventType.mouseMoved,.leftMouseDown,.keyDown,.scrollWheel,.leftMouseDragged].allSatisfy {
+      CGEventSource.secondsSinceLastEventType(.combinedSessionState,eventType:$0) >= 180
+    }
     let returned = desk.pending && !away
     desk.away(away, at: Date().timeIntervalSince1970)
     if returned && !desk.brief.isEmpty && !s.config.muted && s.config.notifications && !sleeping {

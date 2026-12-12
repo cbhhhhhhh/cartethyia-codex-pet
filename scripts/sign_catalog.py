@@ -36,7 +36,7 @@ if __name__ == "__main__":
     )
     parser.add_argument("--app", type=Path)
     args = parser.parse_args()
-    path = ROOT / "characters/index-043.json"
+    path = ROOT / "characters/index-070.json"
     if args.app:
         path = ROOT / "characters/macos.json"
         v = args.app.name.split("-")[3]
@@ -54,7 +54,7 @@ if __name__ == "__main__":
                     platform="macos-arm64",
                     minimumPlayer="0.4.3",
                     version=v,
-                    notes="按需安装高清与网页资源。支持断点续传、本地备份、连接诊断和角色存储管理。",
+                    notes="新增七位伙伴共 56 段互动、陪伴日记、多任务工作中心、专注计时和本机用量统计。其他已安装的角色请在角色库手动更新。",
                     asset=asset,
                 ),
                 ensure_ascii=False,

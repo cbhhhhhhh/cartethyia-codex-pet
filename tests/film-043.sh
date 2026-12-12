@@ -3,7 +3,9 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 product="$PWD/.build/Codex Pet Plus.app/Contents"
-out="$PWD/.build/043/film"
+release="${CPP_TEST_RELEASE:-043}"
+out="$PWD/.build/$release/film"
+packs="${PET_PLUS_PACKS:-$PWD/dist/$release-packs}"
 mkdir -p "$out"
 sandbox=$(mktemp -d /tmp/cpp043.XXXXXXXX)
 trap 'rm -rf "$sandbox"' EXIT
@@ -20,7 +22,7 @@ if [[ $# == 0 ]]; then roles=(cartethyia phrolova lily phoebe sigrika denia shor
 for role in "${roles[@]}";do
   export FILM_TEST_ROLE="$role"
   mkdir -p "$out/$role"
-  for package in dist/043-packs/"$role"-*-mac.petpack dist/043-packs/"$role"-*-hd.petpart;do
+  for package in "$packs/$role"-*-mac.petpack "$packs/$role"-*-hd.petpart;do
     "$product/Resources/pet-python" -B "$product/Resources/maintenance.py" import "$package"
   done
   "$out/check" joins

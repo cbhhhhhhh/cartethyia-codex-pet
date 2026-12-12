@@ -107,10 +107,17 @@ final class Journal: ObservableObject {
   private var file: URL?, dirty = false, blocked = false
   var edited: (() -> Void)?
   func select(_ id: String, folder: URL) {
-    guard id != role, id.range(of: #"^[A-Za-z0-9_-]{1,64}$"#, options: .regularExpression) != nil
-    else { return }
+    guard id != role else { return }
     flush()
     role = id
+    guard id.range(of: #"^[\w-][\w -]{0,63}$"#,options:.regularExpression) != nil else {
+      value=Album()
+      file=nil
+      dirty=false
+      blocked=true
+      problem="此角色目录无法安全保存日记。"
+      return
+    }
     blocked = false
     problem = ""
     dirty = false
@@ -317,7 +324,7 @@ extension Host {
       && bubble?.isVisible != true && uptime > lastLocalLine + max(300, Double(cfg.minutes * 60))
   }
   func localLine(_ event: String, index: Int = 0) {
-    guard maySpeakLocally else { return }
+    guard s.config.offlineLines==true,maySpeakLocally else { return }
     lastLocalLine = uptime
     send(["op": "local-line", "event": event, "index": index, "roleToken": roleToken])
   }

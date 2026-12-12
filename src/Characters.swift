@@ -87,13 +87,13 @@ extension Config {
       cfg.chatSource = "off"
       cfg.chat = false
       if !["codex", "api"].contains(cfg.whisperSource ?? "") {
-        cfg.whispers = false
+        if cfg.offlineLines != true {cfg.whispers = false}
         cfg.dreams = false
       }
     }
     if cfg.whisperSource == "local" {
       cfg.whisperSource = "off"
-      cfg.whispers = false
+      if cfg.offlineLines != true {cfg.whispers = false}
       cfg.dreams = false
     }
     cfg.characterSchema = 1
@@ -408,8 +408,10 @@ private struct LibraryBody: View {
         Button(state.ui("检查更新")) { manager.checkRoles() }
         Spacer()
         Menu(state.ui("更多")) {
-          Button(state.ui("从旧应用或目录提取 2K…")) { manager.recover(chosen, "hd") }
-          Button(state.ui("从旧应用或目录提取网页资源…")) { manager.recover(chosen, "web") }
+          if let rec,rec.upgrade,rec.current==(chosen=="cartethyia" ? "2.2.0":"2.1.0") {
+            Button(state.ui("从旧应用或目录提取 2K…")) { manager.recover(chosen, "hd") }
+            Button(state.ui("从旧应用或目录提取网页资源…")) { manager.recover(chosen, "web") }
+          }
           if chosen != "cartethyia" {
             Button(state.ui("重新下载标准资源")) { manager.enqueue(chosen, "standard", repair: true) }
             Button(state.ui("移除此角色…"), role: .destructive) { manager.remove(chosen, "standard") }

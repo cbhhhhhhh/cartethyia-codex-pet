@@ -131,7 +131,7 @@ def reply(raw):
             "emotion": item.get("emotion") if item.get("emotion") in EMOTIONS else "calm"}
 
 
-def api_chat(cfg, model, messages, cancel, publish, image=None):
+def api_chat(cfg, model, messages, cancel, publish, image=None, *, observations=None):
     if not model:
         raise ValueError("请选择或填写 API 模型名")
     if image:
@@ -162,8 +162,14 @@ def api_chat(cfg, model, messages, cancel, publish, image=None):
         body = dict(model=model, messages=messages, stream=True, stream_options={"include_usage": True},
                     response_format={"type": "json_object"})
         for attempt in range(2):
+            if cancel.is_set():
+                return None
+            metric = {"start": time.monotonic()}
+            if observations is not None:
+                observations.append(metric)
             conn.request("POST", prefix + "/chat/completions", json.dumps(body), headers)
             response = conn.getresponse()
+            metric["status"] = response.status
             if response.status == 200:
                 break
             status = response.status
@@ -176,8 +182,7 @@ def api_chat(cfg, model, messages, cancel, publish, image=None):
             raise ValueError(f"API 服务返回 HTTP {status}，请检查地址、模型和凭据")
         stream_socket = getattr(getattr(response.fp, "raw", None), "_sock", None)
         result, count, previous = "", None, ""
-        metric={"status":response.status}
-        stream_at=time.monotonic()
+        stream_at = metric["start"]
         for line in response:
             if cancel.is_set():
                 return None
@@ -190,13 +195,15 @@ def api_chat(cfg, model, messages, cancel, publish, image=None):
             if event.get("usage"):
                 parts=event["usage"]
                 count = parts.get("total_tokens")
+                metric["total_tokens"] = count
                 metric.update(input_tokens=parts.get("prompt_tokens"),output_tokens=parts.get("completion_tokens"),
                               cached_input_tokens=(parts.get("prompt_tokens_details") or {}).get("cached_tokens"),
                               reasoning_output_tokens=(parts.get("completion_tokens_details") or {}).get("reasoning_tokens"))
             choices = event.get("choices") or []
             if choices:
                 result += choices[0].get("delta", {}).get("content") or ""
-                if result and not metric.get("first"):metric["first"]=int(1000*(time.monotonic()-stream_at))
+                if result and "first" not in metric:
+                    metric["first"] = int(1000 * (time.monotonic() - stream_at))
                 if len(result) > 64000:
                     raise ValueError("回复过长")
                 visible = partial_text(result)
@@ -205,7 +212,7 @@ def api_chat(cfg, model, messages, cancel, publish, image=None):
                     previous = visible
         if cancel.is_set():
             return None
-        return dict(reply(result), usageTokens=count, _counts=metric)
+        return dict(reply(result), usageTokens=count)
     finally:
         finished.set()
         conn.close()
@@ -240,7 +247,7 @@ def request_directory():
             threading.Thread(target=cleanup, args=((1, 2, 4, 8, 16),), daemon=True).start()
 
 
-def codex_chat(base, model, messages, cancel, publish, image=None):
+def codex_chat(base, model, messages, cancel, publish, image=None, *, observations=None):
     with request_directory() as cwd, server(cwd, isolate=True) as rpc:
         params = dict(cwd=cwd, ephemeral=True, sandbox="read-only", approvalPolicy="never",
                       threadSource="cartethyia_companion", baseInstructions=messages[0]["content"] +
@@ -259,11 +266,14 @@ def codex_chat(base, model, messages, cancel, publish, image=None):
             entries.append({"type": "localImage", "path": str(Path(image).resolve())})
         if cancel.is_set():
             return None
+        metric = {"start": time.monotonic(), "model": desc.get("model") or model,
+                  "tier": desc.get("serviceTier")}
+        if observations is not None:
+            observations.append(metric)
         turn = rpc.call("turn/start", dict(threadId=tid, input=entries, outputSchema=SCHEMA))
         turn_id = turn["turn"]["id"]
         deadline = time.monotonic() + 100
         raw, count, visible = "", None, ""
-        metric={}
         latest_error = {}
         while True:
             if cancel.is_set() or time.monotonic() > deadline:
@@ -288,10 +298,13 @@ def codex_chat(base, model, messages, cancel, publish, image=None):
             elif method == "thread/tokenUsage/updated":
                 parts=p.get("tokenUsage", {}).get("total") or {}
                 count = parts.get("totalTokens")
+                metric["total_tokens"] = count
                 metric.update(input_tokens=parts.get("inputTokens"),cached_input_tokens=parts.get("cachedInputTokens"),
                               output_tokens=parts.get("outputTokens"),reasoning_output_tokens=parts.get("reasoningOutputTokens"))
             elif method == "item/agentMessage/delta":
                 raw += p.get("delta", "")
+                if raw and "first" not in metric:
+                    metric["first"] = int(1000 * (time.monotonic() - metric["start"]))
                 partial = partial_text(raw)
                 if partial and partial != visible:
                     publish(partial)
@@ -301,4 +314,4 @@ def codex_chat(base, model, messages, cancel, publish, image=None):
             elif method == "turn/completed" and p.get("turn", {}).get("id") == turn_id:
                 if p["turn"].get("status") not in ("completed", "complete"):
                     raise RuntimeError(codex_error(p["turn"].get("error") or latest_error))
-                return dict(reply(raw), usageTokens=count, _counts=metric)
+                return dict(reply(raw), usageTokens=count)

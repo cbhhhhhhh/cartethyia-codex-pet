@@ -6,6 +6,7 @@ import UniformTypeIdentifiers
 import UserNotifications
 
 final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDelegate {
+  var lastTrackedPoint=CGPoint(x:CGFloat.infinity,y:CGFloat.infinity), lastPointerMotion=0.0, lastPointerSample=0.0
   var displayLocked=false,displayAsleep=false,inactiveSession=false,pendingPeek=false
   var firstGreeting=true,nextBreak=0.0,lastTapAt = -10.0,pendingBalance=false
   var previousBeat=0.0,nextDoze=0.0,nextStudy=0.0,lastContact=0.0,lastLocalLine = -86400.0,nextPetting=0.0
@@ -211,7 +212,8 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
       localMouse = nil
     }
     if !on && !(browserActive && sprite.film != nil) { return }
-    anim = Timer.scheduledTimer(withTimeInterval: 0.16, repeats: true) { [weak self] _ in
+    // The video player owns frame timing. No need to poll its playhead at sprite cadence.
+    anim = Timer.scheduledTimer(withTimeInterval: sprite.film==nil ? 0.16:0.31, repeats: true) { [weak self] _ in
       guard let self = self else { return }
       if self.windowPet.isVisible && self.sprite.film==nil { self.windowImage.display(self.sprite) }
       self.sharePose()
@@ -262,7 +264,12 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
     overlay.acceptsMouseMovedEvents = true
     let track = { [weak self] in
       guard let self = self, !self.sprite.held else { return }
-      self.updateHit(NSEvent.mouseLocation)
+      let now=self.uptime
+      let point=NSEvent.mouseLocation
+      if now-self.lastPointerSample<0.022 && !self.overlay.frame.contains(point)
+        && !self.windowPet.isVisible && self.overlay.ignoresMouseEvents {return}
+      self.lastPointerSample=now
+      self.updateHit(point)
     }
     globalMouse = NSEvent.addGlobalMonitorForEvents(matching: .mouseMoved) { _ in track() }
     localMouse = NSEvent.addLocalMonitorForEvents(matching: .mouseMoved) { evt in
@@ -270,9 +277,12 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
       return evt
     }
     var lastPoint=CGPoint(x:CGFloat.infinity,y:CGFloat.infinity)
-    hitTimer = Timer.scheduledTimer(withTimeInterval:0.23,repeats:true) { _ in
+    hitTimer = Timer.scheduledTimer(withTimeInterval:0.34,repeats:true) { [weak self] _ in
       let point=NSEvent.mouseLocation
       if point != lastPoint { lastPoint=point; track() }
+      else if let self,self.sprite.film?.tracking==true,self.uptime-self.lastPointerMotion>5.5 {
+        self.sprite.film?.look(nil)
+      }
     }
     hitTimer?.tolerance = 0.025
     anim?.tolerance = 0.025
@@ -288,7 +298,8 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
     if overlay.isVisible && overlay.frame.contains(point) {respondToHand(point,rect:overlay.frame)}
     else if windowPet.isVisible && windowPet.frame.contains(point){respondToHand(point,rect:windowPet.frame)}
     else {stroke=PetStroke()}
-    sprite.look(toward: point)
+    if point != lastTrackedPoint {lastTrackedPoint=point;lastPointerMotion=uptime}
+    if sprite.film==nil || uptime-lastPointerMotion<=5.5 {sprite.look(toward:point)}
     let ignore = !sprite.hit(point)
     pointer(!ignore && !sprite.held)
     if ignore != overlay.ignoresMouseEvents { overlay.ignoresMouseEvents = ignore }

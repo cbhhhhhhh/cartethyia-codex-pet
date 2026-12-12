@@ -286,10 +286,16 @@ def legacy(source, rec, mode):
         return role
 
 
+def legacy_catalog():
+    # Splitting 0.4.2 assets offline must reproduce the exact 0.4.3 manifest.
+    # It cannot manufacture newer animation frames or silently fetch them.
+    return c.read(dist.PIN.with_name("index-043.json"))["characters"]
+
+
 def migrate():
     result = []
     issues = []
-    for r in c.read(dist.PIN)["characters"]:
+    for r in legacy_catalog():
         role = r["id"]
         slot = safe_slot(role)
         # A process might have stopped after staging a replacement for a corrupt version.
@@ -311,7 +317,7 @@ def migrate():
             continue
         try:
             current = c.latest_root(role)
-            if src.is_dir() and old_info(src, r) and (current == src or current == c.bundled() / role):
+            if src.is_dir() and old_info(src, r) and current == src:
                 preserve_index(role)
                 legacy(src, r, "migrate")
                 result.append(role)
@@ -346,6 +352,8 @@ def cleanup():
                 c.metadata(folder)["id"] != role
                 or pp.stamp(pp.checked(folder)) != c.read(receipt)["manifest"]
             ):
+                continue
+            if c.metadata(current)["version"] != rec["version"]:
                 continue
             verify_standard(current, rec)
             check_player(current)
@@ -395,7 +403,7 @@ def install_file(path, rec=None, kind=None, repair=False):
         require(kind is None or (kind == "standard" and rec["id"] == m["id"]))
         if not m.get("distribution"):
             if m["id"] in dist.catalog():
-                original = next(r for r in c.read(dist.PIN)["characters"] if r["id"] == m["id"])
+                original = next(r for r in legacy_catalog() if r["id"] == m["id"])
                 return dict(id=legacy(folder, original, "all"))
             return dict(id=c.install(path)["id"])
         if not rec and m["id"] in dist.catalog():
@@ -488,7 +496,10 @@ def perform(op, *args):
         folder = Path(path)
         if folder.suffix == ".app":
             folder = folder / "Contents/Resources/pets" / role
-        return dict(id=legacy(folder, record(role), kind), part=kind)
+        old=next((r for r in legacy_catalog() if r["id"]==role),None)
+        require(old and c.metadata(c.latest_root(role))["version"]==old["version"],
+                "旧资源缺少本版互动动画，请在角色库下载匹配版本。")
+        return dict(id=legacy(folder, old, kind), part=kind)
     if op == "download":
         role, k, repair = args
         rec = record(role)

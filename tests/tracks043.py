@@ -13,7 +13,8 @@ from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
 RES = ROOT / ".build/Codex Pet Plus.app/Contents/Resources"
-PACKS = ROOT / "dist/043-packs"
+release=os.getenv("CPP_TEST_RELEASE","043")
+PACKS = ROOT / ("dist/"+release+"-packs")
 sys.path.insert(0, str(RES))
 report = {}
 
@@ -70,7 +71,7 @@ with tempfile.TemporaryDirectory(prefix="cpp-test-", dir="/tmp") as tmp:
     try:
         check("no token sees no film", get(False) == 403)
         check("web video missing before opt-in", get() == 404)
-        web = PACKS / "cartethyia-2.2.0-web.petpart"
+        web = PACKS / d.packages(m.record("cartethyia"),"web")["file"]
         m.main("import", str(web))
         check("authenticated ranged web playback", get() == (206, 1024, True))
         m.main("remove", "cartethyia", "web")
@@ -82,11 +83,11 @@ with tempfile.TemporaryDirectory(prefix="cpp-test-", dir="/tmp") as tmp:
         stage.close()
     reject("builtin standard cannot be removed", lambda: m.main("remove", "cartethyia", "standard"))
     role = "phrolova"
-    standard = PACKS / "phrolova-2.1.0-mac.petpack"
+    standard = PACKS / d.packages(m.record(role),"standard")["file"]
     r = m.record(role)
     reject(
         "optional file before its dependency",
-        lambda: m.main("import", str(PACKS / "phrolova-2.1.0-web.petpart")),
+        lambda: m.main("import", str(PACKS / d.packages(r,"web")["file"])),
     )
     reject(
         "other role in an official download",
@@ -99,7 +100,7 @@ with tempfile.TemporaryDirectory(prefix="cpp-test-", dir="/tmp") as tmp:
     m.main("download", role, "standard", "normal")
     check(
         "resume completed body and remove cache",
-        not part.exists() and c.metadata(c.root(role))["version"] == "2.1.0",
+        not part.exists() and c.metadata(c.root(role))["version"] == r["version"],
     )
     original = c.root(role)
     check("same version is idempotent", m.main("import", str(standard)) == {"id": role})
@@ -134,23 +135,36 @@ with tempfile.TemporaryDirectory(prefix="cpp-test-", dir="/tmp") as tmp:
         row = c.read(m.HOME / "profiles" / name / "characters" / role / "history.json")[0]
         check("portable illustration " + name, Path(row["art"][0]).read_bytes() == blob)
     check("removal preserves profiles", not original.exists() and (main / "config.json").exists())
-    old = ROOT / ".build/043/source/lily.petpack"
-    slot = m.LIB / "lily"
-    folder = slot / "versions/2.0.0"
-    pp.extract(old, folder)
-    c.put(slot / "current.json", dict(version="2.0.0"))
-    (slot / "use-classic").touch()
-    next((folder / "films").glob("*-small.mov")).write_bytes(b"bad")
-    result = m.main("migrate")
-    check(
-        "damaged older role retained",
-        len(result["issues"]) == 1
-        and folder.exists()
-        and c.latest_root("lily") == folder
-        and not (slot / "versions/2.1.0").exists(),
-    )
-    m.main("cleanup")
-    check("no premature cleanup", folder.exists())
-out = ROOT / ".build/043/tracks.json"
+    if release=="070":
+        slot=m.LIB/"lily"
+        folder=slot/"versions/2.1.0"
+        old=ROOT/".build/070/parts/lily-2.1.0-mac.petpack"
+        pp.extract(old,folder)
+        c.put(slot/"current.json",dict(version="2.1.0"))
+        next((folder/"films").glob("*-small.mov")).write_bytes(b"bad")
+        m.main("migrate")
+        m.main("cleanup")
+        check("damaged earlier standard retained",c.latest_root("lily")==folder and folder.exists()
+              and not (slot/"versions/2.2.0").exists())
+        check("old version offers upgrade",next(r for r in m.inventory()["roles"] if r["id"]=="lily")["upgrade"])
+    else:
+        old = ROOT / ".build/043/source/lily.petpack"
+        slot = m.LIB / "lily"
+        folder = slot / "versions/2.0.0"
+        pp.extract(old, folder)
+        c.put(slot / "current.json", dict(version="2.0.0"))
+        (slot / "use-classic").touch()
+        next((folder / "films").glob("*-small.mov")).write_bytes(b"bad")
+        result = m.main("migrate")
+        check(
+            "damaged older role retained",
+            len(result["issues"]) == 1
+            and folder.exists()
+            and c.latest_root("lily") == folder
+            and not (slot / "versions/2.1.0").exists(),
+        )
+        m.main("cleanup")
+        check("no premature cleanup", folder.exists())
+out = ROOT / ".build"/release/"tracks.json"
 out.write_text(json.dumps(report, indent=2) + "\n")
 print(len(report), "passed")

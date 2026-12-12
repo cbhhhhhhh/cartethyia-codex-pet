@@ -1,6 +1,7 @@
 """Offline integration test for all Mac release archives. Does not touch installed profiles."""
 
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -30,7 +31,8 @@ def run(packages, out):
                     item = d.packages(rec, kind)
                     archive = packages / item["file"]
                     assert (
-                        archive.stat().st_size == item["bytes"] and c.digest(archive) == item["sha256"]
+                        archive.stat().st_size == item["bytes"]
+                        and c.digest(archive) == item["sha256"]
                     )
                     root = dest / kind
                     assert pp.stamp(pp.extract(archive, root)) == item["manifest"]
@@ -43,8 +45,38 @@ def run(packages, out):
                         assert pp.validate_part(dest / "standard", root) == kind
                 book = c.read(dest / "standard/pet-plus.json")
                 clips = list(book["clips"].values())
-                assert len(clips) == 51 and sum(not s.get("system") for s in clips) == 12
+                assert (
+                    len(clips) == rec["clips"]
+                    and sum(not s.get("system") for s in clips) == len(clips) - 39
+                )
                 assert len([s for s in clips if "gazeIndex" in s["film"]]) == 16
+                assert all(
+                    (dest / "standard" / s["film"]["mask"]).stat().st_size == 1152 * s["frames"]
+                    for s in clips
+                )
+                if os.getenv("CPP_JOIN_AUDIT"):
+                    log = out.parent / "joins" / (name + ".json")
+                    subprocess.run(
+                        [
+                            sys.executable,
+                            "-B",
+                            "scripts/film/audit.py",
+                            dest / "standard",
+                            log,
+                            "--web",
+                            dest / "web",
+                        ],
+                        check=True,
+                        stdout=subprocess.DEVNULL,
+                    )
+                    summary = c.read(log)
+                    assert summary["uniqueMovies"] == len(clips)
+                    assert summary["directedJoins"] == len(clips) ** 2
+                    assert all(
+                        not x["duplicateFrames"]
+                        for k, x in summary["clips"].items()
+                        if k.startswith("bond-")
+                    )
                 result = subprocess.check_output([decoder, dest], text=True)
                 samples = json.loads(result)
                 assert set(samples.values()) == {sum(s["frames"] for s in clips)}

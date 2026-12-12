@@ -53,24 +53,35 @@ def uid(s):
     return s.lower() if isinstance(s, str) and VALID_ID.fullmatch(s) else ""
 
 
-def pet_call(route, model, result, elapsed):
+def record_attempts(route, model, attempts):
+    """Keep each outbound attempt, including HTTP fallback and invalid replies."""
+    finish = time.monotonic()
+    offset = time.time() - finish
+    for i, info in enumerate(attempts):
+        end = attempts[i + 1]["start"] if i + 1 < len(attempts) else finish
+        elapsed = max(0, int(1000 * (end - info["start"])))
+        pet_call(route, info.get("model") or model, info, elapsed, at=offset + info["start"])
+
+
+def pet_call(route, model, info, elapsed, at=None):
     """Single append per generation attempt. Never called for ordinary Codex turns."""
     if sys.platform != "darwin":
         return
-    info = (result or {}).get("_counts") or {}
+    info = info or {}
     row = dict(
-        at=time.time(),
+        at=at if at is not None else time.time(),
+        tier=clean(info.get("tier")),
         model=clean(model, "default"),
         provider="API" if route == "api" else "Codex",
-        tokens=number((result or {}).get("usageTokens")),
+        tokens=number(info.get("total_tokens")),
         duration=number(elapsed),
         code=number(info.get("status")),
         first=number(info.get("first")),
         **{k: number(info.get(k)) for k in KEYS},
     )
     root = support() / METRICS
-    root.mkdir(exist_ok=True, mode=0o700)
-    file = root / ("companion-" + date.today().isoformat() + ".jsonl")
+    root.mkdir(parents=True, exist_ok=True, mode=0o700)
+    file = root / ("companion-" + date.fromtimestamp(row["at"]).isoformat() + ".jsonl")
     with os.fdopen(
         os.open(file, os.O_CREAT | os.O_APPEND | os.O_WRONLY | os.O_NOFOLLOW, 0o600), "ab"
     ) as f:
@@ -308,12 +319,17 @@ def local(start, end):
                     if not start <= v["at"] < end:
                         continue
                     i, o, h, r, _ = (number(v.get(k)) for k in KEYS)
+                    model = clean(v["model"])
+                    counts = dict(zip(KEYS, (i, o, h, r, number(v.get("tokens")))))
+                    cost = None
+                    if v["provider"] == "Codex":
+                        cost = estimate(model, clean(v.get("tier")), counts, counts, v["at"])
                     rows.append(
                         (
                             v["at"],
                             "Pet Plus",
                             clean(v["provider"]),
-                            clean(v["model"]),
+                            model,
                             "",
                             "",
                             "",
@@ -324,7 +340,7 @@ def local(start, end):
                             0,
                             r,
                             number(v.get("tokens")),
-                            None,
+                            cost,
                             number(v.get("code")),
                             number(v.get("duration")),
                             number(v.get("first")),
@@ -492,7 +508,7 @@ def report(records, issues, options, start, end, prices=None):
             continue
         exclude = False
         for key, s in sets.items():
-            val = str(r[key]) if r[key] != None else "—"
+            val = str(r[key]) if r[key] is not None else "—"
             s.add(val)
             if options.get(key) and options[key] != val:
                 exclude = True

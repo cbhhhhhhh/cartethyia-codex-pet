@@ -105,6 +105,14 @@ other.select("lily", folder: host.s.folder)
 check(other.value.memories.isEmpty, "no memory sharing")
 other.select("cartethyia", folder: host.s.folder)
 check(other.value.memories.first?.text == demo.user, "reload after restart")
+host.showWizard()
+proof(host.wizardWindow, "start")
+host.wizardWindow?.close()
+let fixture=scratch.appendingPathComponent("local.json")
+try Data(#"{"characterSchema":1,"whispers":true,"chatSource":"off","offlineLines":true}"#.utf8).write(to:fixture)
+check(Config.load(fixture)?.whispers==true,"offline words survive restart without a model")
+other.select("../invalid", folder:host.s.folder)
+check(other.value.memories.isEmpty && other.prompt(host.s.config).isEmpty,"invalid local role clears journal context")
 host.home()
 proof(host.mainWindow, "home")
 check(!host.nav.takes.isEmpty, "on-demand films indexed")
@@ -233,6 +241,92 @@ check(
     && !timer.advance(14, available: true), "timer ends once")
 desk.update([])
 desk.page = 0
+host.showService(.storage)
+proof(host.mainWindow, "storage")
+host.showService(.backup)
+wait("current profile selectable") { host.manager.profileChoices["main"] != nil }
+proof(host.mainWindow, "transfer")
+host.showService(.health)
+wait("offline local health") { host.manager.reports["角色资源"] != nil }
+check(host.manager.reports["角色资源"]?.hasPrefix("完整") == true, "installed role validated")
+check(host.manager.reports["审批事件"] == "尚未验证", "no invented approval")
+proof(host.mainWindow, "health")
+for row in CharacterInfo.catalog where row.id != "cartethyia" {
+  let movie = CharacterInfo.catalogDirectory.appendingPathComponent(row.id + ".mp4")
+  check(FileManager.default.fileExists(atPath: movie.path), row.id + " offline preview")
+}
+check(
+  host.s.packList == ["cartethyia"] && host.manager.queue.isEmpty && host.manager.current == nil,
+  "no implicit downloads")
+if env["CPP_TEST_PACKS"] == "1" {
+  let packs = URL(fileURLWithPath: env["PET_PLUS_PACKS"]!)
+  let original = host.s.config.persona
+  var personas = Set([original])
+  func install(_ role: String, _ id: String, _ suffix: String) {
+    var ready = false
+    host.manager.manage(
+      ["import", packs.appendingPathComponent(role + "-2.2.0-" + suffix).path], "已校验并导入。"
+    ) { _ in
+      host.manager.installed(role, id)
+      ready = true
+    }
+    wait("import " + role + " " + id, seconds: 80) { ready && !host.manager.busy }
+  }
+  func inspectRole(_ role: String) {
+    let entries = host.sprite.clipLibrary!.clips
+    check(
+      entries.count == 59 && entries.values.filter { $0.system != true }.count == 20,
+      role + " 59 films of which 20 selectable")
+    check(
+      entries.values.filter { $0.film?.id.hasPrefix("bond-") == true }.count == 8,
+      role + " eight interactions")
+    check(entries.values.filter { $0.film?.gazeIndex != nil }.count == 16, role + " 16 directions")
+    for a in ["caress", "poke", "balance", "blush", "doze", "awaken", "keepsake", "peek"] {
+      check(host.filmNamed("bond-" + a) != nil, role + " " + a)
+    }
+    check(journal.value.memories.isEmpty, role + " no inherited memories")
+    journal.update { $0.put(Keepsake(text: "only " + role, kind: "preference", source: "")) }
+    check(host.sprite.playClip(host.filmNamed("bond-caress")!), role + " new performance")
+    spin(0.6)
+    proof(host.overlay, "gesture-" + role)
+  }
+  host.mainWindow?.orderOut(nil)
+  inspectRole("cartethyia")
+  for role in ["phrolova", "phoebe", "denia", "shorekeeper", "sigrika", "lily"] {
+    install(role, "standard", "mac.petpack")
+    host.chooseCharacter(role)
+    wait(role + " selected") { host.currentPack == role && host.sprite.film?.hasFrame == true }
+    check(personas.insert(host.s.config.persona).inserted, role + " distinct persona")
+    inspectRole(role)
+    if role == "phrolova" {
+      install(role, "hd", "hd.petpart")
+      wait("HD playback", seconds: 35) { host.sprite.film?.playingMaster == true }
+      host.s.config.wantsHD = false
+      wait("standard restored", seconds: 35) {
+        host.sprite.film?.hasFrame == true && host.sprite.film?.playingMaster == false
+      }
+      install(role, "web", "web.petpart")
+      host.openLibrary()
+      host.libraryControls.selected = role
+      proof(host.mainWindow, "tracks")
+      host.mainWindow?.orderOut(nil)
+    }
+  }
+  for role in ["shorekeeper", "sigrika", "lily", "phrolova", "denia", "phoebe", "cartethyia"] {
+    host.chooseCharacter(role)
+    wait(role + " memory restored") {
+      host.currentPack == role && host.s.journal.value.memories.map(\.text) == ["only " + role]
+        && host.sprite.film?.hasFrame == true
+    }
+    if role == "shorekeeper" {
+      host.home()
+      proof(host.mainWindow, "shorekeeper")
+    }
+  }
+  check(host.s.config.persona == original, "original persona restored")
+  host.openLibrary()
+  proof(host.mainWindow, "all")
+}
 try JSONSerialization.data(withJSONObject: results, options: [.prettyPrinted, .sortedKeys]).write(
   to: evidence.appendingPathComponent("native.json"))
 print("PASS", results.count)

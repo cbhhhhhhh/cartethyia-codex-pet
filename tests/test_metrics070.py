@@ -162,13 +162,11 @@ class LocalMetrics(unittest.TestCase):
                 "api",
                 "fixture",
                 {
-                    "usageTokens": 100,
-                    "_counts": {
-                        "status": 200,
-                        "input_tokens": 70,
-                        "output_tokens": 30,
-                        "cached_input_tokens": 40,
-                    },
+                    "total_tokens": 100,
+                    "status": 200,
+                    "input_tokens": 70,
+                    "output_tokens": 30,
+                    "cached_input_tokens": 40,
                     "text": "PRIVATE",
                 },
                 300,
@@ -179,3 +177,60 @@ class LocalMetrics(unittest.TestCase):
         self.assertEqual(m.snapshot(dict(self.q, code="200"))["summary"]["tokens"], 100)
         self.assertNotIn("PRIVATE", json.dumps(r))
         self.assertEqual(r["options"]["app"], ["Pet Plus"])
+
+    def test_failed_http_and_fallback_are_separate_without_counting_preflight(self):
+        import io
+        import threading
+        from unittest.mock import Mock
+        from providers import api_chat
+
+        failed = io.BytesIO(b"stream_options")
+        failed.status = 422
+        ok = io.BytesIO(
+            b'data: {"choices":[{"delta":{"content":"{\\"text\\":\\"Hi\\"}"}}]}\n'
+            b'data: {"usage":{"total_tokens":7}}\n'
+            b"data: [DONE]\n"
+        )
+        ok.status = 200
+        ok.fp = None
+        conn = Mock()
+        conn.getresponse.side_effect = [failed, ok]
+        attempts = []
+        with (
+            patch("providers.endpoint", return_value=(conn, "/v1", {})),
+            patch.object(m.sys, "platform", "darwin"),
+        ):
+            args = ({}, "example", [], threading.Event(), lambda x: None)
+            with self.assertRaises(ValueError):
+                api_chat({}, "", *args[2:], observations=attempts)
+            self.assertFalse(attempts)
+            answer = api_chat(*args, observations=attempts)
+            self.assertEqual(answer["usageTokens"], 7)
+            m.record_attempts("api", "example", attempts)
+        result = m.snapshot(dict(self.q, app="Pet Plus"))
+        self.assertEqual(result["summary"]["requests"], 2)
+        self.assertEqual(result["summary"]["reported"], 1)
+        self.assertEqual(result["summary"]["tokens"], 7)
+        self.assertEqual(result["options"]["code"], ["200", "422"])
+        self.assertFalse(result["summary"]["priced"])
+
+    def test_default_companion_model_uses_actual_name_and_unknown_prices_stay_unknown(self):
+        import time
+
+        sample = dict(
+            start=time.monotonic() - 0.01,
+            model="gpt-5.4",
+            input_tokens=1000,
+            output_tokens=20,
+            total_tokens=1020,
+            cached_input_tokens=800,
+        )
+        with patch.object(m.sys, "platform", "darwin"):
+            m.record_attempts("codex", "", [sample])
+            m.record_attempts("api", "gpt-5.4", [sample])
+        result = m.snapshot(dict(self.q, app="Pet Plus"))
+        self.assertEqual(result["options"]["model"], ["gpt-5.4"])
+        self.assertEqual(result["summary"]["requests"], 2)
+        self.assertEqual(result["summary"]["priced"], 1)
+        self.assertGreater(result["summary"]["usd"], 0)
+        self.assertNotIn("start", next((self.home / m.METRICS).glob("*.jsonl")).read_text())

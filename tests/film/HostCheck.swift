@@ -126,6 +126,23 @@ func hostCheck(_ out:URL) throws {
   wait("landing"){id()=="land" && frame()>5}
   h.impact(1600)
   wait("impact"){id()=="bump" && frame()>5}
+  if h.filmNamed("bond-balance") != nil {
+    wait("recovers balance"){id()=="bond-balance" && frame()>5}
+    wait("settles after collision"){id()=="idle" && h.sprite.activeClip==nil}
+    h.dragPose()
+    h.releaseFilm(landing:true)
+    h.pendingPeek=true
+    wait("peek after landing"){id()=="bond-peek" && frame()>5}
+    wait("settles after peek"){id()=="idle" && h.sprite.activeClip==nil}
+    let hand=CGRect(x:0,y:0,width:200,height:200)
+    for x:CGFloat in [58,129,60,132] {h.respondToHand(CGPoint(x:x,y:156),rect:hand);run(0.052)}
+    wait("stroke reaction"){id()=="bond-caress" && frame()>6}
+    wait("hands lowered"){id()=="idle" && h.sprite.activeClip==nil}
+    h.tap();run(0.18);h.tap()
+    wait("quick poke"){id()=="bond-poke" && frame()>5}
+    h.closeCard()
+    wait("returns from poke"){id()=="idle" && h.sprite.activeClip==nil}
+  }
   h.s.config.fullResolution=true
   _=h.performClip(featured,speak:false)
   wait("full resolution enabled"){player.pose?.request.key==featured && frame()>24 && player.playingMaster}

@@ -72,7 +72,7 @@ def answer(base, folder, cfg, history, user, whisper, mode, image, forced, last_
         prompt += "\n本地时间 " + time.strftime("%H:%M")
     if retrieved_weather and not rules.weather and not rules.places:
         prompt += "\n" + retrieved_weather
-    def request(instruction):
+    def request(instruction, **options):
         callback = (lambda _: None) if rules.strict or whisper else lambda part: publish(visible_text(part))
         messages = [{"role": "system", "content": persona +
                      '\n用简短中文交流。只返回 JSON，字段为 text、emotion（calm/happy/curious/sad/focused）、action（idle/waving/jumping/waiting/review/running/failed）。'}]
@@ -81,23 +81,22 @@ def answer(base, folder, cfg, history, user, whisper, mode, image, forced, last_
                              dict(role="assistant", content=pair["assistant"][:1200])])
         messages.append(dict(role="user", content=instruction))
         if source == "api":
-            return api_chat(cfg, model, messages, cancel, callback, image)
-        return codex_chat(base, model, messages, cancel, callback, image)
+            return api_chat(cfg, model, messages, cancel, callback, image, **options)
+        return codex_chat(base, model, messages, cancel, callback, image, **options)
     def infer(instruction):
         if audit:
             audit("start", source, None)
-        import time as timer
-        started=timer.monotonic()
-        result=None
+        observations = []
+        options = {"observations": observations} if audit and sys.platform == "darwin" else {}
         try:
-            result=request(instruction)
+            result = request(instruction, **options)
         finally:
-            if audit and sys.platform=="darwin":
+            if observations:
                 try:
-                    from metrics import pet_call
-                    pet_call(source,model,result,int(1000*(timer.monotonic()-started)))
-                except (OSError,TypeError,AttributeError,ValueError):pass
-        if result:result.pop("_counts",None)
+                    from metrics import record_attempts
+                    record_attempts(source, model, observations)
+                except (OSError, TypeError, AttributeError, ValueError, ImportError):
+                    pass
         if audit and result:
             audit("result", source, result.get("usageTokens"))
         return result

@@ -6,13 +6,14 @@ import json
 import os
 import plistlib
 import subprocess
+import sqlite3
 import tempfile
 import time
 import uuid
 from pathlib import Path
 
 
-def test(folder, previous, current, lily, report):
+def test(folder, previous, current, lily, report, upgrade_lily=None):
     home = folder / "u"
     base = folder / "d"
     codex = home / ".codex"
@@ -110,12 +111,17 @@ def test(folder, previous, current, lily, report):
             proc.wait(timeout=8)
             time.sleep(0.7)
 
-    image(previous, "0.4.2")
+    v7 = upgrade_lily is not None
+    image(previous, "0.4.3" if v7 else "0.4.2")
     call(res / "configure-app.sh")
     (base / "onboarding-v3.json").write_text("{}")
-    call(res / "pet-python", "-B", res / "characters.py", "import", lily)
+    if v7:
+        manage("import", lily)
+    else:
+        call(res / "pet-python", "-B", res / "characters.py", "import", lily)
     slot = base / "characters/lily"
-    (slot / "use-classic").touch()
+    if not v7:
+        (slot / "use-classic").touch()
     cfg = dict(
         pack="lily",
         rounds=8,
@@ -138,15 +144,66 @@ def test(folder, previous, current, lily, report):
 
     with run() as p:
         check(
-            "old GUI, broker and classic selection",
-            p.poll() is None and selected()["pack"] == "lily" and (slot / "use-classic").exists(),
+            "old GUI and broker with selected optional role",
+            p.poll() is None
+            and selected()["pack"] == "lily"
+            and (slot / "use-classic").exists() != v7,
         )
+    if v7:
+        with sqlite3.connect(base / "reminders.sqlite3") as db:
+            db.execute(
+                "INSERT INTO reminder VALUES(?,?,NULL,'',0,0)", (str(uuid.uuid4()), "fixture todo")
+            )
+        (profile / "characters/lily/memory.json").write_text("[]")
     original = json.loads(f.read_bytes())
     call("cp", "-cR", base / "characters", folder / "packs")
     out.rename(old)
-    image(current, "0.4.3")
+    image(current, "0.7.0" if v7 else "0.4.3")
 
     def upgrade(label):
+        if v7:
+            with run() as p:
+                check(
+                    label + " old pack still selected offline",
+                    selected()["pack"] == "lily" and selected()["rounds"] == 8,
+                )
+                check(
+                    label + " no implicit upgrade",
+                    json.loads((slot / "current.json").read_bytes())["version"] == "2.1.0",
+                )
+                check(
+                    label + " persona and history retained",
+                    selected()["persona"] == "synthetic" and json.loads(f.read_bytes()) == original,
+                )
+                check(
+                    label + " short memory retained",
+                    json.loads((profile / "characters/lily/memory.json").read_bytes()) == [],
+                )
+                check(
+                    label + " update offered",
+                    next(x for x in manage("inventory")["roles"] if x["id"] == "lily")["upgrade"],
+                )
+            manage("import", upgrade_lily)
+            check(
+                label + " app and role versions separate",
+                json.loads((slot / "current.json").read_bytes())["version"] == "2.2.0",
+            )
+            with run() as p:
+                check(
+                    label + " new pack retains preferences",
+                    selected()["pack"] == "lily"
+                    and selected()["persona"] == "synthetic"
+                    and selected()["rounds"] == 8,
+                )
+                with sqlite3.connect(base / "reminders.sqlite3") as db:
+                    check(
+                        label + " todo preserved",
+                        db.execute(
+                            "SELECT count(*) FROM reminder WHERE body='fixture todo'"
+                        ).fetchone()[0]
+                        == 1,
+                    )
+            return
         with run() as p:
             check(
                 label + " migrated",
@@ -164,7 +221,8 @@ def test(folder, previous, current, lily, report):
             )
             check(
                 label + " no classic",
-                not (slot / "use-classic").exists() and not (slot / "versions/2.1.0/classic").exists(),
+                not (slot / "use-classic").exists()
+                and not (slot / "versions/2.1.0/classic").exists(),
             )
             check(label + " preserves active HD", (slot / "parts/2.1.0/hd/part.json").exists())
             check(label + " archives unchanged", json.loads(f.read_bytes()) == original)
@@ -183,6 +241,13 @@ def test(folder, previous, current, lily, report):
 
     upgrade("upgrade")
     for kind in ("hd", "web"):
+        if v7:
+            manage("import", upgrade_lily.parent / ("cartethyia-2.3.0-" + kind + ".petpart"))
+            folder_part = base / "characters/cartethyia/parts/2.3.0" / kind
+            check("validated " + kind, (folder_part / "part.json").is_file())
+            manage("remove", "cartethyia", kind)
+            check("removes " + kind, not folder_part.exists())
+            continue
         manage("reuse", "cartethyia", kind, old / "Contents/Resources/pets/cartethyia")
         check(
             "reuses bundled " + kind,
@@ -231,11 +296,36 @@ def test(folder, previous, current, lily, report):
         and custom.read_bytes() == b"{}"
         and marker.read_bytes() == b"other document",
     )
+    if v7:
+        image(current, "0.7.0")
+        call(res / "configure-app.sh")
+        (base / "onboarding-v3.json").write_text("{}")
+        profile.mkdir(parents=True, exist_ok=True)
+        (profile / "config.json").write_text(json.dumps(dict(cfg, pack="cartethyia")))
+        with run() as p:
+            check("fresh install", p.poll() is None and selected()["pack"] == "cartethyia")
+            entries = [r for r in manage("inventory")["roles"] if r["current"]]
+            check(
+                "ships standard Cartethyia only",
+                len(entries) == 1
+                and entries[0]["current"] == "2.3.0"
+                and not entries[0]["parts"]["hd"]["installed"]
+                and not entries[0]["parts"]["web"]["installed"],
+            )
+        call("/bin/bash", base / "installer/uninstall.sh", "--local-only")
+        check(
+            "clean uninstall from fresh installation",
+            not out.exists()
+            and not base.exists()
+            and config.read_bytes() == pristine
+            and custom.read_bytes() == b"{}",
+        )
     report.write_text(json.dumps(results, indent=2) + "\n")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
+    parser.add_argument("--upgrade-lily", type=Path)
     for name in ["previous", "current", "lily", "report"]:
         parser.add_argument(name, type=Path)
     with tempfile.TemporaryDirectory(dir="/tmp", prefix="cpp-lifecycle-") as td:

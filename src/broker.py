@@ -341,7 +341,7 @@ def run():
                             emit("web-presence", active=visible)
                 emit("heartbeat")
                 next_heartbeat = now + 2
-            for key, _ in sel.select(0.10):
+            for key, _ in sel.select(0.10 if pending_ends else 0.16):
                 if key.data == "ui":
                     chunk = os.read(sys.stdin.fileno(), 65536)
                     if not chunk:

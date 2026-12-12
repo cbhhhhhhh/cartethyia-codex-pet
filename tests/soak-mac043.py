@@ -103,8 +103,10 @@ def main(app, out, seconds, version, support):
                 status = "other"
             visibility = subprocess.check_output([check, gui[0]], text=True).strip()
             # Some macOS sessions return no lock flag from CGSession. Do not log IORegistry contents.
-            if b'CGSSessionScreenIsLocked"=Yes' in subprocess.check_output(["/usr/sbin/ioreg","-n","Root","-d1"]):
-                visibility="locked"
+            if b'CGSSessionScreenIsLocked"=Yes' in subprocess.check_output(
+                ["/usr/sbin/ioreg", "-n", "Root", "-d1"]
+            ):
+                visibility = "locked"
             sample = dict(
                 s=round(elapsed, 3),
                 rssMiB=round((int(gui[2]) + int(broker[2])) / 1024, 2),
@@ -127,18 +129,32 @@ def main(app, out, seconds, version, support):
                 break
             time.sleep(max(0.05, min(seconds, 10 * len(samples)) - (time.monotonic() - start)))
         rss = [s["rssMiB"] for s in samples]
-        pairs=list(zip(samples,samples[1:]))
-        intervals={k:round(sum(b['s']-a['s'] for a,b in pairs if a['window']==k and b['window']==k),2)
-                   for k in ['visible','hidden','locked','asleep']}
-        idle=[(a,b) for a,b in pairs if a['window']==b['window']=='visible'
-                 and a['state']==b['state']=='idle' and a['s']>=20 and b['s']-a['s']<=15]
-        idleSeconds=sum(b["s"]-a["s"] for a,b in idle)
+        pairs = list(zip(samples, samples[1:]))
+        intervals = {
+            k: round(
+                sum(b["s"] - a["s"] for a, b in pairs if a["window"] == k and b["window"] == k), 2
+            )
+            for k in ["visible", "hidden", "locked", "asleep"]
+        }
+        idle = [
+            (a, b)
+            for a, b in pairs
+            if a["window"] == b["window"] == "visible"
+            and a["state"] == b["state"] == "idle"
+            and a["s"] >= 20
+            and b["s"] - a["s"] <= 15
+        ]
+        idleSeconds = sum(b["s"] - a["s"] for a, b in idle)
         result = dict(
             secondsByView=intervals,
-            visibleIdleSeconds=round(idleSeconds,2),
-            visibleIdleCPU=round(100*sum(b["cpuSeconds"]-a["cpuSeconds"] for a,b in idle)/idleSeconds,3) if idleSeconds else None,
-            visibleIdleMedianMiB=statistics.median(b["rssMiB"] for _,b in idle) if idle else None,
-            visibleIdleMaxMiB=max((b["rssMiB"] for _,b in idle),default=None),
+            visibleIdleSeconds=round(idleSeconds, 2),
+            visibleIdleCPU=round(
+                100 * sum(b["cpuSeconds"] - a["cpuSeconds"] for a, b in idle) / idleSeconds, 3
+            )
+            if idleSeconds
+            else None,
+            visibleIdleMedianMiB=statistics.median(b["rssMiB"] for _, b in idle) if idle else None,
+            visibleIdleMaxMiB=max((b["rssMiB"] for _, b in idle), default=None),
             observedSeconds=sample["s"],
             uninterrupted=True,
             measurements=len(samples),
@@ -164,6 +180,8 @@ if __name__ == "__main__":
     ap.add_argument("output", type=Path)
     ap.add_argument("--seconds", type=int, default=3600)
     ap.add_argument("--version", default="0.4.3")
-    ap.add_argument("--support",type=Path,default=Path.home()/"Library/Application Support/CodexPetPlus")
+    ap.add_argument(
+        "--support", type=Path, default=Path.home() / "Library/Application Support/CodexPetPlus"
+    )
     args = ap.parse_args()
-    main(args.app.absolute(), args.output, args.seconds,args.version,args.support)
+    main(args.app.absolute(), args.output, args.seconds, args.version, args.support)
