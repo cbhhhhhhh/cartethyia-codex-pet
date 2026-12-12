@@ -1,0 +1,182 @@
+[
+  {
+    "url": "https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-cartethyia-v2.2.0/cartethyia-2.2.0-windows.petpack",
+    "file": "cartethyia-2.2.0-windows.petpack",
+    "bytes": 185433023,
+    "sha256": "afcdd8c9fb778b2f86b7f41342df2458e901844dacfacd0786ef40686359e03c"
+  },
+  {
+    "url": "https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-cartethyia-v2.2.0/cartethyia-2.2.0-windows.petpack.sha256",
+    "file": "cartethyia-2.2.0-windows.petpack.sha256",
+    "bytes": 99,
+    "sha256": "4a8b51e645b0bf875e72b265d6de9b47aa4626372d9eff78010b895efaccedd3"
+  },
+  {
+    "url": "https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-cartethyia-v2.2.0/cartethyia-2.2.0-windows-2k.petpart",
+    "file": "cartethyia-2.2.0-windows-2k.petpart",
+    "bytes": 802520979,
+    "sha256": "1ca52a8e216ad4c74be4d21f4f56318434ed9111386ee2896fcedcd717ffc8be"
+  },
+  {
+    "url": "https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-cartethyia-v2.2.0/cartethyia-2.2.0-windows-2k.petpart.sha256",
+    "file": "cartethyia-2.2.0-windows-2k.petpart.sha256",
+    "bytes": 102,
+    "sha256": "2bd9239ab87c9a83a1f2570fa48a53d62e66a6d7753f61023b3843290457fdf1"
+  },
+  {
+    "url": "https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-lily-v2.1.0/lily-2.1.0-windows.petpack",
+    "file": "lily-2.1.0-windows.petpack",
+    "bytes": 232517812,
+    "sha256": "13d47dbf97378b79586f6afb252822f940eb2b550415bb89b1d693730bd07bca"
+  },
+  {
+    "url": "https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-lily-v2.1.0/lily-2.1.0-windows.petpack.sha256",
+    "file": "lily-2.1.0-windows.petpack.sha256",
+    "bytes": 93,
+    "sha256": "c7315b27a5cc6b00d93296597e21436c3d68c38e6c0817a7349de820bdb970f9"
+  },
+  {
+    "url": "https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-lily-v2.1.0/lily-2.1.0-windows-2k.petpart",
+    "file": "lily-2.1.0-windows-2k.petpart",
+    "bytes": 1021883826,
+    "sha256": "0b5b1ab5fb9268bcf5f316f0068f53c0bc8f102b2e4405bb6184db4587149cc8"
+  },
+  {
+    "url": "https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-lily-v2.1.0/lily-2.1.0-windows-2k.petpart.sha256",
+    "file": "lily-2.1.0-windows-2k.petpart.sha256",
+    "bytes": 96,
+    "sha256": "d07b960fc1f5523d92db1ab0b924efc03eab261c6694bef791de5b7e5eb46ed8"
+  },
+  {
+    "url": "https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-phrolova-v2.1.0/phrolova-2.1.0-windows.petpack",
+    "file": "phrolova-2.1.0-windows.petpack",
+    "bytes": 225666166,
+    "sha256": "e2e541eaaf3d478a292ad5eeaa12ca617e8eb86b3742a204166de42300e79647"
+  },
+  {
+    "url": "https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-phrolova-v2.1.0/phrolova-2.1.0-windows.petpack.sha256",
+    "file": "phrolova-2.1.0-windows.petpack.sha256",
+    "bytes": 97,
+    "sha256": "3fa3aabc0b4e0134d22eb4b37e1979805e0469a4550971bafc5ae59cc4b60d91"
+  },
+  {
+    "url": "https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-phrolova-v2.1.0/phrolova-2.1.0-windows-2k.petpart",
+    "file": "phrolova-2.1.0-windows-2k.petpart",
+    "bytes": 1006715240,
+    "sha256": "6afb01c257d3293fe3f0de90de7d06d262a1ec259918006606696871c2bcf646"
+  },
+  {
+    "url": "https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-phrolova-v2.1.0/phrolova-2.1.0-windows-2k.petpart.sha256",
+    "file": "phrolova-2.1.0-windows-2k.petpart.sha256",
+    "bytes": 100,
+    "sha256": "376862efa6141e9c414c1e7bed12420c55c357cac23c0105f912fdc540faf970"
+  },
+  {
+    "url": "https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-phoebe-v2.1.0/phoebe-2.1.0-windows.petpack",
+    "file": "phoebe-2.1.0-windows.petpack",
+    "bytes": 216957451,
+    "sha256": "e6f50dce355e1cd6afe76e716cfb5b996dd05e73e296303b2bea4aaf4982b448"
+  },
+  {
+    "url": "https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-phoebe-v2.1.0/phoebe-2.1.0-windows.petpack.sha256",
+    "file": "phoebe-2.1.0-windows.petpack.sha256",
+    "bytes": 95,
+    "sha256": "fc241490e649629d5c44503d07c83d47d6015444d4c6b825694ed19cb8e43b83"
+  },
+  {
+    "url": "https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-phoebe-v2.1.0/phoebe-2.1.0-windows-2k.petpart",
+    "file": "phoebe-2.1.0-windows-2k.petpart",
+    "bytes": 928979838,
+    "sha256": "e80cf56d0b63e14cd6ff9bafa5462ad409615a8d1fd73df2b5e2f294515d6a1b"
+  },
+  {
+    "url": "https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-phoebe-v2.1.0/phoebe-2.1.0-windows-2k.petpart.sha256",
+    "file": "phoebe-2.1.0-windows-2k.petpart.sha256",
+    "bytes": 98,
+    "sha256": "590aba9adf3a38bf95b87b3507051dda7e35480e9db4eccabe44bce3db9f522e"
+  },
+  {
+    "url": "https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-denia-v2.1.0/denia-2.1.0-windows.petpack",
+    "file": "denia-2.1.0-windows.petpack",
+    "bytes": 232336656,
+    "sha256": "d648e85d62e475bf6e4bebabc6b98de6779fde0da2ace9e40cbf4ee4310ae0ee"
+  },
+  {
+    "url": "https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-denia-v2.1.0/denia-2.1.0-windows.petpack.sha256",
+    "file": "denia-2.1.0-windows.petpack.sha256",
+    "bytes": 94,
+    "sha256": "cbf8d4fdf061bfd5216179b5b901ae54f764dcbb7148215febb1d6db3f33eb79"
+  },
+  {
+    "url": "https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-denia-v2.1.0/denia-2.1.0-windows-2k.petpart",
+    "file": "denia-2.1.0-windows-2k.petpart",
+    "bytes": 1021271585,
+    "sha256": "b2d83e5aa14d8521e8bf6d45d14e128c164f048c1de167070e58a2ae1101eca0"
+  },
+  {
+    "url": "https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-denia-v2.1.0/denia-2.1.0-windows-2k.petpart.sha256",
+    "file": "denia-2.1.0-windows-2k.petpart.sha256",
+    "bytes": 97,
+    "sha256": "4ab2d22ab5789b05544d5d0bdb6f22de6256e941225177414fe5171bd97cbe93"
+  },
+  {
+    "url": "https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-shorekeeper-v2.1.0/shorekeeper-2.1.0-windows.petpack",
+    "file": "shorekeeper-2.1.0-windows.petpack",
+    "bytes": 170767601,
+    "sha256": "2bf9d55edd5467ae1a531686ac8f1a19d95d52eb24a6de4cca96e9b536cff9eb"
+  },
+  {
+    "url": "https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-shorekeeper-v2.1.0/shorekeeper-2.1.0-windows.petpack.sha256",
+    "file": "shorekeeper-2.1.0-windows.petpack.sha256",
+    "bytes": 100,
+    "sha256": "d2b82c7f4089f48da5547ffa45588142bcd45ffffaac56719ade27e4eb6366dd"
+  },
+  {
+    "url": "https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-shorekeeper-v2.1.0/shorekeeper-2.1.0-windows-2k.petpart",
+    "file": "shorekeeper-2.1.0-windows-2k.petpart",
+    "bytes": 741616219,
+    "sha256": "af8a425ba05fd3da6afab30a7b2c2bbffa3986a731ade5f2b95cf8fc3606e96d"
+  },
+  {
+    "url": "https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-shorekeeper-v2.1.0/shorekeeper-2.1.0-windows-2k.petpart.sha256",
+    "file": "shorekeeper-2.1.0-windows-2k.petpart.sha256",
+    "bytes": 103,
+    "sha256": "f5d03e3e6e288de777e33d077bbd4d6574abf47c596a77f06721dbcd267d2d53"
+  },
+  {
+    "url": "https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-sigrika-v2.1.0/sigrika-2.1.0-windows.petpack",
+    "file": "sigrika-2.1.0-windows.petpack",
+    "bytes": 242178800,
+    "sha256": "98f599c84a2fb2a3e1fef4df07f103335740c7f2887a8fde191e8b2e628ff745"
+  },
+  {
+    "url": "https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-sigrika-v2.1.0/sigrika-2.1.0-windows.petpack.sha256",
+    "file": "sigrika-2.1.0-windows.petpack.sha256",
+    "bytes": 96,
+    "sha256": "15df6da4e591e3fc5f5e938a213bc362b8e55e4931d2f349432e5a10991a59b7"
+  },
+  {
+    "url": "https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-sigrika-v2.1.0/sigrika-2.1.0-windows-2k.petpart",
+    "file": "sigrika-2.1.0-windows-2k.petpart",
+    "bytes": 1036879282,
+    "sha256": "cf93475baf916f6f9b36b3c3245afc35602f6b6e6652c8781cebc57457d3d8a4"
+  },
+  {
+    "url": "https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-sigrika-v2.1.0/sigrika-2.1.0-windows-2k.petpart.sha256",
+    "file": "sigrika-2.1.0-windows-2k.petpart.sha256",
+    "bytes": 99,
+    "sha256": "357d991265d18f16b5eabcad4a50891202283c5ea693395f87321553750b1ca4"
+  },
+  {
+    "url": "https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.4.3/Codex-Pet-Plus-0.4.3-Windows-x64-Setup.exe",
+    "file": "Codex-Pet-Plus-0.4.3-Windows-x64-Setup.exe",
+    "bytes": 234994122,
+    "sha256": "229c59fa80d66bebd0e88bc91cf51e1dd30fa3b35e016ed9a32221a140c35e11"
+  },
+  {
+    "url": "https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.4.3/Codex-Pet-Plus-0.4.3-Windows-x64-Setup.exe.sha256",
+    "file": "Codex-Pet-Plus-0.4.3-Windows-x64-Setup.exe.sha256",
+    "bytes": 110,
+    "sha256": "e8934794a3c29371b978264b6a634e8d9b0beb4188de3cca76cada0332298707"
+  }
+]

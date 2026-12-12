@@ -74,3 +74,9 @@
 - 导入 [Mac 合成备份](qa/0.4.3/parity.petbackup)，两角色独立上下文为 6、7 轮，共享同一张附件。过期待办不弹出，再次合并不重复。缺弗洛洛时暂用卡提，装好后恢复选择。Windows 生成的[反向样本](qa/windows-0.4.3/windows-parity.petbackup)经 `python -B tests/transfer-fixture043.py` 验证。**尚未在另一台 Mac 导入这份 Windows 样本**。格式验证不代表反向真机导入。[迁移与管理](qa/windows-0.4.3/services.json)
 
 Windows 下运行项目测试 79 项，66 项通过，13 项跳过。上面的安装、系统交互、录像和持续运行使用独立 Windows 证据。未在 Windows 10、N 版、第二块物理显示器或付费模型上实测。子智能体归属测试使用受控记录，未请求在线模型生成子任务。
+
+## GitHub 公开下载复核
+
+北京时间 2026 年 12 月 13 日，完成 [30 个 Windows 新附件](qa/windows-0.4.3/public-download.json)的匿名下载，合计 8,300,720,079 字节。七个原有角色发行页各追加标准包、便携 2K 包和两份校验文件。原有 v0.4.3 发行页追加 Windows 安装器和同名校验文件。逐一检查文件大小、SHA-256 及校验文件中的文件名和摘要。公开安装器与日常升级、一小时验收所用的 EXE 完全一致。[原有 Mac DMG 和校验文件](qa/windows-0.4.3/original-mac.json)也重新下载并核对。
+
+用安装版自带的运行环境和签名目录，在空白档案从 GitHub 下载弗洛洛 2.1.0 标准包。收到 262,144 字节后暂停，接续至 225,666,166 字节。导入后核实 51 段动作，原生试播通过。[下载与试播记录](qa/windows-0.4.3/remote-role.json)
