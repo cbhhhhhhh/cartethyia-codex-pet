@@ -80,3 +80,5 @@ Windows 下运行项目测试 79 项，66 项通过，13 项跳过。上面的�
 北京时间 2026 年 12 月 13 日，完成 [30 个 Windows 新附件](qa/windows-0.4.3/public-download.json)的匿名下载，合计 8,300,720,079 字节。七个原有角色发行页各追加标准包、便携 2K 包和两份校验文件。原有 v0.4.3 发行页追加 Windows 安装器和同名校验文件。逐一检查文件大小、SHA-256 及校验文件中的文件名和摘要。公开安装器与日常升级、一小时验收所用的 EXE 完全一致。[原有 Mac DMG 和校验文件](qa/windows-0.4.3/original-mac.json)也重新下载并核对。
 
 用安装版自带的运行环境和签名目录，在空白档案从 GitHub 下载弗洛洛 2.1.0 标准包。收到 262,144 字节后暂停，接续至 225,666,166 字节。导入后核实 51 段动作，原生试播通过。[下载与试播记录](qa/windows-0.4.3/remote-role.json)
+
+主分支更新至 [1138d9a](https://github.com/cbhhhhhhh/cartethyia-codex-pet/commit/1138d9afa78d1bdef9118ee4a903c2b1d0f66191) 后，使用安装版的更新接口，在空白档案请求 GitHub 上的两份 Windows 目录及其签名。Windows CNG 验签通过。远端七个角色的目录与内置目录一致，应用检查返回 0.4.3 为当前版本，安装器摘要与上表一致。[目录和更新复测](qa/windows-0.4.3/remote-catalog.json)
