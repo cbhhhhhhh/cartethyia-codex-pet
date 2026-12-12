@@ -1,0 +1,93 @@
+{
+  "cartethyia": {
+    "clips": 59,
+    "frames": {
+      "standard": 8777,
+      "hd": 8777,
+      "web": 8777
+    },
+    "installedBytes": {
+      "standard": 85401348,
+      "hd": 487214967,
+      "web": 183320705
+    }
+  },
+  "lily": {
+    "clips": 59,
+    "frames": {
+      "standard": 8216,
+      "hd": 8216,
+      "web": 8216
+    },
+    "installedBytes": {
+      "standard": 107530086,
+      "hd": 624816972,
+      "web": 234375123
+    }
+  },
+  "phrolova": {
+    "clips": 59,
+    "frames": {
+      "hd": 8258,
+      "web": 8258,
+      "standard": 8258
+    },
+    "installedBytes": {
+      "standard": 114762506,
+      "hd": 709764548,
+      "web": 228293675
+    }
+  },
+  "phoebe": {
+    "clips": 59,
+    "frames": {
+      "web": 8216,
+      "hd": 8216,
+      "standard": 8216
+    },
+    "installedBytes": {
+      "standard": 109030837,
+      "hd": 623551116,
+      "web": 215988374
+    }
+  },
+  "denia": {
+    "clips": 59,
+    "frames": {
+      "hd": 8148,
+      "standard": 8148,
+      "web": 8148
+    },
+    "installedBytes": {
+      "standard": 121112180,
+      "hd": 724782167,
+      "web": 236199935
+    }
+  },
+  "shorekeeper": {
+    "clips": 59,
+    "frames": {
+      "hd": 8216,
+      "web": 8216,
+      "standard": 8216
+    },
+    "installedBytes": {
+      "standard": 91286377,
+      "hd": 518333717,
+      "web": 167878832
+    }
+  },
+  "sigrika": {
+    "clips": 59,
+    "frames": {
+      "hd": 8203,
+      "standard": 8203,
+      "web": 8203
+    },
+    "installedBytes": {
+      "standard": 125008008,
+      "hd": 728001344,
+      "web": 244184641
+    }
+  }
+}

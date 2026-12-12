@@ -1,0 +1,177 @@
+{
+  "cartethyia": {
+    "gazeInterruptions": 6144,
+    "direct": 260,
+    "orderedInterruptions": 17405,
+    "sustains": 22,
+    "intervalMs": [
+      41.836,
+      45.076,
+      83.16
+    ],
+    "hostChecks": 74,
+    "travel": {
+      "carleftDistancePt": 183,
+      "carleftMaxStepPt": 4,
+      "floorBounce": 1,
+      "midairParking": 1,
+      "runDistancePt": 542,
+      "runMaxStepPt": 6,
+      "walkDistancePt": 197,
+      "walkleftDistancePt": 360,
+      "walkleftMaxStepPt": 3,
+      "walkMaxStepPt": 2,
+      "wallReversal": 1
+    }
+  },
+  "phrolova": {
+    "gazeInterruptions": 6144,
+    "direct": 488,
+    "orderedInterruptions": 17405,
+    "sustains": 22,
+    "intervalMs": [
+      40.605,
+      45.162,
+      82.196
+    ],
+    "hostChecks": 74,
+    "travel": {
+      "chaseleftDistancePt": 100,
+      "chaseleftMaxStepPt": 2,
+      "floorBounce": 1,
+      "midairParking": 1,
+      "runDistancePt": 180,
+      "runMaxStepPt": 3,
+      "walkDistancePt": 202,
+      "walkleftDistancePt": 187,
+      "walkleftMaxStepPt": 2,
+      "walkMaxStepPt": 2,
+      "wallReversal": 1
+    }
+  },
+  "lily": {
+    "gazeInterruptions": 6144,
+    "direct": 188,
+    "orderedInterruptions": 17405,
+    "sustains": 22,
+    "intervalMs": [
+      42.171,
+      44.772,
+      83.014
+    ],
+    "hostChecks": 74,
+    "travel": {
+      "chaseleftDistancePt": 169,
+      "chaseleftMaxStepPt": 3,
+      "floorBounce": 1,
+      "midairParking": 1,
+      "runDistancePt": 120,
+      "runMaxStepPt": 3,
+      "walkDistancePt": 275,
+      "walkleftDistancePt": 219,
+      "walkleftMaxStepPt": 3,
+      "walkMaxStepPt": 3,
+      "wallReversal": 1
+    }
+  },
+  "phoebe": {
+    "gazeInterruptions": 6144,
+    "direct": 145,
+    "orderedInterruptions": 17405,
+    "sustains": 22,
+    "intervalMs": [
+      40.334,
+      45.061,
+      82.513
+    ],
+    "hostChecks": 74,
+    "travel": {
+      "chaseleftDistancePt": 220,
+      "chaseleftMaxStepPt": 3,
+      "floorBounce": 1,
+      "midairParking": 1,
+      "runDistancePt": 227,
+      "runMaxStepPt": 3,
+      "walkDistancePt": 181,
+      "walkleftDistancePt": 216,
+      "walkleftMaxStepPt": 3,
+      "walkMaxStepPt": 2,
+      "wallReversal": 1
+    }
+  },
+  "sigrika": {
+    "gazeInterruptions": 6144,
+    "direct": 4,
+    "orderedInterruptions": 17405,
+    "sustains": 22,
+    "intervalMs": [
+      40.471,
+      45.518,
+      83.551
+    ],
+    "hostChecks": 74,
+    "travel": {
+      "chaseleftDistancePt": 201,
+      "chaseleftMaxStepPt": 3,
+      "floorBounce": 1,
+      "midairParking": 1,
+      "runDistancePt": 206,
+      "runMaxStepPt": 3,
+      "walkDistancePt": 196,
+      "walkleftDistancePt": 222,
+      "walkleftMaxStepPt": 3,
+      "walkMaxStepPt": 2,
+      "wallReversal": 1
+    }
+  },
+  "denia": {
+    "gazeInterruptions": 6144,
+    "direct": 504,
+    "orderedInterruptions": 17405,
+    "sustains": 22,
+    "intervalMs": [
+      40.436,
+      45.456,
+      83.991
+    ],
+    "hostChecks": 74,
+    "travel": {
+      "chaseleftDistancePt": 147,
+      "chaseleftMaxStepPt": 2,
+      "floorBounce": 1,
+      "midairParking": 1,
+      "runDistancePt": 148,
+      "runMaxStepPt": 3,
+      "walkDistancePt": 203,
+      "walkleftDistancePt": 185,
+      "walkleftMaxStepPt": 2,
+      "walkMaxStepPt": 3,
+      "wallReversal": 1
+    }
+  },
+  "shorekeeper": {
+    "gazeInterruptions": 6144,
+    "direct": 397,
+    "orderedInterruptions": 17405,
+    "sustains": 22,
+    "intervalMs": [
+      40.613,
+      45.431,
+      82.322
+    ],
+    "hostChecks": 74,
+    "travel": {
+      "chaseleftDistancePt": 265,
+      "chaseleftMaxStepPt": 3,
+      "floorBounce": 1,
+      "midairParking": 1,
+      "runDistancePt": 200,
+      "runMaxStepPt": 3,
+      "walkDistancePt": 131,
+      "walkleftDistancePt": 229,
+      "walkleftMaxStepPt": 3,
+      "walkMaxStepPt": 2,
+      "wallReversal": 1
+    }
+  }
+}

@@ -1,0 +1,1294 @@
+{
+  "roles": {
+    "cartethyia": {
+      "canvas": [
+        2048,
+        2048
+      ],
+      "fps": 24,
+      "uniqueMovies": 59,
+      "frames": 8777,
+      "directedJoins": 3481,
+      "worstJoin": [
+        1.911,
+        "gaze08",
+        "hug"
+      ],
+      "equalAdjacentFrames": 0
+    },
+    "denia": {
+      "canvas": [
+        2048,
+        2048
+      ],
+      "fps": 24,
+      "uniqueMovies": 59,
+      "frames": 8148,
+      "directedJoins": 3481,
+      "worstJoin": [
+        2.3853,
+        "gaze02",
+        "listen"
+      ],
+      "equalAdjacentFrames": 0
+    },
+    "lily": {
+      "canvas": [
+        2048,
+        2048
+      ],
+      "fps": 24,
+      "uniqueMovies": 59,
+      "frames": 8216,
+      "directedJoins": 3481,
+      "worstJoin": [
+        2.3831,
+        "gaze14",
+        "success"
+      ],
+      "equalAdjacentFrames": 0
+    },
+    "phoebe": {
+      "canvas": [
+        2048,
+        2048
+      ],
+      "fps": 24,
+      "uniqueMovies": 59,
+      "frames": 8216,
+      "directedJoins": 3481,
+      "worstJoin": [
+        2.103,
+        "gaze07",
+        "idle"
+      ],
+      "equalAdjacentFrames": 0
+    },
+    "phrolova": {
+      "canvas": [
+        2048,
+        2048
+      ],
+      "fps": 24,
+      "uniqueMovies": 59,
+      "frames": 8258,
+      "directedJoins": 3481,
+      "worstJoin": [
+        1.9228,
+        "encore",
+        "gaze10"
+      ],
+      "equalAdjacentFrames": 0
+    },
+    "shorekeeper": {
+      "canvas": [
+        2048,
+        2048
+      ],
+      "fps": 24,
+      "uniqueMovies": 59,
+      "frames": 8216,
+      "directedJoins": 3481,
+      "worstJoin": [
+        1.6253,
+        "gaze08",
+        "morpho"
+      ],
+      "equalAdjacentFrames": 0
+    },
+    "sigrika": {
+      "canvas": [
+        2048,
+        2048
+      ],
+      "fps": 24,
+      "uniqueMovies": 59,
+      "frames": 8203,
+      "directedJoins": 3481,
+      "worstJoin": [
+        2.2643,
+        "gaze10",
+        "hop"
+      ],
+      "equalAdjacentFrames": 0
+    }
+  },
+  "newClips": {
+    "cartethyia_caress": {
+      "frames": 107,
+      "duplicateFrames": [],
+      "bodyBox": [
+        139,
+        69,
+        495,
+        573
+      ],
+      "footRange": [
+        572,
+        573
+      ],
+      "sourceEdgeContact": [],
+      "incoming": 0.8626,
+      "outgoing": 0.9821,
+      "median": 1.9165,
+      "maxStep": 4.3518,
+      "largestStep": 46,
+      "headMovement": 214.67
+    },
+    "cartethyia_poke": {
+      "frames": 73,
+      "duplicateFrames": [],
+      "bodyBox": [
+        173,
+        69,
+        485,
+        573
+      ],
+      "footRange": [
+        572,
+        573
+      ],
+      "sourceEdgeContact": [],
+      "incoming": 0.8917,
+      "outgoing": 0.9483,
+      "median": 0.6888,
+      "maxStep": 3.3527,
+      "largestStep": 16,
+      "headMovement": 81.47
+    },
+    "denia_caress": {
+      "frames": 107,
+      "duplicateFrames": [],
+      "bodyBox": [
+        105,
+        88,
+        526,
+        560
+      ],
+      "footRange": [
+        557,
+        560
+      ],
+      "sourceEdgeContact": [],
+      "incoming": 1.1455,
+      "outgoing": 1.2997,
+      "median": 4.5288,
+      "maxStep": 9.8424,
+      "largestStep": 38,
+      "headMovement": 480.28
+    },
+    "denia_poke": {
+      "frames": 73,
+      "duplicateFrames": [],
+      "bodyBox": [
+        132,
+        90,
+        516,
+        558
+      ],
+      "footRange": [
+        557,
+        558
+      ],
+      "sourceEdgeContact": [],
+      "incoming": 1.1787,
+      "outgoing": 1.2339,
+      "median": 1.8481,
+      "maxStep": 5.0379,
+      "largestStep": 30,
+      "headMovement": 138.94
+    },
+    "lily_caress": {
+      "frames": 107,
+      "duplicateFrames": [],
+      "bodyBox": [
+        87,
+        72,
+        561,
+        570
+      ],
+      "footRange": [
+        569,
+        570
+      ],
+      "sourceEdgeContact": [],
+      "incoming": 1.2306,
+      "outgoing": 1.3931,
+      "median": 3.2125,
+      "maxStep": 6.7794,
+      "largestStep": 58,
+      "headMovement": 302.53
+    },
+    "lily_poke": {
+      "frames": 73,
+      "duplicateFrames": [],
+      "bodyBox": [
+        127,
+        72,
+        531,
+        572
+      ],
+      "footRange": [
+        569,
+        572
+      ],
+      "sourceEdgeContact": [],
+      "incoming": 1.1865,
+      "outgoing": 1.3429,
+      "median": 1.8193,
+      "maxStep": 3.9744,
+      "largestStep": 48,
+      "headMovement": 120.07
+    },
+    "phoebe_caress": {
+      "frames": 107,
+      "duplicateFrames": [],
+      "bodyBox": [
+        113,
+        82,
+        521,
+        542
+      ],
+      "footRange": [
+        542,
+        542
+      ],
+      "sourceEdgeContact": [],
+      "incoming": 1.0395,
+      "outgoing": 1.088,
+      "median": 1.8095,
+      "maxStep": 5.1322,
+      "largestStep": 42,
+      "headMovement": 204.74
+    },
+    "phoebe_poke": {
+      "frames": 73,
+      "duplicateFrames": [],
+      "bodyBox": [
+        118,
+        94,
+        512,
+        542
+      ],
+      "footRange": [
+        542,
+        542
+      ],
+      "sourceEdgeContact": [],
+      "incoming": 1.0179,
+      "outgoing": 1.1482,
+      "median": 1.6414,
+      "maxStep": 4.4083,
+      "largestStep": 18,
+      "headMovement": 109.53
+    },
+    "phrolova_caress": {
+      "frames": 107,
+      "duplicateFrames": [],
+      "bodyBox": [
+        109,
+        95,
+        530,
+        561
+      ],
+      "footRange": [
+        561,
+        561
+      ],
+      "sourceEdgeContact": [],
+      "incoming": 0.9336,
+      "outgoing": 1.02,
+      "median": 1.2759,
+      "maxStep": 3.8031,
+      "largestStep": 54,
+      "headMovement": 132.09
+    },
+    "phrolova_poke": {
+      "frames": 73,
+      "duplicateFrames": [],
+      "bodyBox": [
+        127,
+        95,
+        532,
+        561
+      ],
+      "footRange": [
+        561,
+        561
+      ],
+      "sourceEdgeContact": [],
+      "incoming": 0.9997,
+      "outgoing": 1.0671,
+      "median": 1.3578,
+      "maxStep": 3.7124,
+      "largestStep": 18,
+      "headMovement": 90.07
+    },
+    "shorekeeper_caress": {
+      "frames": 107,
+      "duplicateFrames": [],
+      "bodyBox": [
+        164,
+        93,
+        465,
+        548
+      ],
+      "footRange": [
+        543,
+        548
+      ],
+      "sourceEdgeContact": [],
+      "incoming": 0.8962,
+      "outgoing": 0.9246,
+      "median": 1.537,
+      "maxStep": 3.7933,
+      "largestStep": 66,
+      "headMovement": 213.44
+    },
+    "shorekeeper_poke": {
+      "frames": 73,
+      "duplicateFrames": [],
+      "bodyBox": [
+        168,
+        96,
+        468,
+        544
+      ],
+      "footRange": [
+        544,
+        544
+      ],
+      "sourceEdgeContact": [],
+      "incoming": 0.8772,
+      "outgoing": 0.98,
+      "median": 1.3858,
+      "maxStep": 3.2157,
+      "largestStep": 56,
+      "headMovement": 118.23
+    },
+    "sigrika_caress": {
+      "frames": 107,
+      "duplicateFrames": [],
+      "bodyBox": [
+        96,
+        90,
+        542,
+        549
+      ],
+      "footRange": [
+        548,
+        549
+      ],
+      "sourceEdgeContact": [],
+      "incoming": 1.0551,
+      "outgoing": 1.1702,
+      "median": 2.0072,
+      "maxStep": 5.8464,
+      "largestStep": 34,
+      "headMovement": 240.78
+    },
+    "sigrika_poke": {
+      "frames": 73,
+      "duplicateFrames": [],
+      "bodyBox": [
+        127,
+        102,
+        523,
+        549
+      ],
+      "footRange": [
+        548,
+        549
+      ],
+      "sourceEdgeContact": [],
+      "incoming": 1.1477,
+      "outgoing": 1.354,
+      "median": 1.7329,
+      "maxStep": 3.7908,
+      "largestStep": 48,
+      "headMovement": 119.95
+    },
+    "cartethyia_doze": {
+      "frames": 107,
+      "duplicateFrames": [],
+      "bodyBox": [
+        151,
+        69,
+        487,
+        572
+      ],
+      "footRange": [
+        572,
+        572
+      ],
+      "sourceEdgeContact": [],
+      "incoming": 0.8142,
+      "outgoing": 0.9235,
+      "median": 1.4361,
+      "maxStep": 4.2017,
+      "largestStep": 75,
+      "headMovement": 184.92
+    },
+    "denia_doze": {
+      "frames": 107,
+      "duplicateFrames": [],
+      "bodyBox": [
+        136,
+        90,
+        502,
+        558
+      ],
+      "footRange": [
+        557,
+        558
+      ],
+      "sourceEdgeContact": [],
+      "incoming": 1.151,
+      "outgoing": 1.2264,
+      "median": 0.7945,
+      "maxStep": 3.7465,
+      "largestStep": 70,
+      "headMovement": 100.56
+    },
+    "lily_doze": {
+      "frames": 107,
+      "duplicateFrames": [],
+      "bodyBox": [
+        123,
+        72,
+        499,
+        573
+      ],
+      "footRange": [
+        569,
+        573
+      ],
+      "sourceEdgeContact": [],
+      "incoming": 1.1732,
+      "outgoing": 1.2327,
+      "median": 0.9069,
+      "maxStep": 3.3975,
+      "largestStep": 66,
+      "headMovement": 132.45
+    },
+    "phoebe_doze": {
+      "frames": 107,
+      "duplicateFrames": [],
+      "bodyBox": [
+        127,
+        77,
+        502,
+        542
+      ],
+      "footRange": [
+        542,
+        542
+      ],
+      "sourceEdgeContact": [],
+      "incoming": 1.0188,
+      "outgoing": 1.0907,
+      "median": 1.1621,
+      "maxStep": 3.5699,
+      "largestStep": 14,
+      "headMovement": 127.85
+    },
+    "phrolova_doze": {
+      "frames": 107,
+      "duplicateFrames": [],
+      "bodyBox": [
+        105,
+        95,
+        533,
+        561
+      ],
+      "footRange": [
+        561,
+        561
+      ],
+      "sourceEdgeContact": [],
+      "incoming": 0.9924,
+      "outgoing": 1.0106,
+      "median": 1.5526,
+      "maxStep": 4.9619,
+      "largestStep": 18,
+      "headMovement": 137.51
+    },
+    "shorekeeper_doze": {
+      "frames": 107,
+      "duplicateFrames": [],
+      "bodyBox": [
+        174,
+        96,
+        465,
+        544
+      ],
+      "footRange": [
+        544,
+        544
+      ],
+      "sourceEdgeContact": [],
+      "incoming": 0.8666,
+      "outgoing": 0.8931,
+      "median": 0.6072,
+      "maxStep": 1.6612,
+      "largestStep": 16,
+      "headMovement": 85.05
+    },
+    "sigrika_doze": {
+      "frames": 107,
+      "duplicateFrames": [],
+      "bodyBox": [
+        124,
+        101,
+        516,
+        549
+      ],
+      "footRange": [
+        548,
+        549
+      ],
+      "sourceEdgeContact": [],
+      "incoming": 1.0547,
+      "outgoing": 1.219,
+      "median": 0.7412,
+      "maxStep": 3.6725,
+      "largestStep": 56,
+      "headMovement": 88.29
+    },
+    "cartethyia_awaken": {
+      "frames": 107,
+      "duplicateFrames": [],
+      "bodyBox": [
+        145,
+        69,
+        485,
+        573
+      ],
+      "footRange": [
+        572,
+        573
+      ],
+      "sourceEdgeContact": [],
+      "incoming": 0.8634,
+      "outgoing": 0.9606,
+      "median": 1.2829,
+      "maxStep": 8.7109,
+      "largestStep": 26,
+      "headMovement": 235.39
+    },
+    "cartethyia_peek": {
+      "frames": 107,
+      "duplicateFrames": [],
+      "bodyBox": [
+        141,
+        69,
+        463,
+        573
+      ],
+      "footRange": [
+        572,
+        573
+      ],
+      "sourceEdgeContact": [],
+      "incoming": 0.891,
+      "outgoing": 0.9175,
+      "median": 0.425,
+      "maxStep": 4.7501,
+      "largestStep": 18,
+      "headMovement": 110.18
+    },
+    "denia_awaken": {
+      "frames": 107,
+      "duplicateFrames": [],
+      "bodyBox": [
+        140,
+        85,
+        516,
+        559
+      ],
+      "footRange": [
+        557,
+        559
+      ],
+      "sourceEdgeContact": [],
+      "incoming": 1.1115,
+      "outgoing": 1.2765,
+      "median": 2.3948,
+      "maxStep": 5.3939,
+      "largestStep": 66,
+      "headMovement": 231.09
+    },
+    "lily_awaken": {
+      "frames": 107,
+      "duplicateFrames": [],
+      "bodyBox": [
+        109,
+        72,
+        521,
+        570
+      ],
+      "footRange": [
+        569,
+        570
+      ],
+      "sourceEdgeContact": [],
+      "incoming": 1.2203,
+      "outgoing": 1.2953,
+      "median": 1.8708,
+      "maxStep": 7.3339,
+      "largestStep": 18,
+      "headMovement": 250.0
+    },
+    "phoebe_awaken": {
+      "frames": 107,
+      "duplicateFrames": [],
+      "bodyBox": [
+        113,
+        77,
+        520,
+        542
+      ],
+      "footRange": [
+        542,
+        542
+      ],
+      "sourceEdgeContact": [],
+      "incoming": 1.0627,
+      "outgoing": 1.0906,
+      "median": 2.0449,
+      "maxStep": 4.1887,
+      "largestStep": 26,
+      "headMovement": 207.94
+    },
+    "phrolova_awaken": {
+      "frames": 107,
+      "duplicateFrames": [],
+      "bodyBox": [
+        120,
+        95,
+        530,
+        562
+      ],
+      "footRange": [
+        561,
+        562
+      ],
+      "sourceEdgeContact": [],
+      "incoming": 0.9625,
+      "outgoing": 1.0348,
+      "median": 1.2816,
+      "maxStep": 6.0226,
+      "largestStep": 26,
+      "headMovement": 177.36
+    },
+    "shorekeeper_awaken": {
+      "frames": 107,
+      "duplicateFrames": [],
+      "bodyBox": [
+        154,
+        94,
+        461,
+        553
+      ],
+      "footRange": [
+        543,
+        553
+      ],
+      "sourceEdgeContact": [],
+      "incoming": 0.8554,
+      "outgoing": 0.9358,
+      "median": 1.0813,
+      "maxStep": 4.1833,
+      "largestStep": 18,
+      "headMovement": 158.99
+    },
+    "sigrika_awaken": {
+      "frames": 107,
+      "duplicateFrames": [],
+      "bodyBox": [
+        126,
+        93,
+        528,
+        549
+      ],
+      "footRange": [
+        548,
+        549
+      ],
+      "sourceEdgeContact": [],
+      "incoming": 1.1753,
+      "outgoing": 1.251,
+      "median": 1.6816,
+      "maxStep": 6.4572,
+      "largestStep": 18,
+      "headMovement": 239.39
+    },
+    "denia_peek": {
+      "frames": 107,
+      "duplicateFrames": [],
+      "bodyBox": [
+        121,
+        90,
+        502,
+        559
+      ],
+      "footRange": [
+        557,
+        559
+      ],
+      "sourceEdgeContact": [],
+      "incoming": 1.1588,
+      "outgoing": 1.3618,
+      "median": 1.0446,
+      "maxStep": 5.7167,
+      "largestStep": 26,
+      "headMovement": 154.18
+    },
+    "lily_peek": {
+      "frames": 107,
+      "duplicateFrames": [],
+      "bodyBox": [
+        105,
+        72,
+        526,
+        570
+      ],
+      "footRange": [
+        569,
+        570
+      ],
+      "sourceEdgeContact": [],
+      "incoming": 1.2318,
+      "outgoing": 1.3179,
+      "median": 1.8544,
+      "maxStep": 6.4626,
+      "largestStep": 62,
+      "headMovement": 237.81
+    },
+    "phoebe_peek": {
+      "frames": 107,
+      "duplicateFrames": [],
+      "bodyBox": [
+        119,
+        93,
+        525,
+        542
+      ],
+      "footRange": [
+        541,
+        542
+      ],
+      "sourceEdgeContact": [],
+      "incoming": 1.0444,
+      "outgoing": 1.2025,
+      "median": 1.3653,
+      "maxStep": 7.1327,
+      "largestStep": 18,
+      "headMovement": 198.85
+    },
+    "phrolova_peek": {
+      "frames": 107,
+      "duplicateFrames": [],
+      "bodyBox": [
+        108,
+        95,
+        510,
+        561
+      ],
+      "footRange": [
+        561,
+        561
+      ],
+      "sourceEdgeContact": [],
+      "incoming": 1.02,
+      "outgoing": 1.1562,
+      "median": 1.0864,
+      "maxStep": 3.7456,
+      "largestStep": 60,
+      "headMovement": 128.85
+    },
+    "shorekeeper_peek": {
+      "frames": 107,
+      "duplicateFrames": [],
+      "bodyBox": [
+        148,
+        91,
+        483,
+        547
+      ],
+      "footRange": [
+        543,
+        547
+      ],
+      "sourceEdgeContact": [],
+      "incoming": 0.8917,
+      "outgoing": 0.9885,
+      "median": 0.7361,
+      "maxStep": 4.4206,
+      "largestStep": 66,
+      "headMovement": 156.91
+    },
+    "sigrika_peek": {
+      "frames": 107,
+      "duplicateFrames": [],
+      "bodyBox": [
+        98,
+        98,
+        519,
+        549
+      ],
+      "footRange": [
+        548,
+        549
+      ],
+      "sourceEdgeContact": [],
+      "incoming": 1.0794,
+      "outgoing": 1.2985,
+      "median": 1.2901,
+      "maxStep": 6.5316,
+      "largestStep": 18,
+      "headMovement": 180.66
+    },
+    "cartethyia_blush": {
+      "frames": 107,
+      "duplicateFrames": [],
+      "bodyBox": [
+        166,
+        68,
+        498,
+        572
+      ],
+      "footRange": [
+        572,
+        572
+      ],
+      "sourceEdgeContact": [],
+      "incoming": 0.8856,
+      "outgoing": 0.9581,
+      "median": 1.2458,
+      "maxStep": 4.467,
+      "largestStep": 18,
+      "headMovement": 138.17
+    },
+    "denia_blush": {
+      "frames": 107,
+      "duplicateFrames": [],
+      "bodyBox": [
+        121,
+        87,
+        528,
+        558
+      ],
+      "footRange": [
+        557,
+        558
+      ],
+      "sourceEdgeContact": [],
+      "incoming": 1.1635,
+      "outgoing": 1.293,
+      "median": 1.6069,
+      "maxStep": 6.1411,
+      "largestStep": 70,
+      "headMovement": 165.65
+    },
+    "lily_blush": {
+      "frames": 107,
+      "duplicateFrames": [],
+      "bodyBox": [
+        120,
+        72,
+        524,
+        570
+      ],
+      "footRange": [
+        569,
+        570
+      ],
+      "sourceEdgeContact": [],
+      "incoming": 1.2112,
+      "outgoing": 1.2738,
+      "median": 1.4314,
+      "maxStep": 6.8807,
+      "largestStep": 70,
+      "headMovement": 162.05
+    },
+    "phoebe_blush": {
+      "frames": 107,
+      "duplicateFrames": [],
+      "bodyBox": [
+        115,
+        92,
+        516,
+        542
+      ],
+      "footRange": [
+        541,
+        542
+      ],
+      "sourceEdgeContact": [],
+      "incoming": 1.0897,
+      "outgoing": 1.0968,
+      "median": 1.5647,
+      "maxStep": 5.1921,
+      "largestStep": 12,
+      "headMovement": 168.19
+    },
+    "phrolova_blush": {
+      "frames": 107,
+      "duplicateFrames": [],
+      "bodyBox": [
+        131,
+        95,
+        526,
+        561
+      ],
+      "footRange": [
+        561,
+        561
+      ],
+      "sourceEdgeContact": [],
+      "incoming": 0.9759,
+      "outgoing": 1.0683,
+      "median": 1.0891,
+      "maxStep": 3.7388,
+      "largestStep": 70,
+      "headMovement": 97.06
+    },
+    "shorekeeper_blush": {
+      "frames": 107,
+      "duplicateFrames": [],
+      "bodyBox": [
+        169,
+        94,
+        468,
+        545
+      ],
+      "footRange": [
+        543,
+        545
+      ],
+      "sourceEdgeContact": [],
+      "incoming": 0.8883,
+      "outgoing": 0.9197,
+      "median": 0.958,
+      "maxStep": 4.2247,
+      "largestStep": 74,
+      "headMovement": 120.21
+    },
+    "sigrika_blush": {
+      "frames": 107,
+      "duplicateFrames": [],
+      "bodyBox": [
+        125,
+        101,
+        528,
+        549
+      ],
+      "footRange": [
+        548,
+        549
+      ],
+      "sourceEdgeContact": [],
+      "incoming": 1.1428,
+      "outgoing": 1.2929,
+      "median": 1.2635,
+      "maxStep": 5.1175,
+      "largestStep": 66,
+      "headMovement": 134.72
+    },
+    "cartethyia_balance": {
+      "frames": 73,
+      "duplicateFrames": [],
+      "bodyBox": [
+        150,
+        69,
+        487,
+        581
+      ],
+      "footRange": [
+        572,
+        581
+      ],
+      "sourceEdgeContact": [],
+      "incoming": 0.9838,
+      "outgoing": 1.0011,
+      "median": 3.5835,
+      "maxStep": 7.234,
+      "largestStep": 6,
+      "headMovement": 241.94
+    },
+    "denia_balance": {
+      "frames": 73,
+      "duplicateFrames": [],
+      "bodyBox": [
+        139,
+        88,
+        506,
+        559
+      ],
+      "footRange": [
+        557,
+        559
+      ],
+      "sourceEdgeContact": [],
+      "incoming": 1.1372,
+      "outgoing": 1.2654,
+      "median": 4.492,
+      "maxStep": 7.3639,
+      "largestStep": 34,
+      "headMovement": 212.42
+    },
+    "lily_balance": {
+      "frames": 73,
+      "duplicateFrames": [],
+      "bodyBox": [
+        113,
+        72,
+        524,
+        570
+      ],
+      "footRange": [
+        569,
+        570
+      ],
+      "sourceEdgeContact": [],
+      "incoming": 1.2212,
+      "outgoing": 1.3275,
+      "median": 3.4312,
+      "maxStep": 5.9737,
+      "largestStep": 38,
+      "headMovement": 173.21
+    },
+    "phoebe_balance": {
+      "frames": 73,
+      "duplicateFrames": [],
+      "bodyBox": [
+        125,
+        95,
+        508,
+        542
+      ],
+      "footRange": [
+        541,
+        542
+      ],
+      "sourceEdgeContact": [],
+      "incoming": 1.0827,
+      "outgoing": 1.073,
+      "median": 3.5513,
+      "maxStep": 10.1685,
+      "largestStep": 6,
+      "headMovement": 246.55
+    },
+    "phrolova_balance": {
+      "frames": 73,
+      "duplicateFrames": [],
+      "bodyBox": [
+        125,
+        89,
+        513,
+        563
+      ],
+      "footRange": [
+        549,
+        563
+      ],
+      "sourceEdgeContact": [],
+      "incoming": 1.0589,
+      "outgoing": 1.0544,
+      "median": 3.194,
+      "maxStep": 7.3506,
+      "largestStep": 26,
+      "headMovement": 190.29
+    },
+    "shorekeeper_balance": {
+      "frames": 73,
+      "duplicateFrames": [],
+      "bodyBox": [
+        172,
+        91,
+        472,
+        544
+      ],
+      "footRange": [
+        537,
+        544
+      ],
+      "sourceEdgeContact": [],
+      "incoming": 0.8628,
+      "outgoing": 0.9838,
+      "median": 2.9286,
+      "maxStep": 7.1473,
+      "largestStep": 16,
+      "headMovement": 216.25
+    },
+    "sigrika_balance": {
+      "frames": 73,
+      "duplicateFrames": [],
+      "bodyBox": [
+        105,
+        93,
+        528,
+        549
+      ],
+      "footRange": [
+        548,
+        549
+      ],
+      "sourceEdgeContact": [],
+      "incoming": 1.1704,
+      "outgoing": 1.1963,
+      "median": 3.6412,
+      "maxStep": 7.2553,
+      "largestStep": 30,
+      "headMovement": 234.22
+    },
+    "cartethyia_keepsake": {
+      "frames": 124,
+      "duplicateFrames": [],
+      "bodyBox": [
+        143,
+        69,
+        492,
+        572
+      ],
+      "footRange": [
+        572,
+        572
+      ],
+      "sourceEdgeContact": [],
+      "incoming": 0.9739,
+      "outgoing": 0.9873,
+      "median": 2.0451,
+      "maxStep": 3.9336,
+      "largestStep": 70,
+      "headMovement": 282.71
+    },
+    "denia_keepsake": {
+      "frames": 124,
+      "duplicateFrames": [],
+      "bodyBox": [
+        122,
+        87,
+        536,
+        559
+      ],
+      "footRange": [
+        557,
+        559
+      ],
+      "sourceEdgeContact": [],
+      "incoming": 1.1354,
+      "outgoing": 1.2243,
+      "median": 1.6465,
+      "maxStep": 7.6487,
+      "largestStep": 52,
+      "headMovement": 160.77
+    },
+    "lily_keepsake": {
+      "frames": 124,
+      "duplicateFrames": [],
+      "bodyBox": [
+        105,
+        72,
+        516,
+        570
+      ],
+      "footRange": [
+        569,
+        570
+      ],
+      "sourceEdgeContact": [],
+      "incoming": 1.2215,
+      "outgoing": 1.3859,
+      "median": 1.5676,
+      "maxStep": 3.7736,
+      "largestStep": 20,
+      "headMovement": 180.29
+    },
+    "phoebe_keepsake": {
+      "frames": 124,
+      "duplicateFrames": [],
+      "bodyBox": [
+        115,
+        86,
+        511,
+        542
+      ],
+      "footRange": [
+        542,
+        542
+      ],
+      "sourceEdgeContact": [],
+      "incoming": 1.1176,
+      "outgoing": 1.1055,
+      "median": 1.8169,
+      "maxStep": 4.9603,
+      "largestStep": 86,
+      "headMovement": 205.11
+    },
+    "phrolova_keepsake": {
+      "frames": 124,
+      "duplicateFrames": [],
+      "bodyBox": [
+        131,
+        95,
+        542,
+        562
+      ],
+      "footRange": [
+        561,
+        562
+      ],
+      "sourceEdgeContact": [],
+      "incoming": 0.9638,
+      "outgoing": 1.1298,
+      "median": 1.3082,
+      "maxStep": 4.2038,
+      "largestStep": 18,
+      "headMovement": 142.7
+    },
+    "shorekeeper_keepsake": {
+      "frames": 124,
+      "duplicateFrames": [],
+      "bodyBox": [
+        174,
+        94,
+        468,
+        545
+      ],
+      "footRange": [
+        544,
+        545
+      ],
+      "sourceEdgeContact": [],
+      "incoming": 0.855,
+      "outgoing": 0.9208,
+      "median": 1.306,
+      "maxStep": 1.9797,
+      "largestStep": 52,
+      "headMovement": 150.54
+    },
+    "sigrika_keepsake": {
+      "frames": 124,
+      "duplicateFrames": [],
+      "bodyBox": [
+        113,
+        99,
+        533,
+        549
+      ],
+      "footRange": [
+        548,
+        549
+      ],
+      "sourceEdgeContact": [],
+      "incoming": 1.2078,
+      "outgoing": 1.1545,
+      "median": 4.0777,
+      "maxStep": 7.3987,
+      "largestStep": 14,
+      "headMovement": 421.29
+    }
+  }
+}

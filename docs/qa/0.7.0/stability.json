@@ -1,0 +1,61 @@
+{
+  "installedApp": {
+    "version": "0.7.0",
+    "started": "2026-12-13T04:01:37+08:00",
+    "updated": "2026-12-13T07:01:37+08:00",
+    "medianMiB": 67.23,
+    "secondsByView": {
+      "visible": 0,
+      "hidden": 0,
+      "locked": 10800.06,
+      "asleep": 0
+    },
+    "visibleIdleSeconds": 0,
+    "visibleIdleCPU": null,
+    "visibleIdleMedianMiB": null,
+    "visibleIdleMaxMiB": null,
+    "observedSeconds": 10800.062,
+    "uninterrupted": true,
+    "measurements": 1081,
+    "cpuPercent": 0.714,
+    "peakMiB": 124.38,
+    "first5minMedianMiB": 109.61,
+    "last5minMedianMiB": 64.47,
+    "maxSampleGap": 10.029,
+    "visible": 0,
+    "locked": 1081,
+    "maxVersionMs": 34.5
+  },
+  "disposableRenderFixture": {
+    "version": "0.7.0",
+    "started": "2026-12-13T04:18:17+08:00",
+    "updated": "2026-12-13T05:19:17+08:00",
+    "medianMiB": 92.23,
+    "secondsByView": {
+      "visible": 0,
+      "hidden": 0,
+      "locked": 3660.06,
+      "asleep": 0
+    },
+    "visibleIdleSeconds": 0,
+    "visibleIdleCPU": null,
+    "visibleIdleMedianMiB": null,
+    "visibleIdleMaxMiB": null,
+    "observedSeconds": 3660.059,
+    "uninterrupted": true,
+    "measurements": 367,
+    "cpuPercent": 1.485,
+    "peakMiB": 156.41,
+    "first5minMedianMiB": 142.78,
+    "last5minMedianMiB": 89.19,
+    "maxSampleGap": 10.059,
+    "visible": 0,
+    "locked": 367,
+    "maxVersionMs": 10.3,
+    "fixture": {
+      "checks": 1155,
+      "changed": 864,
+      "presenting": 1155
+    }
+  }
+}
