@@ -37,6 +37,7 @@ extension Host {
       }
     } else if !sprite.playClip(name) {return false}
     if remember {
+      routine=[];noticeTouch(name)
       recentPerformances=Array(([name]+recentPerformances.filter{$0 != name}).prefix(3))
       send(["op": "performed", "clip": name])
     }

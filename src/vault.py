@@ -15,6 +15,7 @@ from pathlib import Path
 
 import characters as c
 import reminders
+import bond
 from packparts import require
 
 PROFILE = re.compile(r"[A-Za-z0-9_-]{1,48}")
@@ -22,7 +23,7 @@ SETTINGS = set(
     """size chat whispers notifications sound muted focus localTime snap voiceWhisper
 voiceNotice voiceTodo volume minutes quietStart quietEnd roaming asleep voiceChat gravity rebound
 friction throwForce lockScreen replyArt artLimit automaticQuota dreams hideFullscreen budgetUsd
-placement trackCost shortcut pack pendingPackRestore fullResolution fullResolutionByRole""".split()
+offlineLines placement trackCost shortcut pack pendingPackRestore fullResolution fullResolutionByRole""".split()
 )
 ROLE = set(
     "persona rounds mapping blockedWords chatImages whisperImages chatActions chatImageLimit randomActions avoidWeather avoidPlaces".split()
@@ -116,6 +117,10 @@ def portable(cfg, roles, flags):
             result["fullResolutionByRole"] = {
                 r: bool(v) for r, v in result["fullResolutionByRole"].items() if r in roles
             }
+    if "memory" in flags:
+        result.update(bond.shared_fields(cfg))
+    if "settings" in flags and cfg.get("interfaceLanguage") in ("zh","en"):
+        result["interfaceLanguage"]=cfg["interfaceLanguage"]
     if "model" in flags:
         result.update(
             {
@@ -221,6 +226,10 @@ def export(name, role, spec, out):
         base = folder / "characters" / r
         require(not base.is_symlink() and not base.parent.is_symlink())
         group = data["records"][r] = {}
+        journal=folder/"companions"/(r+".json")
+        if "memory" in flags and journal.is_file():
+            require(not journal.is_symlink() and not journal.parent.is_symlink())
+            group["bond"]=bond.clean_book(c.read(journal))
         for kind in ("history", "memory"):
             file = base / (kind + ".json")
             if kind not in flags or not file.is_file():
@@ -307,6 +316,10 @@ def inspect(src):
         require(k == "images/" + sums[k] + safe_picture(v))
     for group in d["records"].values():
         for kind, rows in group.items():
+            if kind=="bond":
+                require("memory" in flags)
+                bond.clean_book(rows)
+                continue
             require(kind in ("history", "memory") and isinstance(rows, list))
             for row in rows:
                 require(set(row) <= PAIR | {"art", "image"} and isinstance(row.get("art", []), list))
@@ -370,6 +383,9 @@ def restore(src, name, with_tasks=False):
                 return str(target / f)
 
             for kind, rows in group.items():
+                if kind=="bond":
+                    c.put(tmp/"companions"/(role+".json"),bond.clean_book(rows))
+                    continue
                 converted = []
                 for item in rows:
                     pair = select(item, PAIR)

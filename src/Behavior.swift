@@ -77,6 +77,7 @@ extension Host {
   }
 
   func receiveWork(_ stage: String, caption: String, key: String) {
+    if stage != "idle" {routine=[]}
     let ownerChanged = key != lastWorkKey
     lastWorkKey = key
     pendingReview?.invalidate(); pendingReview=nil
@@ -140,6 +141,7 @@ extension Host {
     neutralAfterEvent=false
     guard !film.tracking else {return}
     if film.time.wanted != film.time.idle {sprite.pose("idle")}
+    if naturalMovie(film,roll:roll) {return}
     guard s.config.randomActions ?? true, !s.talking, !overPet, !showingWork,
           bubble?.isVisible != true, !s.config.focus, let plan=sprite.behavior else {return}
     switch roll {

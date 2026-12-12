@@ -129,9 +129,12 @@ struct Config: Codable {
     if whisperImages == nil { whisperImages = replyArt ?? true }
     if chatActions == nil { chatActions = true }
   }
+  var sharedAddress:String?, sharedBirthday:String?, sharedBio:String?, sharedBlocks:String?
+  var offlineLines:Bool?, interfaceLanguage:String?
   var mapping = standardMap
 }
 class CompanionState: ObservableObject {
+  let journal=Journal()
   @Published var config = Config() { didSet { changed?() } }
   @Published var tasks: [PetTask] = []
   @Published var draft = ""

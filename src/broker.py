@@ -1,4 +1,5 @@
 import sqlite3
+import bond
 import contextlib
 import os
 import sys
@@ -332,6 +333,12 @@ def run():
                         except ValueError:
                             continue
                         op = m.get("op")
+                        if op == "local-line" and m.get("roleToken")==role_token and not cfg.get("muted") and not cfg.get("hidden"):
+                            rules=Rules(cfg)
+                            line=bond.line(cfg,m.get("event"),m.get("index",0),rules)
+                            if line and now-last>=max(5,cfg.get("minutes",45))*60:
+                                emit("local-line",text=line)
+                                last=now
                         if op == "budget-check" and primary and not cfg.get("muted"):
                             from datetime import date
                             warning = ledger.budget_alert(cfg.get("budgetUsd"), acknowledge=False)
@@ -427,7 +434,7 @@ def run():
                         if op == "config":
                             old_pack = cfg.get("pack")
                             policy_changed = bool(cfg) and any(cfg.get(k) != m["config"].get(k) for k in
-                                ("persona", "avoidWeather", "avoidPlaces", "blockedWords", "chatSource",
+                                ("persona","_suppress","_notes","sharedAddress","sharedBio", "avoidWeather", "avoidPlaces", "blockedWords", "chatSource",
                                  "whisperSource", "apiURL", "apiKeyEnv", "apiModel", "codexModel", "chatImages",
                                  "whisperImages", "chatActions", "chatImageLimit", "pack"))
                             incoming = m["config"]

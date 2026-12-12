@@ -6,6 +6,10 @@ import UniformTypeIdentifiers
 import UserNotifications
 
 final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDelegate {
+  var displayLocked=false,displayAsleep=false
+  var previousBeat=0.0,nextDoze=0.0,nextStudy=0.0,lastContact=0.0,lastLocalLine = -86400.0,nextPetting=0.0
+  var lifeTimer:Timer?,stroke=PetStroke(),routine=[String]()
+  var journalWindow:NSWindow?
   let s = CompanionState(), sprite = Sprite(), speech = AVSpeechSynthesizer()
   var pendingNotices = [(text: String, thread: String, turn: String, mood: CardMood, picture: String, priority:Int, expires: Double)]()
   var cardPriority = 0, workDismissed = false
@@ -90,7 +94,7 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
     try? FileManager.default.createDirectory(
       at: s.folder, withIntermediateDirectories: true, attributes: [.posixPermissions: 0o700])
     let configURL=s.folder.appendingPathComponent("config.json")
-    let snapshot=s.folder.appendingPathComponent("config.before-0.4.3.json")
+    let snapshot=s.folder.appendingPathComponent("config.before-0.7.0.json")
     if FileManager.default.fileExists(atPath:configURL.path),!FileManager.default.fileExists(atPath:snapshot.path){
       try? FileManager.default.copyItem(at:configURL,to:snapshot)
     }
@@ -117,6 +121,7 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
     item.button?.title = "♧"
     item.button?.toolTip = "Codex Pet Plus"
     UNUserNotificationCenter.current().delegate = self
+    companionTimer()
     s.changed = { [weak self] in self?.apply() }
     apply()
     surfaceHidden = nativeMode || CommandLine.arguments.contains("--browser-only")
@@ -265,6 +270,9 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
                         y:(point.y-windowPet.frame.minY)/max(1,windowPet.frame.height)*overlay.frame.height+overlay.frame.minY)
       windowPet.ignoresMouseEvents = !sprite.hit(rel)
     }
+    if overlay.isVisible && overlay.frame.contains(point) {respondToHand(point,rect:overlay.frame)}
+    else if windowPet.isVisible && windowPet.frame.contains(point){respondToHand(point,rect:windowPet.frame)}
+    else {stroke=PetStroke()}
     sprite.look(toward: point)
     let ignore = !sprite.hit(point)
     pointer(!ignore && !sprite.held)
@@ -290,6 +298,8 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
         menuPosters.removeAllObjects();menuPosters.countLimit=48
         lastStageAction="";lastStageClipStart=0
         if browserActive {timers(overlay.isVisible)}
+        s.journal.select(cfg.pack,folder:s.folder)
+        previousBeat=uptime;lastContact=uptime;stroke=PetStroke();routine=[]
         currentPack = cfg.pack;overlay.title=s.character.nameEN+" Companion";chatWindow?.title=s.character.shortName+" · 聊天记录"
         let unmapped=standardMap.keys.filter { key in
           guard let value=cfg.mapping[key], value.hasPrefix("clip:") else{return false}
@@ -329,6 +339,11 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
       var cfg = try? JSONSerialization.jsonObject(with: d) as? [String: Any]
     {
       cfg.removeValue(forKey:"rolePreferences");cfg["roleToken"]=roleToken
+      cfg.merge(s.journal.prompt(s.config)){_,new in new}
+      cfg["blockedWords"]=[s.config.blockedWords,s.config.sharedBlocks].compactMap{$0}.joined(separator:"，")
+      if ["quiet","work"].contains(s.journal.value.mode) || s.config.offlineLines == true || displayLocked || displayAsleep {
+        cfg["whispers"]=false;cfg["dreams"]=false
+      }
       if !chatModelReady { cfg["chat"] = false }
       if !whisperModelReady { cfg["whispers"] = false; cfg["dreams"] = false }
       cfg["whisperReady"] = whisperModelReady
@@ -537,6 +552,10 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
       cfg.codexX = point.x; cfg.codexY = point.y
     } else { cfg.x = panel.frame.minX; cfg.y = panel.frame.minY }
     s.config = cfg
+    if s.config.snap,let f=attached ? codexBounds:panel.screen?.visibleFrame,
+      min(abs(panel.frame.minX-f.minX),abs(panel.frame.maxX-f.maxX))<2 {
+      DispatchQueue.main.asyncAfter(deadline:.now()+0.45){[weak self] in _=self?.react("peek")}
+    }
   }
   func resetPosition() {
     place(NSEvent.mouseLocation, screenAt: NSEvent.mouseLocation)
@@ -608,7 +627,7 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
       // The suspended take already includes lowering the feet and settling.
       // Playing a second landing here would make her bounce twice.
       workPose()
-    } else if landing,let key=film.states["land"] { _=sprite.playClip(key) }
+    } else if landing, let key=filmNamed("bond-balance") ?? film.states["land"] { _=sprite.playClip(key) }
     else if sprite.activeClip?.key==film.states["held"] {workPose()}
   }
   func tap() {
@@ -618,7 +637,10 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
       return
     }
     neutralAfterEvent = true; completedTurn = false; sprite.mirrored=false
-    if let clip = sprite.pickClip(sprite.behavior?.click,excluding:sprite.activeClip?.key) ?? sprite.clipLibrary?.clips.filter({ $0.value.group == "触碰" }).keys.randomElement()
+    let rapid=uptime-lastContact < 1.8
+    noticeTouch()
+    if rapid,let clip=filmNamed("bond-poke") {_=sprite.playClip(clip)}
+    else if let clip = sprite.pickClip(sprite.behavior?.click,excluding:sprite.activeClip?.key) ?? sprite.clipLibrary?.clips.filter({ $0.value.group == "触碰" }).keys.randomElement()
     {
       _ = sprite.playClip(clip)
     } else {
@@ -819,7 +841,7 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
   func handle(_ m: [String: Any]) {
     let text = m["text"] as? String ?? ""
     let thread = m["thread"] as? String ?? ""
-    if let type=m["type"] as? String, ["gallery","history","partial","reply","whisper","dream","archive-entry","interrupted","failure","action-line"].contains(type),
+    if let type=m["type"] as? String, ["gallery","history","partial","reply","whisper","dream","archive-entry","local-line","interrupted","failure","action-line"].contains(type),
        m["roleToken"] as? String != roleToken { return }
     switch m["type"] as? String {
     case "web-presence":
@@ -891,6 +913,11 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
         s.modelLists[source] = models
         s.modelFeedback = (m["error"] as? String).flatMap { $0.isEmpty ? nil : $0 } ?? "已读取 \(models.count) 个模型"
       }
+    case "local-line":
+      if !text.isEmpty && !s.talking && !sleeping && !s.config.muted && !s.config.focus && s.status=="idle" && bubble?.isVisible != true {
+        showSpoken(text,duration:6,mood:.calm,picture:m["picture"] as? String ?? "")
+        speak(text,s.config.voiceWhisper)
+      }
     case "action-line":
       if sprite.activeClip?.key == m["clip"] as? String, !s.talking, !sleeping, !s.config.muted,
         (bubble?.isVisible != true || card.mode == .speech), s.status == "idle" { lastCue = uptime; showSpoken(text, duration: 4, picture:m["picture"] as? String ?? "") }
@@ -940,7 +967,7 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
       if let pair = m["pair"], let raw = try? JSONSerialization.data(withJSONObject: pair),
         let entry = try? JSONDecoder().decode(ChatPair.self, from: raw)
       {
-        s.pairs.append(entry)
+        s.pairs.append(entry);s.journal.suggest(entry);noticeTouch()
       }
     case "notice":
       let state = m["state"] as? String ?? ""
@@ -1040,6 +1067,7 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
     done()
   }
   func applicationWillTerminate(_ n: Notification) {
+    s.journal.flush()
     terminating = true
     dictation.cancel()
     for u in tempImages { try? FileManager.default.removeItem(at: u) }

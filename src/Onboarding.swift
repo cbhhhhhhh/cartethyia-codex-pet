@@ -80,6 +80,7 @@ struct Onboarding:View {
       if config.chat {config.pendingProviderChoice=false}
       if form.source=="off"{config.whispers=false;config.dreams=false;config.whisperSource="inherit"}
       host.s.config=config
+      if form.source=="off" {host.s.journal.update{$0.mode="work"}}
       do {
         let marker=try JSONEncoder().encode(["version":"0.3.0"])
         try marker.write(to:support.appendingPathComponent("onboarding-v3.json"),options:.atomic)

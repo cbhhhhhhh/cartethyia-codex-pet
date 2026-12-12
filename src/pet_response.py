@@ -1,5 +1,8 @@
 """Generate one reply for the configured route; apply the same speech rules on every route."""
 import json
+import sys
+if sys.platform == "darwin":
+    import bond
 import re
 from pathlib import Path
 from characters import root as role_root
@@ -36,6 +39,9 @@ def answer(base, folder, cfg, history, user, whisper, mode, image, forced, last_
     else:
         requested = ""
     persona = (cfg.get("persona") or "") + "\n" + rules.instruction()
+    if sys.platform == "darwin":
+        history = bond.recent(history,cfg)
+        persona = bond.voice(cfg,rules) + "\n" + persona
     if not whisper:
         if allowed:
             persona += "\n可以在 JSON 的 text 正文末尾另起一行附 [图:名称]，最多一张。没有贴合语境的图就只说话。可选配图：" + "；".join(p["title"]+"（"+p["description"]+"）" for p in allowed)

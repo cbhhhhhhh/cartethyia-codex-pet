@@ -188,7 +188,7 @@ private struct BackupSection: View {
   @LocalValue private var addTasks = false
   @LocalValue private var restored = ""
   let keys = ["settings", "persona", "model", "memory", "history", "images", "tasks"]
-  let captions = ["通用偏好", "人设与动作", "模型偏好", "近期记忆", "完整聊天", "图片附件", "全局待办"]
+  let captions = ["通用偏好", "人设与动作", "模型偏好", "记忆、日记及共享偏好", "完整聊天", "图片附件", "全局待办"]
   var body: some View {
     Form {
       Section("导出本地备份") {

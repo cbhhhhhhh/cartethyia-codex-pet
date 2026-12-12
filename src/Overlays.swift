@@ -99,6 +99,12 @@ struct PetCardView: View {
           else { Button("回复") { host.showChat() } }
           Spacer()
           if !state.talking && !card.message.isEmpty {
+            if card.target.isEmpty {
+              Menu {
+                Button("保存为共同回忆") {host.rememberText(card.message,source:state.pairs.last(where:{$0.assistant==card.message})?.id ?? "")}
+                Button("添加到待办…"){host.noteTodo(card.message)}
+              } label:{Image(systemName:"bookmark")}.menuStyle(.borderlessButton).fixedSize()
+            }
             icon("朗读这句话", "speaker.wave.2") { host.readAloud(card.message) }
           }
         }.buttonStyle(.plain).font(PetLettering.title(13)).foregroundStyle(cardPine)
@@ -395,6 +401,7 @@ extension Host {
     add(s.config.chat && chatModelReady ? "和"+s.character.shortName+"说话　T" : "选择聊天方式…", "chat", nil, !sleeping)
     add("说句碎碎念", "whisper", nil, !sleeping && whisperModelReady)
     add("聊天记录", "history")
+    add("陪伴与记忆…","journal")
     m.addItem(.separator())
     let actions = NSMenu()
     let slot = m.addItem(withTitle: "点播动作", action: nil, keyEquivalent: "")
@@ -498,6 +505,7 @@ extension Host {
       return
     }
     switch cmd {
+    case "journal": openJournal()
     case "preview":
       libraryControls.selected=s.config.pack
       libraryControls.action=recentPerformances.first ?? ""
@@ -580,7 +588,7 @@ extension Host {
       bubble?.orderOut(nil)
     } else {
       if sprite.film != nil {
-        overrideUntil=0;workPose()
+        overrideUntil=0;if !react("awaken") {workPose()}
       } else if let clip = sprite.pickClip(sprite.clipLibrary?.waking) {
         _ = sprite.playClip(clip)
       } else {

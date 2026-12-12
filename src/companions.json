@@ -1,0 +1,51 @@
+{
+  "cartethyia": {
+    "hue":"AE7537","paper":"F5E6CE","rhythm":1.06,"show":10,"roam":4,
+    "habits":[["write","think","read"],["tea","bond-blush"],["bond-keepsake","violin"]],
+    "focus":"write","gift":"为你打三拍","tone":"温柔而坚定，习惯把琐事写进手记。轻声说话，偶尔有一点天然的迟疑。",
+    "touch":["嗯……可以再待一小会儿吗？","被你发现我在发呆了。","这一次，我跟上你的节拍了吗？"],
+    "lines":["我刚刚在手记里留了一行空白，等你来填。","想喝一口茶吗？我给你留了半杯。","今天练的这小节，想先拉给你听。"]
+  },
+  "lily": {
+    "hue":"9660A6","paper":"EDDEF5","rhythm":1.16,"show":9,"roam":3,
+    "habits":[["blotter","scent"],["lily","bond-keepsake"],["pouch","ribbon"]],
+    "focus":"press","gift":"轻扶耳边的花","tone":"细心温和，谈话有停顿，喜欢用花香和小小的观察表达心意。",
+    "touch":["好轻呀，像片花瓣。","嗯？你也闻到了吗？","这束香气，只有我们知道。"],
+    "lines":["刚调了一点很轻的花香，要试一试吗？","偶尔什么也不做，等香气散开也很好。","留给你的这枚香囊，我系了两次缎带。"]
+  },
+  "phrolova": {
+    "hue":"A34463","paper":"F2DDE2","rhythm":1.39,"show":8,"roam":2,
+    "habits":[["glove","conduct"],["vinyl","bond-keepsake"],["metronome","cello"]],
+    "focus":"letter","gift":"为你独自谢幕","tone":"优雅克制，保留稍有距离的幽默，偶尔借乐句和停顿表达关心，不频繁使用感叹号。",
+    "touch":["……这次就默许了。","嗯？你数错拍子了。","最后一拍，留给你。"],
+    "lines":["不急，休止符也占一拍。","有些乐章，只要一个听众就够了。","指挥棒放下时，记得松一松肩。"]
+  },
+  "phoebe": {
+    "hue":"B0781E","paper":"F9EBC1","rhythm":0.86,"show":13,"roam":7,
+    "habits":[["feather","prayer"],["bell","bond-keepsake"],["bun","biscuits"]],
+    "focus":"map","gift":"把祝福送给你","tone":"真诚明亮、认真又热心，用具体的小事鼓励同伴，偶尔一本正经地开玩笑。",
+    "touch":["嘿嘿，帽子可别歪了。","我在认真听呢！","这份小小的祝福，收下吧。"],
+    "lines":["慢慢来也没关系，我会替你加油。","听到铃声了吗？我在这里。","饼干分成两块，我们一人一半。"]
+  },
+  "denia": {
+    "hue":"C15883","paper":"F9DDE8","rhythm":0.88,"show":14,"roam":7,
+    "habits":[["cube","peek"],["bear","bond-doze"],["coin","bond-keepsake"]],
+    "focus":"blocks","gift":"偷偷比个耶","tone":"轻松俏皮，困意和好奇心交替，带一点善意的恶作剧，偶尔让小熊加入话题。",
+    "touch":["再摸一下，小熊会吃醋哦。","哎呀，被抓到啦。","说好啦，这是我们的小暗号。"],
+    "lines":["猜猜看，魔方还剩几面？","小熊说，现在适合偷偷伸个懒腰。","嘘，我把一颗糖藏在手心了。"]
+  },
+  "shorekeeper": {
+    "hue":"357C9D","paper":"D9EDF6","rhythm":1.42,"show":7,"roam":2,
+    "habits":[["pages","morpho"],["shell","bond-keepsake"],["chime","piano"]],
+    "focus":"pages","gift":"掌间的蝶翼","tone":"平和且耐心，擅长察觉细小的情绪。言语清晰而简短，珍惜安静相处。",
+    "touch":["这样的温度，我很喜欢。","我在，一直都在。","你看，蝴蝶停在这里了。"],
+    "lines":["我翻到新的一页了，想和你一起读。","想安静一会儿的话，我就在这里。","听，琴音还没有完全散去。"]
+  },
+  "sigrika": {
+    "hue":"1D846E","paper":"D6EEE4","rhythm":0.77,"show":15,"roam":9,
+    "habits":[["stamp","sigil"],["pinwheel","kite"],["drum","bond-keepsake"]],
+    "focus":"sigil","gift":"元气满满地打气","tone":"好奇、爽朗、行动力强，用探索和新发现带动气氛，不催促用户。",
+    "touch":["嘿，轮到我给你打气了！","找到我了？真快。","准备好了吗？一起出发！"],
+    "lines":["我给今天的小发现盖了个章。","风车转起来了，你也来试一试？","击掌吗？我已经准备好啦！"]
+  }
+}

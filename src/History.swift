@@ -67,6 +67,11 @@ struct ChatView: View {
               ).labelsHidden().toggleStyle(.checkbox)
               VStack(alignment: .leading, spacing: 5) {
                 Text("你　" + pair.user).textSelection(.enabled)
+                  .contextMenu {
+                    Button("记住这句话"){host.rememberText(pair.user,source:pair.id)}
+                    Button("保存为我的偏好"){host.rememberText(pair.user,source:pair.id,kind:"preference")}
+                    Button("添加到待办…"){host.noteTodo(pair.user)}
+                  }
                 if let path = pair.image, let img = NSImage(contentsOfFile: path) {
                   Button {
                     NSWorkspace.shared.open(URL(fileURLWithPath: path))
@@ -74,7 +79,7 @@ struct ChatView: View {
                     Image(nsImage: img).resizable().scaledToFit().frame(maxHeight: 76)
                   }.buttonStyle(.plain)
                 }
-                Text(state.character.shortName+"　" + pair.assistant).textSelection(.enabled)
+                Text(state.character.shortName+"　" + pair.assistant).textSelection(.enabled).contextMenu {Button("保存为共同回忆"){host.rememberText(pair.assistant,source:pair.id)}}
                 PairArt(pair: pair, host: host)
               }
               Spacer()
