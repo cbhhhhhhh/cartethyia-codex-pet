@@ -1,0 +1,11 @@
+{
+  "route": "loopback synthetic SSE",
+  "partialResponseReceived": true,
+  "partialInVisibleBubbleBeforeSwitch": true,
+  "staleAlphaDismissed": true,
+  "noCrossRoleAttachment": true,
+  "independentMemory": true,
+  "personaIsolation": true,
+  "requests": 2,
+  "controlledChildCompletionWhileSwitching": true
+}

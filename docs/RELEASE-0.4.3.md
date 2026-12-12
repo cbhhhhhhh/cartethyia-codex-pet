@@ -2,7 +2,15 @@
 
 **Mac · Apple Silicon · macOS 27.2 起**　[下载 DMG，103.2 MiB](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.4.3/Codex-Pet-Plus-0.4.3-macOS-arm64.dmg) · [SHA-256](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.4.3/Codex-Pet-Plus-0.4.3-macOS-arm64.dmg.sha256)
 
-[Windows x64 仍提供 0.4.2](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/tag/v0.4.2)。Windows 0.4.3 需单独实机验收。
+**Windows x64 · Windows 10 1809 起、Windows 11**　[下载安装程序，224.1 MiB](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.4.3/Codex-Pet-Plus-0.4.3-Windows-x64-Setup.exe) · [SHA-256](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.4.3/Codex-Pet-Plus-0.4.3-Windows-x64-Setup.exe.sha256)
+
+## Windows 0.4.3 补发
+
+1. 退出所有桌宠窗口，先备份资料与旧安装。核对 SHA-256 后双击 EXE，用同一账户安装到原目录。保留人设、聊天、记忆、待办和设置。可从 Windows「设置 → 应用 → 安装的应用」卸载。EXE 没有 Authenticode 签名，应用更新和角色目录由独立的 Windows RSA 密钥签名。
+2. 标准包随附卡提，另六位可先离线预览。网页舞台复用 H.264 标准轨。便携 2K 用于桌面播放，透明 MOV 供单独导出。[Windows 安装与回退](https://github.com/cbhhhhhhh/cartethyia-codex-pet/blob/main/docs/WINDOWS.md) · [角色下载与校验](https://github.com/cbhhhhhhh/cartethyia-codex-pet/blob/main/docs/CHARACTER-PACKS.md#windows-043)
+3. 原标签保留在 [Mac 发布提交](https://github.com/cbhhhhhhh/cartethyia-codex-pet/commit/2f46c42b8fe262dfa69dbe8fb0de60b8416bf97e)。Windows 使用后续的[构建源码 `cff1f8b7bb88c941ab23dc9a75ac227fcbe17a22`](https://github.com/cbhhhhhhh/cartethyia-codex-pet/tree/cff1f8b7bb88c941ab23dc9a75ac227fcbe17a22)。[Windows 真机验收与一小时记录](https://github.com/cbhhhhhhh/cartethyia-codex-pet/blob/main/docs/QA-WINDOWS-0.4.3.md)
+
+安装程序 SHA-256 为 `229c59fa80d66bebd0e88bc91cf51e1dd30fa3b35e016ed9a32221a140c35e11`。
 
 ## 这次有什么变化
 
@@ -25,4 +33,6 @@
 
 The Mac DMG is now 103.2 MiB. Start with Cartethyia offline and preview the other six companions before downloading. Standard packs keep all 357 current animations across seven characters. Add 2K originals or web tracks per character. Settings → Advanced includes resumable downloads, update checks, local profile backup and connection diagnostics.
 
-Verify the checksum, quit all pet windows and back up the support folder. Replace the old app in place. Keep the previous DMG to recover optional media offline. This build is ad hoc signed and has no Apple notarization. Backups are unencrypted. Restore into a new profile, then reconfigure online providers locally. Windows users can continue with the verified 0.4.2 installer linked above.
+Verify the checksum, quit all pet windows and back up the support folder. Replace the old app in place. Keep the previous DMG to recover optional media offline. This build is ad hoc signed and has no Apple notarization. Backups are unencrypted. Restore into a new profile, then reconfigure online providers locally.
+
+**Windows x64**　Verify the checksum above. Quit the app, back up your profiles and run the unsigned EXE in the same folder as 0.4.2. Remove it through Settings → Apps → Installed apps. The web stage shares the standard H.264 track. Portable 2K playback and original MOV export are separate options. The tag stays on the Mac release commit. See the Windows source and acceptance links above.

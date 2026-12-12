@@ -1,0 +1,49 @@
+{
+  "catalog": {
+    "cng": true,
+    "signature": true,
+    "tamperRejected": true,
+    "versionFloor": true,
+    "platform": true,
+    "immutableVersion": true,
+    "canonicalURL": true
+  },
+  "bundled": {
+    "checkedFiles": 244,
+    "previews": 6,
+    "covers": 6,
+    "noClassic": true,
+    "onlyCartethyia": true
+  },
+  "cacheScope": true,
+  "crossPlatform": {
+    "macIntoWindows": true,
+    "windowsReader": true,
+    "independentMemory": [
+      6,
+      7
+    ],
+    "sharedImage": true,
+    "expiredReminder": true,
+    "conflictRejected": true,
+    "corruptionRejected": true,
+    "macDeviceImport": false
+  },
+  "transfer": {
+    "transport": "loopback HTTP",
+    "pauseResumeOffset": 262144,
+    "fullSHA": true,
+    "disconnected": true,
+    "cancel": true
+  },
+  "maintenance": {
+    "idempotent": true,
+    "damagedRejected": true,
+    "repaired": true,
+    "powerLossRollback": true,
+    "activeRoleProtected": true,
+    "multiwindowProtected": true,
+    "isolatedRecycle": true,
+    "restoredSelection": true
+  }
+}

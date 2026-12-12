@@ -1,0 +1,131 @@
+{
+  "summary": {
+    "role": "shorekeeper",
+    "scenario": "work",
+    "drawnFrames": 682,
+    "videoFrames": 699,
+    "seconds": 29.135,
+    "intervalMedianMs": 41,
+    "intervalP95Ms": 44,
+    "expectedActions": 4,
+    "seenExpected": 4,
+    "error": ""
+  },
+  "events": [
+    {
+      "action": "安静呼吸",
+      "frame": 0,
+      "seconds": 0.188
+    },
+    {
+      "request": "working",
+      "duringFrame": 0,
+      "seconds": 1.013
+    },
+    {
+      "action": "安静呼吸",
+      "frame": 140,
+      "seconds": 1.032
+    },
+    {
+      "action": "专心忙一会儿",
+      "frame": 0,
+      "seconds": 1.156
+    },
+    {
+      "action": "专心忙一会儿",
+      "frame": 92,
+      "seconds": 7.978
+    },
+    {
+      "request": "waiting-for-approval",
+      "duringFrame": 92,
+      "seconds": 7.988
+    },
+    {
+      "action": "专心忙一会儿",
+      "frame": 164,
+      "seconds": 8.015
+    },
+    {
+      "action": "专心忙一会儿",
+      "frame": 229,
+      "seconds": 8.085
+    },
+    {
+      "action": "专心忙一会儿",
+      "frame": 236,
+      "seconds": 8.155
+    },
+    {
+      "action": "专心忙一会儿",
+      "frame": 261,
+      "seconds": 8.85
+    },
+    {
+      "action": "等你拿主意",
+      "frame": 0,
+      "seconds": 8.957
+    },
+    {
+      "action": "等你拿主意",
+      "frame": 65,
+      "seconds": 14.662
+    },
+    {
+      "request": "success",
+      "duringFrame": 68,
+      "seconds": 14.812
+    },
+    {
+      "action": "等你拿主意",
+      "frame": 138,
+      "seconds": 14.9
+    },
+    {
+      "action": "等你拿主意",
+      "frame": 161,
+      "seconds": 15.523
+    },
+    {
+      "action": "等你拿主意",
+      "frame": 211,
+      "seconds": 17.086
+    },
+    {
+      "action": "等你拿主意",
+      "frame": 221,
+      "seconds": 17.26
+    },
+    {
+      "action": "顺利做完啦",
+      "frame": 0,
+      "seconds": 17.572
+    },
+    {
+      "request": "idle",
+      "duringFrame": 15,
+      "seconds": 18.219
+    },
+    {
+      "action": "安静呼吸",
+      "frame": 0,
+      "seconds": 22.894
+    },
+    {
+      "action": "安静呼吸",
+      "frame": 140,
+      "seconds": 23.217
+    },
+    {
+      "action": "整理一下衣饰",
+      "frame": 0,
+      "seconds": 23.245
+    },
+    {
+      "action": "安静呼吸",
+      "frame": 0,
+      "seconds": 29.117
+    }
+  ]
+}

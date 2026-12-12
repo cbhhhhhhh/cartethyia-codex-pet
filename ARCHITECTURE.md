@@ -15,7 +15,13 @@
 
 [包格式和签名](docs/CHARACTER-PACKS.md) · [升级及回退](docs/INSTALL-macOS.md) · [Mac 0.4.3 质检](docs/QA-0.4.3.md)
 
-以下分节保留旧发行版的实现说明。Windows 0.4.2 继续使用原目录及安装器。
+### Windows 0.4.3
+
+Windows 复用同一份时间轴、角色 ID、事件归约器和 `.petbackup` 读写逻辑。`windows/win_catalog.py` 通过 CNG 验证独立签名的应用和角色目录。`win_jobs.py` 把角色库和设置页的任务排入同一队列，`win_store.py` 通过用户目录文件锁、暂存、试播与原子重命名保护旧版本。缓存以 SHA-256 定位，续传检查 Content-Range。原片和便携 2K 各有独立目录，浏览器与桌面共用标准 MP4。每帧上半幅为预乘色彩，下半幅为透明度。桌面由 Media Foundation、PySide6 和 Win32 分层窗口播放。
+
+应用、角色分别检查更新。导入已有资料时使用新档案，重建机器路径，保留缺包时的原角色选择。连接诊断的审批状态来自实际 Hook。静默状态下不通过模型请求探测可用性。[构建与签名](docs/WINDOWS-DEVELOPMENT.md) · [Windows 验收](docs/QA-WINDOWS-0.4.3.md)
+
+以下分节保留旧发行版的实现说明。
 
 ## macOS 0.4.2 的两种角色播放方式
 

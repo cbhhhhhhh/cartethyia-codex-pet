@@ -1,0 +1,14 @@
+{
+  "cacheSizeAndConsent": true,
+  "foreignFileKept": true,
+  "preview": true,
+  "reservedAndConflictingNamesRejected": true,
+  "changedAfterPreviewRejected": true,
+  "tasksOptIn": true,
+  "mergeDeduplicated": true,
+  "credentialConfirmation": true,
+  "singleRoleExport": true,
+  "uncheckedAttachmentsAndTasksExcluded": true,
+  "noApprovalFalsePositive": true,
+  "redactedDiagnosticExport": true
+}

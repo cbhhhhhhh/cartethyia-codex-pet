@@ -1,0 +1,17 @@
+{
+  "upgradedFrom": "0.4.2",
+  "installed": {
+    "version": "0.4.3",
+    "commit": "cff1f8b7bb88c941ab23dc9a75ac227fcbe17a22",
+    "modified": false
+  },
+  "installerSHA256": "229c59fa80d66bebd0e88bc91cf51e1dd30fa3b35e016ed9a32221a140c35e11",
+  "privateArchiveFilesUnchanged": 6,
+  "settingsPreserved": true,
+  "todosPreserved": true,
+  "otherCodexConfigUnchanged": true,
+  "pluginRegistered": true,
+  "bundled": [
+    "cartethyia"
+  ]
+}

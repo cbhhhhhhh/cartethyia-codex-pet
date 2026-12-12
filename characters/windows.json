@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 2,
+  "platform": "windows-x64",
+  "minimumPlayer": "0.4.3",
+  "version": "0.4.3",
+  "notes": "轻量安装、按需添加角色、跨平台资料迁移与连接诊断。",
+  "asset": {
+    "file": "Codex-Pet-Plus-0.4.3-Windows-x64-Setup.exe",
+    "bytes": 234994122,
+    "sha256": "229c59fa80d66bebd0e88bc91cf51e1dd30fa3b35e016ed9a32221a140c35e11",
+    "url": "https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.4.3/Codex-Pet-Plus-0.4.3-Windows-x64-Setup.exe"
+  }
+}

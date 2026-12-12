@@ -1,0 +1,11 @@
+{
+  "original042SHA": true,
+  "classicRemoved": true,
+  "portraitRelinked": true,
+  "offlineMasterExtraction": true,
+  "cleanupOnlyVerified": true,
+  "otherWindowBlocks": true,
+  "extraFileBlocks": true,
+  "memoryAndHistoryDetachedOnRemoval": true,
+  "recycler": "test directory relocation"
+}

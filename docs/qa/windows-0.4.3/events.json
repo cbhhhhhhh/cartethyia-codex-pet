@@ -1,0 +1,18 @@
+{
+  "input": "Controlled events into installed reducer, first native Qt paint for state, not end of clip",
+  "latencyMs": {
+    "start": 11.62,
+    "work": 7.82,
+    "approval": 8.66,
+    "result": 13.74,
+    "completionThroughIdle": 645.8,
+    "abortThroughIdle": 25.44,
+    "errorThroughIdle": 601.72
+  },
+  "childAndChatNotices": 0,
+  "rootCompletions": 1,
+  "roleSwitchWhileWorking": true,
+  "controlledApprovalNotTreatedAsOfficialHook": true,
+  "brokerRecoveredInTestProfile": true,
+  "sleepWake": true
+}

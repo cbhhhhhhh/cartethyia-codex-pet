@@ -1,0 +1,101 @@
+{
+  "summary": {
+    "role": "phoebe",
+    "scenario": "work",
+    "drawnFrames": 633,
+    "videoFrames": 627,
+    "seconds": 26.125,
+    "intervalMedianMs": 41,
+    "intervalP95Ms": 44,
+    "expectedActions": 4,
+    "seenExpected": 4,
+    "error": ""
+  },
+  "events": [
+    {
+      "action": "安静呼吸",
+      "frame": 0,
+      "seconds": 0.173
+    },
+    {
+      "request": "working",
+      "duringFrame": 0,
+      "seconds": 1.011
+    },
+    {
+      "action": "安静呼吸",
+      "frame": 140,
+      "seconds": 1.034
+    },
+    {
+      "action": "专心忙一会儿",
+      "frame": 0,
+      "seconds": 1.151
+    },
+    {
+      "action": "专心忙一会儿",
+      "frame": 79,
+      "seconds": 7.426
+    },
+    {
+      "request": "waiting-for-approval",
+      "duringFrame": 79,
+      "seconds": 7.431
+    },
+    {
+      "action": "专心忙一会儿",
+      "frame": 151,
+      "seconds": 7.47
+    },
+    {
+      "action": "专心忙一会儿",
+      "frame": 200,
+      "seconds": 7.574
+    },
+    {
+      "action": "专心忙一会儿",
+      "frame": 256,
+      "seconds": 9.342
+    },
+    {
+      "action": "等你拿主意",
+      "frame": 0,
+      "seconds": 9.623
+    },
+    {
+      "action": "等你拿主意",
+      "frame": 64,
+      "seconds": 15.288
+    },
+    {
+      "request": "success",
+      "duringFrame": 66,
+      "seconds": 15.397
+    },
+    {
+      "action": "等你拿主意",
+      "frame": 216,
+      "seconds": 20.412
+    },
+    {
+      "action": "等你拿主意",
+      "frame": 226,
+      "seconds": 20.589
+    },
+    {
+      "action": "顺利做完啦",
+      "frame": 0,
+      "seconds": 20.726
+    },
+    {
+      "request": "idle",
+      "duringFrame": 11,
+      "seconds": 21.186
+    },
+    {
+      "action": "安静呼吸",
+      "frame": 0,
+      "seconds": 26.095
+    }
+  ]
+}

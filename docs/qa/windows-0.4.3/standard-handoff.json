@@ -1,0 +1,26 @@
+[
+  {
+    "action": "发梢随呼吸",
+    "mac_s": 0.0123,
+    "windows_s": 0.198,
+    "deltaMs": 185.7
+  },
+  {
+    "action": "拉一段小提琴",
+    "mac_s": 1.1041,
+    "windows_s": 1.242,
+    "deltaMs": 137.9
+  },
+  {
+    "action": "写下旅途一笔",
+    "mac_s": 8.905,
+    "windows_s": 8.994,
+    "deltaMs": 89.0
+  },
+  {
+    "action": "发梢随呼吸",
+    "mac_s": 17.6168,
+    "windows_s": 17.7,
+    "deltaMs": 83.2
+  }
+]

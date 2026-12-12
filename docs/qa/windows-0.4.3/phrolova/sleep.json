@@ -1,0 +1,61 @@
+{
+  "summary": {
+    "role": "phrolova",
+    "scenario": "sleep",
+    "drawnFrames": 158,
+    "videoFrames": 190,
+    "seconds": 7.908,
+    "intervalMedianMs": 41,
+    "intervalP95Ms": 43,
+    "expectedActions": 2,
+    "seenExpected": 2,
+    "error": ""
+  },
+  "events": [
+    {
+      "action": "安静呼吸",
+      "frame": 0,
+      "seconds": 0.208
+    },
+    {
+      "request": "sleep",
+      "duringFrame": 0,
+      "seconds": 1.013
+    },
+    {
+      "action": "安静呼吸",
+      "frame": 140,
+      "seconds": 1.039
+    },
+    {
+      "action": "打盹与醒来",
+      "frame": 0,
+      "seconds": 1.154
+    },
+    {
+      "action": "打盹与醒来",
+      "frame": 30,
+      "seconds": 6.055
+    },
+    {
+      "request": "wake",
+      "duringFrame": 30,
+      "seconds": 6.069
+    },
+    {
+      "action": "打盹与醒来",
+      "frame": 117,
+      "seconds": 6.098
+    },
+    {
+      "action": "打盹与醒来",
+      "frame": 151,
+      "seconds": 7.104
+    },
+    {
+      "action": "安静呼吸",
+      "frame": 0,
+      "seconds": 7.347
+    }
+  ]
+}

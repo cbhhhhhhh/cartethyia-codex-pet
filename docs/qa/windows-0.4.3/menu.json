@@ -1,0 +1,20 @@
+{
+  "eventDelivery": "Qt native window handlers in isolated profile",
+  "doubleAndRightClickSameMenu": true,
+  "commands": [
+    "选择聊天方式…",
+    "说句碎碎念",
+    "聊天记录",
+    "点播动作",
+    "配图",
+    "睡觉",
+    "角色库…",
+    "待办事项",
+    "工作信息",
+    "查询天气",
+    "设置…"
+  ],
+  "hoverMatchedImages": 10,
+  "hiddenOnLeave": true,
+  "hoverChatStarts": 0
+}

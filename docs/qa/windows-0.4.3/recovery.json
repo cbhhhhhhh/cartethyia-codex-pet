@@ -1,0 +1,121 @@
+{
+  "posters": [
+    {
+      "role": "cartethyia",
+      "posterBounds": [
+        36,
+        14,
+        91,
+        114
+      ],
+      "firstFrameBounds": [
+        36,
+        14,
+        91,
+        113
+      ],
+      "premultipliedMAE": 4.102
+    },
+    {
+      "role": "lily",
+      "posterBounds": [
+        28,
+        14,
+        97,
+        113
+      ],
+      "firstFrameBounds": [
+        28,
+        14,
+        97,
+        113
+      ],
+      "premultipliedMAE": 3.953
+    },
+    {
+      "role": "phrolova",
+      "posterBounds": [
+        29,
+        19,
+        98,
+        111
+      ],
+      "firstFrameBounds": [
+        29,
+        19,
+        98,
+        111
+      ],
+      "premultipliedMAE": 3.383
+    },
+    {
+      "role": "phoebe",
+      "posterBounds": [
+        26,
+        19,
+        97,
+        108
+      ],
+      "firstFrameBounds": [
+        26,
+        19,
+        97,
+        107
+      ],
+      "premultipliedMAE": 3.784
+    },
+    {
+      "role": "denia",
+      "posterBounds": [
+        31,
+        18,
+        95,
+        111
+      ],
+      "firstFrameBounds": [
+        31,
+        18,
+        95,
+        111
+      ],
+      "premultipliedMAE": 3.672
+    },
+    {
+      "role": "shorekeeper",
+      "posterBounds": [
+        37,
+        19,
+        89,
+        108
+      ],
+      "firstFrameBounds": [
+        37,
+        20,
+        89,
+        108
+      ],
+      "premultipliedMAE": 2.777
+    },
+    {
+      "role": "sigrika",
+      "posterBounds": [
+        29,
+        20,
+        99,
+        109
+      ],
+      "firstFrameBounds": [
+        29,
+        20,
+        98,
+        109
+      ],
+      "premultipliedMAE": 3.816
+    }
+  ],
+  "hiddenDecoderClosed": true,
+  "resumePaintedAgain": true,
+  "missingHDRecoveredToStandard": true,
+  "corruptActionRecoveredToIdle": true,
+  "usedSeparateFixtures": true
+}

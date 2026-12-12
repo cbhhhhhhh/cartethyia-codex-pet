@@ -1,0 +1,14 @@
+{
+  "provider": "local deterministic Responses with installed Codex app-server, no account",
+  "realIndependentRoots": 2,
+  "realTurns": 3,
+  "workingAfterSecondCompleted": true,
+  "switchedToLilyAndBack": true,
+  "completionCounts": [
+    1,
+    1,
+    0
+  ],
+  "realInterruptedIdle": true,
+  "firstTaskStartRequestToPaintMs": 220.71
+}

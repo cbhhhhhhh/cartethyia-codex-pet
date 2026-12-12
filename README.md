@@ -13,7 +13,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-b89a58?style=flat-square" alt="代码许可证 MIT"></a>
 </p>
 
-<p align="center"><a href="docs/INSTALL-macOS.md">Mac 0.4.3 · 103.2 MiB</a> · <a href="docs/WINDOWS.md">Windows 0.4.2</a> · <a href="CHANGELOG.md">版本记录</a></p>
+<p align="center"><a href="docs/INSTALL-macOS.md">Mac 0.4.3 · 103.2 MiB</a> · <a href="docs/WINDOWS.md">Windows 0.4.3 · 224.1 MiB</a> · <a href="CHANGELOG.md">版本记录</a></p>
 
 ## 📸 界面预览
 
@@ -62,7 +62,7 @@
 
 **Mac 0.4.3 的 DMG 从 799.2 MiB 缩至 103.2 MiB。** 新装无需下载任何附加包就能点播卡提的小提琴。七位角色延续 0.4.2 的整身影片，每人有 12 项专属点播、23 段日常与工作动作、16 段动态注视。把指针靠近她，停一会儿，再缓慢绕到另一侧，就能看到她转头。
 
-下表链接到 Mac 0.4.3 的角色包。分章演示沿用同源影片。Windows 0.4.2 请使用应用内角色库或 [0.4.2 目录](characters/index-042.json)。
+下表链接到 Mac 0.4.3 的角色包。分章演示沿用同源影片。Windows 0.4.3 可从角色库按需安装，也可直接下载[七位角色的 Windows 标准包与便携 2K](docs/CHARACTER-PACKS.md#windows-043)。
 
 | 角色与下载 | 试试点播 | 预览 |
 | --- | --- | --- |
@@ -74,7 +74,7 @@
 | [守岸人 2.1.0](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/tag/pack-shorekeeper-v2.1.0) | 弹小夜曲、指尖停蝶 | [2K 分章演示](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-shorekeeper-v2.0.0/shorekeeper-2.0.0-preview.mp4) |
 | [西格莉卡 2.1.0](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/tag/pack-sigrika-v2.1.0) | 画符印、敲小鼓 | [2K 分章演示](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-sigrika-v2.0.0/sigrika-2.0.0-preview.mp4) |
 
-[Mac 0.4.3 更新内容](docs/RELEASE-0.4.3.md) · [Mac 验收](docs/QA-0.4.3.md) · [角色包说明](docs/CHARACTER-PACKS.md) · [Windows 0.4.2 验收](docs/QA-WINDOWS-0.4.2.md) · [动画制作](scripts/film/README.md)
+[0.4.3 更新内容](docs/RELEASE-0.4.3.md) · [Mac 验收](docs/QA-0.4.3.md) · [角色包说明](docs/CHARACTER-PACKS.md) · [Windows 0.4.3 验收](docs/QA-WINDOWS-0.4.3.md) · [动画制作](scripts/film/README.md)
 
 <details><summary>往期版本与演示</summary>
 
@@ -110,7 +110,7 @@
 | 平台 | 当前发行版 | 系统与架构 | 已验证环境 |
 | --- | --- | --- | --- |
 | macOS | **0.4.3** | macOS 27.2 或更新版本，Apple Silicon（M 系列芯片） | Apple M4，macOS 27.2.1 |
-| Windows | **0.4.2** | Windows 10 1809（17763）及以上、Windows 11，x64 | Windows 11 专业版，版本 22631，x64 |
+| Windows | **0.4.3** | Windows 10 1809（17763）及以上、Windows 11，x64 | Windows 11 专业版，版本 22631，x64 |
 
 工作提醒与插件工具需要本机 Codex 支持本地插件。仅工作提醒无需语言模型。开启聊天后，所选通道会收到当前角色的人设、近期消息与主动添加的附件。
 
@@ -118,18 +118,18 @@
 
 | 系统 | 当前安装包 | 校验文件 |
 | --- | --- | --- |
-| Windows x64 | [下载 Windows 0.4.2 安装包](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.4.2/Codex-Pet-Plus-0.4.2-Windows-x64-Setup.exe) | [Windows SHA-256](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.4.2/Codex-Pet-Plus-0.4.2-Windows-x64-Setup.exe.sha256) |
+| Windows x64 | [下载 Windows 0.4.3 · 224.1 MiB](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.4.3/Codex-Pet-Plus-0.4.3-Windows-x64-Setup.exe) | [Windows SHA-256](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.4.3/Codex-Pet-Plus-0.4.3-Windows-x64-Setup.exe.sha256) |
 | Mac · Apple Silicon | [下载 Mac 0.4.3 DMG](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.4.3/Codex-Pet-Plus-0.4.3-macOS-arm64.dmg) | [Mac SHA-256](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.4.3/Codex-Pet-Plus-0.4.3-macOS-arm64.dmg.sha256) |
 
 **macOS**　核对 SHA-256，退出旧桌宠并备份资料。打开 DMG，把应用拖入「应用程序」或替换原位置的副本。从安装位置启动，再按向导连接 Codex。采用本地 ad hoc 签名，未经 Apple 公证。[安装、升级与回退](docs/INSTALL-macOS.md) · [0.4.3 验收](docs/QA-0.4.3.md)
 
-**Windows**　核对 SHA-256 后双击 EXE，以同一账户覆盖安装 0.3.0。升级保留人设、模型设置、聊天、记忆、快捷键和待办。安装器未签名，Windows N 版需要 Media Feature Pack。开始菜单再次打开应用会显示设置。卸载入口位于「设置 → 应用 → 安装的应用」。[Windows 安装、回退与卸载](docs/WINDOWS.md) · [Windows 真机验收](docs/QA-WINDOWS-0.4.2.md)
+**Windows**　退出所有桌宠窗口并备份资料。核对 SHA-256 后双击 EXE，用同一账户将原目录中的 0.4.2 升级到 0.4.3。升级保留人设、模型设置、聊天、记忆、快捷键和待办。安装器未签名，Windows N 版需要 Media Feature Pack。开始菜单再次打开应用会显示设置。卸载入口位于「设置 → 应用 → 安装的应用」。[Windows 安装、回退与卸载](docs/WINDOWS.md) · [Windows 真机验收](docs/QA-WINDOWS-0.4.3.md)
 
 **[前往 GitHub Releases](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases)**
 
 **Mac 升级和离线使用**　升级前保留旧 DMG。已安装且校验通过的 0.4.2 角色包可就地转换，新包仅保留最新动作。需要额外画质时，在角色库选择「更多」，从匹配的旧应用或角色文件夹提取。也可离线导入 `.petpack` 和 `.petpart`。换机前在「设置 → 高级 → 数据迁移」导出 `.petbackup`。备份未加密，请妥善保管。
 
-Windows 在角色库提供标准画质和可选的 2K 下载。两种画质都由系统 H.264 解码器播放，原始透明 MOV 可单独保存。[七位角色的 Windows 实录与 Mac 对照](docs/qa/windows-0.4.2/README.md)
+Windows 只内置标准画质卡提，网页舞台共用标准轨。每位角色可选便携 2K 桌面播放，或另存透明 MOV 原片。进入「设置 → 高级」管理存储、更新、迁移与连接诊断。请妥善保管未加密的 `.petbackup`。[七位角色的 Windows 实录与 Mac 对照](docs/qa/windows-0.4.3/README.md)
 
 ## 🗂️ 项目结构
 

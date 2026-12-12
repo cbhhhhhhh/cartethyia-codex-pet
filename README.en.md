@@ -13,7 +13,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-b89a58?style=flat-square" alt="MIT software license"></a>
 </p>
 
-<p align="center"><a href="docs/INSTALL-macOS.md">Mac 0.4.3 · 103.2 MiB</a> · <a href="docs/WINDOWS.md">Windows 0.4.2</a> · <a href="CHANGELOG.md">Changelog</a></p>
+<p align="center"><a href="docs/INSTALL-macOS.md">Mac 0.4.3 · 103.2 MiB</a> · <a href="docs/WINDOWS.md">Windows 0.4.3 · 224.1 MiB</a> · <a href="CHANGELOG.md">Changelog</a></p>
 
 ## 📸 Interface preview
 
@@ -62,7 +62,7 @@
 
 **The Mac 0.4.3 DMG is 103.2 MiB, down from 799.2 MiB.** Try Cartethyia’s violin offline on first launch. Each character keeps the same 12 performances, 23 everyday and work animations, and 16 animated glances from 0.4.2. Move the pointer near her, pause, then slowly move to the other side.
 
-The table links to the Mac 0.4.3 packs. The chapter previews use the same footage. On Windows 0.4.2, use the in-app library or [0.4.2 catalog](characters/index-042.json).
+The table links to the Mac 0.4.3 packs. The chapter previews use the same footage. On Windows 0.4.3, use the in-app library or [download Windows standard and portable 2K packs](docs/CHARACTER-PACKS.md#windows-043).
 
 | Character and download | Try asking for | Preview |
 | --- | --- | --- |
@@ -74,7 +74,7 @@ The table links to the Mac 0.4.3 packs. The chapter previews use the same footag
 | [Shorekeeper 2.1.0](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/tag/pack-shorekeeper-v2.1.0) | Nocturne and butterfly | [2K chapters](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-shorekeeper-v2.0.0/shorekeeper-2.0.0-preview.mp4) |
 | [Sigrika 2.1.0](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/tag/pack-sigrika-v2.1.0) | Golden sigil and drum | [2K chapters](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-sigrika-v2.0.0/sigrika-2.0.0-preview.mp4) |
 
-[Mac 0.4.3 notes](docs/RELEASE-0.4.3.md) · [Mac QA](docs/QA-0.4.3.md) · [Character packs](docs/CHARACTER-PACKS.md) · [Windows 0.4.2 QA](docs/QA-WINDOWS-0.4.2.md) · [Animation production](scripts/film/README.md)
+[0.4.3 release notes](docs/RELEASE-0.4.3.md) · [Mac QA](docs/QA-0.4.3.md) · [Character packs](docs/CHARACTER-PACKS.md) · [Windows 0.4.3 QA](docs/QA-WINDOWS-0.4.3.md) · [Animation production](scripts/film/README.md)
 
 <details><summary>Earlier releases</summary>
 
@@ -110,7 +110,7 @@ The local **pet-plus** plugin listens for turn, tool and approval events through
 | Platform | Current release | OS and architecture | Tested configuration |
 | --- | --- | --- | --- |
 | macOS | **0.4.3** | macOS 27.2 or later on Apple Silicon (M-series) | Apple M4 running macOS 27.2.1 |
-| Windows | **0.4.2** | Windows 10 version 1809 (build 17763) or later, or Windows 11, on x64 | Windows 11 Pro, build 22631, x64 |
+| Windows | **0.4.3** | Windows 10 version 1809 (build 17763) or later, or Windows 11, on x64 | Windows 11 Pro, build 22631, x64 |
 
 Work updates and plugin tools require local Codex with plugin support. Reminder-only mode uses no language model. Chat sends the active character’s persona, recent messages and chosen attachment to the provider you enable.
 
@@ -118,18 +118,18 @@ Work updates and plugin tools require local Codex with plugin support. Reminder-
 
 | Platform | Current installer | Checksums |
 | --- | --- | --- |
-| Windows x64 | [Download Windows 0.4.2](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.4.2/Codex-Pet-Plus-0.4.2-Windows-x64-Setup.exe) | [Windows SHA-256](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.4.2/Codex-Pet-Plus-0.4.2-Windows-x64-Setup.exe.sha256) |
+| Windows x64 | [Download Windows 0.4.3 · 224.1 MiB](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.4.3/Codex-Pet-Plus-0.4.3-Windows-x64-Setup.exe) | [Windows SHA-256](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.4.3/Codex-Pet-Plus-0.4.3-Windows-x64-Setup.exe.sha256) |
 | Mac · Apple Silicon | [Download Mac 0.4.3 DMG](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.4.3/Codex-Pet-Plus-0.4.3-macOS-arm64.dmg) | [Mac SHA-256](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.4.3/Codex-Pet-Plus-0.4.3-macOS-arm64.dmg.sha256) |
 
 **macOS**　Verify the checksum, quit the old pet and back up your data. Open the DMG, drag the app to Applications or replace it in its original location. Launch the installed copy and connect Codex using the welcome wizard. The build is ad hoc signed and has no Apple notarization. [Install, upgrade and roll back](docs/INSTALL-macOS.md) · [0.4.3 QA](docs/QA-0.4.3.md)
 
-**Windows**　Verify the SHA-256 and double-click the unsigned EXE. Install over 0.3.0 under the same Windows account to keep personas, model settings, conversations, memories, shortcuts and reminders. Windows N editions need the Media Feature Pack. Open the app again from Start to reach Settings. Uninstall from **Settings → Apps → Installed apps**. [Installation, rollback and removal](docs/WINDOWS.md) · [Windows on-device verification](docs/QA-WINDOWS-0.4.2.md)
+**Windows**　Quit all pet windows and back up your data. Verify the SHA-256 and double-click the unsigned EXE. Install over 0.4.2 under the same Windows account to keep personas, model settings, conversations, memories, shortcuts and reminders. Windows N editions need the Media Feature Pack. Open the app again from Start to reach Settings. Uninstall from **Settings → Apps → Installed apps**. [Installation, rollback and removal](docs/WINDOWS.md) · [Windows on-device verification](docs/QA-WINDOWS-0.4.3.md)
 
 **[Go to GitHub Releases](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases)**
 
 **Mac upgrades and offline use**　Keep your previous DMG. Compatible installed 0.4.2 packs migrate locally to the current animation set. Recover optional tracks from the previous app or pack directory via More in the library, or import .petpack and .petpart files. For a new machine, use Settings → Advanced → Data migration. Keep the unencrypted .petbackup file private.
 
-The Windows library offers standard playback and optional 2K downloads through the system H.264 decoder. You can also save the original transparent MOV. [Watch all seven Windows companions alongside the Mac references](docs/qa/windows-0.4.2/README.md)
+Windows includes Cartethyia in standard quality. The web stage shares those files. Choose portable 2K for desktop playback or download the original transparent MOV for export. The Advanced tab offers storage, updates, migration and diagnostics. Keep your unencrypted .petbackup private. [Watch all seven Windows companions alongside the Mac references](docs/qa/windows-0.4.3/README.md)
 
 ## 🗂️ Project structure
 

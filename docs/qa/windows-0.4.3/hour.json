@@ -1,0 +1,440 @@
+{
+  "start": "2026-12-12T21:11:18+08:00",
+  "end": "2026-12-12T22:11:18+08:00",
+  "pid": 33840,
+  "created": "2026-12-12T21:11:14.106744+08:00",
+  "gui_image": "runtime/pythonw.exe",
+  "gui_sha256": "960d4e036ac0d01a5a092ad0f7ac192b821e4e70ccecfe0cb443967bf8e22897",
+  "installer_sha256": "229c59fa80d66bebd0e88bc91cf51e1dd30fa3b35e016ed9a32221a140c35e11",
+  "build": {
+    "version": "0.4.3",
+    "commit": "cff1f8b7bb88c941ab23dc9a75ac227fcbe17a22",
+    "modified": false
+  },
+  "largest_sample_gap_s": 10.001,
+  "monitored_seconds": 3600.0,
+  "samples": 361,
+  "exceptions": [],
+  "gui_cpu_percent_one_core": 0.112,
+  "gui_cpu_interval_peak_percent": 1.094,
+  "idle_intervals": 62,
+  "idle_cpu_percent": 0.035,
+  "gui_rss_peak_mib": 129.56,
+  "gui_rss_median_mib": 106.45,
+  "gui_rss_initial_mib": 123.77,
+  "gui_rss_final_mib": 106.66,
+  "gui_rss_change_mib": -17.11,
+  "process_tree_rss_sampled_peak_mib": 163.55,
+  "locked_samples": 22,
+  "probes": [
+    {
+      "minute": 0,
+      "elapsed_s": 0.02,
+      "latency_s": 0.04,
+      "ok": true,
+      "attempts": [
+        {
+          "duration_s": 0.03,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "minute": 2,
+      "elapsed_s": 120.08,
+      "latency_s": 0.14,
+      "ok": true,
+      "attempts": [
+        {
+          "duration_s": 0.14,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "minute": 4,
+      "elapsed_s": 240.04,
+      "latency_s": 0.13,
+      "ok": true,
+      "attempts": [
+        {
+          "duration_s": 0.13,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "minute": 6,
+      "elapsed_s": 360.01,
+      "latency_s": 0.06,
+      "ok": true,
+      "attempts": [
+        {
+          "duration_s": 0.06,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "minute": 8,
+      "elapsed_s": 480.04,
+      "latency_s": 0.08,
+      "ok": true,
+      "attempts": [
+        {
+          "duration_s": 0.07,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "minute": 10,
+      "elapsed_s": 600.03,
+      "latency_s": 0.09,
+      "ok": true,
+      "attempts": [
+        {
+          "duration_s": 0.08,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "minute": 12,
+      "elapsed_s": 720.04,
+      "latency_s": 0.12,
+      "ok": true,
+      "attempts": [
+        {
+          "duration_s": 0.12,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "minute": 14,
+      "elapsed_s": 840.02,
+      "latency_s": 0.06,
+      "ok": true,
+      "attempts": [
+        {
+          "duration_s": 0.06,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "minute": 16,
+      "elapsed_s": 960.08,
+      "latency_s": 0.14,
+      "ok": true,
+      "attempts": [
+        {
+          "duration_s": 0.14,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "minute": 18,
+      "elapsed_s": 1080.02,
+      "latency_s": 0.06,
+      "ok": true,
+      "attempts": [
+        {
+          "duration_s": 0.06,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "minute": 20,
+      "elapsed_s": 1200.01,
+      "latency_s": 0.04,
+      "ok": true,
+      "attempts": [
+        {
+          "duration_s": 0.03,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "minute": 22,
+      "elapsed_s": 1320.01,
+      "latency_s": 0.04,
+      "ok": true,
+      "attempts": [
+        {
+          "duration_s": 0.03,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "minute": 24,
+      "elapsed_s": 1440.01,
+      "latency_s": 0.04,
+      "ok": true,
+      "attempts": [
+        {
+          "duration_s": 0.03,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "minute": 26,
+      "elapsed_s": 1560.01,
+      "latency_s": 0.04,
+      "ok": true,
+      "attempts": [
+        {
+          "duration_s": 0.03,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "minute": 28,
+      "elapsed_s": 1680.01,
+      "latency_s": 0.04,
+      "ok": true,
+      "attempts": [
+        {
+          "duration_s": 0.04,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "minute": 30,
+      "elapsed_s": 1800.01,
+      "latency_s": 0.04,
+      "ok": true,
+      "attempts": [
+        {
+          "duration_s": 0.04,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "minute": 32,
+      "elapsed_s": 1920.01,
+      "latency_s": 0.04,
+      "ok": true,
+      "attempts": [
+        {
+          "duration_s": 0.04,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "minute": 34,
+      "elapsed_s": 2040.01,
+      "latency_s": 0.04,
+      "ok": true,
+      "attempts": [
+        {
+          "duration_s": 0.03,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "minute": 36,
+      "elapsed_s": 2160.01,
+      "latency_s": 0.04,
+      "ok": true,
+      "attempts": [
+        {
+          "duration_s": 0.04,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "minute": 38,
+      "elapsed_s": 2280.01,
+      "latency_s": 0.04,
+      "ok": true,
+      "attempts": [
+        {
+          "duration_s": 0.04,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "minute": 40,
+      "elapsed_s": 2400.01,
+      "latency_s": 0.04,
+      "ok": true,
+      "attempts": [
+        {
+          "duration_s": 0.04,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "minute": 42,
+      "elapsed_s": 2520.01,
+      "latency_s": 0.04,
+      "ok": true,
+      "attempts": [
+        {
+          "duration_s": 0.04,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "minute": 44,
+      "elapsed_s": 2640.01,
+      "latency_s": 0.04,
+      "ok": true,
+      "attempts": [
+        {
+          "duration_s": 0.03,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "minute": 46,
+      "elapsed_s": 2760.01,
+      "latency_s": 0.04,
+      "ok": true,
+      "attempts": [
+        {
+          "duration_s": 0.03,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "minute": 48,
+      "elapsed_s": 2880.02,
+      "latency_s": 0.04,
+      "ok": true,
+      "attempts": [
+        {
+          "duration_s": 0.03,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "minute": 50,
+      "elapsed_s": 3000.01,
+      "latency_s": 0.04,
+      "ok": true,
+      "attempts": [
+        {
+          "duration_s": 0.03,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "minute": 52,
+      "elapsed_s": 3120.01,
+      "latency_s": 0.04,
+      "ok": true,
+      "attempts": [
+        {
+          "duration_s": 0.04,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "minute": 54,
+      "elapsed_s": 3240.01,
+      "latency_s": 0.04,
+      "ok": true,
+      "attempts": [
+        {
+          "duration_s": 0.03,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "minute": 56,
+      "elapsed_s": 3360.01,
+      "latency_s": 0.04,
+      "ok": true,
+      "attempts": [
+        {
+          "duration_s": 0.04,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "minute": 58,
+      "elapsed_s": 3480.01,
+      "latency_s": 0.04,
+      "ok": true,
+      "attempts": [
+        {
+          "duration_s": 0.04,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "minute": 60,
+      "elapsed_s": 3600.01,
+      "latency_s": 0.04,
+      "ok": true,
+      "attempts": [
+        {
+          "duration_s": 0.04,
+          "ok": true
+        }
+      ]
+    }
+  ],
+  "visible_pet_samples": 361,
+  "unlocked_visible_samples": 339,
+  "probe_kind": "local codex --version",
+  "broker_pid": 38716,
+  "broker_created": "2026-12-12T21:11:15.832087+08:00",
+  "broker_cpu_percent_one_core": 0.008,
+  "broker_rss_initial_mib": 33.91,
+  "broker_rss_final_mib": 34.36,
+  "broker_rss_peak_mib": 34.86,
+  "combinedMiB": {
+    "first": 157.68,
+    "last": 141.02,
+    "change": -16.66,
+    "peak": 163.55,
+    "median": 140.78
+  },
+  "combinedCPUPercentOneCore": 0.12,
+  "states": {
+    "idle": 67,
+    "thinking": 206,
+    "working": 88
+  },
+  "cliSeconds": {
+    "min": 0.04,
+    "median": 0.04,
+    "max": 0.14
+  },
+  "peakHeartbeatAge": 5.04,
+  "visibleIdleCombinedMiB": {
+    "first": 172.86,
+    "last": 143.26,
+    "change": -29.6,
+    "peak": 172.86,
+    "median": 145.45
+  },
+  "visibleIdleCombinedCPUPercentOneCore": 0.067,
+  "visibleIdleLockedSamples": 6
+}

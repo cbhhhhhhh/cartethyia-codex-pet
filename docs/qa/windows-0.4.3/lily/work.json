@@ -1,0 +1,101 @@
+{
+  "summary": {
+    "role": "lily",
+    "scenario": "work",
+    "drawnFrames": 621,
+    "videoFrames": 620,
+    "seconds": 25.811,
+    "intervalMedianMs": 41,
+    "intervalP95Ms": 44,
+    "expectedActions": 4,
+    "seenExpected": 4,
+    "error": ""
+  },
+  "events": [
+    {
+      "action": "安静呼吸",
+      "frame": 0,
+      "seconds": 0.149
+    },
+    {
+      "request": "working",
+      "duringFrame": 0,
+      "seconds": 1.014
+    },
+    {
+      "action": "安静呼吸",
+      "frame": 140,
+      "seconds": 1.036
+    },
+    {
+      "action": "专心忙一会儿",
+      "frame": 0,
+      "seconds": 1.144
+    },
+    {
+      "action": "专心忙一会儿",
+      "frame": 88,
+      "seconds": 7.795
+    },
+    {
+      "request": "waiting-for-approval",
+      "duringFrame": 88,
+      "seconds": 7.822
+    },
+    {
+      "action": "专心忙一会儿",
+      "frame": 160,
+      "seconds": 7.846
+    },
+    {
+      "action": "专心忙一会儿",
+      "frame": 218,
+      "seconds": 7.878
+    },
+    {
+      "action": "专心忙一会儿",
+      "frame": 256,
+      "seconds": 9.017
+    },
+    {
+      "action": "等你拿主意",
+      "frame": 0,
+      "seconds": 9.296
+    },
+    {
+      "action": "等你拿主意",
+      "frame": 73,
+      "seconds": 15.336
+    },
+    {
+      "request": "success",
+      "duringFrame": 76,
+      "seconds": 15.472
+    },
+    {
+      "action": "等你拿主意",
+      "frame": 191,
+      "seconds": 19.287
+    },
+    {
+      "action": "等你拿主意",
+      "frame": 227,
+      "seconds": 20.332
+    },
+    {
+      "action": "顺利做完啦",
+      "frame": 0,
+      "seconds": 20.436
+    },
+    {
+      "request": "idle",
+      "duringFrame": 11,
+      "seconds": 20.902
+    },
+    {
+      "action": "安静呼吸",
+      "frame": 0,
+      "seconds": 25.789
+    }
+  ]
+}

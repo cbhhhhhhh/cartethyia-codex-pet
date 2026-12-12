@@ -1,0 +1,17 @@
+{
+  "transport": "loopback, original signed archive and installed Qt queue",
+  "dailyOff": true,
+  "dailyRequests": 4,
+  "signedCatalogs": true,
+  "progress": true,
+  "serialized": true,
+  "duplicateSuppressed": true,
+  "pausedBytes": 262144,
+  "rejectedWrongRange": true,
+  "cancelled": true,
+  "interruptedBytes": 1048576,
+  "resumed": true,
+  "rejectedCorrupt": true,
+  "restartedOn416": true,
+  "installedWithoutSwitch": true
+}

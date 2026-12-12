@@ -1,0 +1,26 @@
+{
+  "independent2KPreview": true,
+  "desktop2K": true,
+  "returnToStandard": true,
+  "movSHA256": "fdb17c65db9e1dfaef7142599787cb2315535856aa6c6e86aad80ff03aec0db1",
+  "exportMatchesSource": true,
+  "recentThree": true,
+  "playbackSamples": {
+    "standard": {
+      "seconds": 5.34,
+      "samples": 42,
+      "sampledTreeCPUPercentOneCore": 3.51,
+      "peakResidentMiB": 179.43,
+      "peakDecoderMiB": 93.16,
+      "peakCombinedMiB": 272.53
+    },
+    "portable": {
+      "seconds": 5.32,
+      "samples": 35,
+      "sampledTreeCPUPercentOneCore": 48.75,
+      "peakResidentMiB": 179.47,
+      "peakDecoderMiB": 660.71,
+      "peakCombinedMiB": 840.17
+    }
+  }
+}

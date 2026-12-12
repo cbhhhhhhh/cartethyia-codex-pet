@@ -1,0 +1,16 @@
+{
+  "pet_rect": [
+    1975,
+    138,
+    2141,
+    318
+  ],
+  "corner_hits_underlay": true,
+  "body_hits_pet": true,
+  "target_received_button_messages": true,
+  "layered": true,
+  "topmost": true,
+  "dpi": 120,
+  "pipe_current_user_only": true,
+  "backup_current_user_only": true
+}

@@ -1,0 +1,11 @@
+{
+  "exactStagedFileSHA256Count": 451,
+  "build": {
+    "version": "0.4.3",
+    "commit": "cff1f8b7bb88c941ab23dc9a75ac227fcbe17a22",
+    "modified": false
+  },
+  "installerBody": "229c59fa80d66bebd0e88bc91cf51e1dd30fa3b35e016ed9a32221a140c35e11",
+  "launcher": "c4f031f4a4c7da795c290b66a264e1ac129bcf75f07e995b57c626296fc2fccb",
+  "decoder": "78afba3ecf0cafc6c811857e36bb08c0059668d6c46535253f5c60135af832a9"
+}

@@ -1,5 +1,60 @@
 # Windows 构建与接口
 
+## Windows 0.4.3
+
+[Windows 构建提交](https://github.com/cbhhhhhhh/cartethyia-codex-pet/tree/cff1f8b7bb88c941ab23dc9a75ac227fcbe17a22) 在 Mac 发布标签 `v0.4.3` 之后。以下代码重建 Windows 版本。打包器会重建 `.build/windows-app-0.4.3`，请在干净的 x64 Windows 开发目录中运行。需要 Python 3.13、Inno Setup 6、Git 与系统的 x64 .NET Framework 编译器。
+
+```powershell
+git switch --detach cff1f8b7bb88c941ab23dc9a75ac227fcbe17a22
+python -B windows/build.py
+Get-FileHash .\dist\Codex-Pet-Plus-0.4.3-Windows-x64-Setup.exe -Algorithm SHA256
+```
+
+- 构建器检查独立 RSA 签名及 `characters/windows-043.json`，只将卡提标准版展开到 `src/pets/cartethyia`。六张封面与短预览使用已发布的角色目录和 Mac 实录。可把已下载的 `cartethyia-2.2.0-windows.petpack` 放入 `PET_PLUS_BUILD_CACHE` 指定的目录。设置 `PET_PLUS_RUNTIME_FROM` 时只从现有构建复制 `windows/runtime043.json` 列出的文件，每个文件的 SHA-256 都必须匹配。本次使用此路径复用 0.4.2 的运行时。未设置时按构建脚本的版本和哈希下载依赖。
+- 生成新版本角色组件时，`python -B windows/pack043.py <已校验的旧版缓存目录>` 读取 0.4.2 的七个完整包和便携轨，按 `characters/index-043.json` 的源摘要、版本与时间轴拆分。此命令会重写待签名的 Windows 角色目录。普通应用构建无需执行。标准包和便携 2K 各有独立文件名和校验文件。原始透明 MOV 沿用同一角色发行页已有的 `-hd.petpart`。网页舞台不额外下载。
+- `windows/sign043.py` 仅供发布维护者使用。独立的 RSA-3072 私钥在 Windows 用户范围内使用 DPAPI 保护，不进入源码、安装包、资料备份或验收记录。仓库只分发公钥、目录和签名。私钥不在当前主机时，交给原发布人离线签署并用现有公钥复核。不能重新初始化替换信任根。角色目录在构建前签名，安装器的应用目录在产物固定后用 `python -B windows/sign043.py --app <EXE>` 生成。签名覆盖原始 LF 字节。EXE 本身没有 Authenticode 签名。
+- 安装时只清理已知旧资源清单中哈希仍相符的文件。角色库的修改由当前用户目录内的文件锁串行执行。校验、解码和暂存均成功后再切换版本指针。备份和自定义角色留在资料目录，缓存清理仅匹配本项目管理的分片与安装器。
+
+### 安装版回归
+
+安装版的嵌入式 Python 用于 UI 测试，带 psutil、Pillow、numpy 与 pywin32 的开发 Python 用于采样和独立帧检查。FFmpeg 和 ffprobe 需在开发环境 PATH 内。回退测试要求 `dist` 下有校验相符的两个原始安装器。只在隔离档案执行卸载。具体测量口径、前置条件与脱敏结果见[真机验收记录](QA-WINDOWS-0.4.3.md)。
+
+```powershell
+$install = Join-Path $env:LOCALAPPDATA 'Programs\CartethyiaPet'
+$py = Join-Path $install 'runtime\python.exe'
+$parts = Resolve-Path .\dist\043-windows
+$out = Join-Path $PWD '.build\retest-043'
+New-Item -ItemType Directory -Path $out -Force | Out-Null
+$roles = Join-Path $out 'roles'
+python -B windows/qa_upgrade043.py "$out\lifecycle" --isolated-only
+& $py -B windows/qa_assets043.py $install $parts $roles
+& $py -B windows/qa_release043.py $install $parts $out
+& $py -B windows/qa_matrix043.py $install $roles "$out\matrix.json"
+python -B windows/qa_film_decode.py $install $roles "$out\decoder.json"
+& $py -B windows/qa_screens043.py $install "$out\screens" $parts
+& $py -B windows/qa_services043.py $install "$out\services.json"
+& $py -B windows/qa_jobs043.py $install $parts "$out\jobs.json"
+& $py -B windows/qa_approval043.py $install "$out\approval.json"
+& $py -B windows/qa_concurrent043.py $install $roles "$out\concurrent.json"
+& $py -B windows/qa_retire043.py $install "$parts\lily-2.0.0.petpack" "$out\retire.json"
+& $py -B windows/qa_events043.py $install $roles "$out\events.json"
+python -B windows/qa_media043.py $install $parts "$out\hd.json"
+python -B tests/transfer-fixture043.py "$out\windows-parity.petbackup"
+```
+
+回归脚本请在包含验收提交的源码目录运行。准备 `$parts` 时需放入七份标准包、七份便携 2K、七份原片附件。旧包清理测试另需 0.4.2 使用的原版 `lily-2.0.0.petpack`。自动更新测试还会读取验收提交中的 `characters/windows.json` 与其签名。工作事件回归使用本机 Responses 测试服务、临时 Codex 主目录和空工作区。审批测试会审阅临时插件的七个命令定义，只针对这次测试进程生效，随后拒绝测试工具调用。无需模型账户。
+
+### 连续运行
+
+从实际安装的主窗口和事件服务获取进程号。下例把两个占位变量替换成相应 PID。采样过程中不能重装、重启或替换文件。另开一个隔离用户档案测量单角色待机，两条时间线独立记录。
+
+```powershell
+python -B windows/qa_soak.py $guiPid "$out\hour" --seconds 3600 --installer .\dist\Codex-Pet-Plus-0.4.3-Windows-x64-Setup.exe --broker-pid $brokerPid --cli-probes
+python -B windows/qa_idle.py $install "$out\visible-hour.json" 3600
+```
+
+以下为历史版本的构建与接口说明。
+
 ## Windows 0.4.2
 
 Windows 0.4.2 直接使用 `characters/index-042.json` 里的七份发行角色包。安装脚本只展开卡提希娅 2.1.0。六张离线卡片的说明取自 Mac 发行脚本使用的 `characters/film/editions/catalog.json`，封面来自 `characters/catalog/*.webp`。旧 `characters/catalog/roles.json` 只有五位，不可作为本版离线目录。历史目录 `characters/index.json` 仍供早期客户端使用。Windows 高清目录 `characters/windows-film-042.json` 记录各角色附加压缩包的版本、大小、下载地址和 SHA-256。

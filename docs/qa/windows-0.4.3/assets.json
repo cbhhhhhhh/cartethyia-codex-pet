@@ -1,0 +1,82 @@
+{
+  "roles": [
+    {
+      "id": "cartethyia",
+      "version": "2.2.0",
+      "timeline": "3ab689af09f10b613cc95e94f8a52334bd252707fc802457a13b55fb785c17cc",
+      "frames": 7972,
+      "clips": 51,
+      "files": 244,
+      "art": 10,
+      "independent2K": true,
+      "originalMOV": true
+    },
+    {
+      "id": "lily",
+      "version": "2.1.0",
+      "timeline": "e7484337e5af41aef4a87ea3d3ddbf8c8bcda9c093e6f4fecb55ed9e0748b7f3",
+      "frames": 7411,
+      "clips": 51,
+      "files": 243,
+      "art": 10,
+      "independent2K": true,
+      "originalMOV": true
+    },
+    {
+      "id": "phrolova",
+      "version": "2.1.0",
+      "timeline": "005d26b66a3b6d343b1cf0915dac85d14e1f3c55d9864177208ab79d555ee80a",
+      "frames": 7453,
+      "clips": 51,
+      "files": 245,
+      "art": 12,
+      "independent2K": true,
+      "originalMOV": true
+    },
+    {
+      "id": "phoebe",
+      "version": "2.1.0",
+      "timeline": "8b646f4c3dbc5ac12293b7f02f9f8f5ae231765f51256c4f8f6b0193d76350fa",
+      "frames": 7411,
+      "clips": 51,
+      "files": 245,
+      "art": 12,
+      "independent2K": true,
+      "originalMOV": true
+    },
+    {
+      "id": "denia",
+      "version": "2.1.0",
+      "timeline": "d190dc67168b4c950109ab1989ddffc0fcd525300fcd7d65d549ebc65c0e5aef",
+      "frames": 7343,
+      "clips": 51,
+      "files": 245,
+      "art": 12,
+      "independent2K": true,
+      "originalMOV": true
+    },
+    {
+      "id": "shorekeeper",
+      "version": "2.1.0",
+      "timeline": "7f28b1ff204c8ce216da6d90ec2eca3dd2a9552184d556bccebae07747b77a3e",
+      "frames": 7411,
+      "clips": 51,
+      "files": 245,
+      "art": 12,
+      "independent2K": true,
+      "originalMOV": true
+    },
+    {
+      "id": "sigrika",
+      "version": "2.1.0",
+      "timeline": "af2608e7a69a1fb0de553afdd1a18038d63f21c8b268329690f17a73f1908f46",
+      "frames": 7398,
+      "clips": 51,
+      "files": 245,
+      "art": 12,
+      "independent2K": true,
+      "originalMOV": true
+    }
+  ],
+  "elapsed": 153.44
+}

@@ -1,0 +1,51 @@
+{
+  "cartethyia": {
+    "orderedPairs": 13005,
+    "gazeCases": 6144,
+    "decodedPortraits": 10,
+    "mirroredAndNormalMaskFrames": 7972,
+    "probedTracks": 102
+  },
+  "lily": {
+    "orderedPairs": 13005,
+    "gazeCases": 6144,
+    "decodedPortraits": 10,
+    "mirroredAndNormalMaskFrames": 7411,
+    "probedTracks": 102
+  },
+  "phrolova": {
+    "orderedPairs": 13005,
+    "gazeCases": 6144,
+    "decodedPortraits": 12,
+    "mirroredAndNormalMaskFrames": 7453,
+    "probedTracks": 102
+  },
+  "phoebe": {
+    "orderedPairs": 13005,
+    "gazeCases": 6144,
+    "decodedPortraits": 12,
+    "mirroredAndNormalMaskFrames": 7411,
+    "probedTracks": 102
+  },
+  "denia": {
+    "orderedPairs": 13005,
+    "gazeCases": 6144,
+    "decodedPortraits": 12,
+    "mirroredAndNormalMaskFrames": 7343,
+    "probedTracks": 102
+  },
+  "shorekeeper": {
+    "orderedPairs": 13005,
+    "gazeCases": 6144,
+    "decodedPortraits": 12,
+    "mirroredAndNormalMaskFrames": 7411,
+    "probedTracks": 102
+  },
+  "sigrika": {
+    "orderedPairs": 13005,
+    "gazeCases": 6144,
+    "decodedPortraits": 12,
+    "mirroredAndNormalMaskFrames": 7398,
+    "probedTracks": 102
+  }
+}
