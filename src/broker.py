@@ -24,6 +24,7 @@ from providers import account, list_models
 from usage import Ledger
 from observe import quota_view
 from state import VALID_ID
+from workdesk import Board, Connections, completed_goal
 
 os.umask(0o077)
 base = Path(
@@ -88,7 +89,11 @@ def run():
     sel.register(sock, selectors.EVENT_READ, "hook")
     tail = Tail(Path(os.environ.get("CODEX_HOME", Path.home() / ".codex")) / "sessions")
     reducer = Reducer()
+    desk = Board()
+    links = Connections()
+    board_next = 0
     ledger = Ledger(folder)
+    quiet_quota = False
     usage_view = None
     pending_reads = set()
     initial_cfg = load(folder / "config.json", {})
@@ -162,6 +167,7 @@ def run():
         if usage_view is not None and (kind in ("usage","end","abort","error") or new_turn):
             usage_display()
         if e["role"] == "child":
+            desk.child(e, now)
             reducer.turns.pop((tid, turn), None)
             return
         if primary and kind in ("start","approval","end","abort","error","tool"):
@@ -192,7 +198,7 @@ def run():
             if kind in ("end", "error") and e["role"] != "root":
                 return
         if kind == "tool" and e.get("tool","").split("__")[-1] in ("request_user_input","ask_user_question"):
-            e = dict(e,kind="approval")
+            e = dict(e,kind="approval",isQuestion=True)
         if kind=="end" and (tid,turn) not in reducer.closed and may_have_goal(tail.base.parent,tid):
             if (tid,turn) not in pending_ends:
                 live=reducer.turns.get((tid,turn))
@@ -203,9 +209,10 @@ def run():
         if kind in ("abort","error"):
             pending_ends.pop((tid,turn),None)
         reducer.event(e, now)
+        desk.observe(e,reducer,now)
         if reducer.notice:
             what, thread = reducer.notice
-            emit("notice", state=what, thread=thread, turn=reducer.notice_turn, caption=work_caption(what,"",cfg), otherActive=any(t.thread != thread and not t.terminal for t in reducer.turns.values()))
+            emit("notice", state=what, question=bool(e.get("isQuestion")), verified=False, thread=thread, turn=reducer.notice_turn, caption=work_caption(what,"",cfg), otherActive=any(t.thread != thread and not t.terminal for t in reducer.turns.values()))
             stage_view["notice"] = dict(state=what, thread=thread, turn=reducer.notice_turn, time=time.time())
             reducer.notice = None
     prev = None
@@ -333,6 +340,8 @@ def run():
                         except ValueError:
                             continue
                         op = m.get("op")
+                        if op=="board-read" and isinstance(m.get("ids"),list):
+                            desk.acknowledge(m["ids"][:128])
                         if op == "local-line" and m.get("roleToken")==role_token and not cfg.get("muted") and not cfg.get("hidden"):
                             rules=Rules(cfg)
                             line=bond.line(cfg,m.get("event"),m.get("index",0),rules)
@@ -423,12 +432,16 @@ def run():
                         if op == "usage":
                             usage_view = m.get("selected", "")
                             data = ledger.view(usage_view)
+                            if usage_view and usage_view!=data.get("selected"):
+                                data.update(selected="",text="此回合暂未提供用量记录。")
+                                usage_view=None
                             stage_view["usage"] = data
                             emit("usage", **data)
                             if data["selected"] and m.get("refresh", True):
                                 official("billing", data["selected"].split("/")[0])
                         if op == "quota-read":
-                            if ledger.quota:
+                            quiet_quota=bool(m.get("quiet"))
+                            if ledger.quota and not quiet_quota:
                                 emit("quota-card", text=ledger.quota["text"] + "（上次快照）")
                             official("quota")
                         if op == "config":
@@ -633,7 +646,14 @@ def run():
                     # Release the UI on time. Without a verified goal disposition, skip celebration.
                     if active_turns.get(key[0],key[1])==key[1]:
                         reducer.event(dict(ending,kind="abort"),now)
+                        desk.finish(key,"timeout",time.time())
             s = reducer.snapshot(now)
+            if primary:
+                links.tick(cfg.get("_monitors",[]),desk,jobs,now)
+            if now>=board_next or desk.changed:
+                board_next=now+1
+                board=desk.render(reducer,now)
+                if board is not None:emit("board",rows=board)
             if s["since"]:
                 s["since"] += clock_origin
             if s != prev:
@@ -650,7 +670,7 @@ def run():
             if reducer.notice:
                 what, thread = reducer.notice
                 stage_view["notice"] = dict(state=what, thread=thread, time=time.time())
-                emit("notice",state=what,thread=thread,turn=reducer.notice_turn,caption=work_caption(what,"",cfg),otherActive=any(t.thread!=thread and not t.terminal for t in reducer.turns.values()))
+                emit("notice",state=what,thread=thread,turn=reducer.notice_turn,verified=desk.last.get((thread,reducer.notice_turn),{}).get("state")=="success",caption=work_caption(what,"",cfg),otherActive=any(t.thread!=thread and not t.terminal for t in reducer.turns.values()))
                 reducer.notice = None
             if kind_job == "whisper" and (
                 cfg.get("hidden")
@@ -674,6 +694,9 @@ def run():
                 kind_job = ""
             while not jobs.empty():
                 ident, k, data = jobs.get()
+                if k == "remote":
+                    links.finish(desk,data)
+                    continue
                 if k == "control":
                     emit("external", command=data)
                     continue
@@ -689,7 +712,9 @@ def run():
                         if pending and active_turns.get(tid,turn)==turn and (tid,turn) not in reducer.closed:
                             ending,started,_=pending
                             outcome="abort" if problem else goal_turn_end(result,started)
-                            reducer.event(dict(ending,kind=outcome),now)
+                            end_event=dict(ending,kind=outcome,verified=completed_goal(result,started))
+                            reducer.event(end_event,now)
+                            desk.observe(end_event,reducer,now)
                         continue
                     if op == "quota":
                         if result:
@@ -698,7 +723,8 @@ def run():
                             stage_view["quota"] = result["text"]
                             emit("quota", **result)
                         text = (ledger.quota or {}).get("text", "账户暂未提供额度。")
-                        emit("quota-card", text=text + ("（上次快照）" if problem and ledger.quota else ""))
+                        if not quiet_quota:emit("quota-card", text=text + ("（上次快照）" if problem and ledger.quota else ""))
+                        elif not result: emit("quota",text=text)
                     elif op == "billing":
                         ledger.remember_billing(tid, result, time.time())
                         row = ledger.turns.get(tid + "/" + turn)

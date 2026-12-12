@@ -430,7 +430,7 @@ class Sprite: NSView {
       }
     } else {
       bump()
-      if host.s.config.sound && !host.s.config.muted { NSSound(named: "Tink")?.play() }
+      if !host.privacy && host.s.config.sound && !host.s.config.muted { NSSound(named: "Tink")?.play() }
       host.tap()
     }
   }

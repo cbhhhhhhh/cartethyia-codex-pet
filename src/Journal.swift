@@ -179,11 +179,11 @@ extension Host {
     let seconds=Int(uptime-previousBeat)
     previousBeat+=Double(seconds)
     let b=s.journal.value
-    guard b.growing,seconds>0,seconds<35,canCount else{return}
+    guard !privacy,b.growing,seconds>0,seconds<35,canCount else{return}
     let visible = !sleeping && (overlay.isVisible || windowPet.isVisible) && !leased
-    guard visible || s.config.focus else{return}
+    guard visible || focusOn else{return}
     let date=s.config.sharedBirthday ?? ""
-    s.journal.update(sync:false){$0.tick(seconds:seconds,visible:visible,focus:s.config.focus,birthday:date)}
+    s.journal.update(sync:false){$0.tick(seconds:seconds,visible:visible,focus:focusOn,birthday:date)}
     if s.journal.value.tier != b.tier {sendConfig()}
     if b.moments.count<s.journal.value.moments.count, visible, maySpeakLocally {
       _=react("keepsake")
@@ -205,7 +205,7 @@ extension Host {
   var maySpeakLocally:Bool {
     let cfg=s.config, hour=Calendar.current.component(.hour,from:Date())
     let quiet=cfg.quietStart<cfg.quietEnd ? (cfg.quietStart..<cfg.quietEnd).contains(hour) : cfg.quietStart != cfg.quietEnd && (hour>=cfg.quietStart || hour<cfg.quietEnd)
-    return !quiet && cfg.whispers && !cfg.focus && !cfg.muted && !sleeping && !leased &&
+    return !quiet && cfg.whispers && !focusOn && !privacy && !cfg.muted && !sleeping && !leased &&
       !s.talking && s.status=="idle" && !["work","quiet"].contains(s.journal.value.mode) &&
       bubble?.isVisible != true && uptime>lastLocalLine+max(300,Double(cfg.minutes*60))
   }
@@ -236,7 +236,7 @@ extension Host {
     let timing=quiet ? 2.8 : lively ? 0.64 : book.mode=="custom" ? max(0.4,min(3,book.pace)):1.0
     nextIdleAction=uptime+Double.random(in:5...10)*profile.rhythm*timing
     if book.mode=="work" || s.config.randomActions==false || s.talking || showingWork || bubble?.isVisible==true || overPet || sequenceID != nil {routine=[];return true}
-    if s.config.focus {
+    if focusOn {
       routine=[]
       if uptime>nextStudy,let key=filmNamed(profile.focus) {
         nextStudy=uptime+150

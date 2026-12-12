@@ -10,6 +10,9 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
   var previousBeat=0.0,nextDoze=0.0,nextStudy=0.0,lastContact=0.0,lastLocalLine = -86400.0,nextPetting=0.0
   var lifeTimer:Timer?,stroke=PetStroke(),routine=[String]()
   var journalWindow:NSWindow?
+  let desk=WorkDesk()
+  var deskWindow:NSWindow?,badgePanel:NSPanel?,deskPanel:NSPanel?
+  var deskTimer:Timer?
   let s = CompanionState(), sprite = Sprite(), speech = AVSpeechSynthesizer()
   var pendingNotices = [(text: String, thread: String, turn: String, mood: CardMood, picture: String, priority:Int, expires: Double)]()
   var cardPriority = 0, workDismissed = false
@@ -122,6 +125,9 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
     item.button?.toolTip = "Codex Pet Plus"
     UNUserNotificationCenter.current().delegate = self
     companionTimer()
+    if s.profile=="main" {desk.loadConsent()}
+    deskTimer=Timer.scheduledTimer(withTimeInterval:1,repeats:true){[weak self] _ in self?.deskPulse()}
+    deskTimer?.tolerance=0.14
     s.changed = { [weak self] in self?.apply() }
     apply()
     surfaceHidden = nativeMode || CommandLine.arguments.contains("--browser-only")
@@ -265,6 +271,7 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
     track()
   }
   func updateHit(_ point: CGPoint) {
+    if privacy {overlay.ignoresMouseEvents=true;windowPet.ignoresMouseEvents=true;return}
     if windowPet.isVisible && !windowImage.held {
       let rel = CGPoint(x:(point.x-windowPet.frame.minX)/max(1,windowPet.frame.width)*overlay.frame.width+overlay.frame.minX,
                         y:(point.y-windowPet.frame.minY)/max(1,windowPet.frame.height)*overlay.frame.height+overlay.frame.minY)
@@ -349,7 +356,9 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
       cfg["whisperReady"] = whisperModelReady
       cfg["hidden"] = s.config.placement == "off" || (!overlay.isVisible && !browserActive)
       if leased { cfg["whispers"]=false; cfg["dreams"]=false }
-      if sleeping {
+      cfg["_monitors"]=s.profile=="main" ? desk.remotes:[]
+      if privacy {cfg["hidden"]=true;cfg["muted"]=true}
+      if sleeping || focusOn || privacy {
         cfg["whispers"] = false
         cfg["focus"] = true
       }
@@ -363,6 +372,8 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
       let e = m.addItem(withTitle: title, action: action, keyEquivalent: "")
       e.target = self
     }
+    if desk.meeting {add(s.l("结束会议模式","End meeting mode"),#selector(endMeeting))}
+    add(s.l("工作中心…","Work center…"), #selector(openDesk))
     add((s.config.placement == "off" || surfaceHidden) ? "唤醒"+s.character.shortName : "收起"+s.character.shortName, #selector(toggle))
     add(s.config.chat && chatModelReady ? "和"+s.character.shortName+"说话" : "选择聊天方式…", #selector(showChat))
     add("聊天记录", #selector(showHistory))
@@ -497,6 +508,7 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
     }
   }
   @objc func toggle() {
+    if desk.meeting {endMeeting();return}
     if (s.config.placement ?? "desktop") == "off" || surfaceHidden {
       surfaceHidden = false
       s.config.placement = s.config.previousVisiblePlacement ?? "desktop"
@@ -819,6 +831,7 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
     } catch { s.health = "无法启动本地服务" }
   }
   func clearWorkSurface() {
+    desk.update([]);badgePanel?.orderOut(nil);deskPanel?.orderOut(nil)
     overrideUntil = 0
     s.tool = ""
     s.progress = ""
@@ -844,6 +857,12 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
     if let type=m["type"] as? String, ["gallery","history","partial","reply","whisper","dream","archive-entry","local-line","interrupted","failure","action-line"].contains(type),
        m["roleToken"] as? String != roleToken { return }
     switch m["type"] as? String {
+    case "board":
+      if let rows=m["rows"],let data=try? JSONSerialization.data(withJSONObject:rows),
+         let items=try? JSONDecoder().decode([WorkRow].self,from:data) {
+        desk.update(items.filter{$0.host.isEmpty || desk.remotes.contains($0.host)})
+        updateBadge()
+      }
     case "web-presence":
       let active=m["active"] as? Bool == true
       if active != browserActive {
@@ -914,7 +933,7 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
         s.modelFeedback = (m["error"] as? String).flatMap { $0.isEmpty ? nil : $0 } ?? "已读取 \(models.count) 个模型"
       }
     case "local-line":
-      if !text.isEmpty && !s.talking && !sleeping && !s.config.muted && !s.config.focus && s.status=="idle" && bubble?.isVisible != true {
+      if !text.isEmpty && !s.talking && !sleeping && !s.config.muted && !focusOn && s.status=="idle" && bubble?.isVisible != true {
         showSpoken(text,duration:6,mood:.calm,picture:m["picture"] as? String ?? "")
         speak(text,s.config.voiceWhisper)
       }
@@ -971,13 +990,17 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
       }
     case "notice":
       let state = m["state"] as? String ?? ""
+      let confirmed=m["verified"] as? Bool==true
       var message = titles[state] ?? state
+      if state=="success" {message=confirmed ? s.l("目标已完成","Goal completed"):s.l("回合结束","Turn ended")}
+      if m["question"] as? Bool==true {message=s.l("等待你回复","Your reply is needed")}
+      if privacy || desk.pending {return}
       if ["success", "error"].contains(state) && !thread.isEmpty {
         message += " · 会话 " + thread.suffix(6)
         if m["otherActive"] as? Bool == true { message += "（其他回合仍在进行）" }
       }
       if !sleeping && !leased && s.config.notifications && !s.config.muted {
-        if let caption=m["caption"] as? String, !caption.isEmpty { message += " · " + caption }
+        if (state != "success" || confirmed), m["question"] as? Bool != true, let caption=m["caption"] as? String, !caption.isEmpty { message += " · " + caption }
         if state=="success" || state=="error" { terminalUntil=uptime+10 }
         sayBubble(message, thread: thread, turn: m["turn"] as? String ?? "", mood:CardMood(status:state), priority:state=="waiting-for-approval" ? 3 : 4)
         notify(message, thread)
@@ -1017,7 +1040,7 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
     }
   }
   func speak(_ text: String, _ enabled: Bool, manual: Bool = false) {
-    if enabled && (manual || !s.config.muted) {
+    if !privacy && enabled && (manual || !s.config.muted) {
       let u = AVSpeechUtterance(string: text)
       u.voice =
         s.config.voiceName.flatMap { AVSpeechSynthesisVoice(identifier: $0) }
@@ -1027,6 +1050,7 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
     }
   }
   func sayBubble(_ text: String, thread: String, turn: String = "", mood: CardMood = .calm, picture: String = "", priority:Int=3) {
+    if privacy {return}
     if s.talking || (bubble?.isVisible == true && (card.mode == .compose || card.mode == .todos || card.mode == .usage)) {
       pendingNotices.removeAll { $0.text == text && $0.thread == thread }
       if pendingNotices.count >= 4 { pendingNotices.removeFirst() }
@@ -1049,6 +1073,7 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
     UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound]) { _, _ in }
   }
   func notify(_ text: String, _ id: String) {
+    if privacy {return}
     let c = UNMutableNotificationContent()
     c.title = s.character.name
     c.body = text

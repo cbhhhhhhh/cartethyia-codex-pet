@@ -230,6 +230,7 @@ extension Host {
     }
   }
   func surface(_ mode: PetCard, focus: Bool = false) {
+    if privacy {return}
     guard overlay.isVisible else { return }
     let same = bubble?.isVisible == true && card.mode == mode
     if card.mode == .usage && mode != .usage { send(["op":"usage-close"]) }
@@ -339,6 +340,7 @@ extension Host {
     _ text: String, title: String = "", target: String = "", duration: Double = 9,
     art: ChatPair? = nil, mood: CardMood = .calm, picture: String = "", priority:Int = 3
   ) {
+    if privacy {return}
     if !overlay.isVisible {
       if browserActive && stageReady && s.config.placement != "off" {
         send(["op":"display","bubble":text,"duration":duration,"mood":mood.rawValue,"picture":picture])
@@ -454,6 +456,7 @@ extension Host {
     add(sleeping ? "叫醒"+s.character.shortName : "睡觉", "sleep")
     add("角色库…","library")
     m.addItem(.separator())
+    add(s.l("工作中心…","Work center…"),"board")
     add("待办事项　D", "todos", nil, !sleeping)
     let work=NSMenu()
     work.autoenablesItems=false
@@ -526,6 +529,7 @@ extension Host {
         showSpoken("让我想想…", duration: 4)
         send(["op": "whisper"])
       }
+    case "board": openDesk()
     case "quota":
       closeCard()
       showSpoken(s.quota.isEmpty ? "正在读取账户额度…" : s.quota, title: "Codex 账户额度", duration: 18)

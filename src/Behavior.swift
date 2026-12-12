@@ -44,7 +44,7 @@ extension Host {
   }
 
   func showWorkCaption() {
-    guard overlay.isVisible, !leased, !sleeping, !s.talking, !s.config.muted, s.config.notifications,
+    guard !privacy, !focusOn, overlay.isVisible, !leased, !sleeping, !s.talking, !s.config.muted, s.config.notifications,
           uptime >= terminalUntil, !workDismissed, !workCaption.isEmpty, !["idle","success","error"].contains(presentedWork),
           bubble?.isVisible != true || showingWork else { return }
     showSpoken(workCaption,target:s.thread,duration:0,mood:CardMood(status:presentedWork),priority:0)
@@ -143,7 +143,7 @@ extension Host {
     if film.time.wanted != film.time.idle {sprite.pose("idle")}
     if naturalMovie(film,roll:roll) {return}
     guard s.config.randomActions ?? true, !s.talking, !overPet, !showingWork,
-          bubble?.isVisible != true, !s.config.focus, let plan=sprite.behavior else {return}
+          bubble?.isVisible != true, !focusOn, let plan=sprite.behavior else {return}
     switch roll {
     case ..<0.60: return
     case ..<0.85:
