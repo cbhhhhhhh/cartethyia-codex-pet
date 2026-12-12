@@ -101,6 +101,9 @@ def main(app, out, seconds):
             ):
                 status = "other"
             visibility = subprocess.check_output([check, gui[0]], text=True).strip()
+            # Some macOS sessions return no lock flag from CGSession. Do not log IORegistry contents.
+            if b'CGSSessionScreenIsLocked"=Yes' in subprocess.check_output(["/usr/sbin/ioreg","-n","Root","-d1"]):
+                visibility="locked"
             sample = dict(
                 s=round(elapsed, 3),
                 rssMiB=round((int(gui[2]) + int(broker[2])) / 1024, 2),

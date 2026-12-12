@@ -1,0 +1,22 @@
+{
+  "fresh install with no add-ons": true,
+  "no token sees no film": true,
+  "web video missing before opt-in": true,
+  "authenticated ranged web playback": true,
+  "web removal leaves standard intact": true,
+  "builtin standard cannot be removed": true,
+  "optional file before its dependency": true,
+  "other role in an official download": true,
+  "resume completed body and remove cache": true,
+  "same version is idempotent": true,
+  "same version with different content": true,
+  "wrong platform": true,
+  "rejected content cannot switch current": true,
+  "damage detected": true,
+  "restored from verified archive": true,
+  "portable illustration main": true,
+  "portable illustration other": true,
+  "removal preserves profiles": true,
+  "damaged older role retained": true,
+  "no premature cleanup": true
+}

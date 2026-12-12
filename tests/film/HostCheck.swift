@@ -2,7 +2,9 @@ import AppKit
 import ScreenCaptureKit
 
 // Only capture the two windows created by this fixture.
+private let stateOnly = ProcessInfo.processInfo.environment["PET_PLUS_NO_SCREENSHOTS"]=="1"
 private func capture(_ window:NSWindow,_ destination:URL) {
+  if stateOnly {return}
   var done=false,ok=false
   Task { @MainActor in
     defer {done=true}
@@ -132,6 +134,6 @@ func hostCheck(_ out:URL) throws {
   check("legacy role loads",h.sprite.load("classic-sample") && h.sprite.motionBook != nil && h.sprite.film==nil)
   check("movie reload",h.sprite.load(roleID) && h.sprite.film != nil)
   let data=try JSONSerialization.data(withJSONObject:results,options:[.prettyPrinted,.sortedKeys])
-  try data.write(to:out.appendingPathComponent("host.json"))
+  try data.write(to:out.appendingPathComponent(stateOnly ? "host-logic.json":"host.json"))
   print("native interactions",results.count)
 }

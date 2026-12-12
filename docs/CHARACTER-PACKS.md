@@ -1,5 +1,43 @@
 # Character packs · 角色包
 
+## Mac 0.4.3 · 独立轨道
+
+Mac 下载时只需应用，已包含卡提的标准动画。其余六位请在角色库逐个选择。下表是下载量，单位 MiB。每行都是独立的 GitHub Release，角色发版不会替换应用的最新版本入口。
+
+| 角色版本 | 标准 .petpack | 高清 .petpart | 网页 .petpart |
+| --- | ---: | ---: | ---: |
+| [卡提希娅 2.2.0](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/tag/pack-cartethyia-v2.2.0) | [74.7](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-cartethyia-v2.2.0/cartethyia-2.2.0-mac.petpack) | [426.5](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-cartethyia-v2.2.0/cartethyia-2.2.0-hd.petpart) | [159.2](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-cartethyia-v2.2.0/cartethyia-2.2.0-web.petpart) |
+| [莉莉 2.1.0](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/tag/pack-lily-v2.1.0) | [93.5](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-lily-v2.1.0/lily-2.1.0-mac.petpack) | [536.8](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-lily-v2.1.0/lily-2.1.0-hd.petpart) | [201.7](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-lily-v2.1.0/lily-2.1.0-web.petpart) |
+| [弗洛洛 2.1.0](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/tag/pack-phrolova-v2.1.0) | [99.6](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-phrolova-v2.1.0/phrolova-2.1.0-mac.petpack) | [606.6](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-phrolova-v2.1.0/phrolova-2.1.0-hd.petpart) | [195.6](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-phrolova-v2.1.0/phrolova-2.1.0-web.petpart) |
+| [菲比 2.1.0](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/tag/pack-phoebe-v2.1.0) | [95.4](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-phoebe-v2.1.0/phoebe-2.1.0-mac.petpack) | [534.6](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-phoebe-v2.1.0/phoebe-2.1.0-hd.petpart) | [185.9](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-phoebe-v2.1.0/phoebe-2.1.0-web.petpart) |
+| [达妮娅 2.1.0](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/tag/pack-denia-v2.1.0) | [104.5](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-denia-v2.1.0/denia-2.1.0-mac.petpack) | [621.4](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-denia-v2.1.0/denia-2.1.0-hd.petpart) | [201.9](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-denia-v2.1.0/denia-2.1.0-web.petpart) |
+| [守岸人 2.1.0](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/tag/pack-shorekeeper-v2.1.0) | [79.0](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-shorekeeper-v2.1.0/shorekeeper-2.1.0-mac.petpack) | [447.1](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-shorekeeper-v2.1.0/shorekeeper-2.1.0-hd.petpart) | [144.3](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-shorekeeper-v2.1.0/shorekeeper-2.1.0-web.petpart) |
+| [西格莉卡 2.1.0](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/tag/pack-sigrika-v2.1.0) | [108.0](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-sigrika-v2.1.0/sigrika-2.1.0-mac.petpack) | [627.7](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-sigrika-v2.1.0/sigrika-2.1.0-hd.petpart) | [209.5](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-sigrika-v2.1.0/sigrika-2.1.0-web.petpart) |
+
+**离线使用**　将对应行的标准包导入 Mac 0.4.3，卡提无需重复安装。附加资源必须与标准包的角色、版本、时间轴和内容摘要一致。导入 2K 原片后就能在角色库导出 MOV，桌面是否使用原片可单独切换。已安装的第三方图集继续使用原路径。旧版 .petpack 的内置经典目录保留在历史发行页。
+
+**文件与依赖**　每位角色的标准包提供 51 段 512 × 512 透明 MOV、96 × 96 逐帧点击蒙版、海报、插画和行为。HD 提供同源 2048 × 2048 透明 MOV，Web 提供 MP4。三者使用同一份 `pet-plus.json` 和 24 fps 时间轴。标准包的 `character.json` 包含 `distributionSchema: 1`、`distribution: mac-standard`、`timeline` 与附加轨道的文件哈希。附件的 `part.json` 记录角色、版本、轨道和时间轴。组件归档只包含数据和 `checksums.json`。角色 ID、版本和应用版本分别维护。
+
+**信任与兼容**　[Mac 目录](../characters/index-043.json) 与 [应用目录](../characters/macos.json) 使用独立的 Base64 签名文件。校验对象为 JSON 原始字节，包含结尾换行。客户端用 [随包公钥](../src/catalog-key.pem) 验证 RSA PKCS#1 v1.5 / SHA-256，再核对平台、最低版本、GitHub 下载路径、长度和完整文件摘要。目录签名不代表 Apple 公证。用户制作的本地包只做完整性及兼容性检查，来源需自行确认。
+
+**Mac 下的生成与验证**　在仓库根目录运行下面的命令。源文件选择 [0.4.2 目录](../characters/index-042.json) 对应的完整包。对七个 ID 分别执行第一行，再汇总并核对新旧清单。构建脚本可自动下载固定摘要的卡提标准包。私钥仅由发布维护者本机保管，常规开发和运行无需私钥。
+
+```bash
+python3 -B scripts/split_packs.py phrolova /path/to/phrolova-2.0.0.petpack
+python3 -B scripts/split_packs.py index
+python3 -B tests/verify-packs043.py dist/043-packs .build/frames-043.json
+scripts/build.sh
+scripts/package-macos.sh --built-app
+```
+
+维护者更新目录时，用 `scripts/sign_catalog.py` 签角色目录，用 `scripts/sign_catalog.py --app <DMG>` 生成应用目录和签名。不要用新密钥覆盖既有信任根。更新内容时先递增对应角色版本，旧公开文件的字节及摘要保持不变。
+
+**Windows 0.4.2** 继续使用 [0.4.2 目录](../characters/index-042.json) 和各角色原有便携轨道。导入新格式要等 Windows 客户端适配。Mac 的标准 MOV 不适合直接作为 Windows 的标准轨道。
+
+### English
+
+Mac 0.4.3 ships with Cartethyia. For another character, import the standard .petpack first, then matching HD and web .petpart files as needed. All three tracks use the same timeline. Component download sizes in MiB appear in the table above. The release catalog uses a separate RSA signature and SHA-256 checksums. Third-party archives require a trusted source. Windows 0.4.2 continues to use the earlier catalog. Older releases are documented below.
+
 ## 七位角色 · macOS 0.4.2
 
 Mac 随附卡提 2.1.0。莉莉、弗洛洛、菲比、达妮娅、守岸人和西格莉卡均为 2.0.0，可在角色库下载或导入。每个包包含新版及经典版。切换只改变播放素材，角色 ID 和用户数据保持不变。旧版单独安装的角色保留到用户主动更新。

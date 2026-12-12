@@ -2,6 +2,7 @@
 
 | 版本 | 平台 | 发行内容 |
 | --- | --- | --- |
+| [0.4.3](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/tag/v0.4.3) | macOS · Apple Silicon | 安装包降至 103.2 MiB，角色标准版、2K 和网页资源分开管理。支持续传、本地备份、恢复与诊断。[更新内容](docs/RELEASE-0.4.3.md) · [实测](docs/QA-0.4.3.md)。Windows 仍提供 0.4.2。 |
 | [0.4.2](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/tag/v0.4.2) | macOS · Apple Silicon、Windows x64 | 莉莉等六位伙伴重制整身动作，七位新增 16 向动态注视。卡提随应用安装，其余六位按需下载，均可离线切换经典版。[版本说明](docs/RELEASE-0.4.2.md) · [Mac 验收与实录](docs/QA-0.4.2.md) · [Windows 覆盖升级、实录与一小时验收](docs/QA-WINDOWS-0.4.2.md) |
 | [0.4.0](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/tag/v0.4.0) | macOS · Apple Silicon | 卡提 2.0.0 改用 H3 整段表演和 SeedVR2 超分，支持 2K 透明原片、持续工作与收势切换。七人菜单精简，经典动作可切回。[版本说明](docs/RELEASE-0.4.0.md) · [验收](docs/QA-0.4.0.md) |
 | [0.3.2](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/tag/v0.3.2) | macOS · Apple Silicon | 七位角色、698 段点播采用分层动画。卡提保留 7.05 秒运弓，支持空手起收、持物换手与连续点播。七位角色的整臂连续绘制，站姿双脚朝前。[发行说明](docs/RELEASE-0.3.2.md) · [Mac 验收](docs/QA-0.3.2.md) |

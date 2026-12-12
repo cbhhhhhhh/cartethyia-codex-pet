@@ -1,0 +1,67 @@
+{
+  "observed_seconds": 300.114,
+  "average_gui_and_broker_cpu_percent": 1.579,
+  "max_combined_rss_MiB": 126.28,
+  "intervals": [
+    {
+      "seconds": 30.197,
+      "cpu_seconds": 0.55,
+      "rss_MiB": 126.28,
+      "visible_pet_windows": 1
+    },
+    {
+      "seconds": 60.271,
+      "cpu_seconds": 0.85,
+      "rss_MiB": 126.27,
+      "visible_pet_windows": 1
+    },
+    {
+      "seconds": 90.387,
+      "cpu_seconds": 1.53,
+      "rss_MiB": 105.36,
+      "visible_pet_windows": 1
+    },
+    {
+      "seconds": 120.497,
+      "cpu_seconds": 2.41,
+      "rss_MiB": 81.97,
+      "visible_pet_windows": 1
+    },
+    {
+      "seconds": 150.6,
+      "cpu_seconds": 2.8,
+      "rss_MiB": 79.45,
+      "visible_pet_windows": 1
+    },
+    {
+      "seconds": 180.68,
+      "cpu_seconds": 3.28,
+      "rss_MiB": 79.11,
+      "visible_pet_windows": 1
+    },
+    {
+      "seconds": 210.779,
+      "cpu_seconds": 3.63,
+      "rss_MiB": 82.42,
+      "visible_pet_windows": 1
+    },
+    {
+      "seconds": 240.877,
+      "cpu_seconds": 4.05,
+      "rss_MiB": 66.64,
+      "visible_pet_windows": 1
+    },
+    {
+      "seconds": 270.946,
+      "cpu_seconds": 4.39,
+      "rss_MiB": 66.69,
+      "visible_pet_windows": 1
+    },
+    {
+      "seconds": 300.114,
+      "cpu_seconds": 4.74,
+      "rss_MiB": 65.58,
+      "visible_pet_windows": 1
+    }
+  ]
+}
