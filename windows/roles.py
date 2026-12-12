@@ -37,7 +37,8 @@ def available():
 
 
 def catalog():
-    return {e["id"]:e for e in read(ROOT/"characters/index-042.json",{}).get("characters",[])}
+    import win_catalog
+    return win_catalog.bundled()
 
 
 def defaults():
@@ -48,6 +49,9 @@ def load_profile(path):
     base = defaults()
     saved = read(path, {})
     cfg = migrate_words(dict(saved)) if saved else {}
+    snapshot=path.with_name("config.before-0.4.3.json")
+    if path.exists() and not snapshot.exists():
+        shutil.copy2(path,snapshot)
     if path.exists() and not cfg.get("characterSchema"):
         backup = path.with_name("config.before-0.3.0.json")
         if not backup.exists():
@@ -78,7 +82,8 @@ def load_profile(path):
         previous=values["pack"]
         select(values,"cartethyia")
         if previous in catalog():values["pendingPackRestore"]=previous
-    values.setdefault("fullResolution",False)
+    values.setdefault("fullResolutionByRole", {values["pack"]:bool(values.get("fullResolution"))})
+    values["fullResolution"]=values["fullResolutionByRole"].get(values["pack"],False)
     if saved and values != saved:
         write(path, values)
     return values
@@ -96,3 +101,4 @@ def select(cfg, role):
     fresh["persona"] = info(role)["persona"]
     cfg.update({k: deepcopy(saved.get(role, {}).get(k, fresh[k])) for k in ROLE_KEYS})
     cfg["pack"] = role
+    cfg["fullResolution"] = cfg.get("fullResolutionByRole",{}).get(role,False)

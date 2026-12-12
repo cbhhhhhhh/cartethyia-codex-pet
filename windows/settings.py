@@ -28,7 +28,7 @@ class Settings(QDialog):
         super().__init__()
         self.owner = owner
         self.setWindowTitle("Codex Pet Plus · 设置")
-        self.resize(594, 566)
+        self.resize(654, 622)
         self.setMinimumSize(522, 476)
         self.tabs = QTabWidget()
         self.tabs.setObjectName("settingsTabs")
@@ -157,8 +157,11 @@ class Settings(QDialog):
             self.form.addRow(title, combo)
             self.mapping_fields[key] = combo
         self.hd_toggle=self.check("fullResolution","桌面始终播放 2K 高清影片")
-        self.hd_note=self.note("高清轨道按需下载。旧映射缺少对应动作时使用状态默认动画，切回经典版保留原选择。")
+        self.hd_note=self.note("按角色保存画质。缺少高清轨道时使用标准画质，旧映射缺失时使用状态默认动画。")
         self.form=self.forms["高级"]
+        from service_panel import ServicePanel
+        self.services = ServicePanel(owner)
+        self.form.addRow(self.services)
         from PySide6.QtGui import QDesktopServices
         from PySide6.QtCore import QUrl
         self.form.addRow(self.button("打开 Codex",lambda:QDesktopServices.openUrl(QUrl("codex://"))))

@@ -87,6 +87,8 @@ class Companion(QObject):
         self.folder.mkdir(parents=True,exist_ok=True)
         self.cfgfile=self.folder/"config.json"
         self.existing_profile = self.cfgfile.exists()
+        from win_jobs import Jobs
+        self.jobs = Jobs(self)
         self.config = roles.load_profile(self.cfgfile)
         key = self.config["pack"]
         self.character = roles.info(key)
@@ -95,6 +97,10 @@ class Companion(QObject):
         self.library = self.wizard = None
         self.speech_cancel = threading.Event()
         self.pet=Pet(self.config)
+        if self.config.get('pendingPackRestore'):
+            self.jobs.message="暂用卡提，原有资料已保留。请在角色库检查所选角色的资源。"
+        elif any(str(v).startswith('clip:') and v[5:] not in self.pet.clips for v in self.config['mapping'].values()):
+            self.jobs.message="部分旧动作已使用默认映射，请在设置的「动作」中检查。"
         self.pet.setWindowTitle(self.character["nameEN"])
         self.copy=CompanionCopy(self)
         self.copy.setWindowTitle(self.character["nameEN"]+" · Codex")
@@ -113,6 +119,7 @@ class Companion(QObject):
             area=self.pet.bounds()
             self.pet.move(area.right()-self.pet.width()-36,area.bottom()-self.pet.height()-44)
             self.config.update(x=self.pet.x(), y=self.pet.y())
+            write(self.cfgfile,self.config)
         self.server=server
         self.sockets=set()
         self.server.newConnection.connect(self.connections)
@@ -457,7 +464,9 @@ class Companion(QObject):
         for item in reminders.pending(DATA if self.profile=="main" else self.folder):
             self.notify(item["text"],item["thread"],"voiceTodo")
         cfg=self.config
-        if allow_whisper(time.monotonic(),self.last_whisper,cfg["minutes"],datetime.datetime.now().hour,cfg["quietStart"],cfg["quietEnd"],
+        hold=os.getenv("PET_PLUS_MANUAL_CHAT_ONLY")
+        manual=hold and (hold=="1" or Path(hold).is_file())
+        if not manual and allow_whisper(time.monotonic(),self.last_whisper,cfg["minutes"],datetime.datetime.now().hour,cfg["quietStart"],cfg["quietEnd"],
                          cfg["whispers"],cfg["muted"],cfg["focus"] or not self.pet.isVisible() or self.card.mode not in ("","caption") or self.cancel is not None or (cfg.get("asleep") and not cfg["dreams"])):
             self.last_whisper=time.monotonic()
             self.chat("",None,True,mode="dream" if cfg.get("asleep") else "whisper")
@@ -834,7 +843,7 @@ class Companion(QObject):
                 import service
                 service.lifecycle()
                 write(DATA/"connection.json",{"ok":True})
-                write(DATA/"onboarding-v3.json",{"version":"0.4.2"})
+                write(DATA/"onboarding-v3.json",{"version":"0.4.3"})
                 self.registrationDone.emit(api)
             except Exception as exc:
                 write(DATA/"connection.json",{"ok":False,"message":str(exc)})
@@ -875,6 +884,8 @@ class Companion(QObject):
             if value in ("desktop","both"):
                 self.pet.move(self.config["x"],self.config["y"])
                 self.pet.constrain()
+        if key=="fullResolution":
+            self.config.setdefault("fullResolutionByRole",{})[self.config["pack"]]=value
         self.config[key]=value
         if key in ("placement","hideFullscreen"):
             if key=="placement" and value=="off":
@@ -1008,7 +1019,7 @@ def main():
     sys.excepthook=lambda typ,value,tb:logging.error("GUI exception",exc_info=(typ,value,tb))
     app=QApplication(sys.argv)
     app.setApplicationName("Codex Pet Plus")
-    app.setApplicationVersion("0.4.2")
+    app.setApplicationVersion("0.4.3")
     app.setQuitOnLastWindowClosed(False)
     app.setWindowIcon(QIcon(str(ROOT/"art/cartethyia.ico")))
     font=ROOT/"art/fonts/LXGWWenKai-Regular.ttf"
@@ -1026,7 +1037,15 @@ def main():
     if not server.listen(name(args.profile)):
         send(args.profile,{"command":"settings"})
         return
+    import win_store
+    try:
+        warnings = win_store.startup()
+    except Exception:
+        QMessageBox.critical(None,"Codex Pet Plus","内置角色或目录验证失败，请使用已校验的 Windows 安装器修复。")
+        return 1
     owner=Companion(args.profile,server)
+    if warnings:
+        QTimer.singleShot(1800, lambda:owner.offer("notice","请在角色库修复或重新导入 "+"、".join(warnings),2,10))
     owner.first_launch(args.background)
     try:
         return app.exec()

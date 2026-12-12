@@ -70,7 +70,7 @@ env = dict(os.environ)
 env.pop("QT_SCALE_FACTOR", None)
 measures = {}
 try:
-    for number in ((100,150) if args.settings else (100,150,200)):
+    for number in ((100,150) if args.settings else (100,125,150,200)):
         choose(number)
         out = args.output / f"{number}.json"
         subprocess.run([runtime, "-X", "utf8", "-B", child, "--child", str(number / 100), out, "--native"],

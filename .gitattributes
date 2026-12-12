@@ -1,0 +1,5 @@
+# Signed Windows catalogs are verified byte-for-byte, including the final LF.
+characters/windows-043.json -text
+characters/windows-043.json.sig -text
+characters/windows.json -text
+characters/windows.json.sig -text

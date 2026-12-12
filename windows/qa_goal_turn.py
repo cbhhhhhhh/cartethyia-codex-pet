@@ -20,7 +20,7 @@ from preference import Rpc
 from qa_loopback import tool_provider
 
 tool_names=["qa_check_card","qa_check_frame"]
-with account_home() as (home,empty), tempfile.TemporaryDirectory(prefix="cart-goal-ui-") as local, tool_provider(tool_names) as options:
+with account_home(offline=True) as (home,empty), tempfile.TemporaryDirectory(prefix="cart-goal-ui-") as local, tool_provider(tool_names) as options:
     os.environ["LOCALAPPDATA"]=local
     (home/"sessions").mkdir()
     from app import QApplication,Companion,QLocalServer

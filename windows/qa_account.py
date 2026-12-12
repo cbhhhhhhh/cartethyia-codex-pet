@@ -11,7 +11,7 @@ from pathlib import Path
 
 
 @contextlib.contextmanager
-def account_home(family=False):
+def account_home(family=False,offline=False):
     original = Path(os.environ.get("CODEX_HOME") or Path.home() / ".codex")
     with tempfile.TemporaryDirectory(prefix="Cartethyia-test-") as d:
         root = Path(d)
@@ -19,7 +19,7 @@ def account_home(family=False):
         work.mkdir()
         home = root / "codex"
         home.mkdir()
-        for name in ("auth.json", "models_cache.json"):
+        for name in (("models_cache.json",) if offline else ("auth.json", "models_cache.json")):
             if (original / name).exists():
                 shutil.copyfile(original / name, home / name)
         config = [

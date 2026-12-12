@@ -20,15 +20,19 @@ def size(paths):
 
 
 def recycle(paths, hwnd):
+    valid = set(assets())
+    if not paths or not set(paths).issubset(valid):
+        raise ValueError("旧模型目录已变化，请重新打开设置")
+    return recycle_verified(paths, hwnd)
+
+
+def recycle_verified(paths, hwnd=0):
     class Operation(ctypes.Structure):
         _fields_ = [("hwnd", wintypes.HWND), ("wFunc", wintypes.UINT), ("pFrom", wintypes.LPCWSTR),
                     ("pTo", wintypes.LPCWSTR), ("fFlags", ctypes.c_ushort), ("aborted", wintypes.BOOL),
                     ("mappings", wintypes.LPVOID), ("title", wintypes.LPCWSTR)]
-    valid = set(assets())
-    if not paths or not set(paths).issubset(valid):
-        raise ValueError("旧模型目录已变化，请重新打开设置")
     source = "\0".join(str(p.resolve()) for p in paths) + "\0\0"
-    req = Operation(hwnd, 3, source, None, 0x40 | 0x10, False, None, None)
+    req = Operation(hwnd, 3, source, None, 0x40 | 0x10 | 0x400 | 4, False, None, None)
     result = ctypes.windll.shell32.SHFileOperationW(ctypes.byref(req))
     if result or req.aborted:
-        raise OSError("未能将选中的旧模型移入回收站")
+        raise OSError("未能将所选资源移入回收站")

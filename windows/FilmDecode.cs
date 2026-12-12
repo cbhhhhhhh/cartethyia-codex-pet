@@ -38,13 +38,13 @@ internal static unsafe class FilmDecode {
         return (t*(256-y.f)+u*y.f+32768)>>16;
     }
     static void Convert(byte* p,int pitch,int height,int output,Axis[] ygrid,Axis[] uvgrid,byte[] dest){
-        byte* alpha=p+pitch*height,uv=p+pitch*height*2;
+        byte* alpha=p+pitch*height,uv=p+pitch*height*(sampleClip?1:2);
         fixed(byte* dst=dest){
             byte* q=dst;
             for(int row=0;row<output;row++){
                 Axis y=ygrid[row],cy=uvgrid[row];
                 for(int col=0;col<output;col++,q+=4){
-                    Axis x=ygrid[col]; int a=Clamp((298*(Bilinear(alpha,pitch,x,y,1)-16)+128)>>8,255);
+                    Axis x=ygrid[col]; int a=sampleClip?255:Clamp((298*(Bilinear(alpha,pitch,x,y,1)-16)+128)>>8,255);
                     if(a==0){*(uint*)q=0;continue;}
                     int lum=298*(Bilinear(p,pitch,x,y,1)-16),u=Bilinear(uv,pitch,uvgrid[col],cy,2)-128,v=Bilinear(uv+1,pitch,uvgrid[col],cy,2)-128;
                     // BT.709 studio range. RGB in the file is already premultiplied.
@@ -54,6 +54,7 @@ internal static unsafe class FilmDecode {
             }
         }
     }
+    static bool sampleClip;
     [MTAThread] static int Main(string[] args){
         IntPtr reader=IntPtr.Zero, media=IntPtr.Zero,current=IntPtr.Zero;bool started=false;
         try{
@@ -69,7 +70,8 @@ internal static unsafe class FilmDecode {
             const int stream=-4;Check(Call<SetType>(reader,7)(reader,stream,IntPtr.Zero,media));
             Check(Call<GetTypeFn>(reader,6)(reader,stream,out current));long dims;Check(Call<UInt64Getter>(current,8)(current,ref dimensions,out dims));
             int w=(int)(dims>>32),h=(int)(dims&0xffffffff),pitch;
-            if((w!=640&&w!=2048)||h!=2*w)throw new InvalidDataException("Unexpected stacked dimensions");
+            sampleClip=w==416&&h==416;
+            if(!sampleClip&&((w!=640&&w!=2048)||h!=2*w))throw new InvalidDataException("Unexpected stacked dimensions");
             if(Call<UInt32Getter>(current,7)(current,ref strideKey,out pitch)<0)pitch=w;
             if(pitch<w||pitch>w+4096)throw new InvalidDataException("Invalid NV12 stride");
             Axis[] g=Grid(w,size),c=Grid(w/2,size);byte[] frame=new byte[size*size*4];
@@ -82,7 +84,7 @@ internal static unsafe class FilmDecode {
                         if((flags&1)!=0)throw new InvalidDataException("Media reader error");
                         if(sample!=IntPtr.Zero){
                             if(first<0)first=pts;
-                            if(Math.Abs((pts-first)-frames*(10000000.0/24))>11000)throw new InvalidDataException("Track is not CFR 24 fps");
+                            if(Math.Abs((pts-first)-frames*(10000000.0/(sampleClip?43:24)))>11000)throw new InvalidDataException("Unexpected media timing");
                             Check(Call<BufferFn>(sample,41)(sample,out buffer));IntPtr data;int max,len;
                             Check(Call<LockFn>(buffer,3)(buffer,out data,out max,out len));
                             try{if(len<pitch*h*3/2)throw new InvalidDataException("Truncated NV12 buffer");

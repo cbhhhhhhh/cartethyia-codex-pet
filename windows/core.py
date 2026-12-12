@@ -81,9 +81,9 @@ class Work(QObject):
             finally:
                 with self.worker_guard:self.account_workers.pop(threading.current_thread(),None)
             if not self.stopping:self.officialResult.emit(key,result)
-        thread=threading.Thread(target=fetch,daemon=True)
-        with self.worker_guard:self.account_workers[thread]=None
-        thread.start()
+        worker=threading.Thread(target=fetch,daemon=True)
+        with self.worker_guard:self.account_workers[worker]=None
+        worker.start()
 
     def received(self, key, result):
         self.requests.discard(key)

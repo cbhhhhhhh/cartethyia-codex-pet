@@ -19,6 +19,7 @@ parser.add_argument("directory",type=Path)
 parser.add_argument("--seconds",type=int,default=3600)
 parser.add_argument("--installer",type=Path)
 parser.add_argument("--probes",action="store_true")
+parser.add_argument("--cli-probes",action="store_true",help="Read-only Codex CLI version every two minutes, no inference")
 parser.add_argument("--broker-pid",type=int,help="Require the same installed event broker throughout")
 parser.add_argument("--status-file",type=Path,help="Heartbeat belonging to the isolated installed profile under test")
 parser.add_argument("--probe-timeout", type=int, default=100,
@@ -52,12 +53,15 @@ profile=args.status_file or Path(os.environ["LOCALAPPDATA"])/"CartethyiaPet/prof
 def check(minute):
     at=time.monotonic()
     cmd=[sys.executable,"-X","utf8","-B",str(Path(__file__).with_name("qa_probe.py")),str(installed),str(args.probe_timeout)]
+    if args.cli_probes:
+        import shutil
+        cmd=[shutil.which("codex.exe") or shutil.which("codex.cmd") or "codex","--version"]
     attempts=[]
     for attempt in range(2):
         began=time.monotonic()
         try:
             job=subprocess.run(cmd,capture_output=True,timeout=args.probe_timeout+25,creationflags=subprocess.CREATE_NO_WINDOW)
-            ok=job.returncode==0
+            ok=job.returncode==0 and (not args.cli_probes or b"codex" in job.stdout.lower())
         except (OSError,subprocess.TimeoutExpired):
             ok=False
         attempts.append(dict(duration_s=round(time.monotonic()-began,2),ok=ok))
@@ -69,7 +73,16 @@ def stats(p):
     return cpu.user+cpu.system,p.memory_info().rss/1048576
 start=time.monotonic()
 stamp=datetime.datetime.now().astimezone().isoformat(timespec="seconds")
-due=[0,15,30,45,60] if args.probes else []
+due=list(range(0,61,2)) if args.cli_probes else [0,15,30,45,60] if args.probes else []
+def visible():
+    import win32gui,win32process
+    titles=[]
+    def check_window(h,_):
+        if win32gui.IsWindowVisible(h) and win32process.GetWindowThreadProcessId(h)[1]==args.pid:
+            title=win32gui.GetWindowText(h)
+            if title:titles.append(title)
+    win32gui.EnumWindows(check_window,None)
+    return len(titles),any(t in {"Cartethyia","Lily","Phrolova","Phoebe","Denia","The Shorekeeper","Sigrika"} or t.endswith(" · Codex") for t in titles)
 try:
     with (args.directory/"soak-samples.jsonl").open("w",encoding="utf8") as log:
         n=0
@@ -92,6 +105,7 @@ try:
             row=dict(elapsed=round(elapsed,3),pid=target.pid,cpu_seconds=cpu,rss_mib=round(rss,2),children=children,
                      desktop_locked=desktop_status()["locked"],
                      state=status.get("state","unknown"),heartbeat_age_s=round(time.time()-status.get("updated",time.time()),2))
+            row["visible_windows"],row["pet_window"]=visible()
             if broker:
                 if not broker.is_running() or broker.create_time()!=broker_born or broker.ppid()!=target.pid:
                     raise RuntimeError("original event broker exited")
@@ -108,7 +122,7 @@ try:
                 threads.append(t)
             if elapsed>=args.seconds: break
             n+=1
-            time.sleep(max(0,min(args.seconds,30*n)- (time.monotonic()-start)))
+            time.sleep(max(0,min(args.seconds,(10 if args.cli_probes else 30)*n)- (time.monotonic()-start)))
 except (OSError,psutil.Error,RuntimeError) as exc:
     issues.append(type(exc).__name__+": "+str(exc))
 end=datetime.datetime.now().astimezone().isoformat(timespec="seconds")
@@ -132,6 +146,8 @@ summary=dict(start=stamp,end=end,pid=target.pid,created=datetime.datetime.fromti
              process_tree_rss_sampled_peak_mib=max(r["rss_mib"]+sum(c["rss_mib"] for c in r["children"]) for r in samples),
              locked_samples=sum(r["desktop_locked"] for r in samples),
              probes=sorted(probes,key=lambda x:x["minute"]))
+summary.update(visible_pet_samples=sum(v["pet_window"] for v in samples),unlocked_visible_samples=sum(v["pet_window"] and not v["desktop_locked"] for v in samples),
+    probe_kind="local codex --version" if args.cli_probes else "account" if args.probes else "none")
 if broker:
     summary.update(broker_pid=broker.pid,broker_created=datetime.datetime.fromtimestamp(broker_born).astimezone().isoformat(),
         broker_cpu_percent_one_core=round(100*(samples[-1]["broker_cpu_seconds"]-samples[0]["broker_cpu_seconds"])/max(duration,.001),3),
@@ -139,5 +155,5 @@ if broker:
         broker_rss_peak_mib=max(row["broker_rss_mib"] for row in samples))
 (args.directory/"soak-summary.json").write_text(json.dumps(summary,indent=2,ensure_ascii=False),encoding="utf8")
 print(json.dumps(summary))
-if issues or duration<args.seconds or (args.probes and not (len(probes)==5 and all(p["ok"] for p in probes))):
+if issues or duration<args.seconds or (args.cli_probes and (len(probes)!=31 or not all(v["ok"] for v in probes))) or (args.probes and not (len(probes)==5 and all(p["ok"] for p in probes))):
     sys.exit(1)

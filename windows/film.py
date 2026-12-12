@@ -42,7 +42,7 @@ class Deck:
             if code is not None or (not written and time.monotonic()-self.born>12):
                 self.error.seek(0)
                 reason=self.error.read(360).decode("utf-8",errors="replace").strip()
-                raise ValueError("Windows 媒体组件未能解码轨道。可以切换标准画质或经典版。 "+(reason or f"reader={code}, frame={n}, bytes={written}/{end}"))
+                raise ValueError("Windows 媒体组件未能解码轨道。请检查标准画质资源或 Windows 媒体功能包。 "+(reason or f"reader={code}, frame={n}, bytes={written}/{end}"))
             return None
         off=n*self.length
         self.file.seek(off)

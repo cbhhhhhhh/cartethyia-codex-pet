@@ -61,7 +61,7 @@ class Fixture(BaseHTTPRequestHandler):
             pass
 
 
-with account_home() as (home, work), tempfile.TemporaryDirectory(prefix="Cartethyia-routes-") as temp, tool_provider(["wait_for_card_check"]) as options:
+with account_home(offline='codex' not in args.sources) as (home, work), tempfile.TemporaryDirectory(prefix="Cartethyia-routes-") as temp, tool_provider(["wait_for_card_check"]) as options:
     (home / "sessions").mkdir()
     local = Path(temp)
     model_root = local / "CartethyiaPet/runtime"

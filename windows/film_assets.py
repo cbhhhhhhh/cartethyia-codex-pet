@@ -11,11 +11,9 @@ from urllib.request import Request, urlopen
 import zipfile
 import characters
 
-INDEX = Path(__file__).resolve().parents[1] / "characters/windows-film-042.json"
-
-
 def entries():
-    return {e["id"]: e for e in characters.read(INDEX)["characters"]}
+    import win_catalog
+    return {k:dict(r["components"]["portable"],version=r["version"]) for k,r in win_catalog.catalog().items()}
 
 
 def mp4_info(source):
@@ -75,63 +73,36 @@ def hd_root(role, version):
 def hd_folder(base):
     meta = characters.read(base/characters.META)
     dest = hd_root(meta["id"],meta["version"])
-    return dest if (dest/"manifest.json").is_file() else None
+    if (dest/"manifest.json").is_file():
+        try:
+            doc=characters.read(dest/"manifest.json")
+            if doc.get("timeline")==meta.get("timeline") and doc["version"]==meta["version"]:
+                return dest
+        except (OSError,ValueError,KeyError):
+            pass
+    return None
 
 
-def install_hd(archive, base, progress=lambda done,total:None):
-    meta=characters.metadata(base)
-    role,ver=meta["id"],meta["version"]
-    spec=entries().get(role,{})
-    if spec.get("version")!=ver or archive.stat().st_size!=spec.get("bytes") or characters.digest(archive)!=spec["sha256"]:
-        raise ValueError("高清资源版本、大小或 SHA-256 不符")
-    clips={v["film"]["id"]:v for v in characters.read(base/"pet-plus.json")["clips"].values() if "film" in v}
-    sums=characters.read(base/characters.SUMS)
-    dest=hd_root(role,ver)
-    dest.parent.mkdir(parents=True,exist_ok=True)
-    with zipfile.ZipFile(archive) as z, tempfile.TemporaryDirectory(dir=dest.parent) as tmp:
-        stage=Path(tmp)/"pack"
-        stage.mkdir()
-        names=z.namelist()
-        allowed={"manifest.json",*("films/"+k+".mp4" for k in clips)}
-        if set(names)!=allowed or len(names)!=len(allowed) or len(clips)!=51 or z.getinfo("manifest.json").file_size>262144:
-            raise ValueError("高清文件目录不符")
-        raw=z.read("manifest.json")
-        manifest=json.loads(raw)
-        if manifest.get("id")!=role or manifest.get("version")!=ver or tuple(manifest.get(k) for k in ("schemaVersion","width","height","fps","matrix","range","layout"))!=(1,2048,4096,24,"bt709","limited","premultiplied-rgb-over-grayscale-alpha") or set(manifest["clips"])!=set(clips):
-            raise ValueError("高清清单与角色不符")
-        (stage/"films").mkdir()
-        for i,(key,clip) in enumerate(clips.items()):
-            entry=manifest["clips"][key]
-            name="films/"+key+".mp4"
-            if not re.fullmatch(r"[a-z0-9_-]{1,48}",key) or entry["file"]!=name or entry["masterSHA256"]!=sums[clip["film"]["master"]] or entry["frames"]!=clip["frames"] or z.getinfo(name).file_size>128*1024**2:
-                raise ValueError("高清轨道与母片不符 "+key)
-            out=stage/name
-            with z.open(name) as inp,out.open("xb") as target:
-                shutil.copyfileobj(inp,target,1024**2)
-            if characters.digest(out)!=entry["sha256"] or mp4_info(out)!=(2048,4096,clip["frames"]):
-                raise ValueError("高清轨道校验失败 "+key)
-            progress(i+1,len(clips))
-        (stage/"manifest.json").write_bytes(raw)
-        if dest.exists():
-            existing = characters.read(dest/"manifest.json")
-            if existing!=manifest or any(not (dest/v["file"]).is_file() or characters.digest(dest/v["file"])!=v["sha256"] for v in manifest["clips"].values()):
-                raise ValueError("本机同版本高清缓存不同，请移走损坏的缓存后重试")
-        else:
-            stage.rename(dest)
-    return dest
-
-
-def download_hd(base,progress):
-    meta=characters.metadata(base)
-    entry=entries()[meta["id"]]
-    if entry["version"]!=meta["version"]: raise ValueError("请先更新角色")
-    canonical=f"https://github.com/{characters.REPO}/releases/download/pack-{meta['id']}-v{meta['version']}/{meta['id']}-{meta['version']}-portable-2k.zip"
-    if entry["url"]!=canonical: raise ValueError("高清来源无效")
-    with tempfile.TemporaryDirectory() as tmp:
-        file=Path(tmp)/"portable.zip"
-        with urlopen(Request(canonical,headers={"User-Agent":"CodexPetPlus/0.4.2"}),timeout=60) as response,file.open("xb") as out:
-            while chunk:=response.read(1024**2):
-                if out.tell()+len(chunk)>entry["bytes"]: raise ValueError("高清文件超出清单大小")
-                out.write(chunk)
-                progress(out.tell(),entry["bytes"])
-        return install_hd(file,base,progress)
+def validate_hd(stage, base, rec, legacy=False):
+    import packparts as pp
+    from packparts import require
+    clips={v["film"]["id"]:v for v in characters.read(base/"pet-plus.json")["clips"].values()}
+    sums=characters.metadata(base)["components"]["hd"]
+    manifest=characters.read(stage/"manifest.json")
+    version=rec["sourceVersion"] if legacy else rec["version"]
+    spec=rec["portableSource"] if legacy else rec["components"]["portable"]
+    require(pp.stamp(manifest)==spec["manifest"] and manifest["id"]==rec["id"] and manifest["version"]==version)
+    require(legacy or manifest.get("timeline")==rec["timeline"])
+    require(tuple(manifest.get(k) for k in ("schemaVersion","width","height","fps","matrix","range","layout"))==
+            (1,2048,4096,24,"bt709","limited","premultiplied-rgb-over-grayscale-alpha"))
+    require(set(manifest["clips"])==set(clips) and len(clips)==51)
+    names={"manifest.json"}
+    for key,clip in clips.items():
+        entry=manifest["clips"][key]
+        name=characters.safe_name("films/"+key+".mp4")
+        names.add(name)
+        require(entry["file"]==name and entry["masterSHA256"]==sums[clip["film"]["master"]] and entry["frames"]==clip["frames"])
+        out=stage/name
+        require(characters.digest(out)==entry["sha256"] and mp4_info(out)==(2048,4096,clip["frames"]),"高清轨道校验失败 "+key)
+    require(names=={p.relative_to(stage).as_posix() for p in stage.rglob("*") if p.is_file()})
+    return manifest
