@@ -34,6 +34,11 @@ func wait(_ message: String, seconds: Double = 18, _ predicate: () -> Bool) {
     }
     spin(0.05)
   }
+  let film = host.sprite.film
+  let diagnostics = "qa: role=\(host.currentPack) clips=\(host.sprite.clipLibrary?.clips.count ?? 0) "
+    + "player=\(film != nil) frame=\(film?.hasFrame == true) window=\(host.overlay.isVisible) "
+    + "private=\(host.privacy) locked=\(host.displayLocked) asleep=\(host.displayAsleep)\n"
+  FileHandle.standardError.write(Data(diagnostics.utf8))
   check(false, message)
 }
 // Capture only our test window. NSView snapshots omit the player layer
@@ -41,6 +46,7 @@ func wait(_ message: String, seconds: Double = 18, _ predicate: () -> Bool) {
 func capture(_ window: NSWindow?, _ name: String) {
   guard let w = window else { fatalError("Missing test window " + name) }
   let file = evidence.appendingPathComponent(name)
+  if FileManager.default.fileExists(atPath: file.path) { try! FileManager.default.removeItem(at: file) }
   var finished = false
   Task { @MainActor in
     defer { finished = true }
@@ -69,7 +75,20 @@ wait("local event broker running") { host.process?.isRunning == true }
 wait("local inventory available") { !host.manager.busy && host.manager.inventory.roles.count == 7 }
 check(host.s.packList == ["cartethyia"], "only Cartethyia ships")
 check(CharacterInfo.catalog.count >= 6, "offline catalog")
-wait("visible standard idle") { host.sprite.film?.hasFrame == true }
+// Test both application states in a disposable instance. This only supplies
+// the test Host with a local state transition. It sends no system events.
+precondition(env["PET_PLUS_TEST_DISPOSABLE"] == "1")
+precondition(Bundle.main.bundleIdentifier == "local.cartethyia.qa070")
+host.displayLocked = true
+host.screenStateChanged()
+wait("test session locked hides the pet") {
+  host.privacy && !host.overlay.isVisible && host.sprite.film?.hasFrame == false
+}
+host.displayLocked = false
+host.displayAsleep = false
+host.inactiveSession = false
+host.screenStateChanged()
+wait("test session resumes standard idle") { host.overlay.isVisible && host.sprite.film?.hasFrame == true }
 check(!hdAvailable(petDirectory("cartethyia")), "no HD by default")
 
 func proof(_ window: NSWindow?, _ name: String) {

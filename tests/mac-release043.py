@@ -150,11 +150,17 @@ def test(folder, previous, current, lily, report, upgrade_lily=None):
             and (slot / "use-classic").exists() != v7,
         )
     if v7:
-        with sqlite3.connect(base / "reminders.sqlite3") as db:
-            db.execute(
-                "INSERT INTO reminder VALUES(?,?,NULL,'',0,0)", (str(uuid.uuid4()), "fixture todo")
-            )
-        (profile / "characters/lily/memory.json").write_text("[]")
+        # The old app creates this table lazily. Use the old, shipped writer.
+        call(
+            res / "pet-python", "-B", "-c",
+            "import sys, pathlib; sys.path.insert(0, sys.argv[1]); import reminders; "
+            "reminders.add(pathlib.Path(sys.argv[2]), {'text':'fixture todo'})",
+            res, base,
+        )
+        # Short context references the actual persistent history IDs.
+        short_memory = json.loads(f.read_bytes())
+        check("old memory is nonempty", len(short_memory) == 1 and bool(short_memory[0]["id"]))
+        (profile / "characters/lily/memory.json").write_text(json.dumps(short_memory))
     original = json.loads(f.read_bytes())
     call("cp", "-cR", base / "characters", folder / "packs")
     out.rename(old)
@@ -177,7 +183,7 @@ def test(folder, previous, current, lily, report, upgrade_lily=None):
                 )
                 check(
                     label + " short memory retained",
-                    json.loads((profile / "characters/lily/memory.json").read_bytes()) == [],
+                    json.loads((profile / "characters/lily/memory.json").read_bytes()) == short_memory,
                 )
                 check(
                     label + " update offered",

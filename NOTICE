@@ -1,6 +1,12 @@
 卡提希娅 Codex 桌宠的原创软件代码采用根目录 LICENSE 中的 MIT 许可证。下文列出角色美术、衍生动画和第三方组件各自的权利与许可。Windows 发行包的组件许可另见 windows/THIRD-PARTY.txt。
 The MIT License in LICENSE covers the original software in Cartethyia Codex Pet. Separate artwork rights, attributions and third-party licenses are described below and in windows/THIRD-PARTY.txt.
 
+Mac 0.7.0 · Cartethyia 2.3.0 · Lily, Phrolova, Phoebe, Denia, The Shorekeeper and Sigrika 2.2.0
+
+七位角色各新增八段互动影片。以本项目已有的 Q 版角色图为参考，使用 MiniMax-H3 制作整身动画、SeedVR2 超分辨率处理，再制作透明通道、接点及各画质轨道。角色和衍生内容沿用下文的美术权利说明。仅分发成品素材，不附模型权重。应用标识独立于角色形象。
+
+Each of the seven characters gains eight interaction clips. MiniMax-H3 animates the existing chibi reference artwork. SeedVR2 upscales the clips before alpha processing, editing and encoding. Character artwork and derivative clips remain subject to the artwork notices below. No model weights are included. The application has a separate brand icon.
+
 Mac 0.4.2 · Cartethyia 2.1.0 · Lily, Phrolova, Phoebe, Denia, The Shorekeeper and Sigrika 2.0.0
 
 六位角色的整身动画和七位角色的动态注视以本项目已有的 Q 版形象为参考，沿用 MiniMax H3 和 SeedVR2 制作流程。卡提保留 2.0.0 的整身表演。每个角色包内的经典版、配图、演示、制作参考、视频和独立透明轨道沿用各自的美术权利说明。项目为非官方同人作品，未随包分发游戏资源或生成模型权重。

@@ -134,7 +134,7 @@ class Downloads(Isolated):
 
     @unittest.skipUnless(sys.platform == "darwin", "Mac release catalogs")
     def test_signed_catalog_and_tampering(self):
-        for name in ("index-043.json", "macos.json"):
+        for name in ("index-043.json","index-070.json", "macos.json"):
             p = ROOT / "characters" / name
             signed = Path(str(p) + ".sig").read_bytes().strip()
             book = d.verified(p.read_bytes(), signed)
@@ -171,7 +171,7 @@ class Downloads(Isolated):
         with patch.object(d, "signed", return_value=(changed, {})):
             with self.assertRaisesRegex(ValueError, "同版本"):
                 d.catalog(True)
-        self.assertFalse((self.base / "updates/roles.json").exists())
+        self.assertFalse((self.base / "updates/roles-070.json").exists())
 
     def test_reject_dangerous_or_duplicate_zip(self):
         for i, n in enumerate(

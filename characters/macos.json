@@ -2,12 +2,12 @@
   "schemaVersion": 2,
   "platform": "macos-arm64",
   "minimumPlayer": "0.4.3",
-  "version": "0.4.3",
-  "notes": "按需安装高清与网页资源。支持断点续传、本地备份、连接诊断和角色存储管理。",
+  "version": "0.7.0",
+  "notes": "新增七位伙伴共 56 段互动、陪伴日记、多任务工作中心、专注计时和本机用量统计。其他已安装的角色请在角色库手动更新。",
   "asset": {
-    "file": "Codex-Pet-Plus-0.4.3-macOS-arm64.dmg",
-    "bytes": 108190453,
-    "sha256": "ed8af83bcb7ed3f3753001baedb03d44cbd24e0dd287fdda8b1c9bbae5eefe2f",
-    "url": "https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.4.3/Codex-Pet-Plus-0.4.3-macOS-arm64.dmg"
+    "file": "Codex-Pet-Plus-0.7.0-macOS-arm64.dmg",
+    "bytes": 114259967,
+    "sha256": "46a3d70a3e997bc8d2d2f185d1aafbc6498bf8a8f57b05a02353f326a10278a7",
+    "url": "https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/v0.7.0/Codex-Pet-Plus-0.7.0-macOS-arm64.dmg"
   }
 }

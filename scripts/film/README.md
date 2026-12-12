@@ -4,6 +4,14 @@
 
 For the app, install the Mac DMG. For an independent character update, use the character library. The optional production archive contains the selected generation graphs, reference frames and green-screen footage. No model weights or server credentials are included.
 
+## Mac 0.7.0 · 七位角色的新增互动
+
+在签名的 0.4.3 版本上增补，旧组件逐一核验。每位分别制作 caress、poke、doze、awaken、peek、blush、balance、keepsake 的完整演出。MiniMax-H3 从已有角色形象生成整身动作。SeedVR2 超分，随后制作透明、遮罩及网页轨道。显存较小时可减小 VAE 的时空分块，保持目标尺寸和时间线。片段之间不做肢体拆分或淡化叠图。
+
+- 每段原始动作与超分成果进入 render.sh。以角色名和动作名组成文件前缀，例如 `lily_caress`。同一前缀的成品包含透明 2K .mov、标准 -small.mov、点击 .mask 和网页 .mp4。
+- `check_interactions.py` 比较待机接点、重复帧、边缘和帧间变化，配合逐段抽帧复核。同一角色所有片段的遮罩和接点再由 `tests/verify-packs043.py` 与播放器测试覆盖。
+- `python3 -B scripts/film/interactions.py --source OLD_PARTS --ready READY all` 要求本地备齐 21 个原版组件和 56 段新增互动的全部轨道。输出到 `dist/070-packs` 并写新版目录，不能代替离线签名。公开分发的是成品和校验文件，模型、工作目录及签名私钥不随应用发布。
+
 ## 先看一段完整动作
 
 角色库可预览每个动作，并可打开和保存带透明通道的 2048 × 2048 原片。QuickTime 和部分播放器可能将透明区域显示为黑色。检查细发丝、手指和琴弓时，可用下面的工具生成深浅两种背景的演示片。

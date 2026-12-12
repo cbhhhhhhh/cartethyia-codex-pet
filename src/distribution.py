@@ -17,14 +17,14 @@ import characters as c
 from packparts import require
 
 HERE = Path(__file__).resolve().parent
-PLAYER = "0.4.3"
+PLAYER = "0.7.0"
 PLATFORM = "macos-arm64"
 BASE = f"https://github.com/{c.REPO}/releases/download/"
 REMOTE = f"https://raw.githubusercontent.com/{c.REPO}/main/characters/"
 PIN = (
-    HERE / "index-043.json"
-    if (HERE / "index-043.json").exists()
-    else HERE.parent / "characters/index-043.json"
+    HERE / "index-070.json"
+    if (HERE / "index-070.json").exists()
+    else HERE.parent / "characters/index-070.json"
 )
 
 
@@ -66,9 +66,9 @@ def signed(name):
 
 
 def catalog(refresh=False):
-    cache = c.support() / "updates/roles.json"
+    cache = c.support() / "updates/roles-070.json"
     if refresh:
-        doc, pair = signed("index-043.json")
+        doc, pair = signed("index-070.json")
         prev = catalog()
         incoming = {c.role_id(item["id"]): item for item in doc["characters"]}
         require(set(prev) <= set(incoming) and len(incoming) == len(doc["characters"]))

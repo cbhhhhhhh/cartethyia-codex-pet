@@ -11,7 +11,7 @@ swiftc -target arm64-apple-macos27.2 -O scripts/pet-place.swift -o "$app/MacOS/p
 clang -target arm64-apple-macos27.2 -Os -fobjc-arc -Wno-incompatible-pointer-types -framework Foundation src/hook.m -o "$app/MacOS/pet-hook"
 swiftc -parse-as-library -target arm64-apple-macos27.2 -O -swift-version 5 scripts/preview-check.swift -o "$app/MacOS/pet-preview-check"
 codesign --force --sign - "$app/MacOS/pet-preview-check"
-cp src/catalog-key.pem characters/index-043.json characters/index-043.json.sig "$app/Resources/"
+cp src/catalog-key.pem characters/index-{043,070}.json{,.sig} "$app/Resources/"
 python3 -B scripts/stage_film.py "$app/Resources/pets/cartethyia"
 mkdir "$app/Resources/character-catalog"
 cp characters/catalog/*.webp "$app/Resources/character-catalog/"
@@ -19,7 +19,7 @@ for f in docs/qa/0.4.2/*/handoff.mp4; do
   role=$(basename "$(dirname "$f")")
   if [[ $role != cartethyia ]];then cp "$f" "$app/Resources/character-catalog/$role.mp4";fi
 done
-cp characters/catalog/roles-043.json "$app/Resources/character-catalog/roles.json"
+cp characters/catalog/roles-070.json "$app/Resources/character-catalog/roles.json"
 cp art/PetPlus.icns "$app/Resources/"
 cp LICENSE NOTICE "$app/Resources/"
 source scripts/python-runtime.sh

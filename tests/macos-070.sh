@@ -6,7 +6,7 @@ export PET_PLUS_QA="${PET_PLUS_QA:-$PWD/.build/070/native}"
 mkdir -p "$PET_PLUS_QA"
 scratch=$(mktemp -d /tmp/cp43.XXXXXXXX)
 trap 'rm -rf "$scratch"' EXIT
-export PET_PLUS_HOME="$scratch/data" CODEX_HOME="$scratch/codex"
+export PET_PLUS_HOME="$scratch/data" CODEX_HOME="$scratch/codex" PET_PLUS_TEST_DISPOSABLE=1
 mkdir -p "$PET_PLUS_HOME/profiles/main" "$CODEX_HOME"
 harness="$scratch/Test.app/Contents"
 mkdir -p "$harness"/{MacOS,Resources}
