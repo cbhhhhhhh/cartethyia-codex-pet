@@ -368,10 +368,6 @@ final class LibraryManager: ObservableObject {
 extension Host {
   func showService(_ section: ServiceSection) {
     manager.section = section
-    if serviceWindow == nil {
-      serviceWindow = window("Codex Pet Plus · 管理", ServicePanel(state: s, manager: manager))
-    }
-    manager.refresh()
-    present(serviceWindow)
+    manager.refresh(); mainPage(.service)
   }
 }

@@ -21,4 +21,5 @@ codesign --force --sign - "$scratch/Test.app"
 export PET_PLUS_PACKS="$PWD/dist/070-packs"
 echo '{}' > "$PET_PLUS_HOME/onboarding-v3.json"
 echo '{"pack":"cartethyia","placement":"desktop","characterSchema":1,"randomActions":false}' >"$PET_PLUS_HOME/profiles/main/config.json"
+python3 -B tests/metric-fixtures.py
 "$harness/MacOS/Companion" --background

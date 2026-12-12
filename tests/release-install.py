@@ -58,7 +58,7 @@ with tempfile.TemporaryDirectory(dir="/tmp", prefix="cpp-") as tmp:
     assert (base / "backup/config.before").read_bytes() == pristine
     assert not (cfg.parent / "pets/cartethyia").exists()
     assert str(app / "Resources/mcp.py") in (base / "marketplace/plugins/pet-plus/.mcp.json").read_text()
-    assert (app / "Resources/Cartethyia.icns").stat().st_size > 1024
+    assert (app / "Resources/PetPlus.icns").stat().st_size > 1024
     subprocess.run(["codesign", "--verify", "--deep", "--strict", app.parent], check=True)
     assert subprocess.check_output(["lipo", "-archs", app / "MacOS/Companion"]).strip() == b"arm64"
     assert subprocess.check_output(["/usr/libexec/PlistBuddy", "-c", "Print LSMinimumSystemVersion",

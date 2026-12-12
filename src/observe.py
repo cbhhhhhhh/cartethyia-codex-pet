@@ -196,7 +196,7 @@ class Tail:
                         sub = source["subagent"]
                         if isinstance(sub, dict):
                             parent = (sub.get("thread_spawn") or {}).get("parent_thread_id", "")
-                    if meta.get("thread_source") == "subagent":
+                    if source=="subagent" or meta.get("thread_source") == "subagent" or meta.get("parent_thread_id"):
                         role = "child"
                     if meta.get("thread_source") == "cartethyia_companion":
                         role = "pet"

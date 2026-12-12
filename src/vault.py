@@ -23,7 +23,7 @@ SETTINGS = set(
     """size chat whispers notifications sound muted focus localTime snap voiceWhisper
 voiceNotice voiceTodo volume minutes quietStart quietEnd roaming asleep voiceChat gravity rebound
 friction throwForce lockScreen replyArt artLimit automaticQuota dreams hideFullscreen budgetUsd
-offlineLines placement trackCost shortcut pack pendingPackRestore fullResolution fullResolutionByRole""".split()
+offlineLines receiptOn interfaceLanguage placement trackCost shortcut pack pendingPackRestore fullResolution fullResolutionByRole""".split()
 )
 ROLE = set(
     "persona rounds mapping blockedWords chatImages whisperImages chatActions chatImageLimit randomActions avoidWeather avoidPlaces".split()
@@ -79,6 +79,8 @@ def safe_settings(cfg, roles):
                 require(type(v) == int)
         elif k in ("pack", "pendingPackRestore"):
             c.local_role(v)
+        elif k=="interfaceLanguage":
+            require(v in ("zh","en"))
         elif k == "placement":
             require(v in ("desktop", "codex", "hidden", "browser", "both", "off", "none"))
         elif k == "shortcut":

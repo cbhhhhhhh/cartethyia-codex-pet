@@ -57,7 +57,8 @@ func hostCheck(_ out:URL) throws {
   check("compact menu",["工作信息","点播动作","配图","角色库…","设置…"].allSatisfy(labels.contains)
         && ["开始漫游","打开 Codex","收起","重载配置","浏览器舞台与本地接口","工作详情"].allSatisfy{!labels.contains($0)})
   check("work submenu",menu.item(withTitle:"工作信息")?.submenu?.items.count==3)
-  let items=menu.item(withTitle:"点播动作")!.submenu!.items.filter{($0.representedObject as? String)?.hasPrefix("clip:")==true}
+  let requests=menu.item(withTitle:"点播动作")!.submenu!.items
+  let items=requests.flatMap{$0.submenu?.items ?? [$0]}.filter{($0.representedObject as? String)?.hasPrefix("clip:")==true}
   check("show posters",items.count==library.clips.values.filter{$0.system != true}.count && items.allSatisfy{$0.image != nil})
   check("retired mapping fallback",h.sprite.effectiveMapping("clip:已下架",state:"working")==standardMap["working"])
   for i in 0..<16 {

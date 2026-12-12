@@ -198,7 +198,7 @@ extension Host {
       return CGSize(width:normal.width*k,height:normal.height*k)
     } ?? normal
     let desktop = mode != "off" && mode != "codex" && !(s.config.hideFullscreen == true && fullscreen)
-    let visible = !desk.meeting && !surfaceHidden && mode != "off" && (desktop || mode == "codex" && area != nil)
+    let visible = !privacy && !surfaceHidden && mode != "off" && (desktop || mode == "codex" && area != nil)
     let size = mode == "codex" ? attachedSize : normal
     if overlay.frame.size != size { overlay.setContentSize(size) }
     func attachedPosition(_ rect: CGRect, _ size: CGSize) -> CGPoint {

@@ -17,11 +17,12 @@ let pid = Int(CommandLine.arguments[1])!
 let user = CGSessionCopyCurrentDictionary() as? [String:Any] ?? [:]
 let locked = user["CGSSessionScreenIsLocked"] as? Bool ?? false
 let rows = CGWindowListCopyWindowInfo([.optionOnScreenOnly,.excludeDesktopElements],kCGNullWindowID) as? [[String:Any]] ?? []
+let lit=CGDisplayIsAsleep(CGMainDisplayID()) == 0
 let on = rows.contains{ row in
   guard (row[kCGWindowOwnerPID as String] as? Int) == pid,let bounds = row[kCGWindowBounds as String] as? NSDictionary,let b=CGRect(dictionaryRepresentation:bounds) else {return false}
   return b.width>=88 && b.height>=88 && b.width<460 && b.height<500
 }
-print(locked ? "locked":(on ? "visible":"hidden"))
+print(locked ? "locked":(!lit ? "asleep":(on ? "visible":"hidden")))
 """
 
 
@@ -61,10 +62,10 @@ def stamp():
     return datetime.datetime.now(tz).isoformat(timespec="seconds")
 
 
-def main(app, out, seconds):
+def main(app, out, seconds, version, support):
     info = plistlib.loads((app / "Contents/Info.plist").read_bytes())
-    assert info["CFBundleShortVersionString"] == "0.4.3"
-    file = Path.home() / "Library/Application Support/CodexPetPlus/profiles/main/status.json"
+    assert info["CFBundleShortVersionString"] == version
+    file = support / "profiles/main/status.json"
     binary = str(app / "Contents/MacOS/Companion")
     with tempfile.TemporaryDirectory() as tmp:
         swift = Path(tmp) / "check.swift"
@@ -75,7 +76,7 @@ def main(app, out, seconds):
         ids = None
         out.parent.mkdir(exist_ok=True, parents=True)
         start = time.monotonic()
-        data = dict(started=stamp(), durationTarget=seconds, version="0.4.3", samples=samples)
+        data = dict(started=stamp(), durationTarget=seconds, version=version, samples=samples)
         while True:
             result = processes(binary, ids[1] if ids else None)
             if not result and time.monotonic() - start < 10:
@@ -126,7 +127,18 @@ def main(app, out, seconds):
                 break
             time.sleep(max(0.05, min(seconds, 10 * len(samples)) - (time.monotonic() - start)))
         rss = [s["rssMiB"] for s in samples]
+        pairs=list(zip(samples,samples[1:]))
+        intervals={k:round(sum(b['s']-a['s'] for a,b in pairs if a['window']==k and b['window']==k),2)
+                   for k in ['visible','hidden','locked','asleep']}
+        idle=[(a,b) for a,b in pairs if a['window']==b['window']=='visible'
+                 and a['state']==b['state']=='idle' and a['s']>=20 and b['s']-a['s']<=15]
+        idleSeconds=sum(b["s"]-a["s"] for a,b in idle)
         result = dict(
+            secondsByView=intervals,
+            visibleIdleSeconds=round(idleSeconds,2),
+            visibleIdleCPU=round(100*sum(b["cpuSeconds"]-a["cpuSeconds"] for a,b in idle)/idleSeconds,3) if idleSeconds else None,
+            visibleIdleMedianMiB=statistics.median(b["rssMiB"] for _,b in idle) if idle else None,
+            visibleIdleMaxMiB=max((b["rssMiB"] for _,b in idle),default=None),
             observedSeconds=sample["s"],
             uninterrupted=True,
             measurements=len(samples),
@@ -151,5 +163,7 @@ if __name__ == "__main__":
     ap.add_argument("app", type=Path)
     ap.add_argument("output", type=Path)
     ap.add_argument("--seconds", type=int, default=3600)
+    ap.add_argument("--version", default="0.4.3")
+    ap.add_argument("--support",type=Path,default=Path.home()/"Library/Application Support/CodexPetPlus")
     args = ap.parse_args()
-    main(args.app, args.output, args.seconds)
+    main(args.app.absolute(), args.output, args.seconds,args.version,args.support)

@@ -176,6 +176,8 @@ def api_chat(cfg, model, messages, cancel, publish, image=None):
             raise ValueError(f"API 服务返回 HTTP {status}，请检查地址、模型和凭据")
         stream_socket = getattr(getattr(response.fp, "raw", None), "_sock", None)
         result, count, previous = "", None, ""
+        metric={"status":response.status}
+        stream_at=time.monotonic()
         for line in response:
             if cancel.is_set():
                 return None
@@ -186,10 +188,15 @@ def api_chat(cfg, model, messages, cancel, publish, image=None):
                 break
             event = json.loads(data)
             if event.get("usage"):
-                count = event["usage"].get("total_tokens")
+                parts=event["usage"]
+                count = parts.get("total_tokens")
+                metric.update(input_tokens=parts.get("prompt_tokens"),output_tokens=parts.get("completion_tokens"),
+                              cached_input_tokens=(parts.get("prompt_tokens_details") or {}).get("cached_tokens"),
+                              reasoning_output_tokens=(parts.get("completion_tokens_details") or {}).get("reasoning_tokens"))
             choices = event.get("choices") or []
             if choices:
                 result += choices[0].get("delta", {}).get("content") or ""
+                if result and not metric.get("first"):metric["first"]=int(1000*(time.monotonic()-stream_at))
                 if len(result) > 64000:
                     raise ValueError("回复过长")
                 visible = partial_text(result)
@@ -198,7 +205,7 @@ def api_chat(cfg, model, messages, cancel, publish, image=None):
                     previous = visible
         if cancel.is_set():
             return None
-        return dict(reply(result), usageTokens=count)
+        return dict(reply(result), usageTokens=count, _counts=metric)
     finally:
         finished.set()
         conn.close()
@@ -256,6 +263,7 @@ def codex_chat(base, model, messages, cancel, publish, image=None):
         turn_id = turn["turn"]["id"]
         deadline = time.monotonic() + 100
         raw, count, visible = "", None, ""
+        metric={}
         latest_error = {}
         while True:
             if cancel.is_set() or time.monotonic() > deadline:
@@ -278,7 +286,10 @@ def codex_chat(base, model, messages, cancel, publish, image=None):
             if method == "error":
                 latest_error = p.get("error") or {}
             elif method == "thread/tokenUsage/updated":
-                count = (p.get("tokenUsage", {}).get("total") or {}).get("totalTokens")
+                parts=p.get("tokenUsage", {}).get("total") or {}
+                count = parts.get("totalTokens")
+                metric.update(input_tokens=parts.get("inputTokens"),cached_input_tokens=parts.get("cachedInputTokens"),
+                              output_tokens=parts.get("outputTokens"),reasoning_output_tokens=parts.get("reasoningOutputTokens"))
             elif method == "item/agentMessage/delta":
                 raw += p.get("delta", "")
                 partial = partial_text(raw)
@@ -290,4 +301,4 @@ def codex_chat(base, model, messages, cancel, publish, image=None):
             elif method == "turn/completed" and p.get("turn", {}).get("id") == turn_id:
                 if p["turn"].get("status") not in ("completed", "complete"):
                     raise RuntimeError(codex_error(p["turn"].get("error") or latest_error))
-                return dict(reply(raw), usageTokens=count)
+                return dict(reply(raw), usageTokens=count, _counts=metric)

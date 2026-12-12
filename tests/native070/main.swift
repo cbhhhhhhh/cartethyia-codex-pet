@@ -72,85 +72,169 @@ check(CharacterInfo.catalog.count >= 6, "offline catalog")
 wait("visible standard idle") { host.sprite.film?.hasFrame == true }
 check(!hdAvailable(petDirectory("cartethyia")), "no HD by default")
 
-func proof(_ window:NSWindow?,_ name:String) {
-  if env["PET_PLUS_NO_SCREENSHOTS"]==nil {spin(0.45);capture(window,name+".png")}
+func proof(_ window: NSWindow?, _ name: String) {
+  if env["PET_PLUS_NO_SCREENSHOTS"] == nil {
+    spin(0.45)
+    capture(window, name + ".png")
+  }
 }
-let journal=host.s.journal
-let demo=ChatPair(id:UUID().uuidString,user:"我喜欢听小提琴",assistant:"我会记得的。")
+let journal = host.s.journal
+let demo = ChatPair(id: UUID().uuidString, user: "我喜欢听小提琴", assistant: "我会记得的。")
 journal.suggest(demo)
-check(journal.value.memories.isEmpty,"no automatic extraction by default")
-journal.update{$0.suggest=true}
+check(journal.value.memories.isEmpty, "no automatic extraction by default")
+journal.update { $0.suggest = true }
 journal.suggest(demo)
-check(journal.value.memories.first?.pending==true,"local suggestion")
-check((journal.prompt(host.s.config)["_notes"] as? [[String:Any]])?.isEmpty == true,"pending note excluded")
-var note=journal.value.memories[0]
-note.pending=false
-journal.update{$0.put(note)}
-check((journal.prompt(host.s.config)["_notes"] as? [[String:Any]])?.count == 1,"confirmed note")
-journal.update{$0.put(Keepsake(text:"本周完成手记",kind:"temporary",source:"",expires:1))}
-check(journal.value.memories.count==1,"old note expires")
-check(Album.candidate("我喜欢我的密码 sk-test")==nil,"sensitive candidate ignored")
-let before=journal.value.together
-journal.update{$0.tick(seconds:10000,visible:true,focus:true,birthday:"")}
-check(journal.value.together==before,"no sleep credit")
-journal.update{$0.tick(seconds:12,visible:true,focus:true,birthday:"")}
-check(journal.value.focused==12,"visible focus")
-let other=Journal()
-other.select("lily",folder:host.s.folder)
-check(other.value.memories.isEmpty,"no memory sharing")
-other.select("cartethyia",folder:host.s.folder)
-check(other.value.memories.first?.text==demo.user,"reload after restart")
+check(journal.value.memories.first?.pending == true, "local suggestion")
+check(
+  (journal.prompt(host.s.config)["_notes"] as? [[String: Any]])?.isEmpty == true,
+  "pending note excluded")
+var note = journal.value.memories[0]
+note.pending = false
+journal.update { $0.put(note) }
+check((journal.prompt(host.s.config)["_notes"] as? [[String: Any]])?.count == 1, "confirmed note")
+journal.update { $0.put(Keepsake(text: "本周完成手记", kind: "temporary", source: "", expires: 1)) }
+check(journal.value.memories.count == 1, "old note expires")
+check(Album.candidate("我喜欢我的密码 sk-test") == nil, "sensitive candidate ignored")
+let before = journal.value.together
+journal.update { $0.tick(seconds: 10000, visible: true, focus: true, birthday: "") }
+check(journal.value.together == before, "no sleep credit")
+journal.update { $0.tick(seconds: 12, visible: true, focus: true, birthday: "") }
+check(journal.value.focused == 12, "visible focus")
+let other = Journal()
+other.select("lily", folder: host.s.folder)
+check(other.value.memories.isEmpty, "no memory sharing")
+other.select("cartethyia", folder: host.s.folder)
+check(other.value.memories.first?.text == demo.user, "reload after restart")
+host.home()
+proof(host.mainWindow, "home")
+check(!host.nav.takes.isEmpty, "on-demand films indexed")
+host.mainPage(.shows)
+proof(host.mainWindow, "shows")
+host.mainPage(.art)
+proof(host.mainWindow, "art")
+host.openLibrary()
+proof(host.mainWindow, "library")
+host.settings()
+proof(host.mainWindow, "settings")
+host.openStatistics()
+wait("independent 7-day stats") { host.stats.report?.summary.requests == 91 }
+proof(host.mainWindow, "usage")
+let task = host.stats.report?.rows.first?.task ?? ""
+check(!task.isEmpty, "jump to task stats")
+host.openStatistics(task)
+wait("only one turn") { host.stats.report?.summary.requests == 3 }
+proof(host.mainWindow, "task")
+let usage = host.stats.report!.summary
+let ids = task.split(separator: "/").map(String.init)
+let finished: [String: Any] = [
+  "type": "notice", "state": "success", "thread": ids[0], "turn": ids[1],
+  "receipt": [
+    "task": task, "tokens": usage.tokens, "fresh": usage.uncached, "hit": usage.hit,
+    "output": usage.output, "cost": usage.usd, "partial": false,
+  ],
+]
+host.desk.away(true, at: 0)
+host.handle(finished)
+check(
+  host.card.ticket == nil && host.receipts[task]?.tokens == usage.tokens,
+  "away keeps stats without toast")
+host.desk.away(false, at: Date().timeIntervalSince1970)
+host.handle(finished)
+check(host.card.ticket?.task == task, "correct task receipt")
+proof(host.bubble, "receipt")
+host.closeCard()
+host.s.config.interfaceLanguage = "en"
+host.home()
+proof(host.mainWindow, "english")
+host.s.config.interfaceLanguage = "zh"
+host.s.pairs = [
+  ChatPair(id: "01", user: "我们今天整理一下手记吧。", assistant: "好呀，我把书签放在上次写到的那页了。"), demo,
+  ChatPair(id: "03", user: "以后可以拉一段给我听吗？", assistant: "当然啦。下一次，换你来选曲子，好不好？"),
+]
+host.mainPage(.history)
+proof(host.mainWindow, "history")
+host.s.pairs = []
 host.openJournal()
-proof(host.journalWindow,"memories")
+proof(host.journalWindow, "memories")
 host.journalWindow?.close()
-journal.update{$0.forget(note.id)}
-check(journal.value.memories.isEmpty && journal.value.forgotten.contains(demo.id),"forgotten source suppressed")
-var gesture=PetStroke()
-let frame=CGRect(x:0,y:0,width:160,height:160)
-check(!gesture.track(CGPoint(x:40,y:110),in:frame,now:1),"hover ignored")
-check(!gesture.track(CGPoint(x:100,y:110),in:frame,now:1.1),"no single swipe")
-_=gesture.track(CGPoint(x:40,y:110),in:frame,now:1.2)
-check(gesture.track(CGPoint(x:90,y:110),in:frame,now:1.3),"two head strokes")
-check(CompanionTraits.all.count==7,"seven offline profiles")
-check(Set(CompanionTraits.all.values.map{$0.hue}).count==7,"distinct colors")
-func job(_ n:Int,_ name:String,_ state:String,_ tool:String="",_ progress:String="")->WorkRow{
-  let id=UUID(uuidString:String(format:"01990200-2000-7000-8000-0000000020%02d",n))!.uuidString.lowercased()
-  let turn=UUID().uuidString.lowercased()
-  return WorkRow(id:"/"+id+"/"+turn,host:"",thread:id,turn:turn,state:state,tool:tool,progress:progress,task:name,children:n==2 ? 2:0,started:Date().timeIntervalSince1970-Double(n*41),at:Date().timeIntervalSince1970,unread:n != 2)
+journal.update { $0.forget(note.id) }
+check(
+  journal.value.memories.isEmpty && journal.value.forgotten.contains(demo.id),
+  "forgotten source suppressed")
+var gesture = PetStroke()
+let frame = CGRect(x: 0, y: 0, width: 160, height: 160)
+check(!gesture.track(CGPoint(x: 40, y: 110), in: frame, now: 1), "hover ignored")
+check(!gesture.track(CGPoint(x: 100, y: 110), in: frame, now: 1.1), "no single swipe")
+_ = gesture.track(CGPoint(x: 40, y: 110), in: frame, now: 1.2)
+check(gesture.track(CGPoint(x: 90, y: 110), in: frame, now: 1.3), "two head strokes")
+check(CompanionTraits.all.count == 7, "seven offline profiles")
+check(Set(CompanionTraits.all.values.map { $0.hue }).count == 7, "distinct colors")
+func job(_ n: Int, _ name: String, _ state: String, _ tool: String = "", _ progress: String = "")
+  -> WorkRow
+{
+  let id = UUID(uuidString: String(format: "01990200-2000-7000-8000-0000000020%02d", n))!.uuidString
+    .lowercased()
+  let turn = UUID().uuidString.lowercased()
+  return WorkRow(
+    id: "/" + id + "/" + turn, host: "", thread: id, turn: turn, state: state, tool: tool,
+    progress: progress, task: name, children: n == 2 ? 2 : 0,
+    started: Date().timeIntervalSince1970 - Double(n * 41), at: Date().timeIntervalSince1970,
+    unread: n != 2)
 }
-let fixtures=[job(1,"确认首页的配色方案","question"),job(2,"整理七位角色的互动动画","working","Swift","3 / 7"),job(3,"更新使用说明","ended")]
-var desk=host.desk
-check(desk.remotes.isEmpty && !WorkDesk.validHost("-T") && !WorkDesk.validHost("a b") && WorkDesk.validHost("lab-01"),"remote consent defaults")
-desk.away(true,at:0)
+let fixtures = [
+  job(1, "确认首页的配色方案", "question"), job(2, "整理七位角色的互动动画", "working", "Swift", "3 / 7"),
+  job(3, "更新使用说明", "ended"),
+]
+var desk = host.desk
+check(
+  desk.remotes.isEmpty && !WorkDesk.validHost("-T") && !WorkDesk.validHost("a b")
+    && WorkDesk.validHost("lab-01"), "remote consent defaults")
+desk.away(true, at: 0)
 desk.update(fixtures)
-desk.away(false,at:Date().timeIntervalSince1970)
-check(desk.attention.count==1 && desk.brief.count==2,"away brief and reply count")
+desk.away(false, at: Date().timeIntervalSince1970)
+check(desk.attention.count == 1 && desk.brief.count == 2, "away brief and reply count")
 host.updateBadge()
-check(host.badgePanel?.isVisible==true,"badge displayed")
+check(host.badgePanel?.isVisible == true, "badge displayed")
 host.toggleDesk()
-proof(host.deskPanel,"mini")
+proof(host.deskPanel, "mini")
 host.openDesk()
-proof(host.deskWindow,"work")
-host.startFocus(25,task:"")
-desk.page=1
-check(host.focusOn && !host.s.config.focus,"temporary focus")
-proof(host.deskWindow,"focus")
+proof(host.deskWindow, "work")
+host.startFocus(25, task: "")
+desk.page = 1
+check(host.focusOn && !host.s.config.focus, "temporary focus")
+proof(host.deskWindow, "focus")
 host.adjustFocus()
-check(!host.focusOn && desk.focus.active,"pause timer")
+check(!host.focusOn && desk.focus.active, "pause timer")
 host.adjustFocus()
 host.beginMeeting(0)
-check(!host.overlay.isVisible && host.badgePanel?.isVisible != true && desk.meeting,"meeting hides surfaces")
-host.sayBubble("隐藏",thread:"")
-check(host.bubble?.isVisible != true,"no meeting alerts")
+check(
+  !host.overlay.isVisible && host.badgePanel?.isVisible != true && desk.meeting,
+  "meeting hides surfaces")
+host.sayBubble("隐藏", thread: "")
+check(host.bubble?.isVisible != true, "no meeting alerts")
 host.toggle()
-check(host.overlay.isVisible && host.focusOn && !desk.meeting,"restore previous placement and focus")
-host.adjustFocus(cancel:true)
-var timer=FocusPeriod(remaining:2,duration:2,last:10)
-check(!timer.advance(11,available:false) && timer.remaining==2,"no progress while asleep")
-check(!timer.advance(12,available:true) && timer.advance(13,available:true) && !timer.advance(14,available:true),"timer ends once")
+check(
+  host.overlay.isVisible && host.focusOn && !desk.meeting, "restore previous placement and focus")
+host.adjustFocus(cancel: true)
+host.displayAsleep = true
+host.screenStateChanged()
+check(!host.overlay.isVisible && host.privacy, "sleep pauses the visible player")
+host.displayLocked = true
+host.displayAsleep = false
+host.screenStateChanged()
+check(!host.overlay.isVisible, "locked wake stays private")
+host.displayLocked = false
+host.screenStateChanged()
+check(host.overlay.isVisible && !host.privacy, "restored on unlock")
+var timer = FocusPeriod(remaining: 2, duration: 2, last: 10)
+check(!timer.advance(11, available: false) && timer.remaining == 2, "no progress while asleep")
+check(
+  !timer.advance(12, available: true) && timer.advance(13, available: true)
+    && !timer.advance(14, available: true), "timer ends once")
 desk.update([])
-desk.page=0
-try JSONSerialization.data(withJSONObject:results,options:[.prettyPrinted,.sortedKeys]).write(to:evidence.appendingPathComponent("native.json"))
-print("PASS",results.count)
+desk.page = 0
+try JSONSerialization.data(withJSONObject: results, options: [.prettyPrinted, .sortedKeys]).write(
+  to: evidence.appendingPathComponent("native.json"))
+print("PASS", results.count)
 host.process?.terminate()
 exit(0)

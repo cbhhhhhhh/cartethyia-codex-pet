@@ -86,7 +86,18 @@ def answer(base, folder, cfg, history, user, whisper, mode, image, forced, last_
     def infer(instruction):
         if audit:
             audit("start", source, None)
-        result = request(instruction)
+        import time as timer
+        started=timer.monotonic()
+        result=None
+        try:
+            result=request(instruction)
+        finally:
+            if audit and sys.platform=="darwin":
+                try:
+                    from metrics import pet_call
+                    pet_call(source,model,result,int(1000*(timer.monotonic()-started)))
+                except (OSError,TypeError,AttributeError,ValueError):pass
+        if result:result.pop("_counts",None)
         if audit and result:
             audit("result", source, result.get("usageTokens"))
         return result

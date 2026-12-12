@@ -25,6 +25,8 @@ from usage import Ledger
 from observe import quota_view
 from state import VALID_ID
 from workdesk import Board, Connections, completed_goal
+from metrics import receipt
+import random
 
 os.umask(0o077)
 base = Path(
@@ -164,9 +166,20 @@ def run():
         old_turn = active_turns.get(tid)
         new_turn = kind == "start" and old_turn != turn and (tid, turn) not in reducer.closed
         ledger.observe(e)
+        if kind=="usage" and e["role"]=="root" and (tid,turn) in desk.last:
+            emit("receipt",receipt=receipt(ledger,tid,turn))
         if usage_view is not None and (kind in ("usage","end","abort","error") or new_turn):
             usage_display()
         if e["role"] == "child":
+            if kind=="usage":
+                child=ledger.turns.get(tid+"/"+turn)
+                if child:
+                    for t,u in desk.last:
+                        owner=ledger.turns.get(t+"/"+u)
+                        if owner and owner["role"]=="root" and ledger.belongs(child,owner):
+                            ticket=receipt(ledger,t,u)
+                            if ticket:emit("receipt",receipt=ticket)
+                            break
             desk.child(e, now)
             reducer.turns.pop((tid, turn), None)
             return
@@ -212,12 +225,13 @@ def run():
         desk.observe(e,reducer,now)
         if reducer.notice:
             what, thread = reducer.notice
-            emit("notice", state=what, question=bool(e.get("isQuestion")), verified=False, thread=thread, turn=reducer.notice_turn, caption=work_caption(what,"",cfg), otherActive=any(t.thread != thread and not t.terminal for t in reducer.turns.values()))
+            emit("notice", state=what, receipt=receipt(ledger,thread,reducer.notice_turn) if what in ("success","error") else None, question=bool(e.get("isQuestion")), verified=False, thread=thread, turn=reducer.notice_turn, caption=work_caption(what,"",cfg), otherActive=any(t.thread != thread and not t.terminal for t in reducer.turns.values()))
             stage_view["notice"] = dict(state=what, thread=thread, turn=reducer.notice_turn, time=time.time())
             reducer.notice = None
     prev = None
     caption_key, caption = None, ""
     last = time.monotonic()
+    first_local = True
     next_poll = 0
     cfg = {}
     jobs = queue.Queue()
@@ -342,11 +356,19 @@ def run():
                         op = m.get("op")
                         if op=="board-read" and isinstance(m.get("ids"),list):
                             desk.acknowledge(m["ids"][:128])
-                        if op == "local-line" and m.get("roleToken")==role_token and not cfg.get("muted") and not cfg.get("hidden"):
+                        if op == "local-line" and m.get("roleToken")==role_token and (m.get("manual") or not cfg.get("muted")) and not cfg.get("hidden"):
                             rules=Rules(cfg)
                             line=bond.line(cfg,m.get("event"),m.get("index",0),rules)
-                            if line and now-last>=max(5,cfg.get("minutes",45))*60:
-                                emit("local-line",text=line)
+                            manual=bool(m.get("manual"))
+                            if line and (manual or not cfg.get("focus") and ((first_local and m.get("event") in ("greeting","touch","birthday","anniversary")) or now-last>=max(5,cfg.get("minutes",45))*60)):
+                                first_local=False
+                                pictures=eligible_pictures(gallery(role_folder,cfg.get("pack","cartethyia")),rules)
+                                pool=[p["id"] for p in pictures if p["id"]!=recent_picture]
+                                chosen=m.get("picture","")
+                                if chosen not in [p["id"] for p in pictures]:
+                                    chosen=random.choice(pool) if pool and cfg.get("whisperImages") and random.random()<0.32 else ""
+                                if chosen:recent_picture=chosen
+                                emit("local-line",text=line,manual=manual,picture=chosen)
                                 last=now
                         if op == "budget-check" and primary and not cfg.get("muted"):
                             from datetime import date
@@ -670,7 +692,7 @@ def run():
             if reducer.notice:
                 what, thread = reducer.notice
                 stage_view["notice"] = dict(state=what, thread=thread, time=time.time())
-                emit("notice",state=what,thread=thread,turn=reducer.notice_turn,verified=desk.last.get((thread,reducer.notice_turn),{}).get("state")=="success",caption=work_caption(what,"",cfg),otherActive=any(t.thread!=thread and not t.terminal for t in reducer.turns.values()))
+                emit("notice",state=what,thread=thread,turn=reducer.notice_turn,receipt=receipt(ledger,thread,reducer.notice_turn) if what in ("success","error") else None,verified=desk.last.get((thread,reducer.notice_turn),{}).get("state")=="success",caption=work_caption(what,"",cfg),otherActive=any(t.thread!=thread and not t.terminal for t in reducer.turns.values()))
                 reducer.notice = None
             if kind_job == "whisper" and (
                 cfg.get("hidden")

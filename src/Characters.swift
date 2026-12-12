@@ -4,6 +4,7 @@ import SwiftUI
 struct CharacterInfo: Decodable, Identifiable {
   let id, name, nameEN, shortName, version, description, persona, cover: String
   var bytes: Int64? = nil
+  var clips:Int? = nil
   static let catalogDirectory = Bundle.main.bundleURL.appendingPathComponent(
     "Contents/Resources/character-catalog")
   static let catalog: [Self] = {
@@ -178,11 +179,7 @@ extension Host {
     showingWork = false
   }
   @objc func openLibrary() {
-    if libraryWindow == nil {
-      libraryWindow = window(
-        "角色库", CharacterLibrary(state: s, host: self, controls: libraryControls))
-    }
-    present(libraryWindow)
+    mainPage(.library)
   }
   func runResource(
     _ name: String, _ args: [String], progress: ((String) -> Void)? = nil,
@@ -282,28 +279,28 @@ private struct LibraryBody: View {
     return HStack(spacing: 0) {
       VStack(alignment: .leading, spacing: 11) {
         HStack {
-          Text("角色库").font(.title2.bold())
+          Text(state.ui("角色库")).font(.title2.bold())
           Spacer()
           Button {
             manager.checkRoles()
           } label: {
             Image(systemName: "arrow.clockwise")
-          }.buttonStyle(.borderless).help("检查已安装角色的更新").accessibilityLabel("检查角色更新")
+          }.buttonStyle(.borderless).help(state.ui("检查已安装角色的更新")).accessibilityLabel(state.ui("检查角色更新"))
         }
         ScrollView {
           VStack(alignment: .leading, spacing: 5) {
-            Text("已安装 · \(local.count)").font(.caption).foregroundStyle(.secondary)
+            Text(state.l("已安装 · ","Installed · ")+String(local.count)).font(.caption).foregroundStyle(.secondary)
             ForEach(local, id: \.self) { id in card(CharacterInfo.read(id), petDirectory(id), true)
             }
             if !remote.isEmpty {
-              Text("可下载 · \(remote.count)").font(.caption).foregroundStyle(.secondary).padding(
+              Text(state.l("可下载 · ","Available · ")+String(remote.count)).font(.caption).foregroundStyle(.secondary).padding(
                 .top, 9)
               ForEach(remote) { m in card(m, CharacterInfo.catalogDirectory, false) }
             }
           }
         }
-        Button("导入本地角色包…") { manager.importPack() }.disabled(manager.busy || manager.current != nil)
-        Button("存储与更新…") { host.showService(.storage) }
+        Button(state.ui("导入本地角色包…")) { manager.importPack() }.disabled(manager.busy || manager.current != nil)
+        Button(state.ui("存储与更新…")) { host.showService(.storage) }
       }.frame(width: 174).padding(16).background(.thinMaterial)
       Divider()
       VStack(alignment: .leading, spacing: 10) {
@@ -311,9 +308,9 @@ private struct LibraryBody: View {
           Text(info.name).font(.title.bold())
           Text(info.nameEN).foregroundStyle(.secondary)
           Spacer()
-          Text(info.version.isEmpty ? "本地角色" : "v" + info.version).monospacedDigit().font(.callout)
+          Text(info.version.isEmpty ? state.ui("本地角色") : "v" + info.version).monospacedDigit().font(.callout)
         }
-        Text(info.description).font(.callout).lineLimit(3).fixedSize(
+        Text(state.descriptionOf(info)).font(.callout).lineLimit(3).fixedSize(
           horizontal: false, vertical: true)
         if installed { preview(root, info) } else { discovery(root, info) }
         Spacer(minLength: 0)
@@ -334,27 +331,27 @@ private struct LibraryBody: View {
           Image(nsImage: image).resizable().scaledToFit().frame(width: 39, height: 46)
         }
         VStack(alignment: .leading, spacing: 4) {
-          Text(info.name).fontWeight(chosen == info.id ? .semibold : .regular)
+          Text(state.useEnglish ? info.nameEN:info.name).fontWeight(chosen == info.id ? .semibold : .regular)
           let rec = manager.record(info.id)
           let part = rec?.parts["standard"]
           Text(
             installed
               ? (rec?.upgrade == true
-                ? "有新版本" : (info.version.isEmpty ? "自定义" : "v" + info.version))
-              : ((part?.partial ?? 0) > 0 ? "已暂停" : readableSize(part?.bytes ?? info.bytes ?? 0))
+                ? state.ui("有新版本") : (info.version.isEmpty ? state.ui("自定义") : "v" + info.version))
+              : ((part?.partial ?? 0) > 0 ? state.ui("已暂停") : readableSize(part?.bytes ?? info.bytes ?? 0))
           )
           .font(.caption).foregroundStyle(.secondary)
         }
         Spacer()
         if state.config.pack == info.id {
-          Image(systemName: "checkmark.circle.fill").foregroundStyle(Color.accentColor)
-            .accessibilityLabel("使用中")
+          Image(systemName: "checkmark.circle.fill").foregroundStyle(state.accent)
+            .accessibilityLabel(state.ui("使用中"))
         } else if !installed {
           Image(systemName: "arrow.down.circle").foregroundStyle(.secondary).accessibilityLabel(
-            "可下载")
+            state.ui("可下载"))
         }
       }.padding(7).contentShape(Rectangle()).background(
-        chosen == info.id ? Color.accentColor.opacity(0.14) : Color.clear,
+        chosen == info.id ? state.accent.opacity(0.14) : Color.clear,
         in: RoundedRectangle(cornerRadius: 10))
     }.buttonStyle(.plain)
   }
@@ -362,7 +359,7 @@ private struct LibraryBody: View {
     ZStack {
       RoundedRectangle(cornerRadius: 16).fill(
         LinearGradient(
-          colors: [Color.indigo.opacity(0.09), Color.teal.opacity(0.065)], startPoint: .topLeading,
+          colors: [state.accent.opacity(0.13), state.paper.opacity(0.24)], startPoint: .topLeading,
           endPoint: .bottomTrailing))
       content()
     }.frame(height: 210)
@@ -381,41 +378,41 @@ private struct LibraryBody: View {
         width: 202, height: 200)
     }
     HStack {
-      Picker("动作预览", selection: Binding(get: { title }, set: { controls.action = $0 })) {
+      Picker(state.ui("动作预览"), selection: Binding(get: { title }, set: { controls.action = $0 })) {
         ForEach(titles, id: \.self) { Text($0).tag($0) }
       }.disabled(titles.isEmpty)
       if let master, let file = hdFile(root, master), file.pathExtension == "mov" {
-        Button("查看 2K 原片") { host.filmPreview.open(file, title: title) }
+        Button(state.ui("查看 2K 原片")) { host.filmPreview.open(file, title: title) }
       }
     }
     if let rec, !rec.current.isEmpty {
       VStack(spacing: 8) {
         HStack {
-          Text(chosen == "cartethyia" ? "标准画质 · 随应用安装" : "标准画质")
+          Text(chosen == "cartethyia" ? state.ui("标准画质 · 随应用安装") : state.ui("标准画质"))
           Spacer()
           Text(readableSize(rec.parts["standard"]?.installed ?? 0)).foregroundStyle(.secondary)
-          if rec.upgrade { Button("更新至 " + rec.available) { manager.enqueue(chosen, "standard") } }
+          if rec.upgrade { Button(state.ui("更新至 ") + rec.available) { manager.enqueue(chosen, "standard") } }
         }
         Divider()
-        extra("hd", "2K 高清", rec)
-        extra("web", "网页舞台", rec)
+        extra("hd", state.ui("2K 高清"), rec)
+        extra("web", state.ui("网页舞台"), rec)
       }.font(.callout).padding(12).background(
         .quaternary.opacity(0.45), in: RoundedRectangle(cornerRadius: 12))
     }
     HStack {
-      Button(state.config.pack == chosen ? "正在使用" : "切换到" + info.shortName) {
+      Button(state.config.pack == chosen ? state.ui("正在使用") : state.ui("切换到") + info.shortName) {
         host.chooseCharacter(chosen)
       }
       .buttonStyle(.borderedProminent).disabled(state.config.pack == chosen || manager.busy)
       if rec != nil {
-        Button("检查更新") { manager.checkRoles() }
+        Button(state.ui("检查更新")) { manager.checkRoles() }
         Spacer()
-        Menu("更多") {
-          Button("从旧应用或目录提取 2K…") { manager.recover(chosen, "hd") }
-          Button("从旧应用或目录提取网页资源…") { manager.recover(chosen, "web") }
+        Menu(state.ui("更多")) {
+          Button(state.ui("从旧应用或目录提取 2K…")) { manager.recover(chosen, "hd") }
+          Button(state.ui("从旧应用或目录提取网页资源…")) { manager.recover(chosen, "web") }
           if chosen != "cartethyia" {
-            Button("重新下载标准资源") { manager.enqueue(chosen, "standard", repair: true) }
-            Button("移除此角色…", role: .destructive) { manager.remove(chosen, "standard") }
+            Button(state.ui("重新下载标准资源")) { manager.enqueue(chosen, "standard", repair: true) }
+            Button(state.ui("移除此角色…"), role: .destructive) { manager.remove(chosen, "standard") }
           }
         }.fixedSize().disabled(manager.current != nil || manager.busy)
       }
@@ -427,17 +424,17 @@ private struct LibraryBody: View {
         Text(title)
         if k == "hd", part.installed > 0, chosen == state.config.pack {
           Toggle(
-            "桌面使用", isOn: Binding(get: { state.config.wantsHD }, set: { state.config.wantsHD = $0 })
+            state.ui("桌面使用"), isOn: Binding(get: { state.config.wantsHD }, set: { state.config.wantsHD = $0 })
           ).toggleStyle(.switch).controlSize(.small)
         }
         Spacer()
         Text(readableSize(part.installed > 0 ? part.installed : part.bytes)).foregroundStyle(
           .secondary)
         if part.installed > 0 {
-          Button("移除…") { manager.remove(chosen, k) }.disabled(
+          Button(state.ui("移除…")) { manager.remove(chosen, k) }.disabled(
             manager.current != nil || manager.busy)
         } else {
-          Button(part.partial > 0 ? "继续" : "下载") { manager.enqueue(chosen, k) }.disabled(
+          Button(part.partial > 0 ? state.ui("继续") : state.ui("下载")) { manager.enqueue(chosen, k) }.disabled(
             rec.upgrade)
         }
       }
@@ -452,22 +449,22 @@ private struct LibraryBody: View {
       }
     }
     HStack {
-      Label("51 段动画", systemImage: "film")
+      Label(state.l("\(info.clips ?? 51) 段动画","\(info.clips ?? 51) films"), systemImage: "film")
       Spacer()
-      Text("12 项点播 · 16 向注视").foregroundStyle(.secondary)
-      Button("观看实录") {
+      Text((info.clips ?? 51)>51 ? state.l("20 项点播 · 16 向注视","20 performances · 16 gazes"):state.l("12 项点播 · 16 向注视","12 performances · 16 gazes")).foregroundStyle(.secondary)
+      Button(state.ui("观看实录")) {
         host.filmPreview.open(
           root.appendingPathComponent(info.id + ".mp4"), title: info.name, sample: true)
       }
     }.padding(.vertical, 6)
     Divider()
-    Text(restoring ? "之前的人设和聊天已保留，下载或导入后将恢复这位伙伴。" : "标准版包含全部动作与插画。2K 原片与网页舞台可稍后添加。").font(.callout)
-    Text("下载量 " + readableSize(part?.bytes ?? info.bytes ?? 0)).foregroundStyle(.secondary)
+    Text(restoring ? state.ui("之前的人设和聊天已保留，下载或导入后将恢复这位伙伴。") : state.ui("标准版包含全部动作与插画。2K 原片与网页舞台可稍后添加。")).font(.callout)
+    Text(state.ui("下载量 ") + readableSize(part?.bytes ?? info.bytes ?? 0)).foregroundStyle(.secondary)
     HStack {
-      Button((part?.partial ?? 0) > 0 ? "继续下载" : (restoring ? "下载并切回" + info.shortName : "下载角色包")) {
+      Button((part?.partial ?? 0) > 0 ? state.ui("继续下载") : (restoring ? state.ui("下载并切回") + info.shortName : state.ui("下载角色包"))) {
         manager.enqueue(chosen, "standard")
       }.buttonStyle(.borderedProminent)
-      if restoring { Button("继续使用卡提") { state.config.pendingPackRestore = nil } }
+      if restoring { Button(state.ui("继续使用卡提")) { state.config.pendingPackRestore = nil } }
     }
   }
 }

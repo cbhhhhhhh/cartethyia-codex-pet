@@ -18,6 +18,7 @@ final class CardState: ObservableObject {
   @Published var tipX: CGFloat = 120
   @Published var mode = PetCard.details
   @Published var message = ""
+  @Published var ticket:TaskTicket?
   @Published var speaker = ""
   @Published var target = ""
   @Published var art: ChatPair?
@@ -39,13 +40,13 @@ struct PetCardView: View {
   }
   var details: some View {
     VStack(alignment: .leading, spacing: 3) {
-      Text("工具　" + (state.tool.isEmpty ? "—" : state.tool))
+      Text(state.ui("工具　") + (state.tool.isEmpty ? "—" : state.tool))
       TimelineView(.periodic(from: .now, by: 1)) { t in
         Text(
-          "耗时　"
+          state.ui("耗时　")
             + (state.since > 0 ? "\(max(0,Int(t.date.timeIntervalSince1970-state.since))) 秒" : "—"))
       }
-      Text("计划　" + (state.progress.isEmpty ? "暂无计划进度" : state.progress)).lineLimit(2)
+      Text(state.ui("计划　") + (state.progress.isEmpty ? state.ui("暂无计划进度") : state.progress)).lineLimit(2)
     }.font(.custom("STYuanti-SC-Regular", fixedSize: 12))
   }
   var body: some View {
@@ -62,21 +63,21 @@ struct PetCardView: View {
             if card.mode == .details { details }
             else {
               let content = [state.tool, state.progress].filter { !$0.isEmpty }.joined(separator: " · ")
-              Text(content.isEmpty ? (state.status == "thinking" ? "让我想一想。" : "我在跟进这个回合。") : content)
+              Text(content.isEmpty ? (state.status == "thinking" ? state.ui("让我想一想。") : state.ui("我在跟进这个回合。")) : content)
                 .font(.system(size: 12, design: .rounded)).lineLimit(2)
             }
           }
           Spacer()
-          icon("收起", "xmark") { host.dismissCard() }
+          icon(state.ui("收起"), "xmark") { host.dismissCard() }
         }
       } else {
         HStack {
-          Text(card.mode == .todos ? "待办事项" : card.mode == .usage ? "当前任务用量" : card.speaker)
+          Text(card.mode == .todos ? state.ui("待办事项") : card.mode == .usage ? state.ui("当前任务用量") : card.speaker)
             .font(card.speaker == state.character.nameEN && card.mode != .todos
                   ? .system(size: 13, weight: .semibold, design: .serif).italic() : PetLettering.title(14))
           Spacer()
-          if card.mode == .compose { icon("聊天记录", "clock.arrow.circlepath") { host.showHistory() } }
-          icon("收起", "xmark") { host.dismissCard() }
+          if card.mode == .compose { icon(state.ui("聊天记录"), "clock.arrow.circlepath") { host.showHistory() } }
+          icon(state.ui("收起"), "xmark") { host.dismissCard() }
         }.foregroundStyle(cardPine)
       }
       switch card.mode {
@@ -92,25 +93,38 @@ struct PetCardView: View {
             .multilineTextAlignment(card.message.count < 45 ? .center : .leading)
             .textSelection(.enabled).frame(maxWidth: .infinity)
         }
+        if let ticket=card.ticket,state.config.receiptOn != false {
+          Button {host.openStatistics(ticket.task);host.closeCard()}label:{
+            HStack(spacing:4){
+              Image(systemName:"chart.bar.fill")
+              VStack(alignment:.leading,spacing:3){
+                Text(ticket.title(state)).lineLimit(1).minimumScaleFactor(0.75)
+                Text(ticket.details(state)).font(.system(size:10)).lineLimit(1).minimumScaleFactor(0.70)
+              }
+              Spacer(minLength:0);Image(systemName:"chevron.right")
+            }.font(.system(size:11,weight:.medium,design:.rounded)).padding(6)
+              .background(state.accent.opacity(0.11),in:RoundedRectangle(cornerRadius:7))
+          }.buttonStyle(.plain).help(ticket.details(state))
+        }
         if card.picture.isEmpty, let art = card.art { PairArt(pair: art, host: host) }
         HStack {
-          if state.talking { Button("中断") { host.cancel(); host.closeCard() } }
-          else if !card.target.isEmpty { Button("打开对应会话") { host.openThread(card.target) } }
-          else { Button("回复") { host.showChat() } }
+          if state.talking { Button(state.ui("中断")) { host.cancel(); host.closeCard() } }
+          else if !card.target.isEmpty { Button(state.ui("打开对应会话")) { host.openThread(card.target) } }
+          else { Button(state.ui("回复")) { host.showChat() } }
           Spacer()
           if !state.talking && !card.message.isEmpty {
             if card.target.isEmpty {
               Menu {
-                Button("保存为共同回忆") {host.rememberText(card.message,source:state.pairs.last(where:{$0.assistant==card.message})?.id ?? "")}
-                Button("添加到待办…"){host.noteTodo(card.message)}
+                Button(state.ui("保存为共同回忆")) {host.rememberText(card.message,source:state.pairs.last(where:{$0.assistant==card.message})?.id ?? "")}
+                Button(state.ui("添加到待办…")){host.noteTodo(card.message)}
               } label:{Image(systemName:"bookmark")}.menuStyle(.borderlessButton).fixedSize()
             }
-            icon("朗读这句话", "speaker.wave.2") { host.readAloud(card.message) }
+            icon(state.ui("朗读这句话"), "speaker.wave.2") { host.readAloud(card.message) }
           }
         }.buttonStyle(.plain).font(PetLettering.title(13)).foregroundStyle(cardPine)
       case .usage:
         if !state.usageChoices.isEmpty {
-          Picker("主回合", selection: Binding(get: { state.usageSelected }, set: { value in
+          Picker(state.ui("主回合"), selection: Binding(get: { state.usageSelected }, set: { value in
             state.usageSelected = value
             host.send(["op":"usage","selected":value])
           })) {
@@ -119,7 +133,7 @@ struct PetCardView: View {
         }
         ScrollView { Text(state.usage).font(.system(size:13)).textSelection(.enabled)
           .frame(maxWidth:.infinity, alignment:.leading) }
-        Button("刷新账户数据") { host.send(["op":"usage", "selected":state.usageSelected]) }
+        Button(state.ui("刷新账户数据")) { host.send(["op":"usage", "selected":state.usageSelected]) }
       case .compose:
         HStack(spacing: 8) {
           CardPortrait(sprite: host.sprite, mood: .curious, variant: card.variant).frame(width: 48,height: 46)
@@ -128,20 +142,20 @@ struct PetCardView: View {
         if let url = state.attachment {
           HStack {
             Text(url.lastPathComponent).font(.caption).lineLimit(1)
-            icon("移除附件", "xmark.circle") { state.attachment = nil }
+            icon(state.ui("移除附件"), "xmark.circle") { state.attachment = nil }
           }
         }
         if !card.note.isEmpty { Text(card.note).font(.caption) }
         HStack {
-          icon("选择图片", "photo") { host.attachImage() }.disabled(!state.visionAvailable)
-          icon("粘贴图片", "clipboard") { _ = host.attachPasteboard(.general) }.disabled(!state.visionAvailable)
-          icon("截取区域", "viewfinder") { host.captureRegion() }.disabled(!state.visionAvailable)
+          icon(state.ui("选择图片"), "photo") { host.attachImage() }.disabled(!state.visionAvailable)
+          icon(state.ui("粘贴图片"), "clipboard") { _ = host.attachPasteboard(.general) }.disabled(!state.visionAvailable)
+          icon(state.ui("截取区域"), "viewfinder") { host.captureRegion() }.disabled(!state.visionAvailable)
           Image(systemName: card.recording ? "waveform.circle.fill" : "mic").frame(width:25,height:22)
             .foregroundStyle(cardPine).gesture(DragGesture(minimumDistance: 0)
               .onChanged { _ in host.dictation.start(host) }.onEnded { _ in host.dictation.release() })
-            .help("按住说话，松开转文字")
+            .help(state.ui("按住说话，松开转文字"))
           Spacer()
-          Button("发送", action: submit).font(PetLettering.title(14)).disabled(
+          Button(state.ui("发送"), action: submit).font(PetLettering.title(14)).disabled(
             state.talking || (state.draft.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty && state.attachment == nil))
         }
       case .todos:
@@ -149,7 +163,7 @@ struct PetCardView: View {
           VStack(alignment: .leading, spacing: 6) {
             ForEach(state.tasks) { item in
               HStack {
-                icon(item.done ? "重新打开" : "完成", item.done ? "checkmark.circle.fill" : "circle") {
+                icon(item.done ? state.ui("重新打开") : state.ui("完成"), item.done ? "checkmark.circle.fill" : "circle") {
                   host.send(["op": "todo-toggle", "id": item.id])
                 }
                 VStack(alignment: .leading) {
@@ -159,7 +173,7 @@ struct PetCardView: View {
                   }
                 }
                 Spacer()
-                icon("删除待办", card.confirmDelete == item.id ? "trash.fill" : "trash") {
+                icon(state.ui("删除待办"), card.confirmDelete == item.id ? "trash.fill" : "trash") {
                   if card.confirmDelete == item.id {
                     host.send(["op": "todo-delete", "id": item.id])
                     card.confirmDelete = nil
@@ -171,9 +185,9 @@ struct PetCardView: View {
             }
           }
         }.font(.system(size: 12))
-        TextField("添加待办", text: $card.todoText).onSubmit(addTodo)
+        TextField(state.ui("添加待办"), text: $card.todoText).onSubmit(addTodo)
         HStack {
-          Toggle("到期", isOn: $card.dated)
+          Toggle(state.ui("到期"), isOn: $card.dated)
           if card.dated {
             DatePicker(
               "", selection: $card.deadline, in: Date()...,
@@ -181,7 +195,7 @@ struct PetCardView: View {
             ).labelsHidden()
           }
           Spacer()
-          Button("添加", action: addTodo).disabled(
+          Button(state.ui("添加"), action: addTodo).disabled(
             card.todoText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
         }
       }
@@ -216,8 +230,7 @@ extension Host {
       !(bubble?.isVisible == true
         && (card.mode == .compose
           || (card.mode == .todos && bubble?.firstResponder is NSTextView))),
-      settingsWindow?.isKeyWindow != true,
-      chatWindow?.isKeyWindow != true
+      mainWindow?.isKeyWindow != true
     else { return }
     for (code, id) in [(kVK_ANSI_T, 10), (kVK_ANSI_D, 11), (kVK_ANSI_S, 12)] {
       var key: EventHotKeyRef?
@@ -258,11 +271,9 @@ extension Host {
     case .todos: desired = NSSize(width: 345, height: 266)
     case .usage: desired = NSSize(width: 366, height: 310)
     case .speech:
-      desired = NSSize(
-        width: 273,
-        height: min(
-          440,
-          124 + CGFloat(card.message.count / 14) * 22 + (card.picture.isEmpty ? (card.art == nil ? 0 : 58) : 111)))
+      let textHeight = 124 + (card.ticket == nil ? 0:45) + (card.message.count / (card.ticket == nil ? 14:19)) * 22
+      let artHeight = card.picture.isEmpty ? (card.art == nil ? 0:58) : 111
+      desired = NSSize(width:card.ticket == nil ? 273:308,height:min(440,textHeight+artHeight))
     }
     if panel.frame.size != desired { panel.setContentSize(desired) }
     panel.title =
@@ -321,7 +332,7 @@ extension Host {
     if !sleeping && !s.config.muted && !s.talking && overlay.isVisible && !pendingNotices.isEmpty {
       let n = pendingNotices.removeFirst()
       shownNotice = (n.thread, n.turn)
-      showSpoken(n.text, target: n.thread, duration: 10, mood:n.mood,picture:n.picture,priority:n.priority)
+      showSpoken(n.text, target: n.thread, duration: 10, mood:n.mood,picture:n.picture,priority:n.priority,ticket:receipts[n.thread+"/"+n.turn])
     } else if !sleeping && !s.config.muted, let k=heldSpeech.keys.max(), let held=heldSpeech.removeValue(forKey:k) {
       shownNotice=nil
       showSpoken(held.text,title:held.title,target:held.target,duration:held.expires-uptime,mood:held.mood,picture:held.picture,priority:k)
@@ -338,7 +349,7 @@ extension Host {
   }
   func showSpoken(
     _ text: String, title: String = "", target: String = "", duration: Double = 9,
-    art: ChatPair? = nil, mood: CardMood = .calm, picture: String = "", priority:Int = 3
+    art: ChatPair? = nil, mood: CardMood = .calm, picture: String = "", priority:Int = 3, ticket:TaskTicket?=nil
   ) {
     if privacy {return}
     if !overlay.isVisible {
@@ -364,6 +375,7 @@ extension Host {
     if card.mood != mood { card.mood = mood }
     card.picture = picture
     card.art = art
+    card.ticket = s.config.receiptOn == false ? nil:ticket
     card.message = text
     card.speaker = title.isEmpty ? s.character.nameEN : title
     card.target = target
@@ -392,7 +404,7 @@ extension Host {
   func petMenu() -> NSMenu {
     let m = NSMenu()
     @discardableResult func add(_ title: String, _ cmd: String, _ parent: NSMenu? = nil, _ enabled: Bool = true) -> NSMenuItem {
-      let i = NSMenuItem(title: title, action: #selector(petCommand(_:)), keyEquivalent: "")
+      let i = NSMenuItem(title: s.menuTitle(title), action: #selector(petCommand(_:)), keyEquivalent: "")
       i.target = self
       i.representedObject = cmd
       i.isEnabled = enabled
@@ -401,12 +413,12 @@ extension Host {
     }
     m.autoenablesItems = false
     add(s.config.chat && chatModelReady ? "和"+s.character.shortName+"说话　T" : "选择聊天方式…", "chat", nil, !sleeping)
-    add("说句碎碎念", "whisper", nil, !sleeping && whisperModelReady)
+    add("说句碎碎念", "whisper", nil, !sleeping && (s.config.offlineLines==true || whisperModelReady))
     add("聊天记录", "history")
     add("陪伴与记忆…","journal")
     m.addItem(.separator())
     let actions = NSMenu()
-    let slot = m.addItem(withTitle: "点播动作", action: nil, keyEquivalent: "")
+    let slot = m.addItem(withTitle: s.ui("点播动作"), action: nil, keyEquivalent: "")
     slot.submenu = actions
     slot.isEnabled = !sleeping
     if let clips = sprite.clipLibrary?.clips, !clips.isEmpty {
@@ -423,7 +435,7 @@ extension Host {
       let recent=recentPerformances.filter { playable.contains($0) }
       if !recent.isEmpty {
         let sub=NSMenu()
-        actions.addItem(withTitle:"最近点播", action:nil,keyEquivalent:"").submenu=sub
+        actions.addItem(withTitle:s.ui("最近点播"), action:nil,keyEquivalent:"").submenu=sub
         for key in recent { entry(key,sub) }
       }
       actions.addItem(.separator())
@@ -432,7 +444,7 @@ extension Host {
         if group.isEmpty || playable.count <= 16 { branch=actions }
         else {
           branch=NSMenu()
-          actions.addItem(withTitle:group, action:nil, keyEquivalent:"").submenu=branch
+          actions.addItem(withTitle:s.ui(group), action:nil, keyEquivalent:"").submenu=branch
         }
         for key in keys.sorted() {entry(key,branch)}
       }
@@ -443,7 +455,7 @@ extension Host {
       for scene in PetScene.allCases { add(scene.rawValue, "scene:" + scene.rawValue, actions) }
     }
     let gallery = NSMenu()
-    m.addItem(withTitle: "配图", action: nil, keyEquivalent: "").submenu = gallery
+    m.addItem(withTitle: s.ui("配图"), action: nil, keyEquivalent: "").submenu = gallery
     let caption = add((s.config.chatImages == true || s.config.whisperImages == true) ? "可用于对话或碎碎念" : "手动点选配图", "", gallery, false)
     caption.isEnabled = false
     gallery.autoenablesItems = false
@@ -460,14 +472,14 @@ extension Host {
     add("待办事项　D", "todos", nil, !sleeping)
     let work=NSMenu()
     work.autoenablesItems=false
-    m.addItem(withTitle:"工作信息",action:nil,keyEquivalent:"").submenu=work
+    m.addItem(withTitle:s.ui("工作信息"),action:nil,keyEquivalent:"").submenu=work
     add("工作详情", "details", work, !sleeping)
     add("账户额度", "quota", work, !sleeping)
     add("当前任务用量", "usage", work, !sleeping)
     add("查询天气", "weather", nil, !sleeping)
     if !extraMenu.isEmpty {
       let submenu = NSMenu()
-      m.addItem(withTitle: "更多", action: nil, keyEquivalent: "").submenu = submenu
+      m.addItem(withTitle: s.ui("更多"), action: nil, keyEquivalent: "").submenu = submenu
       for e in extraMenu {
         if let title = e["label"], let id = e["id"] { add(title, "custom:" + id, submenu) }
       }
@@ -486,6 +498,11 @@ extension Host {
       return
     }
     if cmd.hasPrefix("picture:"), !sleeping {
+      if s.config.offlineLines==true {
+        closeCard()
+        send(["op":"local-line","event":"lines","manual":true,"picture":String(cmd.dropFirst(8)),"index":Int.random(in:0...2),"roleToken":roleToken])
+        return
+      }
       if !whisperModelReady {
         showSpoken("配图可以预览。启用碎碎念模型后，点图还可以听"+s.character.shortName+"说一句。", duration: 6)
         return
@@ -510,10 +527,7 @@ extension Host {
     switch cmd {
     case "journal": openJournal()
     case "preview":
-      libraryControls.selected=s.config.pack
-      libraryControls.action=recentPerformances.first ?? ""
-      libraryControls.feedback="";libraryControls.available=""
-      openLibrary()
+      mainPage(.shows)
     case "random":
       if !sleeping, let choices=sprite.clipLibrary?.clips.filter({$0.value.system != true}).keys,
          let key=sprite.pickClip(Array(choices),excluding:recentPerformances.first) { _=performClip(key,speak:true) }
@@ -526,8 +540,12 @@ extension Host {
     case "whisper":
       if !sleeping {
         closeCard()
-        showSpoken("让我想想…", duration: 4)
-        send(["op": "whisper"])
+        if s.config.offlineLines==true {
+          send(["op":"local-line","event":"lines","manual":true,"index":Int.random(in:0...2),"roleToken":roleToken])
+        }else {
+          showSpoken(s.ui("让我想想…"), duration: 4)
+          send(["op": "whisper"])
+        }
       }
     case "board": openDesk()
     case "quota":
@@ -662,7 +680,7 @@ extension Host {
       forName: NSApplication.didBecomeActiveNotification, object: NSApp, queue: .main
     ) { [weak self] _ in
       guard let self = self, self.card.mode == .compose, self.bubble?.isVisible == true,
-        self.settingsWindow?.isKeyWindow != true, self.chatWindow?.isKeyWindow != true
+        self.mainWindow?.isKeyWindow != true
       else { return }
       self.bubble?.makeKey()
       self.refreshHoverKeys()

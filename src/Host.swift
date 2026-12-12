@@ -6,12 +6,20 @@ import UniformTypeIdentifiers
 import UserNotifications
 
 final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDelegate {
-  var displayLocked=false,displayAsleep=false
+  var displayLocked=false,displayAsleep=false,inactiveSession=false,pendingPeek=false
+  var firstGreeting=true,nextBreak=0.0,lastTapAt = -10.0,pendingBalance=false
   var previousBeat=0.0,nextDoze=0.0,nextStudy=0.0,lastContact=0.0,lastLocalLine = -86400.0,nextPetting=0.0
   var lifeTimer:Timer?,stroke=PetStroke(),routine=[String]()
-  var journalWindow:NSWindow?
+  let nav=Navigation()
+  let stats=StatisticsCenter()
+  var receipts=[String:TaskTicket]()
+  var mainWindow:NSWindow?
+  var journalWindow:NSWindow? {mainWindow}
+  var libraryWindow:NSWindow? {mainWindow}
+  var serviceWindow:NSWindow? {mainWindow}
+  var deskWindow:NSWindow? {mainWindow}
   let desk=WorkDesk()
-  var deskWindow:NSWindow?,badgePanel:NSPanel?,deskPanel:NSPanel?
+  var badgePanel:NSPanel?,deskPanel:NSPanel?
   var deskTimer:Timer?
   let s = CompanionState(), sprite = Sprite(), speech = AVSpeechSynthesizer()
   var pendingNotices = [(text: String, thread: String, turn: String, mood: CardMood, picture: String, priority:Int, expires: Double)]()
@@ -39,8 +47,7 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
     contentRect: .zero, styleMask: [.borderless, .nonactivatingPanel], backing: .buffered,
     defer: false)
   lazy var manager=LibraryManager(self)
-  var serviceWindow:NSWindow?
-  var chatWindow: NSWindow?, settingsWindow: NSWindow?, bubble: NSPanel?, bubbleThread = ""
+  var bubble: NSPanel?, bubbleThread = ""
   var item: NSStatusItem!, process: Process?, input: FileHandle?, reader: FileHandle?,
     buffer = Data()
   var anim: Timer?, hitTimer: Timer?, flight: Timer?, bubbleTimer: Timer?, overrideUntil = 0.0
@@ -64,7 +71,7 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
   var lastAdvance = 0.0
   var muteHot: EventHotKeyRef?, quitHot: EventHotKeyRef?, syncing = false
   let libraryControls=LibraryControls(), cleanupControls=CleanupControls()
-  var libraryWindow:NSWindow?, wizardWindow:NSWindow?
+  var wizardWindow:NSWindow?
   var roleToken=UUID().uuidString
   var eventMode: Bool {
     FileManager.default.fileExists(atPath: support.appendingPathComponent("events-only").path)
@@ -101,6 +108,7 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
     if FileManager.default.fileExists(atPath:configURL.path),!FileManager.default.fileExists(atPath:snapshot.path){
       try? FileManager.default.copyItem(at:configURL,to:snapshot)
     }
+    if !FileManager.default.fileExists(atPath:configURL.path){s.config.offlineLines=true}
     if let cfg = Config.load(configURL) {
       s.config = cfg
     } else if s.packList.contains(s.profile) {
@@ -184,10 +192,10 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
     // Finder/Launchpad opens the controls even on a cold launch. Auxiliary profiles start quietly.
     if s.profile=="main" && !setupComplete {showWizard()}
     else if restore {openLibrary()}
-    else if CommandLine.arguments.count == 1 {settings()}
+    else if CommandLine.arguments.count == 1 {home()}
   }
   func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows: Bool) -> Bool {
-    if setupComplete {settings()} else {showWizard()}
+    if setupComplete {home()} else {showWizard()}
     return false
   }
   func timers(_ on: Bool) {
@@ -306,8 +314,8 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
         lastStageAction="";lastStageClipStart=0
         if browserActive {timers(overlay.isVisible)}
         s.journal.select(cfg.pack,folder:s.folder)
-        previousBeat=uptime;lastContact=uptime;stroke=PetStroke();routine=[]
-        currentPack = cfg.pack;overlay.title=s.character.nameEN+" Companion";chatWindow?.title=s.character.shortName+" · 聊天记录"
+        previousBeat=uptime;lastContact=uptime;lastTapAt = -10;firstGreeting=true;nextBreak=uptime+3000;pendingBalance=false;pendingPeek=false;historyEdits.selected=[];historyEdits.confirmClear=false;stroke=PetStroke();routine=[]
+        currentPack = cfg.pack;overlay.title=s.character.nameEN+" Companion"
         let unmapped=standardMap.keys.filter { key in
           guard let value=cfg.mapping[key], value.hasPrefix("clip:") else{return false}
           return !sprite.effectiveMapping(value,state:key).hasPrefix("clip:")
@@ -369,9 +377,10 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
     guard item != nil else { return }
     let m = NSMenu()
     func add(_ title: String, _ action: Selector) {
-      let e = m.addItem(withTitle: title, action: action, keyEquivalent: "")
+      let e = m.addItem(withTitle: s.menuTitle(title), action: action, keyEquivalent: "")
       e.target = self
     }
+    add(s.l("打开主窗口","Open main window"),#selector(home))
     if desk.meeting {add(s.l("结束会议模式","End meeting mode"),#selector(endMeeting))}
     add(s.l("工作中心…","Work center…"), #selector(openDesk))
     add((s.config.placement == "off" || surfaceHidden) ? "唤醒"+s.character.shortName : "收起"+s.character.shortName, #selector(toggle))
@@ -550,6 +559,7 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
   }
   func settle(copy: Bool = false) {
     stopFlight()
+    pendingPeek=false
     let panel = copy ? windowPet : overlay
     var p = panel.frame.origin
     let attached = copy || s.config.placement == "codex"
@@ -564,9 +574,20 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
       cfg.codexX = point.x; cfg.codexY = point.y
     } else { cfg.x = panel.frame.minX; cfg.y = panel.frame.minY }
     s.config = cfg
-    if s.config.snap,let f=attached ? codexBounds:panel.screen?.visibleFrame,
-      min(abs(panel.frame.minX-f.minX),abs(panel.frame.maxX-f.maxX))<2 {
-      DispatchQueue.main.asyncAfter(deadline:.now()+0.45){[weak self] in _=self?.react("peek")}
+    if let f=attached ? codexBounds:panel.screen?.visibleFrame,
+      min(abs(panel.frame.minX-f.minX),abs(panel.frame.maxX-f.maxX))<15 {
+      pendingPeek=true
+      DispatchQueue.main.asyncAfter(deadline:.now()+0.45){[weak self] in self?.finishLanding()}
+    }
+  }
+  func finishLanding() {
+    guard flight==nil,!sprite.held,!windowImage.held, sprite.activeClip==nil else{return}
+    if pendingBalance {
+      pendingBalance=false;pendingPeek=false
+      _=react("balance")
+    } else if pendingPeek {
+      pendingPeek=false
+      if overlay.isVisible { _=react("peek") }
     }
   }
   func resetPosition() {
@@ -626,8 +647,10 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
           !pool.contains(sprite.activeClip?.key ?? ""), let key=sprite.pickClip(pool) else { return }
     neutralAfterEvent=true; completedTurn=false; sprite.mirrored=false
     _=sprite.playClip(key)
+    pendingBalance=true;pendingPeek=false
   }
   func dragPose() {
+    pendingBalance=false;pendingPeek=false
     guard !leased, !sleeping, let key=sprite.pickClip(sprite.behavior?.drag) else { return }
     completedTurn=false; neutralAfterEvent=true; sprite.mirrored=false
     _=sprite.playClip(key,loop:sprite.film != nil)
@@ -639,7 +662,7 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
       // The suspended take already includes lowering the feet and settling.
       // Playing a second landing here would make her bounce twice.
       workPose()
-    } else if landing, let key=filmNamed("bond-balance") ?? film.states["land"] { _=sprite.playClip(key) }
+    } else if landing, let key=film.states["land"] { _=sprite.playClip(key) }
     else if sprite.activeClip?.key==film.states["held"] {workPose()}
   }
   func tap() {
@@ -649,7 +672,8 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
       return
     }
     neutralAfterEvent = true; completedTurn = false; sprite.mirrored=false
-    let rapid=uptime-lastContact < 1.8
+    let rapid=uptime-lastTapAt < 0.85
+    lastTapAt=uptime
     noticeTouch()
     if rapid,let clip=filmNamed("bond-poke") {_=sprite.playClip(clip)}
     else if let clip = sprite.pickClip(sprite.behavior?.click,excluding:sprite.activeClip?.key) ?? sprite.clipLibrary?.clips.filter({ $0.value.group == "触碰" }).keys.randomElement()
@@ -705,10 +729,7 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
     w.center()
     return w
   }
-  @objc func settings() {
-    if settingsWindow == nil { settingsWindow = window("Codex Pet Plus · 设置", Settings(state: s, host: self)) }
-    present(settingsWindow)
-  }
+  @objc func settings(){mainPage(.settings)}
   @objc func showChat() {
     guard !sleeping else {return}
     guard s.config.chat && chatModelReady else {
@@ -725,12 +746,7 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
     card.note = ""
     surface(.compose, focus: true)
   }
-  @objc func showHistory() {
-    if chatWindow == nil {
-      chatWindow = window(s.character.shortName+" · 聊天记录", ChatView(state: s, host: self, edits: historyEdits))
-    }
-    present(chatWindow)
-  }
+  @objc func showHistory(){mainPage(.history)}
   func present(_ w: NSWindow?) {
     NSApp.activate(ignoringOtherApps: true)
     if w?.isMiniaturized == true { w?.deminiaturize(nil) }
@@ -933,9 +949,10 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
         s.modelFeedback = (m["error"] as? String).flatMap { $0.isEmpty ? nil : $0 } ?? "已读取 \(models.count) 个模型"
       }
     case "local-line":
-      if !text.isEmpty && !s.talking && !sleeping && !s.config.muted && !focusOn && s.status=="idle" && bubble?.isVisible != true {
+      let manual=m["manual"] as? Bool==true
+      if !text.isEmpty && !s.talking && !sleeping && (manual || (!s.config.muted && !focusOn && s.status=="idle")) && bubble?.isVisible != true {
         showSpoken(text,duration:6,mood:.calm,picture:m["picture"] as? String ?? "")
-        speak(text,s.config.voiceWhisper)
+        speak(text,manual ? s.config.voiceChat==true:s.config.voiceWhisper)
       }
     case "action-line":
       if sprite.activeClip?.key == m["clip"] as? String, !s.talking, !sleeping, !s.config.muted,
@@ -960,6 +977,8 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
       if !leased && (!whisper || !s.config.muted || m["manual"] as? Bool == true) && uptime >= terminalUntil {
         completedTurn = false; neutralAfterEvent = true; sprite.mirrored=false
         if let key = m["clip"] as? String, !key.isEmpty, performClip(key,speak:false) { lastChatGesture=key }
+        else if !whisper,s.emotion=="happy",s.config.chatActions != false,lastChatGesture != filmNamed("bond-blush"),
+          let key=filmNamed("bond-blush"),sprite.playClip(key) {lastChatGesture=key}
         else if let key=sprite.film?.states["talk"] ?? sprite.pickClip(sprite.behavior?.whisper,excluding:lastChatGesture) {
           _ = sprite.playClip(key); lastChatGesture=key
         }
@@ -988,16 +1007,18 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
       {
         s.pairs.append(entry);s.journal.suggest(entry);noticeTouch()
       }
+    case "receipt": acceptTicket(m)
     case "notice":
+      acceptTicket(m)
       let state = m["state"] as? String ?? ""
       let confirmed=m["verified"] as? Bool==true
-      var message = titles[state] ?? state
+      var message = s.ui(titles[state] ?? state)
       if state=="success" {message=confirmed ? s.l("目标已完成","Goal completed"):s.l("回合结束","Turn ended")}
       if m["question"] as? Bool==true {message=s.l("等待你回复","Your reply is needed")}
       if privacy || desk.pending {return}
       if ["success", "error"].contains(state) && !thread.isEmpty {
-        message += " · 会话 " + thread.suffix(6)
-        if m["otherActive"] as? Bool == true { message += "（其他回合仍在进行）" }
+        message += s.l(" · 会话 "," · Thread ") + thread.suffix(6)
+        if m["otherActive"] as? Bool == true { message += s.l("（其他回合仍在进行）"," (other turns active)") }
       }
       if !sleeping && !leased && s.config.notifications && !s.config.muted {
         if (state != "success" || confirmed), m["question"] as? Bool != true, let caption=m["caption"] as? String, !caption.isEmpty { message += " · " + caption }
@@ -1057,7 +1078,7 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
       pendingNotices.append((text, thread, turn, mood, picture, priority, uptime + 14))
       return
     }
-    showSpoken(text,target:thread,duration:10,mood:mood,picture:picture,priority:priority)
+    showSpoken(text,target:thread,duration:10,mood:mood,picture:picture,priority:priority,ticket:receipts[thread+"/"+turn])
     if card.message == text { shownNotice = thread.isEmpty ? nil : (thread,turn) }
   }
   @objc func bubbleClick() {

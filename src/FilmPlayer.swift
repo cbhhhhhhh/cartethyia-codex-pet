@@ -329,6 +329,8 @@ extension Sprite {
     host.overrideUntil=0
     host.nextIdleAction=host.uptime+2.7
     host.neutralAfterEvent=false
+    host.finishLanding()
+    if activeClip != nil {return}
     if !host.sleeping && !host.leased && !["idle","success","error"].contains(host.presentedWork) {
       host.workPose()
     }

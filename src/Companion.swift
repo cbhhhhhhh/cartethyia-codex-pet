@@ -130,7 +130,7 @@ struct Config: Codable {
     if chatActions == nil { chatActions = true }
   }
   var sharedAddress:String?, sharedBirthday:String?, sharedBio:String?, sharedBlocks:String?
-  var offlineLines:Bool?, interfaceLanguage:String?
+  var offlineLines:Bool?, interfaceLanguage:String?, receiptOn:Bool?
   var mapping = standardMap
 }
 class CompanionState: ObservableObject {
@@ -474,95 +474,95 @@ struct Settings: View {
   var body: some View {
     TabView(selection:$state.settingsTab) {
       Form {
-        Button("角色库 · "+state.character.name) { host.openLibrary() }
-        Button("存储与更新"){host.showService(.storage)}
-        number("大小", $state.config.size, 88...288, 4)
-        Picker("显示位置", selection: option(\.placement, "desktop")) {
-          Text("仅桌面").tag("desktop"); Text("仅 Codex 窗口").tag("codex"); Text("两个位置").tag("both"); Text("关闭").tag("off")
+        Button(state.ui("角色库 · ")+state.character.name) { host.openLibrary() }
+        Button(state.ui("存储与更新")){host.showService(.storage)}
+        number(state.ui("大小"), $state.config.size, 88...288, 4)
+        Picker(state.ui("显示位置"), selection: option(\.placement, "desktop")) {
+          Text(state.ui("仅桌面")).tag("desktop"); Text(state.ui("仅 Codex 窗口")).tag("codex"); Text(state.ui("两个位置")).tag("both"); Text(state.ui("关闭")).tag("off")
         }
-        Toggle("其他应用全屏时隐藏桌面桌宠", isOn: option(\.hideFullscreen, false))
-        number("每日任务估算警戒线（美元，0 为关闭）", option(\.budgetUsd, 0), 0...100000, 0.1)
+        Toggle(state.ui("其他应用全屏时隐藏桌面桌宠"), isOn: option(\.hideFullscreen, false))
+        number(state.ui("每日任务估算警戒线（美元，0 为关闭）"), option(\.budgetUsd, 0), 0...100000, 0.1)
         HStack {
-          Button("移到鼠标所在屏幕") { host.resetPosition() }
-          Button("回到屏幕中间") { host.runPetCommand("home") }
-          Button(state.config.placement=="off" || host.surfaceHidden ? "唤醒桌宠" : "收起桌宠") { host.toggle() }
+          Button(state.ui("移到鼠标所在屏幕")) { host.resetPosition() }
+          Button(state.ui("回到屏幕中间")) { host.runPetCommand("home") }
+          Button(state.config.placement=="off" || host.surfaceHidden ? state.ui("唤醒桌宠") : state.ui("收起桌宠")) { host.toggle() }
         }
-        Picker("唤醒快捷键 ⌃⌥", selection: $state.config.shortcut) {
+        Picker(state.ui("唤醒快捷键 ⌃⌥"), selection: $state.config.shortcut) {
           ForEach(["P", "K", "J"], id: \.self) { Text($0).tag($0) }
         }
-        Toggle("屏幕边缘吸附", isOn: $state.config.snap)
-        Toggle("额度跨档时提示", isOn: option(\.automaticQuota, false))
-        Toggle("在回合起止读取账户估算用量", isOn: option(\.trackCost, false))
-        Toggle("工作通知", isOn: $state.config.notifications)
-        Toggle("提示音", isOn: $state.config.sound)
-        Button("启用系统通知") { host.requestNotifications() }
-      }.tabItem { Text("桌面") }.tag("桌面")
+        Toggle(state.ui("屏幕边缘吸附"), isOn: $state.config.snap)
+        Toggle(state.ui("额度跨档时提示"), isOn: option(\.automaticQuota, false))
+        Toggle(state.ui("在回合起止读取账户估算用量"), isOn: option(\.trackCost, false))
+        Toggle(state.ui("工作通知"), isOn: $state.config.notifications)
+        Toggle(state.ui("提示音"), isOn: $state.config.sound)
+        Button(state.ui("启用系统通知")) { host.requestNotifications() }
+      }.tabItem { Text(state.ui("桌面")) }.tag("桌面")
       Form {
-        Toggle("空闲漫游", isOn: option(\.roaming, false))
-        Toggle("随机角色动作", isOn: option(\.randomActions, true))
-        Toggle("抛掷和漫游锁定当前屏幕", isOn: option(\.lockScreen, false))
-        number("重力", option(\.gravity, 1400), 100...3000, 50)
-        number("弹性", option(\.rebound, 0.78), 0.1...0.94, 0.02)
-        number("地面摩擦", option(\.friction, 2.5), 0.5...8, 0.25)
-        number("甩出力度", option(\.throwForce, 1), 0.25...2, 0.05)
-      }.tabItem { Text("运动") }.tag("运动")
+        Toggle(state.ui("空闲漫游"), isOn: option(\.roaming, false))
+        Toggle(state.ui("随机角色动作"), isOn: option(\.randomActions, true))
+        Toggle(state.ui("抛掷和漫游锁定当前屏幕"), isOn: option(\.lockScreen, false))
+        number(state.ui("重力"), option(\.gravity, 1400), 100...3000, 50)
+        number(state.ui("弹性"), option(\.rebound, 0.78), 0.1...0.94, 0.02)
+        number(state.ui("地面摩擦"), option(\.friction, 2.5), 0.5...8, 0.25)
+        number(state.ui("甩出力度"), option(\.throwForce, 1), 0.25...2, 0.05)
+      }.tabItem { Text(state.ui("运动")) }.tag("运动")
       Form {
-        Toggle("点击聊天", isOn: $state.config.chat)
-        Text("人设")
+        Toggle(state.ui("点击聊天"), isOn: $state.config.chat)
+        Text(state.ui("人设"))
         PersonaEditor(text:$state.config.persona).frame(height:68)
         Stepper(
-          "发送给模型最近 " + String(state.config.rounds) + " 轮", value: $state.config.rounds, in: 0...50)
-        Toggle("聊天时由模型选择配图", isOn: option(\.chatImages, true))
-        Toggle("碎碎念先抽配图再说话", isOn: option(\.whisperImages, true))
-        Toggle("聊天时允许模型点播动作", isOn: option(\.chatActions, true))
+          state.ui("发送给模型最近 ") + String(state.config.rounds) + state.ui(" 轮"), value: $state.config.rounds, in: 0...50)
+        Toggle(state.ui("聊天时由模型选择配图"), isOn: option(\.chatImages, true))
+        Toggle(state.ui("碎碎念先抽配图再说话"), isOn: option(\.whisperImages, true))
+        Toggle(state.ui("聊天时允许模型点播动作"), isOn: option(\.chatActions, true))
         if state.config.chatImages ?? true {
-          Stepper("提供给模型的配图数（0 为全部） · " + String(state.config.chatImageLimit ?? 20), value: option(\.chatImageLimit, 20), in: 0...100)
+          Stepper(state.ui("提供给模型的配图数（0 为全部） · ") + String(state.config.chatImageLimit ?? 20), value: option(\.chatImageLimit, 20), in: 0...100)
         }
-        TextField("额外禁用词（以逗号分隔）", text: option(\.blockedWords, "地名，天气"))
-        Toggle("允许使用本地时间", isOn: $state.config.localTime)
-      }.tabItem { Text("聊天") }.tag("聊天")
-      ModelSettings(state: state, host: host).tabItem { Text("模型") }.tag("模型")
+        TextField(state.ui("额外禁用词（以逗号分隔）"), text: option(\.blockedWords, "地名，天气"))
+        Toggle(state.ui("允许使用本地时间"), isOn: $state.config.localTime)
+      }.tabItem { Text(state.ui("聊天")) }.tag("聊天")
+      ModelSettings(state: state, host: host).tabItem { Text(state.ui("模型")) }.tag("模型")
       Form {
         TextField(
-          "城市名称",
+          state.ui("城市名称"),
           text: Binding(
             get: { state.config.weatherCity ?? "" }, set: { state.config.weatherCity = $0 }))
         Toggle(
-          "向 Open-Meteo 查询城市天气",
+          state.ui("向 Open-Meteo 查询城市天气"),
           isOn: Binding(
             get: { state.config.weatherEnabled ?? false }, set: { state.config.weatherEnabled = $0 }
           ))
-        Text("手动查询或明确询问天气时按城市查询。人设限制优先，结果缓存一小时。").font(.caption)
+        Text(state.ui("手动查询或明确询问天气时按城市查询。人设限制优先，结果缓存一小时。")).font(.caption)
 
-      }.tabItem { Text("环境") }.tag("环境")
+      }.tabItem { Text(state.ui("环境")) }.tag("环境")
       Form {
-        Toggle("允许梦话", isOn: option(\.dreams, false))
-        Toggle("空闲时碎碎念", isOn: $state.config.whispers)
+        Toggle(state.ui("允许梦话"), isOn: option(\.dreams, false))
+        Toggle(state.ui("空闲时碎碎念"), isOn: $state.config.whispers)
         Stepper(
-          "间隔 " + String(state.config.minutes) + " 分钟", value: $state.config.minutes, in: 5...240)
+          state.ui("间隔 ") + String(state.config.minutes) + state.ui(" 分钟"), value: $state.config.minutes, in: 5...240)
         Stepper(
-          "安静开始 " + String(state.config.quietStart) + " 时", value: $state.config.quietStart,
+          state.ui("安静开始 ") + String(state.config.quietStart) + state.ui(" 时"), value: $state.config.quietStart,
           in: 0...23)
         Stepper(
-          "安静结束 " + String(state.config.quietEnd) + " 时", value: $state.config.quietEnd, in: 0...23)
-        Toggle("专注模式", isOn: $state.config.focus)
-        Toggle("静音", isOn: $state.config.muted)
-        Toggle("朗读对话与手动碎碎念", isOn: option(\.voiceChat, false))
-        Picker("音色", selection: option(\.voiceName, "")) {
-          Text("系统中文音色").tag("")
+          state.ui("安静结束 ") + String(state.config.quietEnd) + state.ui(" 时"), value: $state.config.quietEnd, in: 0...23)
+        Toggle(state.ui("专注模式"), isOn: $state.config.focus)
+        Toggle(state.ui("静音"), isOn: $state.config.muted)
+        Toggle(state.ui("朗读对话与手动碎碎念"), isOn: option(\.voiceChat, false))
+        Picker(state.ui("音色"), selection: option(\.voiceName, "")) {
+          Text(state.ui("系统中文音色")).tag("")
           ForEach(AVSpeechSynthesisVoice.speechVoices(), id: \.identifier) { v in
             Text(v.name + " · " + v.language).tag(v.identifier)
           }
         }
-        Toggle("朗读自动碎碎念", isOn: $state.config.voiceWhisper)
-        Toggle("朗读通知", isOn: $state.config.voiceNotice)
-        Toggle("朗读待办", isOn: $state.config.voiceTodo)
-        number("音量", $state.config.volume, 0...1, 0.05)
-      }.tabItem { Text("声音与提醒") }.tag("声音与提醒")
+        Toggle(state.ui("朗读自动碎碎念"), isOn: $state.config.voiceWhisper)
+        Toggle(state.ui("朗读通知"), isOn: $state.config.voiceNotice)
+        Toggle(state.ui("朗读待办"), isOn: $state.config.voiceTodo)
+        number(state.ui("音量"), $state.config.volume, 0...1, 0.05)
+      }.tabItem { Text(state.ui("声音与提醒")) }.tag("声音与提醒")
       Form {
         ForEach(standardMap.keys.sorted(), id: \.self) { key in
           Picker(
-            titles[key] ?? key,
+            state.ui(titles[key] ?? key),
             selection: Binding(
               get: { host.sprite.effectiveMapping(state.config.mapping[key],state:key) }, set: { state.config.mapping[key] = $0 })
           ) {
@@ -574,29 +574,30 @@ struct Settings: View {
         }
         if host.sprite.film != nil {
           if hdAvailable(petDirectory(state.config.pack)) {
-            Toggle("使用此角色的 2K 高清画质",isOn:Binding(get:{state.config.wantsHD},set:{state.config.wantsHD=$0}))
+            Toggle(state.ui("使用此角色的 2K 高清画质"),isOn:Binding(get:{state.config.wantsHD},set:{state.config.wantsHD=$0}))
           } else {
-            Button("在角色库添加 2K 原片…"){host.libraryControls.selected=state.config.pack;host.openLibrary()}
+            Button(state.ui("在角色库添加 2K 原片…")){host.libraryControls.selected=state.config.pack;host.openLibrary()}
           }
-          Text("标准与高清共用动作和帧率。单独设置每位角色的画质。").font(.caption).foregroundStyle(.secondary)
+          Text(state.ui("标准与高清共用动作和帧率。单独设置每位角色的画质。")).font(.caption).foregroundStyle(.secondary)
         }
-      }.tabItem { Text("动作") }.tag("动作")
+      }.tabItem { Text(state.ui("动作")) }.tag("动作")
+      StatisticsView(s:state,center:host.stats,host:host).tabItem { Text(state.l("用量统计","Usage")) }.tag("用量统计")
       Form {
-        Section("应用管理") {
-          Button("存储与更新…"){host.showService(.storage)}
-          Button("数据迁移…"){host.showService(.backup)}
-          Button("连接诊断…"){host.showService(.health)}
+        Section(state.ui("应用管理")) {
+          Button(state.ui("存储与更新…")){host.showService(.storage)}
+          Button(state.ui("数据迁移…")){host.showService(.backup)}
+          Button(state.ui("连接诊断…")){host.showService(.health)}
         }
-        Section("连接") {
-          Button("打开 Codex") { host.runPetCommand("codex") }
-          Button("浏览器舞台与本地接口") { host.runPetCommand("web") }
-          Text("在浏览器中预览桌宠，或管理本机应用的访问权限。").font(.caption).foregroundStyle(.secondary)
+        Section(state.ui("连接")) {
+          Button(state.ui("打开 Codex")) { host.runPetCommand("codex") }
+          Button(state.ui("浏览器舞台与本地接口")) { host.runPetCommand("web") }
+          Text(state.ui("在浏览器中预览桌宠，或管理本机应用的访问权限。")).font(.caption).foregroundStyle(.secondary)
         }
-        Section("配置") {
-          Button("重载配置") { host.runPetCommand("reload") }
-          Button("重新运行初次向导…") { host.showWizard() }
+        Section(state.ui("配置")) {
+          Button(state.ui("重载配置")) { host.runPetCommand("reload") }
+          Button(state.ui("重新运行初次向导…")) { host.showWizard() }
         }
-      }.formStyle(.grouped).tabItem { Text("高级") }.tag("高级")
-    }.padding().frame(width: 575, height: 565)
+      }.formStyle(.grouped).tabItem { Text(state.ui("高级")) }.tag("高级")
+    }.padding(24).frame(maxWidth:.infinity,maxHeight:.infinity)
   }
 }
