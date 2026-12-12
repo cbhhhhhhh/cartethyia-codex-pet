@@ -82,7 +82,8 @@ def track(path, master, frames, compact=False):
         require(int.from_bytes(part(one(stbl, b"stsz"), 4, 8), "big") == frames)
 
 
-def validate(path, book):
+def validate(path, book, variant=None):
+    require(variant in (None, "mac-standard", "windows-standard"))
     clips = book["clips"]
     states = book["states"]
     require(1 <= len(clips) <= 128 and states.get("idle") in clips)
@@ -104,12 +105,15 @@ def validate(path, book):
         posters.add(spec["poster"])
         for master, filename in ((False, spec["file"]), (True, cut["master"])):
             require(filename == "films/"+name+(".mov" if master else ".mp4") and filename not in used)
+            if variant and (master or variant=="mac-standard"):
+                continue
             used.add(filename)
             track(path/filename, master, n)
 
         require(cut["native"] == "films/"+name+"-small.mov" and cut["native"] not in used)
-        used.add(cut["native"])
-        track(path/cut["native"], True, n, compact=True)
+        if variant != "windows-standard":
+            used.add(cut["native"])
+            track(path/cut["native"], True, n, compact=True)
         require(cut["mask"] == "films/"+name+".mask")
         used.add(cut["mask"])
         mask=path/cut["mask"]

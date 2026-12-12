@@ -13,11 +13,12 @@ import characters
 
 
 def stage(destination):
-    index = json.loads((ROOT/"characters/index-042.json").read_text(encoding="utf-8"))
+    index = json.loads((ROOT/"characters/index-043.json").read_text(encoding="utf-8"))
     item = next(x for x in index["characters"] if x["id"] == "cartethyia")
     v = item["version"]
     characters.version(v)
-    filename = f"cartethyia-{v}.petpack"
+    item = dict(item,**item["components"]["standard"])
+    filename = f"cartethyia-{v}-mac.petpack"
     url = f"https://github.com/{characters.REPO}/releases/download/pack-cartethyia-v{v}/{filename}"
     if item["url"] != url:
         raise ValueError("Unexpected movie pack URL")

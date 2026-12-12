@@ -506,7 +506,7 @@ extension Host {
     case "random":
       if !sleeping, let choices=sprite.clipLibrary?.clips.filter({$0.value.system != true}).keys,
          let key=sprite.pickClip(Array(choices),excluding:recentPerformances.first) { _=performClip(key,speak:true) }
-    case "web": send(["op": "web-open"])
+    case "web": manager.stage()
     case "chat": showChat()
     case "details":
       bubbleTimer?.invalidate()

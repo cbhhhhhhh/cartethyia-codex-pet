@@ -78,10 +78,11 @@ class Library(unittest.TestCase):
 
     def test_strict_dynamic_gaze(self):
         path = Path(os.getenv("PET_PLUS_TEST_FILM", ROOT/".build/Codex Pet Plus.app/Contents/Resources/pets/cartethyia"))
-        if not (path/"classic").is_dir():
+        if not (path/"pet-plus.json").is_file():
             self.skipTest("Build or supply an edition containing dynamic looks")
+        variant = characters.metadata(path).get("distribution")
         book = characters.read(path/"pet-plus.json")
-        film_pack.validate(path,book)
+        film_pack.validate(path,book,variant)
         idle=book["clips"][book["states"]["idle"]]
         self.assertEqual(tuple(characters.image_size(path/idle["poster"])), (512,512))
         keys = [k for k,v in book["clips"].items() if "gazeIndex" in v["film"]]
@@ -102,4 +103,4 @@ class Library(unittest.TestCase):
                 if mutation == "bad-frame": cut["gazeJoins"] = [[5,(i+1)%16,900]]
                 if mutation == "duplicate-link": cut["gazeJoins"] = [[5,(i+1)%16,7]]*2
                 with self.assertRaises(ValueError):
-                    film_pack.validate(path,bad)
+                    film_pack.validate(path,bad,variant)

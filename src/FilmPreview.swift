@@ -6,8 +6,9 @@ import AVKit
 final class FilmPreview: NSObject, NSWindowDelegate {
   private var window:NSWindow?
   private let view=AVPlayerView()
+  private var saveButton:NSButton?
   private var source:URL?
-  func open(_ file:URL,title:String) {
+  func open(_ file:URL,title:String,sample:Bool=false) {
     if window==nil {
       let w=NSWindow(contentRect:NSRect(x:0,y:0,width:720,height:752),
                      styleMask:[.titled,.closable,.resizable,.miniaturizable],
@@ -20,12 +21,13 @@ final class FilmPreview: NSObject, NSWindowDelegate {
       view.autoresizingMask=[.width,.height]
       w.contentView?.addSubview(view)
       let save=NSButton(title:"导出透明原片…",target:self,action:#selector(saveMovie))
+      saveButton=save
       save.frame.origin=CGPoint(x:12,y:4);save.sizeToFit()
       w.contentView?.addSubview(save)
       window=w
     }
-    source=file
-    window?.title=title+" · 2048 × 2048 · 24 fps"
+    source=sample ? nil:file;saveButton?.isHidden=sample
+    window?.title=title+(sample ? " · 动作实录":" · 2048 × 2048 · 24 fps")
     view.player=AVPlayer(url:file)
     window?.makeKeyAndOrderFront(nil)
     view.player?.play()

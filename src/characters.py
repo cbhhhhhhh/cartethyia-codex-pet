@@ -82,8 +82,10 @@ def latest_root(role):
         active = read(slot / "current.json")["version"]
         newer = version(active)
         candidate = slot / "versions" / active
-        if (candidate / META).is_file() and (not (shipped / META).exists() or newer >= version(read(shipped / META)["version"])):
-            return candidate
+        if (candidate / META).is_file():
+            bundled_version = version(read(shipped / META)["version"]) if (shipped / META).is_file() else ()
+            if newer > bundled_version or (newer == bundled_version and not (HERE/"index-043.json").is_file()):
+                return candidate
     except (OSError, ValueError, KeyError, TypeError):
         pass
     if (shipped / "pet.json").is_file():
@@ -102,7 +104,7 @@ def classic_root(role, latest):
 
 def root(role, *, honor_classic=True):
     current = latest_root(role)
-    if honor_classic and (support()/"characters"/role/"use-classic").is_file():
+    if honor_classic and not (HERE/"index-043.json").exists() and (support()/"characters"/role/"use-classic").is_file():
         classic = classic_root(role, current)
         if (classic / META).is_file():
             return classic
@@ -274,7 +276,10 @@ def validate(path):
             raise ValueError("经典版与当前角色或版本不匹配")
     if movie:
         import film_pack
-        required.update(film_pack.validate(path, book))
+        variant = m.get("distribution")
+        if variant and (classic.exists() or variant != ("windows-standard" if os.name=="nt" else "mac-standard")):
+            raise ValueError("角色包不适用于此平台")
+        required.update(film_pack.validate(path, book, variant))
     elif any(p.suffix in (".mp4", ".mov", ".mask") for p in path.rglob("*")):
         raise ValueError("图集角色包含视频")
     entries = read(path/"repertoire.json")

@@ -1,0 +1,238 @@
+{
+  "schemaVersion": 2,
+  "platform": "macos-arm64",
+  "minimumPlayer": "0.4.3",
+  "characters": [
+    {
+      "id": "cartethyia",
+      "version": "2.2.0",
+      "name": "卡提希娅",
+      "sourceVersion": "2.1.0",
+      "sourceManifest": "8342e72bea705812bb841bc36ec18b1f02e0af781c7c423f176a56f1ba3a537e",
+      "timeline": "3ab689af09f10b613cc95e94f8a52334bd252707fc802457a13b55fb785c17cc",
+      "components": {
+        "standard": {
+          "file": "cartethyia-2.2.0-mac.petpack",
+          "bytes": 78343667,
+          "sha256": "873f2ca58fec6b313da841a0e7bf409f4edbc35b561249531fbc17950b90499b",
+          "manifest": "e5cb94b65eb9b1089debd3dd8da449f3b7c888ba945760a156c506ca4d2e56e2",
+          "url": "https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-cartethyia-v2.2.0/cartethyia-2.2.0-mac.petpack"
+        },
+        "hd": {
+          "file": "cartethyia-2.2.0-hd.petpart",
+          "bytes": 447185617,
+          "sha256": "92bcc8a0e86201f0f301015594fbe62ba52c6675443b5d518e02b26266c6d219",
+          "manifest": "506f625cde55f0bc5c6cb7f5a6ab6373cbc7a67e7070d43cd480a5e4d8ce90b4",
+          "url": "https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-cartethyia-v2.2.0/cartethyia-2.2.0-hd.petpart"
+        },
+        "web": {
+          "file": "cartethyia-2.2.0-web.petpart",
+          "bytes": 166932203,
+          "sha256": "f3027b1d5321753c6e6850cf6fb58d3e159ae3c68fc955a9ad38ac7d5f76747b",
+          "manifest": "f95426680d2e3e5bc5930eaed797c61d7e39ecdf50478214c03dbc4ec0dd3166",
+          "url": "https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-cartethyia-v2.2.0/cartethyia-2.2.0-web.petpart"
+        }
+      },
+      "frames": 7972,
+      "clips": 51
+    },
+    {
+      "id": "lily",
+      "version": "2.1.0",
+      "name": "莉莉",
+      "sourceVersion": "2.0.0",
+      "sourceManifest": "5d37dd041183bbd6e8898c30f65c5513cbf235ef70801efe574d1d9544e064f6",
+      "timeline": "e7484337e5af41aef4a87ea3d3ddbf8c8bcda9c093e6f4fecb55ed9e0748b7f3",
+      "components": {
+        "standard": {
+          "file": "lily-2.1.0-mac.petpack",
+          "bytes": 97996179,
+          "sha256": "cbb689072f70d537418a348665dc3ed5a26a64d5ecbe43db025d469203927589",
+          "manifest": "c0fe02836d535f1776f626d649537cead08fff289401304d951656d326cddf2a",
+          "url": "https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-lily-v2.1.0/lily-2.1.0-mac.petpack"
+        },
+        "hd": {
+          "file": "lily-2.1.0-hd.petpart",
+          "bytes": 562883696,
+          "sha256": "f4943386b2bc530aafa6304c232b979a4331d96e494071a10357e4ac7b16ceaa",
+          "manifest": "7ce93f7eae024b79f90dd80e9becbbc87fac758b5a0853703b71c5704d61c25b",
+          "url": "https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-lily-v2.1.0/lily-2.1.0-hd.petpart"
+        },
+        "web": {
+          "file": "lily-2.1.0-web.petpart",
+          "bytes": 211460599,
+          "sha256": "1f1f71956ee954d07493dc77133781f585f409965b69ee691c6194c7e1f473f4",
+          "manifest": "900132c18a1a96c28974e51c14c8a09c1f5bbfdb27f0316b1932c1d2f641ce7c",
+          "url": "https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-lily-v2.1.0/lily-2.1.0-web.petpart"
+        }
+      },
+      "frames": 7411,
+      "clips": 51
+    },
+    {
+      "id": "phrolova",
+      "version": "2.1.0",
+      "name": "弗洛洛",
+      "sourceVersion": "2.0.0",
+      "sourceManifest": "b4a828c55f87a0fe5fe8e98f96802ce8976e2213817721dde64caf5fa3293aaa",
+      "timeline": "005d26b66a3b6d343b1cf0915dac85d14e1f3c55d9864177208ab79d555ee80a",
+      "components": {
+        "standard": {
+          "file": "phrolova-2.1.0-mac.petpack",
+          "bytes": 104426610,
+          "sha256": "40082fc162b487ef977a5733b56522b2d2e5e38d5e730c82cf29fb1c78ffe563",
+          "manifest": "b1c47a797348b34436defdbdcc3fae75b5bca2943c5340b47289b80fc03a1c4b",
+          "url": "https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-phrolova-v2.1.0/phrolova-2.1.0-mac.petpack"
+        },
+        "hd": {
+          "file": "phrolova-2.1.0-hd.petpart",
+          "bytes": 636014161,
+          "sha256": "dff180b0f00f03dbcf67bb5c43ce920fb27da3bf9b0699030203d32f8c706a4f",
+          "manifest": "5c6be9bfd71c44772e5018324028236eccec64ec45031f0260e1200a2870ac17",
+          "url": "https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-phrolova-v2.1.0/phrolova-2.1.0-hd.petpart"
+        },
+        "web": {
+          "file": "phrolova-2.1.0-web.petpart",
+          "bytes": 205110043,
+          "sha256": "03f5264f576207101dc3fb45ad6f76ffed6a3ee0a128744cd708cba21b12abb4",
+          "manifest": "129bc2922fe3aa851734d56cdbae756f686d8f66247547378c9e6a8ca6fbc617",
+          "url": "https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-phrolova-v2.1.0/phrolova-2.1.0-web.petpart"
+        }
+      },
+      "frames": 7453,
+      "clips": 51
+    },
+    {
+      "id": "phoebe",
+      "version": "2.1.0",
+      "name": "菲比",
+      "sourceVersion": "2.0.0",
+      "sourceManifest": "dfe08448e4a5c9908f250a6b1cafcdf09f67ad0453c5ebcffeb850c541457eec",
+      "timeline": "8b646f4c3dbc5ac12293b7f02f9f8f5ae231765f51256c4f8f6b0193d76350fa",
+      "components": {
+        "standard": {
+          "file": "phoebe-2.1.0-mac.petpack",
+          "bytes": 99991291,
+          "sha256": "dba3626de96c739534574b75dd41db4539ca30b41f0c9a9a56b15d899867deb0",
+          "manifest": "996424379b124701bc042501f02cce8817dc3a9c8924a2543a70ee8547d8f860",
+          "url": "https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-phoebe-v2.1.0/phoebe-2.1.0-mac.petpack"
+        },
+        "hd": {
+          "file": "phoebe-2.1.0-hd.petpart",
+          "bytes": 560615876,
+          "sha256": "ce265b31ec0e8e384b6ddfbe96b665cd358ea6e298c27ce20d05aceb83efd6b3",
+          "manifest": "84c52c266eb949e6e848aff076c8202e0602bc8fd4dfb8b3f0a7616de224695d",
+          "url": "https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-phoebe-v2.1.0/phoebe-2.1.0-hd.petpart"
+        },
+        "web": {
+          "file": "phoebe-2.1.0-web.petpart",
+          "bytes": 194911101,
+          "sha256": "6cec36ccde65529b406854356ee05c5411cf552ba7e129e2c20eca10eaf7f51a",
+          "manifest": "24423106bd014fee289c66b5d04972424549cc1a71cbfee3216db80f780d7f9c",
+          "url": "https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-phoebe-v2.1.0/phoebe-2.1.0-web.petpart"
+        }
+      },
+      "frames": 7411,
+      "clips": 51
+    },
+    {
+      "id": "denia",
+      "version": "2.1.0",
+      "name": "达妮娅",
+      "sourceVersion": "2.0.0",
+      "sourceManifest": "94cf67055ed7ead91b456e04db5d56567e2626ae2bd36308b1c1042d8e69f177",
+      "timeline": "d190dc67168b4c950109ab1989ddffc0fcd525300fcd7d65d549ebc65c0e5aef",
+      "components": {
+        "standard": {
+          "file": "denia-2.1.0-mac.petpack",
+          "bytes": 109623775,
+          "sha256": "c5af41048a6479a9f59ea0038d624d68e9c3cf9680208d477e430cd0f2aae74e",
+          "manifest": "84bb883026e7691be74f2647c11f1a63ec5b66ffa45340dd7a6d690a0565ad54",
+          "url": "https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-denia-v2.1.0/denia-2.1.0-mac.petpack"
+        },
+        "hd": {
+          "file": "denia-2.1.0-hd.petpart",
+          "bytes": 651555295,
+          "sha256": "86fdd04b8bd25ecbb74ce72d1628e3798e9cde916ab6f5bca98e618e4b3e5dd2",
+          "manifest": "9bfa719141a02c1fe0e11cd2488733026eed783fb9a4b5e3fe8b2b27efae1c94",
+          "url": "https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-denia-v2.1.0/denia-2.1.0-hd.petpart"
+        },
+        "web": {
+          "file": "denia-2.1.0-web.petpart",
+          "bytes": 211689585,
+          "sha256": "5c1ea6b81ec92af0dac8bd8e956badbb154c9fc63d7f3950242e9e1a61adcd85",
+          "manifest": "1f25cdb17d14970f8f4e2c36ff6c054c26660b0e2beceab01857cfd5d90f5842",
+          "url": "https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-denia-v2.1.0/denia-2.1.0-web.petpart"
+        }
+      },
+      "frames": 7343,
+      "clips": 51
+    },
+    {
+      "id": "shorekeeper",
+      "version": "2.1.0",
+      "name": "守岸人",
+      "sourceVersion": "2.0.0",
+      "sourceManifest": "991b2a9a28d0ad52cb6bf093d6bf5dc71c895fdb5c33549ce40778ffd54badaf",
+      "timeline": "7f28b1ff204c8ce216da6d90ec2eca3dd2a9552184d556bccebae07747b77a3e",
+      "components": {
+        "standard": {
+          "file": "shorekeeper-2.1.0-mac.petpack",
+          "bytes": 82856557,
+          "sha256": "0259a781005b516e4f60f70297bf568922b1759cf8ab9a86b8e3f7dc8e54f852",
+          "manifest": "3f267754efce46302c0ed859a8ad9e4d94e4e35a5cee7193afeff942d96f88f9",
+          "url": "https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-shorekeeper-v2.1.0/shorekeeper-2.1.0-mac.petpack"
+        },
+        "hd": {
+          "file": "shorekeeper-2.1.0-hd.petpart",
+          "bytes": 468809522,
+          "sha256": "af432afdb6ca41094c57377e3177c54d2e9d107fa1ef0b9ab9c0e75503972a18",
+          "manifest": "167073fe7398f1735d933877bfe1d97a55a9ca2bec6e6e9e190d4a7c3998c58a",
+          "url": "https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-shorekeeper-v2.1.0/shorekeeper-2.1.0-hd.petpart"
+        },
+        "web": {
+          "file": "shorekeeper-2.1.0-web.petpart",
+          "bytes": 151262536,
+          "sha256": "4c069d71121a98786889849314e1177602241f3f06826d9c065a28e1c204e051",
+          "manifest": "6399abd2f392e63904441ad8cc06e48bfd6843de4f9b3e11a53f4b89c07d9bcf",
+          "url": "https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-shorekeeper-v2.1.0/shorekeeper-2.1.0-web.petpart"
+        }
+      },
+      "frames": 7411,
+      "clips": 51
+    },
+    {
+      "id": "sigrika",
+      "version": "2.1.0",
+      "name": "西格莉卡",
+      "sourceVersion": "2.0.0",
+      "sourceManifest": "8cbd891df4c4c3635b2cf97e908b9dac898087ea043ae0519fec3b32915cf926",
+      "timeline": "af2608e7a69a1fb0de553afdd1a18038d63f21c8b268329690f17a73f1908f46",
+      "components": {
+        "standard": {
+          "file": "sigrika-2.1.0-mac.petpack",
+          "bytes": 113206055,
+          "sha256": "dac944d1b3da6963e446d713c90bc184fac5035f0c7a3ecbe477b0a34c6b55a1",
+          "manifest": "615d2bd750629217e8c3b19c78064082c04c21e9a5057b907a64dbe99e51a209",
+          "url": "https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-sigrika-v2.1.0/sigrika-2.1.0-mac.petpack"
+        },
+        "hd": {
+          "file": "sigrika-2.1.0-hd.petpart",
+          "bytes": 658150391,
+          "sha256": "9cba8e648ddc4b5cabc307537ef30fd03faa2b5547c9b9402eb877ca3ad307b4",
+          "manifest": "134242bf7a636436d7625b111d5ebfac00f09e5ed2c6a8d9321af502c3e000e4",
+          "url": "https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-sigrika-v2.1.0/sigrika-2.1.0-hd.petpart"
+        },
+        "web": {
+          "file": "sigrika-2.1.0-web.petpart",
+          "bytes": 219713328,
+          "sha256": "b8914fb4cc68cd388afd00f45b6190453b6c8351bd81e4b671e22b48bd8041c9",
+          "manifest": "e5514c84a5f4bf14e2c03a31b5fd428bc279bf2face0ea21f56a67cc5b623da9",
+          "url": "https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/download/pack-sigrika-v2.1.0/sigrika-2.1.0-web.petpart"
+        }
+      },
+      "frames": 7398,
+      "clips": 51
+    }
+  ]
+}

@@ -1,4 +1,5 @@
 import sqlite3
+import contextlib
 import os
 import sys
 import json
@@ -162,6 +163,17 @@ def run():
         if e["role"] == "child":
             reducer.turns.pop((tid, turn), None)
             return
+        if primary and kind in ("start","approval","end","abort","error","tool"):
+            # Never retain prompts, commands, or identifiers in support diagnostics.
+            try:
+                location=base/"event-health.json"
+                stamp=time.time()
+                recent=load(location,{})
+                if kind=="approval" and e.get("source")=="hook":recent["approval"]=stamp
+                if kind!="tool" or stamp-recent.get("seen",0)>15:
+                    save(location,dict(seen=stamp,hook=e.get("source")=="hook",approval=recent.get("approval")))
+            except (OSError,ValueError,TypeError,AttributeError):
+                pass
         if new_turn:
             if old_turn:
                 reducer.turns.pop((tid, old_turn), None)
@@ -334,6 +346,10 @@ def run():
                                         status=m.get("status"), index=m.get("index", 0)
                                     )
                         if op == "web-open":
+                            with contextlib.suppress(OSError,ValueError):
+                                marker=base/"web-used"/local_role(cfg.get("pack","cartethyia"))
+                                marker.parent.mkdir(exist_ok=True)
+                                marker.touch()
                             if stage is None:
                                 from local_api import LocalStage
 

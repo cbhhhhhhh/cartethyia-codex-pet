@@ -19,6 +19,12 @@ def stamp():return dt.datetime.now(dt.timezone.utc).isoformat()
 with tempfile.TemporaryDirectory(dir="/tmp",prefix="pet-event-") as td:
     base=Path(td); codex=base/"codex"
     env=dict(os.environ,PET_PLUS_HOME=td,CODEX_HOME=str(codex))
+    res=app/"Resources"
+    if (res/"index-043.json").is_file():
+        subprocess.run([res/"configure-app.sh","--runtime"],env=env,check=True)
+        packs=Path(__file__).resolve().parents[1]/"dist/043-packs"
+        subprocess.run([res/"pet-python","-B",res/"maintenance.py","import",packs/"lily-2.1.0-mac.petpack"],
+                       env=env,stdout=subprocess.DEVNULL,check=True)
     sessions=codex/"sessions"/dt.date.today().strftime("%Y/%m/%d");sessions.mkdir(parents=True)
     root,child=uid(),uid()
     def record(thread,kind,payload):

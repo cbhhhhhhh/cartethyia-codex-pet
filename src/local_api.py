@@ -108,9 +108,10 @@ class LocalStage:
                     try:
                         pool = role_root(pack).resolve()
                         spec = json.loads((pool/"pet-plus.json").read_text(encoding="utf8"))["clips"][name]
-                        file = (pool/spec["file"]).resolve()
+                        from packparts import video
+                        file = video(pool,spec['file'])
                         size = file.stat().st_size
-                        if ("film" not in spec or pool not in file.parents or file.suffix != ".mp4"
+                        if ("film" not in spec or file.suffix != ".mp4"
                                 or not 0 < size <= 64*1024*1024):
                             raise ValueError()
                         stream = file.open("rb")

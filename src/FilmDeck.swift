@@ -16,7 +16,7 @@ final class FilmDeck {
   private var observation:NSObjectProtocol?
   static func at(_ frame:Int)->CMTime {CMTime(value:Int64(frame),timescale:24)}
   init?(root:URL, spec:ClipSpec, at pos:FilmPosition, full:Bool) {
-    guard let cut=spec.film,let file=localArt(root,full ? cut.master : cut.native),
+    guard let cut=spec.film,let file=full ? hdFile(root,cut.master) : localArt(root,cut.native),
           file.pathExtension=="mov",FileManager.default.fileExists(atPath:file.path),
           let mask=localArt(root,cut.mask),let data=try? Data(contentsOf:mask,options:.mappedIfSafe),
           data.count==spec.frames*1152 else{return nil}

@@ -31,6 +31,8 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
   let overlay = NSPanel(
     contentRect: .zero, styleMask: [.borderless, .nonactivatingPanel], backing: .buffered,
     defer: false)
+  lazy var manager=LibraryManager(self)
+  var serviceWindow:NSWindow?
   var chatWindow: NSWindow?, settingsWindow: NSWindow?, bubble: NSPanel?, bubbleThread = ""
   var item: NSStatusItem!, process: Process?, input: FileHandle?, reader: FileHandle?,
     buffer = Data()
@@ -87,7 +89,12 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
     }
     try? FileManager.default.createDirectory(
       at: s.folder, withIntermediateDirectories: true, attributes: [.posixPermissions: 0o700])
-    if let cfg = Config.load(s.folder.appendingPathComponent("config.json")) {
+    let configURL=s.folder.appendingPathComponent("config.json")
+    let snapshot=s.folder.appendingPathComponent("config.before-0.4.3.json")
+    if FileManager.default.fileExists(atPath:configURL.path),!FileManager.default.fileExists(atPath:snapshot.path){
+      try? FileManager.default.copyItem(at:configURL,to:snapshot)
+    }
+    if let cfg = Config.load(configURL) {
       s.config = cfg
     } else if s.packList.contains(s.profile) {
       s.config.select(s.profile)
@@ -136,10 +143,10 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
     installEditMenu()
     installPetInputs()
     if FileManager.default.isExecutableFile(atPath:support.appendingPathComponent("runtime/python/bin/python3").path) {
-      startBroker()
+      startBroker();manager.start()
     } else {
       runResource("configure-app.sh",["--runtime"]) { ok,msg in
-        if ok {self.startBroker()} else {self.s.health=msg; self.showWizard()}
+        if ok {self.startBroker();self.manager.start()} else {self.s.health=msg; self.showWizard()}
       }
     }
     if s.profile=="main" && setupComplete {
@@ -284,7 +291,25 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
         lastStageAction="";lastStageClipStart=0
         if browserActive {timers(overlay.isVisible)}
         currentPack = cfg.pack;overlay.title=s.character.nameEN+" Companion";chatWindow?.title=s.character.shortName+" · 聊天记录"
-      } else { s.health = "宠物包无法读取：" + cfg.pack }
+        let unmapped=standardMap.keys.filter { key in
+          guard let value=cfg.mapping[key], value.hasPrefix("clip:") else{return false}
+          return !sprite.effectiveMapping(value,state:key).hasPrefix("clip:")
+        }.sorted()
+        if !unmapped.isEmpty {
+          manager.note="以下动作已使用默认映射，请在「动作」检查："+unmapped.map{titles[$0] ?? $0}.joined(separator:"、")
+        }
+      } else {
+        s.health = "宠物包无法读取：" + cfg.pack
+        if cfg.pack != "cartethyia", CharacterInfo.catalog.contains(where:{$0.id==cfg.pack}) {
+          var fallback=cfg
+          fallback.select("cartethyia")
+          fallback.pendingPackRestore=cfg.pack
+          libraryControls.selected=cfg.pack
+          manager.note="暂用卡提，原有资料已保留。请在角色库检查所选角色的资源。"
+          s.config=fallback
+          return
+        }
+      }
     }
     if cfg.shortcut != currentShortcut { bindHotkey(cfg.shortcut) }
     let h = max(88, min(288, cfg.size))
@@ -764,9 +789,10 @@ final class Host: NSObject, NSApplicationDelegate, UNUserNotificationCenterDeleg
       reader = handle
       input = inp.fileHandleForWriting
       sendConfig()
-      if CommandLine.arguments.contains("--api") || CommandLine.arguments.contains("--browser-only")
-      {
-        send(["op": "web-open", "open": CommandLine.arguments.contains("--browser-only")])
+      if CommandLine.arguments.contains("--browser-only") {
+        DispatchQueue.main.async { self.manager.stage() }
+      } else if CommandLine.arguments.contains("--api") {
+        send(["op":"web-open","open":false])
       }
     } catch { s.health = "无法启动本地服务" }
   }

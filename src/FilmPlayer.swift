@@ -30,7 +30,8 @@ final class FilmPlayer {
   private var failed=Set<String>()
   private var lastClock=0.0, lastFrame = -1
   private var clock:Double {ProcessInfo.processInfo.systemUptime}
-  private var full:Bool {owner?.host?.s.config.fullResolution==true}
+  private var disableHD=false
+  private var full:Bool { !disableHD && owner?.host?.s.config.wantsHD==true && hdAvailable(root) }
   var pose:FilmPosition? {current?.position ?? time.shown}
   var speed:Double {time.rate}
   var resting:Bool {restingUntil>0}
@@ -244,8 +245,15 @@ final class FilmPlayer {
   }
   private func fail(_ key:String) {
     glanceTimer?.invalidate();glanceTimer=nil;cursorDirection=nil
+    if full {
+      disableHD=true
+      owner?.host?.s.health="高清资源无法解码，已恢复标准画质。可在角色库重新下载。"
+      timer?.invalidate();current?.stop();current=nil;discardIncoming();parked?.stop();parked=nil
+      time.request(time.idle);time.resumeAtRequestedEntry();prepare(time.next);later(0.016)
+      return
+    }
     failed.insert(key)
-    owner?.host?.s.health="动画「"+key+"」读取失败，请在角色库检查角色包或切回经典版。"
+    owner?.host?.s.health="动画「"+key+"」读取失败，请在角色库修复标准资源。"
     timer?.invalidate();current?.stop();current=nil;discardIncoming();parked?.stop();parked=nil
     time.request(time.idle);time.resumeAtRequestedEntry();onEntry=nil
     if !failed.contains(time.idle.key) {prepare(time.next);later(0.016)}

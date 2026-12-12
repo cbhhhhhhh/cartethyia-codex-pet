@@ -1,34 +1,29 @@
-# Codex Pet Plus for macOS
+# Codex Pet Plus 0.4.3 · macOS
 
-**0.4.2** 内置卡提 2.1.0。莉莉、弗洛洛、菲比、达妮娅、守岸人和西格莉卡可按需下载。每一包都包含经典版，安装后可以离线切换。播放动画无需模型或服务器。
+Apple Silicon（M 系列），macOS 27.2 或更新版本。接收任务提醒需要支持本地插件的 Codex 桌面版。桌面动画可离线使用。本版使用本地 ad hoc 签名，未经 Apple 公证。
 
-**Version 0.4.2** includes Cartethyia 2.1.0. Download any of the other six characters from the library. Every pack includes the classic edition. All animations play locally.
+## 安装和升级
 
-升级前建议在退出应用后备份 `~/Library/Application Support/CodexPetPlus`。旧版若使用的是随应用安装的莉莉，新版会先显示卡提。打开「角色库 → 莉莉」下载或导入莉莉即可恢复。原有记忆和聊天仍属于莉莉。已独立安装的其他旧角色仍可使用，点「检查角色更新」可升级。
+1. 在 [v0.4.3](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/tag/v0.4.3) 下载 DMG 与同名校验文件，进入下载目录执行 `shasum -a 256 -c Codex-Pet-Plus-0.4.3-macOS-arm64.dmg.sha256`。只安装来源和校验值均可信的文件。
+2. 旧用户先退出所有伙伴窗口，备份 `~/Library/Application Support/CodexPetPlus`，保留旧 DMG。打开新映像，把应用拖到原来所在的「应用程序」目录。早期版本可能位于个人目录 `~/Applications`。新用户直接拖入 Applications。避免同时保留两个运行副本。
+3. 从安装位置启动。若系统拦截，请先核实来源及摘要，再在「系统设置 → 隐私与安全性」中仅为此应用选择「仍要打开」。首次按向导选择位置和陪伴方式，默认仅工作提醒。点击「连接本机 Codex」，按提示在 Codex 审阅 hooks 并新开一个回合。聊天或碎碎念开启后，内容会发送到所选 Codex 或 API 服务。
+4. 打开「角色库」。新装只含卡提 2.2.0 的标准动画。其余六位可离线查看示例，单独下载 2.1.0 标准包后切换。需要 2K 原片或网页舞台时，在对应角色的详情页添加。也可先导入匹配的标准包 `.petpack` 再导入 `.petpart`。不需要模型参与播放。
+5. 原先独立安装的官方 0.4.2 整包通过校验后，在本机转换。已启用的高清偏好保留。升级前使用内置卡提高清、网页功能或希望离线保留可选轨道时，请保留旧安装映像。在「角色库 → 更多」选提取轨道，指向挂载的旧应用或匹配的角色目录。资源不全时先用标准版。0.4.3 不再提供经典版。旧角色缺失时可手动补齐，档案不丢失。首次迁移期间请留出约 2 GiB 可用空间，核实新版正常后再决定是否清空废纸篓。
+6. 「设置 → 高级」可打开「存储与更新」「数据迁移」「连接诊断」。更新检查通过签名目录和 SHA-256 验证资源，应用安装需手动确认替换。备份为未加密的 `.petbackup`，可能含私人内容，请妥善保管。恢复只写入新档案，待办按需合并。登录凭据、插件授权、动作资源及原始 Codex 会话需在本机另行准备。
 
-Before upgrading, quit and back up `~/Library/Application Support/CodexPetPlus`. If you used the bundled Lily, the new app temporarily displays Cartethyia. Download or import Lily from her card to resume with her existing history. Independently installed packs remain available until you update them.
+## 回退与卸载
 
-需要 Apple Silicon（M 系列）、macOS 27.2 或更新版本，以及支持本地插件的 Codex 桌面应用。
+回退时先退出并备份最新数据，再将 [0.4.2](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/tag/v0.4.2) 拖回原位置，同时从升级前备份恢复 `characters` 目录。保留近期 `profiles`，覆盖整个备份会使聊天也退回升级前。完整卸载前请另存资料，退出后运行以下命令。默认不变更账户同步的宠物偏好。
 
-1. 下载 macOS arm64 的 DMG 及同名 `.sha256`。在下载目录执行 `shasum -a 256 -c Codex-Pet-Plus-0.4.2-macOS-arm64.dmg.sha256`。
-2. 打开磁盘映像，将 **Codex Pet Plus.app** 拖到 **Applications**。覆盖升级时，先退出旧桌宠，再用新版替换 **原来同一位置** 的应用。早期安装器默认放在个人主目录的「应用程序」中。
-3. 从应用程序打开，先选角色和摆放位置，点「下一步」后选择陪伴方式，再点 **连接本机 Codex**。若 Codex 提示审阅 hooks，在 Codex 的设置中确认，然后开启一个新回合。桌宠使用本地签名。若 macOS 阻止首次打开，在核对校验值后，到「系统设置 → 隐私与安全性」对这个应用使用「仍要打开」。
-4. 在桌宠右键或菜单栏进 **角色库**，预览动作、切换角色、导入 `.petpack` 或检查该角色的更新。点击「仅工作提醒」模式下的设置可按需开启 Codex 账户或 API。API 密钥存入钥匙串或由指定环境变量提供。
-5. 旧版档案在首次读取时迁入卡提的角色目录。旧模型可在「设置 → 模型」查看容量并手动移入废纸篓。聊天中途切换角色会中断当前回复。角色更新保留用户填写的人设和历史。
-6. **完全卸载**会删除角色设置和记忆。若要保留，先退出应用并复制整个 `~/Library/Application Support/CodexPetPlus`。执行 `bash "$HOME/Library/Application Support/CodexPetPlus/installer/uninstall.sh" --local-only` 卸载本机插件与应用。需要恢复以前明确同步过的 Codex 宠物偏好时，去掉 `--local-only`。
-
-在宠物右键菜单或菜单栏打开「角色库」。卡提随应用安装。在「可下载」中选中角色，点「下载角色包」，完成后可以先预览点播动作，再点「切换到」。下次启动可以离线使用已安装的角色。
-
-## 回到旧版
-
-只想找回原来的点播动作时，在「角色库」选中已更新的伙伴，点「使用经典版」。随时可点「切回新版」。两套动画沿用同一份人设、聊天和设置。
-
-如需回退整个应用，先退出并另存当前用户目录。用 [0.4.0 的 Mac 安装包](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/tag/v0.4.0) 替换同一位置的应用。若也要恢复旧角色包，请把升级前备份中的 `characters` 安装目录放回原处，保留当前的 `profiles`。需要完整回到升级前时，可以恢复整个旧备份，但升级之后新增的聊天只存在于较新的备份中。
+```bash
+bash "$HOME/Library/Application Support/CodexPetPlus/installer/uninstall.sh" --local-only
+```
 
 ## English
 
-Requires Apple Silicon, macOS 27.2 or newer, and Codex Desktop with local plugin support. Verify the DMG against its SHA-256 file, drag the app to Applications, then launch the installed copy. On upgrade, quit the old pet and replace the copy in its original Applications folder. In the welcome window choose a character and placement. On the second screen choose reminder/chat mode, then select **Connect local Codex**. Review the pet hooks in Codex if prompted. This release is locally signed. If macOS blocks the verified application, use **Open Anyway** in Privacy & Security. The character library is available in the pet and menu-bar menus. To uninstall, back up your support directory if you want to keep your memories, then run the command above.
+Apple Silicon and macOS 27.2 or newer are required. Work alerts need Codex Desktop with local plugin support. The app is ad hoc signed and has no Apple notarization.
 
-In the library, select a downloadable character and choose **下载角色包**. Preview an action, then choose **切换到**. For an installed pack, choose **检查角色更新**. The current macOS catalog offers Cartethyia 2.1.0 and six 2.0.0 packs.
-
-Choose **使用经典版** for the older actions or **切回新版** for the new ones. To revert the entire app, quit, keep a separate copy of your current data and replace the app in place with the [0.4.0 Mac build](https://github.com/cbhhhhhhh/cartethyia-codex-pet/releases/tag/v0.4.0). Restore the earlier backup’s top-level `characters` directory if you also want to roll back installed packs. Keep `profiles` for your recent chats. Restoring the entire old backup will also roll back those chats.
+1. Download the DMG and checksum from the release linked above. Verify with the shasum command in step 1. Quit all pet windows and back up the support folder before upgrading. Keep the previous DMG if you want to reuse optional media offline.
+2. Drag the app to Applications, replacing the existing copy in its original folder. Launch the installed copy. If blocked, verify its origin and checksum first, then use Open Anyway in Privacy & Security for this app only. Choose placement and reminder mode, connect Codex and review its hooks. Enabling chat sends prompts to the chosen provider.
+3. Cartethyia 2.2.0 is included. Preview the other six characters offline and download their 2.1.0 standard packs individually. Select 2K originals and web tracks separately or import a matching .petpack followed by .petpart files. The library’s More menu can recover tracks from the mounted 0.4.2 app or a matching old folder. Allow around 2 GiB scratch space. Check the new installation before emptying Trash.
+4. Settings → Advanced includes storage, updates, backup and diagnostics. Keep unencrypted .petbackup files private. Restores create new profiles, exclude credentials and leave online features off. For rollback, quit, back up your current data and restore the old app and its original characters folder together. Keep recent profiles for newer chats. Back up your data before uninstalling with the local-only command above.

@@ -26,25 +26,13 @@ func latestPetDirectory(_ name: String) -> URL {
      let record=try? JSONDecoder().decode([String:String].self,from:d), let v=record["version"], let installed=characterVersion(v) {
     let root=managed.appendingPathComponent("versions/"+v)
     let bundled=(try? Data(contentsOf:shipped.appendingPathComponent("character.json"))).flatMap{try? JSONDecoder().decode(CharacterInfo.self,from:$0)}
-    if !installed.lexicographicallyPrecedes(characterVersion(bundled?.version ?? "") ?? []),
+    if (characterVersion(bundled?.version ?? "") ?? []).lexicographicallyPrecedes(installed),
        FileManager.default.fileExists(atPath:root.appendingPathComponent("character.json").path) {return root}
   }
   if FileManager.default.fileExists(atPath:shipped.appendingPathComponent("pet.json").path) {return shipped}
   return packs.appendingPathComponent(name)
 }
-func classicPetDirectory(_ name:String) -> URL {
-  let nested=latestPetDirectory(name).appendingPathComponent("classic")
-  if FileManager.default.fileExists(atPath:nested.appendingPathComponent("character.json").path) {return nested}
-  return shippedPacks.deletingLastPathComponent().appendingPathComponent("legacy-pets/"+name)
-}
-func petDirectory(_ name:String) -> URL {
-  let latest=latestPetDirectory(name)
-  guard name.range(of:#"^[\w-][\w -]{0,63}$"#,options:.regularExpression) != nil,
-        FileManager.default.fileExists(atPath:support.appendingPathComponent("characters/"+name+"/use-classic").path)
-  else {return latest}
-  let classic=classicPetDirectory(name)
-  return FileManager.default.fileExists(atPath:classic.appendingPathComponent("character.json").path) ? classic : latest
-}
+func petDirectory(_ name:String) -> URL { latestPetDirectory(name) }
 let names = [
   "idle", "running-right", "running-left", "waving", "jumping", "failed", "waiting", "running",
   "review",
@@ -107,6 +95,11 @@ struct Config: Codable {
   var rounds = 10, minutes = 45, quietStart = 22, quietEnd = 8
   var persona = "你是卡提希娅，一位温柔而坚定的流浪骑士。以第一人称说话，句子简短自然。"
   var fullResolution:Bool?
+  var fullResolutionByRole:[String:Bool]?
+  var wantsHD:Bool {
+    get { fullResolutionByRole?[pack] ?? fullResolution ?? false }
+    set { var choices=fullResolutionByRole ?? [:];choices[pack]=newValue;fullResolutionByRole=choices }
+  }
   var pendingProviderChoice:Bool?
   var characterSchema:Int? = 1
   var rolePreferences:[String:RolePreferences]?
@@ -479,6 +472,7 @@ struct Settings: View {
     TabView(selection:$state.settingsTab) {
       Form {
         Button("角色库 · "+state.character.name) { host.openLibrary() }
+        Button("存储与更新"){host.showService(.storage)}
         number("大小", $state.config.size, 88...288, 4)
         Picker("显示位置", selection: option(\.placement, "desktop")) {
           Text("仅桌面").tag("desktop"); Text("仅 Codex 窗口").tag("codex"); Text("两个位置").tag("both"); Text("关闭").tag("off")
@@ -576,12 +570,20 @@ struct Settings: View {
           }
         }
         if host.sprite.film != nil {
-          Toggle("桌面始终播放 2K 原片",isOn:option(\.fullResolution,false))
-          Text("从下一段开始生效。默认使用同帧率的省电版本，角色库可随时查看和导出原片。").font(.caption).foregroundStyle(.secondary)
-          Text("旧版中已下架的动作暂用对应工作状态的默认动画。原设置仍保留，切回经典版即可恢复。").font(.caption).foregroundStyle(.secondary)
+          if hdAvailable(petDirectory(state.config.pack)) {
+            Toggle("使用此角色的 2K 高清画质",isOn:Binding(get:{state.config.wantsHD},set:{state.config.wantsHD=$0}))
+          } else {
+            Button("在角色库添加 2K 原片…"){host.libraryControls.selected=state.config.pack;host.openLibrary()}
+          }
+          Text("标准与高清共用动作和帧率。单独设置每位角色的画质。").font(.caption).foregroundStyle(.secondary)
         }
       }.tabItem { Text("动作") }.tag("动作")
       Form {
+        Section("应用管理") {
+          Button("存储与更新…"){host.showService(.storage)}
+          Button("数据迁移…"){host.showService(.backup)}
+          Button("连接诊断…"){host.showService(.health)}
+        }
         Section("连接") {
           Button("打开 Codex") { host.runPetCommand("codex") }
           Button("浏览器舞台与本地接口") { host.runPetCommand("web") }
